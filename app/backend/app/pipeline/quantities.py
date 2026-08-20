@@ -9,6 +9,20 @@ Reference: docs/PLAN.md Priority 3, memory/procurement_format.md (Ganahl EST6180
 import math
 import re
 
+from app.pipeline.hardware import normalise_model, is_real_model
+
+
+def _as_number(val, default=0):
+    """Coerce a value that should be numeric (spacing_in, qty_pieces, etc.) to
+    a float, degrading to `default` instead of raising when the extractor
+    handed back a string, None, or other non-numeric junk. A single malformed
+    member must never be allowed to crash quantity estimation for the whole
+    plan (see estimate_quantities's isolation wrapper around hardware)."""
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return default
+
 # "RR" (Roof Rafter) abbreviation appears in CA plans. The LLM occasionally
 # places rafter specs in floor_framing.joists when the framing plan page
 # also shows the lower-roof members at plate level.
@@ -211,10 +225,10 @@ def _member_base_qty(member: dict, total_sqft: int) -> float:
     else estimated from spacing + floor/roof area. Shared only by
     estimate_hanger_hardware; intentionally NOT used by estimate_floor_framing,
     which has its own already-validated, client-confirmed inline formula."""
-    qty_pieces = member.get("qty_pieces", 0)
+    qty_pieces = _as_number(member.get("qty_pieces", 0))
     if qty_pieces:
         return qty_pieces
-    spacing_in = member.get("spacing_in", 16) or 16
+    spacing_in = _as_number(member.get("spacing_in", 16), 16) or 16
     width_ft = math.sqrt(total_sqft) * 1.2
     spacing_ft = spacing_in / 12
     return width_ft / spacing_ft + 2
@@ -236,41 +250,63 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
     if not total_sqft:
         total_sqft = _TYPICAL_RESIDENTIAL_SQFT
 
+    def _valid_hanger_tokens(raw: str) -> list[str]:
+        """Split a raw `hanger` field on commas/slashes (schedules sometimes list
+        several models in one cell, e.g. "LUS, LRU, SUL"), normalise each token
+        the same way every other hardware model in this codebase is normalised
+        (strip "Simpson "/"Simpson Strong-Tie " prefixes, trailing footnote
+        asterisks), and keep only tokens that pass is_real_model() — a bare
+        prefix like "LUS" or "HDU" with no numeric suffix is not an orderable
+        SKU and must never reach the output. Order-preserving, deduped."""
+        tokens: list[str] = []
+        seen_tok: set[str] = set()
+        for tok in re.split(r'[,/]', raw or ""):
+            tok = tok.strip()
+            if not tok:
+                continue
+            norm = normalise_model(tok)
+            if not norm or not is_real_model(norm):
+                continue
+            if norm.upper() not in seen_tok:
+                seen_tok.add(norm.upper())
+                tokens.append(norm)
+        return tokens
+
     def _collect(members: list[dict], is_joist: bool) -> dict[tuple, dict]:
         # Dedup WITHIN one category (floor or roof) by (hanger, size, spacing) —
         # the same run re-extracted across multiple pages should not double count.
         # Prioritize extracted counts (real data) over spacing-derived guesses.
         seen: dict[tuple, dict] = {}
         for member in members:
-            hanger = (member.get("hanger") or "").strip()
-            if not hanger:
+            tokens = _valid_hanger_tokens(member.get("hanger") or "")
+            if not tokens:
+                # No hanger token survived validation (empty field, or every
+                # token was a bare/incomplete prefix like "LUS") — never
+                # invent a hardware model, skip this entry entirely.
                 continue
+            hanger = tokens[0]
+            alternates = tokens[1:]
             size = member.get("size", "")
             if is_joist and _RAFTER_SIZE_RE.search(size):
                 continue  # rafter spec misclassified into floor_framing.joists
-            spacing_in = member.get("spacing_in", 16) or 16
+            spacing_in = _as_number(member.get("spacing_in", 16), 16) or 16
             base = _member_base_qty(member, total_sqft) * 2  # 2 ends per member
             key = (hanger.upper(), size, spacing_in)
-            extracted = bool(member.get("qty_pieces"))
+            extracted = bool(_as_number(member.get("qty_pieces", 0)))
+            candidate = {
+                "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
+                "base": base, "extracted": extracted, "alternates": alternates,
+            }
             if key not in seen:
-                seen[key] = {
-                    "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
-                    "base": base, "extracted": extracted,
-                }
+                seen[key] = candidate
             else:
                 existing = seen[key]
                 if extracted and not existing["extracted"]:
                     # Real extracted data beats a spacing-derived guess
-                    seen[key] = {
-                        "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
-                        "base": base, "extracted": extracted,
-                    }
+                    seen[key] = candidate
                 elif extracted == existing["extracted"] and base > existing["base"]:
                     # When both are extracted or both are guesses, keep the larger count
-                    seen[key] = {
-                        "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
-                        "base": base, "extracted": extracted,
-                    }
+                    seen[key] = candidate
         return seen
 
     floor_seen = _collect(floor_framing.get("joists", []), is_joist=True)
@@ -281,12 +317,13 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
         for (hanger, size, spacing_in), info in source_seen.items():
             entry = totals.setdefault(hanger, {
                 "hanger": hanger, "base": 0.0, "extracted": True,
-                "sources": [], "size_spacing_combos": set(),
+                "sources": [], "size_spacing_combos": set(), "alternates": set(),
             })
             entry["base"] += info["base"]
             entry["extracted"] = entry["extracted"] and info["extracted"]
             entry["sources"].append(source_label)
             entry["size_spacing_combos"].add((size, spacing_in))
+            entry["alternates"].update(info.get("alternates", []))
 
     results = []
     for entry in totals.values():
@@ -298,13 +335,25 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
             size, spacing_in = "multiple", 0
             spacing_note = f" (combines {len(combos)} size/spacing groups)"
         w = _with_waste(entry["base"], "hardware")
+        # Always estimated=True (Fix 2): the x2-ends-per-member multiplication
+        # is itself an assumption the plan never states directly, even when
+        # the underlying joist/rafter piece count was a real extracted value.
+        # The note distinguishes the two cases instead of the estimated flag.
         if entry["extracted"]:
-            note = f"from plan extraction{spacing_note if len(combos) > 1 else ''}"
+            note = "derived from extracted joist/rafter count x 2 ends" + (
+                spacing_note if len(combos) > 1 else ""
+            )
         else:
-            note = f"estimated from {total_sqft} sqft{spacing_note}, 2 ends/member ({'+'.join(entry['sources'])})"
+            note = f"estimated from {total_sqft} sqft{spacing_note}, 2 ends/member ({'+'.join(sorted(set(entry['sources'])))})"
+        alt_models = sorted(m.upper() for m in entry["alternates"] if m.upper() != entry["hanger"])
+        if alt_models:
+            note += (
+                f" (schedule also lists alternate models: {', '.join(alt_models)}"
+                " — verify which applies before ordering)"
+            )
         results.append({
             "hanger": entry["hanger"], "size": size, "spacing_in": spacing_in,
-            **w, "estimated": not entry["extracted"], "note": note,
+            **w, "estimated": True, "note": note,
         })
     return results
 
@@ -318,9 +367,12 @@ def estimate_quantities(result: dict) -> dict:
     project = result.get("project", {})
     total_sqft = project.get("total_sqft", 0)
 
-    floor_framing = result.get("floor_framing", {})
-    wall_framing = result.get("wall_framing", {})
-    roof_framing = result.get("roof_framing", {})
+    # `or {}` (not just a default arg) so an explicit None value in the
+    # aggregated result (e.g. a malformed roof_framing) degrades to an empty
+    # dict instead of propagating None into estimate_* calls below.
+    floor_framing = result.get("floor_framing") or {}
+    wall_framing = result.get("wall_framing") or {}
+    roof_framing = result.get("roof_framing") or {}
 
     # Use fallback sqft for presence checks so sheathing always generates
     # even when the plan set didn't state a building area.
@@ -330,6 +382,16 @@ def estimate_quantities(result: dict) -> dict:
     has_walls = bool(wall_framing.get("exterior_walls") or effective_sqft)
 
     display_sqft = total_sqft or effective_sqft
+
+    # Isolate the (newer, less battle-tested) hardware estimator so a single
+    # malformed hanger-bearing entry can never wipe out the already-validated,
+    # client-confirmed floor_framing/wall_framing/plywood estimates computed
+    # in this same function.
+    try:
+        hardware_estimate = estimate_hanger_hardware(floor_framing, roof_framing, total_sqft)
+    except Exception:
+        hardware_estimate = []
+
     quantities = {
         "total_sqft": display_sqft,
         "estimated": True,
@@ -337,7 +399,7 @@ def estimate_quantities(result: dict) -> dict:
         "floor_framing": estimate_floor_framing(floor_framing, total_sqft),
         "wall_framing":  estimate_wall_framing(wall_framing, total_sqft),
         "plywood":       estimate_plywood(total_sqft, has_floor, has_roof, has_walls),
-        "hardware":      estimate_hanger_hardware(floor_framing, roof_framing, total_sqft),
+        "hardware":      hardware_estimate,
     }
 
     # Concrete waste — 8% buffer for spills, over-pour, and form blow-out

@@ -1,27 +1,32 @@
+import pytest
+
 from app.pipeline.quantities import estimate_hanger_hardware
 
 
 def test_extracted_qty_pieces_used_directly():
-    """When qty_pieces is present, use it directly (2 ends/joist) — not estimated."""
+    """When qty_pieces is present, use it directly (2 ends/joist).
+    Fix 2: the x2-ends multiplication is itself an assumption the plan never
+    states directly, so the row is always estimated=True — the note text is
+    what distinguishes "derived from a real count" from "guessed from spacing"."""
     floor_framing = {"joists": [
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"}
     ]}
     result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
 
     assert len(result) == 1
     item = result[0]
-    assert item["hanger"] == "LUS"
+    assert item["hanger"] == "LUS26"
     assert item["base_qty"] == 80        # 40 joists x 2 ends
     assert item["waste_pct"] == 15
     assert item["estimated_qty"] == 92    # ceil(80 * 1.15)
-    assert item["estimated"] is False
-    assert item["note"] == "from plan extraction"
+    assert item["estimated"] is True
+    assert item["note"] == "derived from extracted joist/rafter count x 2 ends"
 
 
 def test_spacing_estimated_when_no_qty_pieces():
     """No qty_pieces — derive base count from spacing + floor area, flag estimated."""
     floor_framing = {"joists": [
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 0, "hanger": "LUS"}
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 0, "hanger": "LUS26"}
     ]}
     result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
 
@@ -58,59 +63,61 @@ def test_roof_rafters_included():
 def test_floor_and_roof_same_hanger_model_are_summed():
     """Matches Melvin's real Ganahl order pattern: LUS210 380 (floor) + 30 (roof) = 410."""
     floor_framing = {"joists": [
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"}
     ]}
     roof_framing = {"rafters": [
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 10, "hanger": "LUS"}
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 10, "hanger": "LUS26"}
     ]}
     result = estimate_hanger_hardware(floor_framing, roof_framing, total_sqft=2000)
 
     assert len(result) == 1
     item = result[0]
-    assert item["hanger"] == "LUS"
+    assert item["hanger"] == "LUS26"
     assert item["base_qty"] == 100        # (40*2) + (10*2)
     assert item["estimated_qty"] == 115   # ceil(100 * 1.15)
-    assert item["estimated"] is False
+    assert item["estimated"] is True
 
 
 def test_extracted_count_beats_spacing_derived_guess():
-    """Finding 1 fix: extracted real data must never be silently replaced by a spacing-derived guess.
+    """Extracted real data must never be silently replaced by a spacing-derived guess.
     Same (hanger, size, spacing_in) appears twice: once with small extracted count (qty_pieces=5),
-    once with qty_pieces=0 where spacing-derived estimate would exceed the extracted total if it won."""
+    once with qty_pieces=0 where the spacing-derived guess (per-member ≈42.25, x2 ends ≈84.4985)
+    would exceed the extracted total if it won."""
     floor_framing = {"joists": [
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 5, "hanger": "LUS"},  # Real: 5*2=10
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 0, "hanger": "LUS"},  # Guess: sqrt(2000)*1.2/1.333+2≈47
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 5, "hanger": "LUS26"},  # Real: 5*2=10
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 0, "hanger": "LUS26"},  # Guess: ≈84.4985 (x2 ends)
     ]}
     result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
 
     assert len(result) == 1
     item = result[0]
-    # Must keep the extracted count (5*2=10), NOT the spacing guess (~94)
+    # Must keep the extracted count (5*2=10), NOT the spacing guess (≈84.4985 base / ≈97.17 with waste)
     assert item["base_qty"] == 10         # 5 joists x 2 ends (extracted, NOT spacing-derived)
     assert item["estimated_qty"] == 12    # ceil(10 * 1.15)
-    assert item["estimated"] is False     # Extracted, not estimated
-    assert item["note"] == "from plan extraction"
+    assert item["estimated"] is True
+    assert item["note"] == "derived from extracted joist/rafter count x 2 ends"
 
 
 def test_same_hanger_different_size_spacing_marked_multiple():
-    """Finding 2 fix: when same hanger spans different sizes/spacings, size='multiple' and spacing_in=0.
-    This handles the real case where, e.g., floor uses LUS on 2x6@16"OC, roof uses same LUS on 2x8@24"OC."""
+    """When same hanger spans different sizes/spacings, size='multiple' and spacing_in=0.
+    This handles the real case where, e.g., floor uses LUS26 on 2x6@16"OC, roof uses same
+    model on 2x8@24"OC."""
     floor_framing = {"joists": [
-        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"}
     ]}
     roof_framing = {"rafters": [
-        {"size": "2x8", "spacing_in": 24, "qty_pieces": 10, "hanger": "LUS"}
+        {"size": "2x8", "spacing_in": 24, "qty_pieces": 10, "hanger": "LUS26"}
     ]}
     result = estimate_hanger_hardware(floor_framing, roof_framing, total_sqft=2000)
 
     assert len(result) == 1
     item = result[0]
-    assert item["hanger"] == "LUS"
+    assert item["hanger"] == "LUS26"
     assert item["size"] == "multiple"          # Different sizes/spacings
     assert item["spacing_in"] == 0             # Placeholder when multiple
     assert item["base_qty"] == 100             # (40*2) + (10*2) summed correctly
     assert item["estimated_qty"] == 115        # ceil(100 * 1.15)
-    assert item["estimated"] is False
+    assert item["estimated"] is True
     # Note should reflect the combination
     assert "combines" in item["note"]
 
@@ -121,7 +128,7 @@ def test_estimate_quantities_includes_hardware_key():
     result = {
         "project": {"total_sqft": 2000},
         "floor_framing": {"joists": [
-            {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+            {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"}
         ]},
         "wall_framing": {},
         "roof_framing": {},
@@ -130,5 +137,163 @@ def test_estimate_quantities_includes_hardware_key():
     quantities = estimate_quantities(result)
 
     assert "hardware" in quantities
-    assert quantities["hardware"][0]["hanger"] == "LUS"
+    assert quantities["hardware"][0]["hanger"] == "LUS26"
     assert quantities["hardware"][0]["estimated_qty"] == 92
+
+
+# ── Fix 1: hanger model strings must be validated/normalised ────────────────
+
+def test_bare_prefix_hanger_alone_is_filtered_out():
+    """A bare/incomplete prefix code like 'LUS' (no numeric suffix) fails
+    is_real_model() and must not produce a row — it's not an orderable SKU."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+    assert result == []
+
+
+def test_normalised_models_dedup_instead_of_double_counting():
+    """Regression check for the pre-fix bug: 'Simpson LUS26' and 'LUS26' were
+    treated as two distinct dedup keys and BOTH counted, doubling the total.
+    After normalisation they're the same model and must collapse to ONE row,
+    with base_qty reflecting only ONE of the two entries (the existing
+    max-preferring dedup logic), not their sum."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "Simpson LUS26"},
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"},
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["hanger"] == "LUS26"
+    # Same qty_pieces on both (40) -> base stays 80 (40*2), NOT doubled to 160.
+    assert item["base_qty"] == 80
+    assert item["estimated_qty"] == 92
+
+
+def test_multiple_models_in_one_field_use_first_and_note_alternates():
+    """A schedule cell listing several distinct real models in one string
+    (e.g. 'LUS26, LUS28') must produce exactly ONE row — not one row per
+    model (that would double-count the same underlying piece count across
+    SKUs) — using the first surviving token, with the others surfaced in
+    the note as alternates to verify before ordering."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26, LUS28"}
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["hanger"] == "LUS26"
+    assert "alternate models" in item["note"]
+    assert "LUS28" in item["note"]
+
+
+def test_mixed_valid_and_invalid_tokens_keeps_only_valid():
+    """A field like 'LUS, LUS26' has one bare-prefix junk token and one real
+    model — only the real one should survive and be used."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS, LUS26"}
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["hanger"] == "LUS26"
+    assert "alternate models" not in item["note"]
+
+
+# ── Fix 3a: numeric coercion for string-typed spacing_in/qty_pieces ────────
+
+def test_string_typed_spacing_and_qty_pieces_are_coerced():
+    """spacing_in/qty_pieces arriving as strings (e.g. Gemini returned "16"
+    instead of 16) must not crash — they should coerce to the same result
+    as the int-typed equivalent."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": "16", "qty_pieces": "40", "hanger": "LUS26"}
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["base_qty"] == 80
+    assert item["estimated_qty"] == 92
+    assert item["estimated"] is True
+
+
+# ── Fix 3b: a hardware-estimator failure must not wipe out other quantities ─
+
+def test_estimate_hanger_hardware_raises_on_malformed_member():
+    """Demonstrates the failure mode Fix 3b guards against: a non-dict entry
+    in the members list (e.g. roof_framing['rafters'] containing a bare
+    string instead of a dict) still crashes estimate_hanger_hardware directly
+    — the isolation has to live in estimate_quantities's wrapper, not here."""
+    roof_framing = {"rafters": ["not-a-dict"]}
+    with pytest.raises(AttributeError):
+        estimate_hanger_hardware({}, roof_framing, total_sqft=2000)
+
+
+def test_estimate_quantities_isolates_hardware_failure():
+    """A malformed roof_framing that crashes hardware estimation must not
+    take down floor_framing/wall_framing/plywood, which have nothing to do
+    with hardware and are already validated/client-confirmed."""
+    from app.pipeline.quantities import estimate_quantities
+
+    result = {
+        "project": {"total_sqft": 2000},
+        "floor_framing": {"joists": [
+            {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"}
+        ]},
+        "wall_framing": {},
+        "roof_framing": {"rafters": ["not-a-dict"]},
+        "foundation": {},
+    }
+    quantities = estimate_quantities(result)
+
+    assert quantities["hardware"] == []
+    assert len(quantities["floor_framing"]) == 1
+    assert len(quantities["wall_framing"]) == 2
+    assert len(quantities["plywood"]) == 3
+
+
+def test_estimate_quantities_survives_none_roof_framing():
+    """roof_framing arriving as None (instead of a dict) must not crash
+    estimate_quantities — floor_framing/wall_framing/plywood should still
+    be populated."""
+    from app.pipeline.quantities import estimate_quantities
+
+    result = {
+        "project": {"total_sqft": 2000},
+        "floor_framing": {"joists": [
+            {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS26"}
+        ]},
+        "wall_framing": {},
+        "roof_framing": None,
+        "foundation": {},
+    }
+    quantities = estimate_quantities(result)
+
+    assert isinstance(quantities, dict)
+    assert len(quantities["floor_framing"]) == 1
+    assert len(quantities["wall_framing"]) == 2
+    assert len(quantities["plywood"]) == 3
+
+
+# ── Fix 4: dedupe sources so "floor+floor" reads "floor" ────────────────────
+
+def test_same_category_multiple_groups_dedupe_source_label():
+    """Two different (size, spacing) floor joist groups sharing the same
+    hanger model, both spacing-derived (not extracted), must not produce a
+    'floor+floor' note — sources should be deduped to a single 'floor'."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 0, "hanger": "LUS26"},
+        {"size": "2x8", "spacing_in": 24, "qty_pieces": 0, "hanger": "LUS26"},
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert "(floor+floor)" not in item["note"]
+    assert "(floor)" in item["note"]

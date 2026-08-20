@@ -72,3 +72,12 @@ def test_generate_report_renders_calculated_hardware_section(tmp_path):
     assert output_path.exists()
     content = output_path.read_bytes()
     assert content[:4] == b"%PDF"
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    # The hanger model from the fixture's "hardware" (calculated) row must
+    # actually render — this is what catches the section silently failing
+    # to appear, which a bare "%PDF" magic-bytes check cannot.
+    assert "LUS" in full_text
