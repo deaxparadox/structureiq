@@ -71,3 +71,45 @@ def test_floor_and_roof_same_hanger_model_are_summed():
     assert item["base_qty"] == 100        # (40*2) + (10*2)
     assert item["estimated_qty"] == 115   # ceil(100 * 1.15)
     assert item["estimated"] is False
+
+
+def test_extracted_count_beats_spacing_derived_guess():
+    """Finding 1 fix: extracted real data must never be silently replaced by a spacing-derived guess.
+    Same (hanger, size, spacing_in) appears twice: once with small extracted count (qty_pieces=5),
+    once with qty_pieces=0 where spacing-derived estimate would exceed the extracted total if it won."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 5, "hanger": "LUS"},  # Real: 5*2=10
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 0, "hanger": "LUS"},  # Guess: sqrt(2000)*1.2/1.333+2≈47
+    ]}
+    result = estimate_hanger_hardware(floor_framing, {}, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    # Must keep the extracted count (5*2=10), NOT the spacing guess (~94)
+    assert item["base_qty"] == 10         # 5 joists x 2 ends (extracted, NOT spacing-derived)
+    assert item["estimated_qty"] == 12    # ceil(10 * 1.15)
+    assert item["estimated"] is False     # Extracted, not estimated
+    assert item["note"] == "from plan extraction"
+
+
+def test_same_hanger_different_size_spacing_marked_multiple():
+    """Finding 2 fix: when same hanger spans different sizes/spacings, size='multiple' and spacing_in=0.
+    This handles the real case where, e.g., floor uses LUS on 2x6@16"OC, roof uses same LUS on 2x8@24"OC."""
+    floor_framing = {"joists": [
+        {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+    ]}
+    roof_framing = {"rafters": [
+        {"size": "2x8", "spacing_in": 24, "qty_pieces": 10, "hanger": "LUS"}
+    ]}
+    result = estimate_hanger_hardware(floor_framing, roof_framing, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["hanger"] == "LUS"
+    assert item["size"] == "multiple"          # Different sizes/spacings
+    assert item["spacing_in"] == 0             # Placeholder when multiple
+    assert item["base_qty"] == 100             # (40*2) + (10*2) summed correctly
+    assert item["estimated_qty"] == 115        # ceil(100 * 1.15)
+    assert item["estimated"] is False
+    # Note should reflect the combination
+    assert "combines" in item["note"]

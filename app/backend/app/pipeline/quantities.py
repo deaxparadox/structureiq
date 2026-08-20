@@ -239,6 +239,7 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
     def _collect(members: list[dict], is_joist: bool) -> dict[tuple, dict]:
         # Dedup WITHIN one category (floor or roof) by (hanger, size, spacing) —
         # the same run re-extracted across multiple pages should not double count.
+        # Prioritize extracted counts (real data) over spacing-derived guesses.
         seen: dict[tuple, dict] = {}
         for member in members:
             hanger = (member.get("hanger") or "").strip()
@@ -251,11 +252,25 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
             base = _member_base_qty(member, total_sqft) * 2  # 2 ends per member
             key = (hanger.upper(), size, spacing_in)
             extracted = bool(member.get("qty_pieces"))
-            if key not in seen or base > seen[key]["base"]:
+            if key not in seen:
                 seen[key] = {
                     "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
                     "base": base, "extracted": extracted,
                 }
+            else:
+                existing = seen[key]
+                if extracted and not existing["extracted"]:
+                    # Real extracted data beats a spacing-derived guess
+                    seen[key] = {
+                        "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
+                        "base": base, "extracted": extracted,
+                    }
+                elif extracted == existing["extracted"] and base > existing["base"]:
+                    # When both are extracted or both are guesses, keep the larger count
+                    seen[key] = {
+                        "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
+                        "base": base, "extracted": extracted,
+                    }
         return seen
 
     floor_seen = _collect(floor_framing.get("joists", []), is_joist=True)
@@ -265,23 +280,30 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
     for source_seen, source_label in ((floor_seen, "floor"), (roof_seen, "roof")):
         for (hanger, size, spacing_in), info in source_seen.items():
             entry = totals.setdefault(hanger, {
-                "hanger": hanger, "size": size, "spacing_in": spacing_in,
-                "base": 0.0, "extracted": True, "sources": [],
+                "hanger": hanger, "base": 0.0, "extracted": True,
+                "sources": [], "size_spacing_combos": set(),
             })
             entry["base"] += info["base"]
             entry["extracted"] = entry["extracted"] and info["extracted"]
             entry["sources"].append(source_label)
+            entry["size_spacing_combos"].add((size, spacing_in))
 
     results = []
     for entry in totals.values():
+        combos = sorted(entry["size_spacing_combos"])
+        if len(combos) == 1:
+            size, spacing_in = combos[0]
+            spacing_note = f' @ {spacing_in}" O.C.'
+        else:
+            size, spacing_in = "multiple", 0
+            spacing_note = f" (combines {len(combos)} size/spacing groups)"
         w = _with_waste(entry["base"], "hardware")
-        note = (
-            "from plan extraction" if entry["extracted"] else
-            f"estimated from {total_sqft} sqft @ {entry['spacing_in']}\" O.C., "
-            f"2 ends/member ({'+'.join(entry['sources'])})"
-        )
+        if entry["extracted"]:
+            note = f"from plan extraction{spacing_note if len(combos) > 1 else ''}"
+        else:
+            note = f"estimated from {total_sqft} sqft{spacing_note}, 2 ends/member ({'+'.join(entry['sources'])})"
         results.append({
-            "hanger": entry["hanger"], "size": entry["size"], "spacing_in": entry["spacing_in"],
+            "hanger": entry["hanger"], "size": size, "spacing_in": spacing_in,
             **w, "estimated": not entry["extracted"], "note": note,
         })
     return results
