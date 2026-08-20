@@ -50,12 +50,36 @@ Ran full Docker pipeline (`docker compose build backend` + `test_pdf.py`) agains
 JOIST/BEAM, HANGER SCHEDULE" table) classified correctly as `floor_framing` (not misrouted to
 `schedules`), so the new `hanger`-aware prompt fired. `floor_framing.joists` came back with
 `hanger: "LUS"` and `hanger: "LUS, LRU, SUL"` populated straight from the schedule table.
-`quantities.hardware` produced 2 rows — `LUS` 85→**98** and `LUS,LRU,SUL` 58→**67** — both
-`waste_pct: 15`, `estimated: true`, non-zero and plausible for this ADU's floor plate. **Both
-CLAUDE.md-rule-4 pass criteria met.** Full detail: `docs/pipeline-findings.md` §14.
-Pre-existing (not this feature's bug): this plan's `schedules` pages don't populate `total_sqft`,
-so the hardware note falls back to the generic 2000 sqft default rather than this plan's real
-floor area — same long-standing gap as the 2026-06-20 sqft-fallback note above.
+**Both CLAUDE.md-rule-4 pass criteria met** (hanger field populated; `quantities.hardware`
+non-empty with `waste_pct: 15`). Pre-existing (not this feature's bug): this plan's `schedules`
+pages don't populate `total_sqft`, so the hardware note falls back to the generic 2000 sqft
+default rather than this plan's real floor area — same long-standing gap as the 2026-06-20
+sqft-fallback note above.
+
+**2026-08-20 — Final whole-branch review found + fixed a Critical issue, branch MERGED to master
+(commits `617d6e8..edea174`):** the `hanger` field bypassed `hardware.py`'s existing
+`normalise_model()`/`is_real_model()` validity gate that every OTHER hardware path in this codebase
+uses. Fixed: hanger strings now split on `[,/]`, each token normalised + validated through that same
+gate; entries where zero tokens validate are skipped (never invent a hanger model); entries with 2+
+valid tokens keep one row (no double-counting) with alternates noted. **This changed the real Task-5
+output** — re-ran `estimate_hanger_hardware()` against the exact same real extracted data
+post-fix to confirm the corrected numbers (not just unit-tested in isolation):
+- `hanger: "LUS"` (bare prefix, 2X6@16"OC) → **filtered out entirely** (fails `is_real_model()`,
+  same rule that already blocks bare "HDU"/"ABU"/etc. elsewhere in this codebase).
+- `hanger: "LUS, LRU, SUL"` (2X8 OR 2X10@24"OC) → **one row, `hanger: "LRU"`**, base_qty 58 →
+  **estimated_qty 67**, `waste_pct: 15`, `estimated: true`, note flags `"SUL"` as an alternate model
+  from the same schedule entry.
+- **Known residual limitation, not fixed (pre-existing, out of scope):** `is_real_model()` is
+  blocklist-based, not a strict validator — "LRU" and "SUL" aren't on the existing blocklist and pass
+  as "real" even though they're arguably just as incomplete an abbreviation as bare "LUS" was. So the
+  reported `hanger: "LRU"` is the best current output, not a confirmed-orderable Simpson SKU — treat
+  it the same as any other `estimated: true` row (verify before ordering). Worth adding "LRU"/"SUL" to
+  `hardware.py`'s bare-prefix blocklist in a future pass if this pattern recurs on other plans.
+Also fixed in the same review: `estimated: false` was wrongly shown for hanger counts that are never
+literally extracted (now always `estimated: true`), and a missing numeric-coercion + isolation gap
+where one bad hardware entry could have silently wiped ALL quantities via `runner.py`'s blanket
+exception handler (now isolated so hardware failures can't affect the other categories). Full detail:
+`docs/pipeline-findings.md` §14. Plan doc: `docs/superpowers/plans/2026-08-20-spacing-based-hardware-quantity-estimation.md`.
 
 ---
 

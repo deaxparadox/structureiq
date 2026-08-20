@@ -575,11 +575,42 @@ All 13 schedule pages: `method=ocr_text`. Pages 30-31 are the real nailing/lumbe
 - `floor_framing.joists` (top-level, aggregated) came back with 2 entries, both with hanger values populated directly from the schedule table: `"hanger": "LUS"` (2X6 @ 16" O.C.) and `"hanger": "LUS, LRU, SUL"` (2X8/2X10 @ 24" O.C.) — matches the schedule exactly (`FJ1: 2x6@16"→LUS`, `RJ1/FB1: 2x8~2x10@24"→LUS/LRU/SUL`).
 - `roof_framing.rafters` was empty on this plan (no separate roof framing plan page in this set) — expected, not a bug; pass criteria only require at least one of joists/rafters to populate, which floor_framing satisfied.
 - **Pre-existing dedup gap noticed during this validation:** the raw per-page extraction (`_pages[5].data.joists`, before aggregation) actually had 3 rows — one extra `2X8 OR 2X10 @ 24" O.C.` row with `hanger: "LUS"` alone, distinct from the row with `hanger: "LUS, LRU, SUL"` at the same size/spacing. `aggregate.py`'s existing `(size, spacing_in)`-keyed dedup collapses these two same-size/same-spacing rows into one, silently dropping one row's distinct `hanger` value. This dedup logic predates this feature and wasn't part of what Tasks 1-4 built, so it's out of scope to fix here — but it's worth knowing that `floor_framing.joists` counts (and by extension which hanger values reach `estimate_hanger_hardware()`) can undercount when a plan has two different hanger models sharing the same joist size + spacing.
-- `quantities.hardware` produced 2 rows, both `waste_pct: 15`, `estimated: true`:
+- `quantities.hardware` (AT THE TIME OF THIS INITIAL RUN, before the final-review fix below) produced
+  2 rows, both `waste_pct: 15`, `estimated: true`:
   - `LUS`, base 85 → **98** (16" O.C.)
   - `LUS, LRU, SUL`, base 58 → **67** (24" O.C.)
-  Both non-zero and in a plausible range for a small ADU floor plate.
+  Both non-zero and in a plausible range for a small ADU floor plate. **These two rows are now
+  SUPERSEDED — see the correction below. Do not treat this bullet as current pipeline behavior.**
 
-**Result: PASS.** Both pass criteria met — `hanger` populates from the real schedule table, and `quantities.hardware` produces sane, correctly-flagged, 15%-waste estimates.
+**Result (initial run): PASS.** Both pass criteria met — `hanger` populates from the real schedule table, and `quantities.hardware` produces sane, correctly-flagged, 15%-waste estimates.
 
 **Known pre-existing caveat (not introduced by this change, not blocking):** this plan set's `schedules` pages never populate `total_sqft` (returns 0 → falls back to the existing `_TYPICAL_RESIDENTIAL_SQFT` = 2000 sqft default), so the hardware `note` field reads "estimated from 2000 sqft" rather than this plan's real floor area — the same long-standing sqft-fallback gap tracked since the 2026-06-20 session (see TODO.md). `qty_pieces` was also not extracted (0) on this plan, so the hanger counts are spacing-derived estimates rather than plan-extracted piece counts — correctly flagged `estimated: true` per CLAUDE.md rule 5, but a future improvement would be capturing real floor width/qty_pieces from this plan's own dimensions instead of the generic sqft fallback.
+
+### 14a. CORRECTION (2026-08-20, same day) — final whole-branch review found a Critical issue; output changed
+
+The final whole-branch review (after Tasks 1-5 above) found that `hanger` values were never run through `hardware.py`'s `normalise_model()`/`is_real_model()` validity gate — the one gate every OTHER hardware path in this codebase uses. The real output above, `"LUS"` and `"LUS, LRU, SUL"`, is exactly the kind of data that gate exists to catch: `"LUS"` alone is a bare, incomplete prefix already blocklisted elsewhere in this codebase (`hardware.py` — same rule that blocks bare `"HDU"`/`"ABU"`/etc., because Gemini drops the numeric suffix), and `"LUS, LRU, SUL"` is three distinct model tokens that were being treated as one SKU with one summed quantity — not orderable, since it's actually three different products sharing a made-up count.
+
+**Fixed:** `hanger` strings are now split on `[,/]`, each token normalised and validated through `is_real_model()`; an entry where zero tokens validate is skipped entirely (same "never invent a hanger model" precedent CLAUDE.md rule 5 requires for a missing field); an entry with 2+ valid tokens keeps exactly one row (no fan-out, no double-counting) under the first valid token, with the others noted as alternates.
+
+**Re-ran `estimate_hanger_hardware()` against the exact same real extracted joist data from this validation** (not just unit tests) to get the authoritative current output:
+
+```
+Input (unchanged, from the same 3611 Locke Ave run):
+  {"size": "2X6", "spacing_in": 16, "hanger": "LUS"}
+  {"size": "2X8 OR 2X10", "spacing_in": 24, "hanger": "LUS, LRU, SUL"}
+
+Output (current, post-fix):
+  [{"hanger": "LRU", "size": "2X8 OR 2X10", "spacing_in": 24.0,
+    "base_qty": 58, "waste_pct": 15, "estimated_qty": 67, "estimated": true,
+    "note": "estimated from 2000 sqft @ 24.0\" O.C., 2 ends/member (floor) "
+            "(schedule also lists alternate models: SUL — verify which applies before ordering)"}]
+```
+
+- The `"LUS"` row is now correctly **filtered out entirely** — `is_real_model("LUS")` is `False`.
+- The `"LUS, LRU, SUL"` row now reports as **one row, `hanger: "LRU"`** (base_qty/estimated_qty unchanged at 58/67 — only the reported model name and row count changed, not the underlying count), with `"SUL"` noted as an alternate to verify.
+
+**Result (corrected): PASS**, on a smaller/different output than the initial run — this is the correct, intended behavior, not a regression. Showing one fewer, more honest row is strictly better than showing an unorderable bare-prefix model and a fake summed-across-three-models SKU as "Order Qty" line items.
+
+**Known residual limitation, explicitly not fixed (pre-existing gap in `hardware.py` itself, out of scope for this feature):** `is_real_model()` is blocklist-based, not a strict format validator. `"LRU"` and `"SUL"` aren't on the existing blocklist, so they pass as "real" even though they are arguably just as incomplete an abbreviation as bare `"LUS"` was — they came from the exact same schedule note (`"LUS/LRU/SUL"`, a family of hanger variants for the same beam mark). So the reported `hanger: "LRU"` should be read the same as any other `estimated: true` row: a best-current-effort output, not a confirmed-orderable Simpson SKU. If this pattern (multi-variant hanger families without numeric suffixes) recurs on future plans, the right fix is adding `"lru"`/`"sul"` (and any other bare hanger-family abbreviations found) to `hardware.py`'s existing bare-prefix blocklist, not a new mechanism in `quantities.py`.
+
+Branch `feat/spacing-hardware-quantities` merged to `master` at commit `edea174` after this fix (plus two Important fixes in the same wave: hardware rows now always `estimated: true` instead of sometimes `false`; and a numeric-coercion + isolation fix so a malformed hardware entry can no longer crash and wipe out ALL quantities via `runner.py`'s exception handler). Plan doc: `docs/superpowers/plans/2026-08-20-spacing-based-hardware-quantity-estimation.md`.
