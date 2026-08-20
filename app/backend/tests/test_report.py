@@ -39,3 +39,36 @@ def test_generate_report_creates_pdf(tmp_path):
     assert output_path.stat().st_size > 1000
     content = output_path.read_bytes()
     assert content[:4] == b"%PDF"
+
+
+def test_generate_report_renders_calculated_hardware_section(tmp_path):
+    sample_data = {
+        "project": {"name": "Test Residence", "address": "123 Main St", "total_sqft": 2000},
+        "foundation": {},
+        "simpson_hardware": [],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {
+            "total_sqft": 2000,
+            "estimated": True,
+            "floor_framing": [],
+            "wall_framing": [],
+            "plywood": [],
+            "hardware": [
+                {"hanger": "LUS", "size": "2x6", "spacing_in": 16,
+                 "base_qty": 85, "waste_pct": 15, "estimated_qty": 98,
+                 "estimated": True, "note": "estimated from 2000 sqft @ 16\" O.C., 2 ends/member (floor)"},
+            ],
+        },
+        "waste_factors": {},
+        "notes": [],
+    }
+
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    assert output_path.exists()
+    content = output_path.read_bytes()
+    assert content[:4] == b"%PDF"

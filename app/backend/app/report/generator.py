@@ -323,7 +323,7 @@ def generate_report(data: dict, output_path: str) -> None:
             qty = estimate_quantities(data)
         except Exception:
             qty = {}
-    _has_qty = bool(qty.get("floor_framing") or qty.get("wall_framing") or qty.get("plywood"))
+    _has_qty = bool(qty.get("floor_framing") or qty.get("wall_framing") or qty.get("plywood") or qty.get("hardware"))
     if _has_qty:
         elements.extend(_section_title("Preliminary Quantities *", styles))
         elements.append(Paragraph(
@@ -388,6 +388,24 @@ def generate_report(data: dict, output_path: str) -> None:
             ])
         if len(ply_rows) > 1:
             elements.append(_std_table(ply_rows, [2.5*inch, 1.8*inch, 0.9*inch, 0.9*inch, 1.9*inch]))
+            elements.append(Spacer(1, 0.1 * inch))
+
+        # Calculated Hardware — hanger counts derived from joist/rafter spacing
+        # (separate 15% waste factor from lumber/plywood — confirmed by Melvin 2026-08-20)
+        hw_calc = qty.get("hardware", [])
+        if hw_calc:
+            hw_calc_rows = [["Hardware (calculated)", "Size", "Base Qty", "+Waste", "Order Qty"]]
+            for item in hw_calc:
+                base = item.get("base_qty", item.get("estimated_qty", 0))
+                wpct = item.get("waste_pct")
+                hw_calc_rows.append([
+                    item.get("hanger", ""),
+                    item.get("size", ""),
+                    str(base),
+                    f"+{wpct}%" if wpct else "—",
+                    str(item.get("estimated_qty", 0)),
+                ])
+            elements.append(_std_table(hw_calc_rows, [2.2*inch, 1.3*inch, 0.9*inch, 0.9*inch, 1.6*inch]))
             elements.append(Spacer(1, 0.1 * inch))
 
     # Pricing/labor intentionally excluded — this is a takeoff-only report
