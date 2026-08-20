@@ -43,14 +43,14 @@ RETRY_PROMPTS: dict[str, str] = {
     "foundation": """Structural drawing. List footing types with dimensions and rebar, hold-down models, anchor bolts visible. Return JSON:
 {"footing_types": [{"type": "", "width_in": 0, "depth_in": 0, "top_rf": "", "bottom_rf": "", "stirrups": "", "linear_feet": 0}], "hold_downs": [{"model": "", "qty": 0}], "anchor_bolts": {"size": "", "spacing_in": 0, "qty": 0}, "concrete_cubic_yards": 0, "notes": []}""",
 
-    "floor_framing": """Structural drawing. List any joist sizes, beam sizes, hardware model numbers visible as annotations. Return JSON:
-{"joists": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}], "beams": [{"size": "", "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}], "posts": [{"size": "", "height_ft": 0, "qty": 0}], "blocking": {"size": "", "linear_feet": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
+    "floor_framing": """Structural drawing. List any joist sizes, beam sizes, hardware model numbers visible as annotations, and any hanger model shown in a joist/hanger schedule table. Return JSON:
+{"joists": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0, "hanger": ""}], "beams": [{"size": "", "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}], "posts": [{"size": "", "height_ft": 0, "qty": 0}], "blocking": {"size": "", "linear_feet": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
 
     "wall_framing": """Structural drawing. List any stud sizes, sheathing specs, hardware model numbers visible as annotations. Return JSON:
 {"exterior_walls": {"linear_feet": 0, "stud_size": "", "stud_spacing_in": 0, "height_ft": 0}, "interior_walls": {"linear_feet": 0, "stud_size": "", "stud_spacing_in": 0, "height_ft": 0}, "headers": [{"size": "", "span_ft": 0, "qty": 0}], "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
 
-    "roof_framing": """Structural drawing. List any rafter sizes, ridge beam size, hardware model numbers visible as annotations. Return JSON:
-{"rafters": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}], "ridge_beam": {"size": "", "linear_feet": 0}, "hip_valley": [{"type": "", "size": "", "linear_feet": 0}], "blocking": {"size": "", "linear_feet": 0}, "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
+    "roof_framing": """Structural drawing. List any rafter sizes, ridge beam size, hardware model numbers visible as annotations, and any hanger model shown in a joist/hanger schedule table. Return JSON:
+{"rafters": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0, "hanger": ""}], "ridge_beam": {"size": "", "linear_feet": 0}, "hip_valley": [{"type": "", "size": "", "linear_feet": 0}], "blocking": {"size": "", "linear_feet": 0}, "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
 
     "framing_details": """Structural detail sheet. List any connection descriptions and Simpson hardware model numbers visible. Return JSON:
 {"connections": [{"description": "", "hardware": "", "lumber_sizes": []}], "hardware": [{"model": "", "description": "", "qty_mentioned": 0}], "special_conditions": [], "notes": []}""",
@@ -108,7 +108,7 @@ If no schedule table is visible, extract what you can from callouts.""",
     "floor_framing": """This is a floor framing plan or detail sheet.
 Extract ALL of the following as JSON:
 {
-  "joists": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}],
+  "joists": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0, "hanger": ""}],
   "beams": [{"size": "", "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}],
   "posts": [{"size": "", "height_ft": 0, "qty": 0}],
   "blocking": {"size": "", "linear_feet": 0},
@@ -116,7 +116,9 @@ Extract ALL of the following as JSON:
   "notes": []
 }
 
-IMPORTANT: For TJI or engineered I-joists (e.g. 11-7/8" TJI-210 @ 16" O.C., 9-1/2" TJI-230), include them in the joists array with the exact model number as the size field (e.g. size: "11-7/8 TJI-210"). Capture spacing_in and span_ft from callouts or the framing plan.""",
+IMPORTANT: For TJI or engineered I-joists (e.g. 11-7/8" TJI-210 @ 16" O.C., 9-1/2" TJI-230), include them in the joists array with the exact model number as the size field (e.g. size: "11-7/8 TJI-210"). Capture spacing_in and span_ft from callouts or the framing plan.
+
+If a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" or similar legend table is present (mapping a joist mark like "FJ1" to a hanger model like "LUS"), read the hanger model for each joist mark and set it as the `hanger` field on the matching joists entry. Leave `hanger` empty if no such table is visible — do not guess.""",
 
     "wall_framing": """This is a floor plan or shear wall plan.
 Extract ALL of the following as JSON:
@@ -132,14 +134,16 @@ Extract ALL of the following as JSON:
     "roof_framing": """This is a roof framing plan or detail sheet.
 Extract ALL of the following as JSON:
 {
-  "rafters": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}],
+  "rafters": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0, "hanger": ""}],
   "ridge_beam": {"size": "", "linear_feet": 0},
   "hip_valley": [{"type": "", "size": "", "linear_feet": 0}],
   "blocking": {"size": "", "linear_feet": 0},
   "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0},
   "hardware": [{"model": "", "qty": 0}],
   "notes": []
-}""",
+}
+
+If a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" or similar legend table is present (mapping a rafter mark like "RJ1" to a hanger model like "LUS"), read the hanger model for each rafter mark and set it as the `hanger` field on the matching rafters entry. Leave `hanger` empty if no such table is visible — do not guess.""",
 
     "framing_details": """This is a structural framing detail sheet.
 Extract ALL of the following as JSON:
