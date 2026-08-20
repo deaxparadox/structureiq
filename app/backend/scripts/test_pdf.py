@@ -71,8 +71,11 @@ def main() -> None:
     )
 
     # PaddleOCR passes — shared with the web app (single source of truth, no scope drift)
-    from app.pipeline.runner import run_ocr_passes
+    from app.pipeline.runner import run_ocr_passes, run_callout_engine
     run_ocr_passes(pdf_path, result, on_progress)
+
+    # Callout engine: detail callout → hardware extraction via Gemini — shared with the web app
+    run_callout_engine(pdf_path, result, google_api_key=google_api_key, on_progress=on_progress)
     elapsed = time.time() - t0
 
     with open(out_file, "w") as f:
@@ -95,6 +98,9 @@ def main() -> None:
         est = " (est.)" if foundation.get("estimated") else ""
         print(f"  Footing LF:{foundation.get('total_lf', 0)} ft{est}")
         print(f"  Concrete:  {foundation.get('concrete_cubic_yards', 0)} CY{est}")
+    callout_engine = result.get("_callout_engine")
+    if callout_engine:
+        print(f"  Callouts:  {len(callout_engine)} detail(s) resolved+extracted")
     print(f"  Output:    {out_file}")
 
 

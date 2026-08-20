@@ -1,7 +1,48 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-06-14
+**Last Updated:** 2026-08-19
+
+---
+
+## 2026-08-19 — back on this project (Melvin: BuildConnect delivered, refocus here)
+
+- [x] **CRITICAL FIX: `gemini-2.5-flash` deprecated/uncallable with current key** — every Gemini call site
+      (`extract.py` ×2, `callout.py`, `callout_extract.py` ×2) hardcoded this model name. Calls were
+      404-ing silently (broad `except Exception: return []` swallowed the error everywhere) — likely
+      broken for weeks. Fixed: all 5 sites now use `"gemini-flash-latest"` (confirmed callable with the
+      live key; `gemini-2.5-flash`/`gemini-3.1-flash` do not work, `gemini-3.5-flash`/`gemini-3.6-flash`
+      do). Validated: full pipeline run on `3611 Locke Ave -Plans.pdf` — extraction errors 1→0, callout
+      vision-detection 0→7 callout types found (was silently failing before).
+- [ ] **NOT FIXED — real gap found:** callout engine stage 3 (`callout_resolve.py` /
+      `build_detail_map`/`_search_header`) is text-layer-only. On raster/hand-lettered full sets (3611
+      Locke Ave: 10 pages, all text_len=0), stage 2 vision-detect now finds callouts fine, but stage 3
+      can't resolve them to the detail-sheet bbox (no vision fallback) → "No callouts resolved to detail
+      pages" even with a real detail sheet present. This is the same multi-modal gap noted in the
+      2026-06-25 spike, and it means the callout engine currently only works end-to-end on CAD/text-layer
+      plans (e.g. Rugby), not on hand-drawn sets like Locke Ave — which is the harder, more common
+      real-world case per Melvin's sample corpus.
+- [ ] Also confirmed: `test_pdf.py` (the canonical CLI test script) never called `run_callout_engine()` —
+      only `pipeline_worker` (web app path) did. Fixed: added the call + summary line to `test_pdf.py` so
+      the CLI and web app exercise identical pipeline stages (no scope drift).
+- [ ] Not yet done: build a vision-based stage 3 (resolve) for raster plans, re-deploy to server
+      (local master is far ahead of last known deployed commit), rotate exposed GitHub PAT.
+
+## 2026-08-20 — Melvin approved spacing-based quantity estimation
+
+Messaged Melvin an honest split: schedule/callout hardware (close) vs. "TYP"-distributed hardware
+(unsolved industry-wide, no date) — proposed spacing-based calculated estimates as a near-term
+mitigation for the latter, plus asked if he can get a native CAD/DXF file from one of his SE contacts.
+
+**Melvin's reply:**
+1. Approved spacing-based estimation — **add 15% waste factor** on the calculated count (NOTE: this is
+   different from the 10% waste already confirmed for wall studs — do not conflate the two).
+2. Will ask an SE contact for a native CAD/DXF file — pending, no action yet.
+
+- [ ] **NEXT BUILD:** spacing-based hardware quantity estimation — joist/rafter spacing × run length →
+      expected hanger/clip count × 1.15 waste, `estimated: true` flag, same pattern as existing
+      `quantities.py` wall-stud/sheathing estimation. Needs a real test-PDF run before "done" (rule 4).
+- [ ] TYP-geometry vision/CV approach remains out of scope unless a CAD file arrives or R&D is funded.
 
 ---
 

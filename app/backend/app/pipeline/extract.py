@@ -52,7 +52,7 @@ def extract_dimensions_gemini(google_api_key: str, image, category: str) -> dict
         return {}
     try:
         genai.configure(api_key=google_api_key)
-        model = genai.GenerativeModel(model_name="gemini-2.5-flash", system_instruction=SYSTEM_PROMPT)
+        model = genai.GenerativeModel(model_name="gemini-flash-latest", system_instruction=SYSTEM_PROMPT)
         response = model.generate_content(
             [prompt, image],
             generation_config=genai.GenerationConfig(temperature=0, max_output_tokens=2000, response_mime_type="application/json"),
@@ -76,7 +76,7 @@ def extract_vision_gemini(google_api_key: str, image, category: str) -> dict:
     """Extract structured data from a rendered page image using Gemini Pro."""
     genai.configure(api_key=google_api_key)
     model = genai.GenerativeModel(
-        model_name="gemini-2.5-flash",
+        model_name="gemini-flash-latest",
         system_instruction=SYSTEM_PROMPT,
     )
     config = genai.GenerationConfig(temperature=0, max_output_tokens=16000, response_mime_type="application/json")

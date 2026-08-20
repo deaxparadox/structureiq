@@ -103,7 +103,7 @@ def _gemini_retry_delay(error: Exception) -> int:
 def _call_gemini_text(google_api_key: str, crop_text: str) -> list[dict]:
     """Send crop text to Gemini and return parsed hardware list."""
     genai.configure(api_key=google_api_key)
-    model = genai.GenerativeModel(model_name="gemini-2.5-flash")
+    model = genai.GenerativeModel(model_name="gemini-flash-latest")
     config = genai.GenerationConfig(
         temperature=0,
         max_output_tokens=2000,
@@ -127,7 +127,7 @@ def _call_gemini_text(google_api_key: str, crop_text: str) -> list[dict]:
 def _call_gemini_vision(google_api_key: str, pil_image: Any) -> list[dict]:
     """Send a PIL crop image to Gemini vision and return parsed hardware list."""
     genai.configure(api_key=google_api_key)
-    model = genai.GenerativeModel(model_name="gemini-2.5-flash")
+    model = genai.GenerativeModel(model_name="gemini-flash-latest")
     config = genai.GenerationConfig(
         temperature=0,
         max_output_tokens=2000,

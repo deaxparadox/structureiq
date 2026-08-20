@@ -250,7 +250,7 @@ def _call_gemini_callout_vision(google_api_key: str, pil_image) -> list[dict]:
     """Send a rendered plan page to Gemini and return raw callout list."""
     import google.generativeai as genai
     genai.configure(api_key=google_api_key)
-    model = genai.GenerativeModel(model_name="gemini-2.5-flash")
+    model = genai.GenerativeModel(model_name="gemini-flash-latest")
     config = genai.GenerationConfig(
         temperature=0,
         max_output_tokens=4000,
