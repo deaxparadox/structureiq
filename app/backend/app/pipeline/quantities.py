@@ -20,6 +20,8 @@ WASTE_FACTORS = {
     "lumber":   0.10,   # framing lumber + studs: cuts, rejects, miscuts
     "plywood":  0.10,   # all sheathing types: edge cuts, damaged sheets
     "concrete": 0.08,   # over-pour, spills, form blow-out buffer
+    "hardware": 0.15,   # joist/rafter hanger hardware — confirmed by Melvin 2026-08-20,
+                        # deliberately separate from the 10% lumber waste
 }
 
 
@@ -201,6 +203,87 @@ def estimate_plywood(total_sqft: int, has_floor: bool = True,
             "note": f"estimated from {total_sqft} sqft (floor × 1.3 roof factor)"
         })
 
+    return results
+
+
+def _member_base_qty(member: dict, total_sqft: int) -> float:
+    """Base joist/rafter piece count — extracted qty_pieces when available,
+    else estimated from spacing + floor/roof area. Shared only by
+    estimate_hanger_hardware; intentionally NOT used by estimate_floor_framing,
+    which has its own already-validated, client-confirmed inline formula."""
+    qty_pieces = member.get("qty_pieces", 0)
+    if qty_pieces:
+        return qty_pieces
+    spacing_in = member.get("spacing_in", 16) or 16
+    width_ft = math.sqrt(total_sqft) * 1.2
+    spacing_ft = spacing_in / 12
+    return width_ft / spacing_ft + 2
+
+
+def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft: int) -> list[dict]:
+    """
+    Estimate joist/rafter hanger hardware quantities (e.g. LUS) from the
+    `hanger` field on joist/rafter extraction entries (sourced from a
+    "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE"-style table on the plan) x 2
+    ends per member, with a 15% hardware waste factor (separate from the 10%
+    lumber waste — confirmed by Melvin 2026-08-20).
+
+    Floor and roof counts for the same hanger model are SUMMED, matching a
+    real Ganahl order pattern (LUS210: 380 floor + 30 roof = 410 total —
+    memory/procurement_format.md). Entries without a `hanger` value are
+    skipped entirely — never invents a hardware model.
+    """
+    if not total_sqft:
+        total_sqft = _TYPICAL_RESIDENTIAL_SQFT
+
+    def _collect(members: list[dict], is_joist: bool) -> dict[tuple, dict]:
+        # Dedup WITHIN one category (floor or roof) by (hanger, size, spacing) —
+        # the same run re-extracted across multiple pages should not double count.
+        seen: dict[tuple, dict] = {}
+        for member in members:
+            hanger = (member.get("hanger") or "").strip()
+            if not hanger:
+                continue
+            size = member.get("size", "")
+            if is_joist and _RAFTER_SIZE_RE.search(size):
+                continue  # rafter spec misclassified into floor_framing.joists
+            spacing_in = member.get("spacing_in", 16) or 16
+            base = _member_base_qty(member, total_sqft) * 2  # 2 ends per member
+            key = (hanger.upper(), size, spacing_in)
+            extracted = bool(member.get("qty_pieces"))
+            if key not in seen or base > seen[key]["base"]:
+                seen[key] = {
+                    "hanger": hanger.upper(), "size": size, "spacing_in": spacing_in,
+                    "base": base, "extracted": extracted,
+                }
+        return seen
+
+    floor_seen = _collect(floor_framing.get("joists", []), is_joist=True)
+    roof_seen = _collect(roof_framing.get("rafters", []), is_joist=False)
+
+    totals: dict[str, dict] = {}
+    for source_seen, source_label in ((floor_seen, "floor"), (roof_seen, "roof")):
+        for (hanger, size, spacing_in), info in source_seen.items():
+            entry = totals.setdefault(hanger, {
+                "hanger": hanger, "size": size, "spacing_in": spacing_in,
+                "base": 0.0, "extracted": True, "sources": [],
+            })
+            entry["base"] += info["base"]
+            entry["extracted"] = entry["extracted"] and info["extracted"]
+            entry["sources"].append(source_label)
+
+    results = []
+    for entry in totals.values():
+        w = _with_waste(entry["base"], "hardware")
+        note = (
+            "from plan extraction" if entry["extracted"] else
+            f"estimated from {total_sqft} sqft @ {entry['spacing_in']}\" O.C., "
+            f"2 ends/member ({'+'.join(entry['sources'])})"
+        )
+        results.append({
+            "hanger": entry["hanger"], "size": entry["size"], "spacing_in": entry["spacing_in"],
+            **w, "estimated": not entry["extracted"], "note": note,
+        })
     return results
 
 
