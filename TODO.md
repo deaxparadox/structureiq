@@ -1,7 +1,7 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-08-19
+**Last Updated:** 2026-08-20
 
 ---
 
@@ -39,10 +39,23 @@ mitigation for the latter, plus asked if he can get a native CAD/DXF file from o
    different from the 10% waste already confirmed for wall studs — do not conflate the two).
 2. Will ask an SE contact for a native CAD/DXF file — pending, no action yet.
 
-- [ ] **NEXT BUILD:** spacing-based hardware quantity estimation — joist/rafter spacing × run length →
+- [x] **NEXT BUILD:** spacing-based hardware quantity estimation — joist/rafter spacing × run length →
       expected hanger/clip count × 1.15 waste, `estimated: true` flag, same pattern as existing
       `quantities.py` wall-stud/sheathing estimation. Needs a real test-PDF run before "done" (rule 4).
 - [ ] TYP-geometry vision/CV approach remains out of scope unless a CAD file arrives or R&D is funded.
+
+**2026-08-20 — Real-PDF validation PASSED (branch `feat/spacing-hardware-quantities`, Task 5/5):**
+Ran full Docker pipeline (`docker compose build backend` + `test_pdf.py`) against
+`3611 Locke Ave -Plans.pdf` — 0 extraction errors. Page 6/S3 (the plan's own "TYPICAL WOOD
+JOIST/BEAM, HANGER SCHEDULE" table) classified correctly as `floor_framing` (not misrouted to
+`schedules`), so the new `hanger`-aware prompt fired. `floor_framing.joists` came back with
+`hanger: "LUS"` and `hanger: "LUS, LRU, SUL"` populated straight from the schedule table.
+`quantities.hardware` produced 2 rows — `LUS` 85→**98** and `LUS,LRU,SUL` 58→**67** — both
+`waste_pct: 15`, `estimated: true`, non-zero and plausible for this ADU's floor plate. **Both
+CLAUDE.md-rule-4 pass criteria met.** Full detail: `docs/pipeline-findings.md` §14.
+Pre-existing (not this feature's bug): this plan's `schedules` pages don't populate `total_sqft`,
+so the hardware note falls back to the generic 2000 sqft default rather than this plan's real
+floor area — same long-standing gap as the 2026-06-20 sqft-fallback note above.
 
 ---
 

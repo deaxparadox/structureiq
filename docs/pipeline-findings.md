@@ -562,3 +562,23 @@ All 13 schedule pages: `method=ocr_text`. Pages 30-31 are the real nailing/lumbe
 **Note:** OCR→text only fires for `category=schedules` with empty text layer (scanned PDFs). CAD PDFs with text layers are unaffected.
 
 **Python 3.13 local venv:** PaddleOCR import succeeds but `predict()` throws at runtime. `extract_text_from_scanned_page` catches this and returns `""`, falling back to Vision. Works correctly in Docker (Python 3.11) and on server.
+
+---
+
+## 14. Spacing-Based Hanger Hardware Estimation — Real-PDF Validation (2026-08-20)
+
+**What was built (Tasks 1-4, this branch):** `quantities.py:estimate_hanger_hardware()` — derives Simpson hanger/clip quantities from a new `hanger` field on `floor_framing.joists` / `roof_framing.rafters` entries (sourced from a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" table on the plan, e.g. `FJ1 → LUS`), applying a **15% hardware waste factor** (Melvin-approved 2026-08-20, distinct from the existing 10% lumber waste). Floor + roof counts for the same hanger model are summed. `hanger` prompt field added to both `EXTRACTION_PROMPTS` and `RETRY_PROMPTS` for `floor_framing`/`roof_framing` in `prompts.py`. PDF report gained a "Calculated Hardware" section (`generator.py`) rendering these rows.
+
+**Validation run (per CLAUDE.md rule 4) — `3611 Locke Ave -Plans.pdf`, Docker (`docker compose exec backend python scripts/test_pdf.py --pdf scripts/3611_locke.pdf`), 0 extraction errors:**
+
+- Page 6 (sheet S3, the plan's own "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" page) classified as `floor_framing` and routed to Gemini vision (`method: vision_gemini`) — **not** misrouted to `schedules`, so the `hanger`-aware prompt was the one actually used.
+- `floor_framing.joists` came back with 3 entries, 2 distinct hanger values populated directly from the schedule table: `"hanger": "LUS"` (2X6 @ 16" O.C.) and `"hanger": "LUS, LRU, SUL"` (2X8/2X10 @ 24" O.C.) — matches the schedule exactly (`FJ1: 2x6@16"→LUS`, `RJ1/FB1: 2x8~2x10@24"→LUS/LRU/SUL`).
+- `roof_framing.rafters` was empty on this plan (no separate roof framing plan page in this set) — expected, not a bug; pass criteria only require at least one of joists/rafters to populate, which floor_framing satisfied.
+- `quantities.hardware` produced 2 rows, both `waste_pct: 15`, `estimated: true`:
+  - `LUS`, base 85 → **98** (16" O.C.)
+  - `LUS, LRU, SUL`, base 58 → **67** (24" O.C.)
+  Both non-zero and in a plausible range for a small ADU floor plate.
+
+**Result: PASS.** Both pass criteria met — `hanger` populates from the real schedule table, and `quantities.hardware` produces sane, correctly-flagged, 15%-waste estimates.
+
+**Known pre-existing caveat (not introduced by this change, not blocking):** this plan set's `schedules` pages never populate `total_sqft` (returns 0 → falls back to the existing `_TYPICAL_RESIDENTIAL_SQFT` = 2000 sqft default), so the hardware `note` field reads "estimated from 2000 sqft" rather than this plan's real floor area — the same long-standing sqft-fallback gap tracked since the 2026-06-20 session (see TODO.md). `qty_pieces` was also not extracted (0) on this plan, so the hanger counts are spacing-derived estimates rather than plan-extracted piece counts — correctly flagged `estimated: true` per CLAUDE.md rule 5, but a future improvement would be capturing real floor width/qty_pieces from this plan's own dimensions instead of the generic sqft fallback.
