@@ -337,6 +337,7 @@ def estimate_quantities(result: dict) -> dict:
         "floor_framing": estimate_floor_framing(floor_framing, total_sqft),
         "wall_framing":  estimate_wall_framing(wall_framing, total_sqft),
         "plywood":       estimate_plywood(total_sqft, has_floor, has_roof, has_walls),
+        "hardware":      estimate_hanger_hardware(floor_framing, roof_framing, total_sqft),
     }
 
     # Concrete waste — 8% buffer for spills, over-pour, and form blow-out

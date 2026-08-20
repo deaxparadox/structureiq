@@ -113,3 +113,22 @@ def test_same_hanger_different_size_spacing_marked_multiple():
     assert item["estimated"] is False
     # Note should reflect the combination
     assert "combines" in item["note"]
+
+
+def test_estimate_quantities_includes_hardware_key():
+    from app.pipeline.quantities import estimate_quantities
+
+    result = {
+        "project": {"total_sqft": 2000},
+        "floor_framing": {"joists": [
+            {"size": "2x6", "spacing_in": 16, "qty_pieces": 40, "hanger": "LUS"}
+        ]},
+        "wall_framing": {},
+        "roof_framing": {},
+        "foundation": {},
+    }
+    quantities = estimate_quantities(result)
+
+    assert "hardware" in quantities
+    assert quantities["hardware"][0]["hanger"] == "LUS"
+    assert quantities["hardware"][0]["estimated_qty"] == 92
