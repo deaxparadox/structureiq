@@ -25,8 +25,20 @@
 - [ ] Also confirmed: `test_pdf.py` (the canonical CLI test script) never called `run_callout_engine()` —
       only `pipeline_worker` (web app path) did. Fixed: added the call + summary line to `test_pdf.py` so
       the CLI and web app exercise identical pipeline stages (no scope drift).
-- [ ] Not yet done: build a vision-based stage 3 (resolve) for raster plans, re-deploy to server
-      (local master is far ahead of last known deployed commit), rotate exposed GitHub PAT.
+- [x] **DONE 2026-09-02: built the vision-based stage 3 (resolve) for raster plans**
+      (`callout_resolve.py:build_detail_map()`). Falls back to vision per-page when that page's
+      text-layer scan finds ZERO detail headers (not simply "no text layer" — a hand-drawn sheet can
+      still carry printed title-block text that clears a naive text-layer check without containing any
+      actual detail headers; first version of this fix used `has_text_layer()` and wrongly routed to
+      the text path for exactly this reason — fixed to key off the scan's own result instead).
+      Reuses stage 2's render/Gemini-call plumbing (`callout.py`) with a new detail-box-locating prompt.
+      **Validated end-to-end on `3611 Locke Ave -Plans.pdf`** (the real hand-lettered S4 detail sheet):
+      stage 3 now resolves **7/7 callouts** (was 0/7), and running stages 2→3→4→rollup on 3 of them
+      produced real hardware — ST22, PBS, A35, ECC, SDS — matching the original 2026-06-25 manual spike
+      verification for this exact plan. The callout engine (Melvin's #1 originally-requested feature)
+      now works end-to-end on hand-drawn/scanned plans, not just CAD/text-layer ones.
+- [ ] Not yet done: re-deploy to server (local master is far ahead of last known deployed commit),
+      rotate exposed GitHub PAT.
 
 ## 2026-08-20 — Melvin approved spacing-based quantity estimation
 
