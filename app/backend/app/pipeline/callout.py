@@ -246,8 +246,12 @@ def _gemini_retry_delay_callout(error: Exception) -> int:
     return int(match.group(1)) + 2 if match else 65
 
 
-def _call_gemini_callout_vision(google_api_key: str, pil_image) -> list[dict]:
-    """Send a rendered plan page to Gemini and return raw callout list."""
+def _call_gemini_callout_vision(google_api_key: str, pil_image, prompt: str = _VISION_PROMPT) -> list[dict]:
+    """Send a rendered page to Gemini and return the raw parsed "callouts" list.
+
+    `prompt` defaults to the callout-marker prompt (stage 2) but is reused as-is
+    by stage 3's detail-box locator (callout_resolve.py) with a different prompt —
+    both expect the same {"callouts": [...]} wire shape, just different fields."""
     import google.generativeai as genai
     genai.configure(api_key=google_api_key)
     model = genai.GenerativeModel(model_name="gemini-flash-latest")
@@ -257,13 +261,13 @@ def _call_gemini_callout_vision(google_api_key: str, pil_image) -> list[dict]:
         response_mime_type="application/json",
     )
     try:
-        response = model.generate_content([_VISION_PROMPT, pil_image], generation_config=config)
+        response = model.generate_content([prompt, pil_image], generation_config=config)
         return _parse_vision_response(response.text or "")
     except Exception as e:
         if "429" in str(e):
             time.sleep(_gemini_retry_delay_callout(e))
             try:
-                response = model.generate_content([_VISION_PROMPT, pil_image], generation_config=config)
+                response = model.generate_content([prompt, pil_image], generation_config=config)
                 return _parse_vision_response(response.text or "")
             except Exception:
                 return []

@@ -4,8 +4,12 @@ Unit tests use synthetic data only.
 Integration tests hit the 8603 Rugby PDF and are skipped if absent.
 """
 
+from unittest.mock import patch, MagicMock
+
 import pytest
-from app.pipeline.callout_resolve import build_detail_map, expand_bbox, resolve_callouts
+from app.pipeline.callout_resolve import (
+    build_detail_map, expand_bbox, resolve_callouts, _locate_details_vision,
+)
 
 
 # ── expand_bbox ─────────────────────────────────────────────────────────────────
@@ -116,6 +120,75 @@ def test_resolve_callouts_sorted_resolved_first():
     assert records[0]["resolved"] is True   # resolved first
     assert records[1]["resolved"] is False
     assert records[2]["resolved"] is False
+
+
+# ── stage 3 vision fallback (raster/hand-drawn detail sheets) ──────────────────
+
+def test_locate_details_vision_converts_normalized_bbox_to_pdf_points():
+    """x0=0.1,y0=0.2,x1=0.5,y1=0.6 on a 1000x2000pt page ->
+    PDF space: x0*w=100, (1-y1)*h=800, x1*w=500, (1-y0)*h=1600."""
+    with patch("app.pipeline.callout._render_page_for_vision", return_value=object()), \
+         patch("app.pipeline.callout_resolve.get_page_size", return_value=(1000.0, 2000.0)), \
+         patch("app.pipeline.callout._call_gemini_callout_vision", return_value=[
+             {"detail_num": "1", "sheet_id": "S4", "x0": 0.1, "y0": 0.2, "x1": 0.5, "y1": 0.6},
+         ]):
+        result = _locate_details_vision("fake-key", "/fake/path.pdf", page_index=6)
+
+    assert ("1", "S4") in result
+    loc = result[("1", "S4")]
+    assert loc["page_index"] == 6
+    assert loc["bbox"] == (100.0, 800.0, 500.0, 1600.0)
+
+
+def test_locate_details_vision_rejects_invalid_sheet_or_detail():
+    with patch("app.pipeline.callout._render_page_for_vision", return_value=object()), \
+         patch("app.pipeline.callout_resolve.get_page_size", return_value=(1000.0, 2000.0)), \
+         patch("app.pipeline.callout._call_gemini_callout_vision", return_value=[
+             {"detail_num": "not-a-number", "sheet_id": "S4", "x0": 0, "y0": 0, "x1": 1, "y1": 1},
+             {"detail_num": "2", "sheet_id": "GRID-LINE", "x0": 0, "y0": 0, "x1": 1, "y1": 1},
+         ]):
+        result = _locate_details_vision("fake-key", "/fake/path.pdf", page_index=6)
+
+    assert result == {}
+
+
+def _mock_empty_text_doc() -> MagicMock:
+    """A pdfium document mock whose page has a text layer with zero header matches
+    (e.g. a hand-drawn sheet that still carries printed title-block text)."""
+    doc = MagicMock()
+    doc.__len__ = lambda self: 10
+    doc.__getitem__.return_value.get_textpage.return_value.get_text_range.return_value = ""
+    return doc
+
+
+def test_build_detail_map_falls_back_to_vision_when_text_scan_finds_nothing(tmp_path):
+    """A detail-sheet page whose text-layer scan finds zero headers (not: a page with
+    no text layer at all — see the docstring on build_detail_map) falls back to vision
+    when a google_api_key is given."""
+    fake_pdf = tmp_path / "fake.pdf"
+    fake_pdf.write_bytes(b"%PDF-1.4")
+    vision_result = {
+        ("3", "S4"): {"page_index": 6, "bbox": (10.0, 20.0, 30.0, 40.0), "header_text": "3/S4 (vision)"},
+    }
+    with patch("app.pipeline.callout_resolve.pdfium.PdfDocument", return_value=_mock_empty_text_doc()), \
+         patch("app.pipeline.callout_resolve._locate_details_vision", return_value=vision_result) as mock_vision:
+        result = build_detail_map(str(fake_pdf), detail_page_indices=[6], google_api_key="fake-key")
+
+    mock_vision.assert_called_once_with("fake-key", fake_pdf, 6)
+    assert result == vision_result
+
+
+def test_build_detail_map_skips_empty_text_scan_page_without_api_key(tmp_path):
+    """No google_api_key given -> a page with zero header matches is skipped, not
+    crashed, no vision call attempted."""
+    fake_pdf = tmp_path / "fake.pdf"
+    fake_pdf.write_bytes(b"%PDF-1.4")
+    with patch("app.pipeline.callout_resolve.pdfium.PdfDocument", return_value=_mock_empty_text_doc()), \
+         patch("app.pipeline.callout_resolve._locate_details_vision") as mock_vision:
+        result = build_detail_map(str(fake_pdf), detail_page_indices=[6], google_api_key="")
+
+    mock_vision.assert_not_called()
+    assert result == {}
 
 
 # ── integration tests (skip if PDF absent) ────────────────────────────────────

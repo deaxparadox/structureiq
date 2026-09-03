@@ -205,10 +205,10 @@ def run_callout_engine(
     resolve them to detail-sheet bboxes, extract hardware from crops via Gemini.
 
     No-ops gracefully when:
-      - google_api_key is empty (stage 4 requires Gemini)
+      - google_api_key is empty (stages 3-4 need it for their vision fallback / extraction)
       - no framing_details pages exist (nothing to resolve against)
-      - plan pages have no text layer (raster plans — vision detect path not yet built)
-      - callout detection finds no callouts
+      - callout detection finds no callouts (falls back plan-page text -> vision;
+        detail-sheet resolve falls back text -> vision too, per page)
 
     Mutates result in place. Stores raw callout records in result["_callout_engine"]
     for provenance. Merges hardware into simpson_hardware/hardware_by_phase."""
@@ -262,7 +262,7 @@ def run_callout_engine(
 
     emit(f"Found {len(callout_counts)} callout types — resolving to {len(detail_indices)} detail page(s)...", 97)
     try:
-        resolved = resolve_callouts(pdf_path, callout_counts, detail_indices)
+        resolved = resolve_callouts(pdf_path, callout_counts, detail_indices, google_api_key=google_api_key)
     except Exception as e:
         emit(f"Callout resolve failed: {e}", 97)
         return result

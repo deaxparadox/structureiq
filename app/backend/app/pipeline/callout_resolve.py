@@ -80,9 +80,73 @@ def _search_header(textpage, sheet_id: str, detail_num: str) -> tuple[int, int] 
 
 # ── Public API ──────────────────────────────────────────────────────────────────
 
+_DETAIL_VISION_PROMPT = (
+    "This is a structural DETAIL SHEET (its own sheet ID is visible in the title block, "
+    "e.g. 'S4', 'SD1' — read it there).\n"
+    "Find every individual DETAIL BOX on this page. Each is a distinct drawing with a title "
+    "line below it (often 'CONNECTION DETAIL' or similar) and a detail number, frequently shown "
+    "as 'number / sheet_id' inside a circle or split-circle balloon (e.g. '1' over 'S4').\n\n"
+    "For each detail box, return its bounding box as a fraction of the full image "
+    "(0.0-1.0, top-left origin, y increasing downward): x0 (left), y0 (top), x1 (right), "
+    "y1 (bottom) — covering the WHOLE box (drawing + title + number), not just the title text.\n\n"
+    "Return JSON only — no prose:\n"
+    '{"callouts": [{"detail_num": "1", "sheet_id": "S4", "x0": 0.02, "y0": 0.05, "x1": 0.24, "y1": 0.48}]}\n\n'
+    "Rules:\n"
+    "- sheet_id: this page's OWN sheet ID from its title block — the same value for every "
+    "detail box on this page\n"
+    "- detail_num: the number identifying this specific detail box\n"
+    "- If no detail boxes are found: {\"callouts\": []}"
+)
+
+
+def _locate_details_vision(
+    google_api_key: str,
+    pdf_path: str | Path,
+    page_index: int,
+) -> DetailMap:
+    """Vision fallback for a raster/hand-drawn detail-sheet page (no text layer):
+    render it and ask Gemini to locate each detail box's bounding box directly.
+
+    Reuses stage 2's rendering + Gemini-call plumbing (callout.py) with a
+    detail-box-locating prompt instead of the callout-marker prompt — both
+    share the same {"callouts": [...]} wire shape, just different fields.
+    """
+    from app.pipeline.callout import (
+        _render_page_for_vision, _call_gemini_callout_vision,
+        _VISION_SHEET_RE, _VISION_DETAIL_RE,
+    )
+
+    pil_img = _render_page_for_vision(pdf_path, page_index, scale=2.0)
+    page_w, page_h = get_page_size(pdf_path, page_index)
+    raw = _call_gemini_callout_vision(google_api_key, pil_img, prompt=_DETAIL_VISION_PROMPT)
+
+    found: DetailMap = {}
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        detail_num = str(item.get("detail_num", "")).strip().upper()
+        sheet_id = str(item.get("sheet_id", "")).strip().upper().replace(" ", "")
+        if not _VISION_DETAIL_RE.match(detail_num) or not _VISION_SHEET_RE.match(sheet_id):
+            continue
+        try:
+            x0, y0, x1, y1 = (float(item[k]) for k in ("x0", "y0", "x1", "y1"))
+        except (KeyError, ValueError, TypeError):
+            continue
+        # Normalized image fractions (top-left origin, y down) -> PDF points (bottom-left origin, y up)
+        bbox = (x0 * page_w, (1 - y1) * page_h, x1 * page_w, (1 - y0) * page_h)
+        key = (detail_num, sheet_id)
+        if key not in found:
+            found[key] = DetailLocation(
+                page_index=page_index, bbox=bbox,
+                header_text=f"{detail_num}/{sheet_id} (vision)",
+            )
+    return found
+
+
 def build_detail_map(
     pdf_path: str | Path,
     detail_page_indices: list[int],
+    google_api_key: str = "",
 ) -> DetailMap:
     """Scan detail-sheet pages and build a map from (detail_num, sheet_id) → location.
 
@@ -91,6 +155,12 @@ def build_detail_map(
     Returns a dict keyed by (detail_num, sheet_id).
     Duplicates on the same page (same header appearing twice) keep the first hit.
     If the same pair appears on multiple pages, the earliest page wins.
+
+    A page whose text-layer scan finds ZERO detail headers (not: a page with no
+    text layer at all — a hand-drawn sheet can still have printed title-block
+    text) falls back to the vision path (`_locate_details_vision`) when
+    `google_api_key` is given — skipped entirely (no crash, no guess) when it
+    isn't. This mirrors stage 2's own text-then-vision fallback in callout.py.
     """
     pdf_path = Path(pdf_path)
     if not pdf_path.exists():
@@ -103,9 +173,17 @@ def build_detail_map(
 
     doc = pdfium.PdfDocument(str(pdf_path))
     try:
-        for page_idx in detail_page_indices:
-            if page_idx < 0 or page_idx >= len(doc):
-                continue
+        n_pages = len(doc)
+    finally:
+        doc.close()
+
+    for page_idx in detail_page_indices:
+        if page_idx < 0 or page_idx >= n_pages:
+            continue
+
+        page_had_match = False
+        doc = pdfium.PdfDocument(str(pdf_path))
+        try:
             page = doc[page_idx]
             textpage = page.get_textpage()
             full_text = textpage.get_text_range()
@@ -113,6 +191,7 @@ def build_detail_map(
             # Find all (sheet, detail) pairs mentioned on this page
             seen_on_page: set[tuple[str, str]] = set()
             for m in HEADER_RE.finditer(full_text):
+                page_had_match = True
                 sheet_id = m.group(1).upper()
                 detail_num = m.group(2).upper()
                 key = (detail_num, sheet_id)
@@ -137,8 +216,13 @@ def build_detail_map(
                     bbox=bbox,
                     header_text=m.group(0).strip(),
                 )
-    finally:
-        doc.close()
+        finally:
+            doc.close()
+
+        if not page_had_match and google_api_key:
+            for key, loc in _locate_details_vision(google_api_key, pdf_path, page_idx).items():
+                if key not in detail_map:
+                    detail_map[key] = loc
 
     return detail_map
 
@@ -177,6 +261,7 @@ def resolve_callouts(
     pdf_path: str | Path,
     callout_counts: dict,
     detail_page_indices: list[int],
+    google_api_key: str = "",
 ) -> list[dict]:
     """Full stage-3 resolution: for each callout, find its detail location.
 
@@ -199,7 +284,7 @@ def resolve_callouts(
     with resolved=False so the caller can log or fall back to vision on the whole page.
     """
     pdf_path = Path(pdf_path)
-    detail_map = build_detail_map(pdf_path, detail_page_indices)
+    detail_map = build_detail_map(pdf_path, detail_page_indices, google_api_key=google_api_key)
 
     # Pre-fetch page sizes for crop expansion (one per unique page)
     page_sizes: dict[int, tuple[float, float]] = {}
