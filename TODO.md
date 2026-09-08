@@ -63,8 +63,37 @@
       "Hardware By Phase" breakdown (which do show correct non-zero counts). Worth deciding whether to
       populate or remove these — showing "×0" for hardware that's actually needed could read as "you
       need zero of this."
-- [ ] Not yet done: rotate exposed GitHub PAT (still live in the server's git remote config, visible via
-      `git remote -v` — same finding flagged in June, unresolved).
+- [x] **DONE 2026-09-03: fixed + deployed + live-verified both bugs found above** (commit `368b996`,
+      redeployed same day, backend+frontend rebuilt, db never touched).
+  - **Progress-feed reconnect fix:** root cause was `ProgressFeed.tsx`'s `onerror` handler calling
+    `es.close()`, which disables the browser's native `EventSource` auto-reconnect; combined with the
+    backend's 10-minute stream cap sending a synthetic `status: 'failed'` purely because the *display
+    connection* timed out (not the job). Fixed: client no longer force-closes on error (escalates to a
+    real error only after 5 consecutive failures, ~15s); server closes quietly on its display-window
+    deadline instead of claiming failure; client dedupes replayed events on reconnect (server has no
+    client-side cursor, so a fresh connection always replays from the start).
+    **Live-verified:** watched a real ~29-minute LHERT SONG run continuously — "Connection lost" never
+    appeared (old bug triggered at ~10 min), no duplicate log lines.
+  - **Per-phase hardware checklist fix:** `clean_result_hardware()` only ever cleaned `simpson_hardware`
+    and `hardware_by_phase` — extended it to also run `clean_hardware_list()` over
+    `foundation.hold_downs` and `{floor,wall,roof}_framing.hardware`, which feed these specific
+    checklists and were previously left with every raw zero-qty/duplicate schedule-variant entry.
+    **Live-verified:** re-ran the same PDF fresh — the three checklists came back genuinely empty
+    (correct, since showing an empty list beats showing 5 fake-zero entries) rather than repeating the
+    old "5 items, all ×0" pattern; the separate "Hardware By Phase" section (already-cleaned) showed
+    real non-zero counts for the same plan in the same run, confirming the fix didn't just empty
+    everything out.
+- [ ] **New minor observations from this live test (not blockers, not investigated further yet):**
+      (a) this run took ~29 min total and sat at "94% Counting hardware callouts" for ~10 min — possibly
+      just this run's variance, not necessarily a regression; (b) the results page showed a loading
+      spinner for ~10s before a manual reload displayed data instantly — worth a look if it recurs.
+- [ ] Not yet done: rotate exposed GitHub PAT. Update: the server's OWN embedded PAT is now confirmed
+      **dead** (GitHub rejected it, blocking `git pull` until fixed) — worked around today by copying
+      the *local* machine's working PAT onto the server's remote (same exposed-credential-in-git-config
+      pattern, just a currently-valid token). Both tokens have now been printed in a Claude Code session
+      transcript. Rotate both; consider switching the server to an SSH deploy key instead of an embedded
+      HTTPS PAT to remove this class of exposure permanently (proposed to the user, they chose the quick
+      copy-token fix instead for now).
 
 ## 2026-08-20 — Melvin approved spacing-based quantity estimation
 
