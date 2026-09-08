@@ -42,7 +42,9 @@ async def _event_generator(
     async with _session_context(_db) as db:
         while True:
             if time.monotonic() > deadline:
-                yield f"data: {json.dumps({'step': 'timeout', 'status': 'failed', 'progress_pct': 0})}\n\n"
+                # Not a job failure -- just this connection's display window ending.
+                # Close quietly; the client's EventSource auto-reconnects and opens
+                # a fresh window, resuming from real project/event state.
                 return
             if await request.is_disconnected():
                 return

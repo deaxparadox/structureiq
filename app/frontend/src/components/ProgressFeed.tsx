@@ -18,9 +18,12 @@ export default function ProgressFeed({ projectId }: ProgressFeedProps) {
   const [events, setEvents] = useState<SSEEvent[]>([])
   const [finalStatus, setFinalStatus] = useState<'done' | 'failed' | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [reconnecting, setReconnecting] = useState(false)
   const esRef = useRef<EventSource | null>(null)
   const bottomRef = useRef<HTMLDivElement | null>(null)
   const finalStatusRef = useRef<'done' | 'failed' | null>(null)
+  const errorCountRef = useRef(0)
+  const seenKeysRef = useRef<Set<string>>(new Set())
 
   useEffect(() => {
     const token = getToken()
@@ -35,6 +38,8 @@ export default function ProgressFeed({ projectId }: ProgressFeedProps) {
     esRef.current = es
 
     es.onmessage = (e) => {
+      errorCountRef.current = 0
+      setReconnecting(false)
       try {
         const data: SSEEvent = JSON.parse(e.data)
         if (data.step === 'complete') {
@@ -43,7 +48,14 @@ export default function ProgressFeed({ projectId }: ProgressFeedProps) {
           setFinalStatus(status)
           es.close()
         } else {
-          setEvents((prev) => [...prev, data])
+          // The server replays all events from the start on every reconnect
+          // (it has no client-side cursor) — dedupe so a reconnect after a
+          // long job doesn't double up the log.
+          const key = `${data.step}|${data.progress_pct}|${data.message ?? ''}`
+          if (!seenKeysRef.current.has(key)) {
+            seenKeysRef.current.add(key)
+            setEvents((prev) => [...prev, data])
+          }
         }
       } catch {
         // ignore malformed events
@@ -52,8 +64,16 @@ export default function ProgressFeed({ projectId }: ProgressFeedProps) {
 
     es.onerror = () => {
       if (finalStatusRef.current !== null) return
-      setError('Connection lost. Please refresh the page.')
-      es.close()
+      errorCountRef.current += 1
+      // EventSource auto-reconnects on its own (default ~3s) as long as we
+      // don't close it ourselves. Only give up and show a dead-end error
+      // after several consecutive failures (~15s of real connectivity loss).
+      if (errorCountRef.current >= 5) {
+        setError('Connection lost. Please refresh the page.')
+        es.close()
+      } else {
+        setReconnecting(true)
+      }
     }
 
     return () => {
@@ -118,7 +138,7 @@ export default function ProgressFeed({ projectId }: ProgressFeedProps) {
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
             />
           </svg>
-          Analysing…
+          {reconnecting ? 'Reconnecting…' : 'Analysing…'}
         </div>
       )}
 
