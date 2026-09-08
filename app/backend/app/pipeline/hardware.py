@@ -135,7 +135,12 @@ def clean_hardware_list(items: list, keep_zero: bool = False) -> list:
 
 def clean_result_hardware(result: dict) -> dict:
     """Clean the hardware lists in an aggregated result in place: the flat
-    simpson_hardware list and every hardware_by_phase bucket. Idempotent."""
+    simpson_hardware list, every hardware_by_phase bucket, and each phase's
+    own raw hardware list (foundation.hold_downs, {floor,wall,roof}_framing
+    .hardware) — these feed the per-phase report/results checklists and were
+    previously left uncleaned, so they still showed every raw duplicate/
+    zero-qty schedule-variant entry even after simpson_hardware/
+    hardware_by_phase were cleaned up. Idempotent."""
     if isinstance(result.get("simpson_hardware"), list):
         result["simpson_hardware"] = clean_hardware_list(result["simpson_hardware"])
     hbp = result.get("hardware_by_phase")
@@ -143,4 +148,13 @@ def clean_result_hardware(result: dict) -> dict:
         for phase, items in hbp.items():
             if isinstance(items, list):
                 hbp[phase] = clean_hardware_list(items)
+
+    foundation = result.get("foundation")
+    if isinstance(foundation, dict) and isinstance(foundation.get("hold_downs"), list):
+        foundation["hold_downs"] = clean_hardware_list(foundation["hold_downs"])
+    for phase_key in ("floor_framing", "wall_framing", "roof_framing"):
+        phase = result.get(phase_key)
+        if isinstance(phase, dict) and isinstance(phase.get("hardware"), list):
+            phase["hardware"] = clean_hardware_list(phase["hardware"])
+
     return result

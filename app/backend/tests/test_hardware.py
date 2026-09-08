@@ -1,0 +1,35 @@
+from app.pipeline.hardware import clean_result_hardware
+
+
+def test_clean_result_hardware_drops_zero_qty_from_per_phase_lists():
+    """foundation.hold_downs and {floor,wall,roof}_framing.hardware must get
+    the same noise/zero-qty cleanup as simpson_hardware/hardware_by_phase —
+    these feed the per-phase report/results checklists (previously left
+    uncleaned, showing every raw schedule-variant entry at qty=0)."""
+    result = {
+        "foundation": {"hold_downs": [
+            {"model": "HDU4", "qty": 5},
+            {"model": "HDU5", "qty": 0},   # schedule variant not used -- should drop
+        ]},
+        "floor_framing": {"hardware": [
+            {"model": "LUS26", "qty": 0},
+            {"model": "Simpson LUS26", "qty": 3},  # same model, higher qty -- dedup, keep this one
+        ]},
+        "wall_framing": {"hardware": [{"model": "A35", "qty": 0}]},
+        "roof_framing": {"hardware": [{"model": "H2.5A", "qty": 4}]},
+    }
+
+    clean_result_hardware(result)
+
+    assert result["foundation"]["hold_downs"] == [{"model": "HDU4", "qty": 5}]
+    assert result["floor_framing"]["hardware"] == [{"model": "LUS26", "qty": 3}]
+    assert result["wall_framing"]["hardware"] == []
+    assert result["roof_framing"]["hardware"] == [{"model": "H2.5A", "qty": 4}]
+
+
+def test_clean_result_hardware_tolerates_missing_or_malformed_fields():
+    """No foundation/framing keys, or non-list hardware fields -- must not crash."""
+    assert clean_result_hardware({}) == {}
+    result = {"foundation": {}, "floor_framing": {"hardware": None}}
+    clean_result_hardware(result)  # should not raise
+    assert result["floor_framing"]["hardware"] is None
