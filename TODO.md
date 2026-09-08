@@ -37,8 +37,34 @@
       produced real hardware — ST22, PBS, A35, ECC, SDS — matching the original 2026-06-25 manual spike
       verification for this exact plan. The callout engine (Melvin's #1 originally-requested feature)
       now works end-to-end on hand-drawn/scanned plans, not just CAD/text-layer ones.
-- [ ] Not yet done: re-deploy to server (local master is far ahead of last known deployed commit),
-      rotate exposed GitHub PAT.
+- [x] **DEPLOYED + LIVE-TESTED 2026-09-03**, server `pythonai@116.202.210.102` (`/home/pythonai/melvin-ai-ocr`,
+      port 20273 frontend / 20274 backend / 5039 db — already on `origin/master` @ `81952bf`, includes
+      today's stage-3 fix). Found + fixed a real deploy bug: `docker-compose.yml`'s `NEXT_PUBLIC_API_URL`
+      build arg was hardcoded to `http://localhost:20274` — since it's a Next.js build-time-only var, the
+      compiled frontend was calling `localhost` on every visitor's own machine instead of the public host,
+      so register/login failed with "Failed to fetch" before any code even ran. Fixed to
+      `http://116.202.210.102:20274` (the one line only — ports untouched), rebuilt + recreated ONLY the
+      frontend container (`--no-deps`), backend/db never restarted.
+      **Full real-plan test after the fix, LHERT SONG CD Bid Set through the live UI:** register → login
+      → upload → full pipeline (~20 min) → results, all working. 22 real Simpson hardware items, 76.8 ft
+      foundation LF (matches known-good baseline), lumber/concrete specs populated, PDF report downloads
+      (200 OK). **The new spacing-based Calculated Hardware quantity feature confirmed live and correct**
+      in production: `{"hanger": "ITS", "base_qty": 85, "waste_pct": 15, "estimated_qty": 98, "estimated":
+      true}` (85×1.15=97.75→98, correct rounding).
+- [ ] **NEW bug found (live test):** the results-page live progress feed (SSE) drops mid-run on long
+      jobs ("[timeout] Connection lost. Please refresh the page.") and does not auto-reconnect or fall
+      back to polling — the pipeline keeps running fine server-side, but the UI looks dead until the user
+      manually reloads. Not data loss, but will read as "it crashed" to a real user. Needs a
+      reconnect/backoff or polling fallback on the frontend.
+- [ ] **NEW data-completeness gap found (live test, pre-existing, not from today's changes):** the
+      per-framing-section "Hardware" checklists (Foundation → Hold Downs, Roof Framing → Hardware, Floor
+      Framing → Hardware) all show every listed model at ×0 — look like static reference lists never
+      wired to real extracted counts, separate from the working flat "Simpson Hardware" list and
+      "Hardware By Phase" breakdown (which do show correct non-zero counts). Worth deciding whether to
+      populate or remove these — showing "×0" for hardware that's actually needed could read as "you
+      need zero of this."
+- [ ] Not yet done: rotate exposed GitHub PAT (still live in the server's git remote config, visible via
+      `git remote -v` — same finding flagged in June, unresolved).
 
 ## 2026-08-20 — Melvin approved spacing-based quantity estimation
 
