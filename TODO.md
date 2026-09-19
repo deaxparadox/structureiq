@@ -1,24 +1,47 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-09-19
+**Last Updated:** 2026-09-19 (DWG investigation)
 
 ---
 
-## 2026-09-19 — Melvin has sent DWG files (next up)
+## 2026-09-19 — Melvin's DWG files investigated: partial win, not a full solve
 
-The CAD/DXF file ask from 2026-08-20 (proposed as the accuracy unlock for the still-unsolved
-"TYP"-distributed hardware counting problem — see the 2026-08-20 section below) has come through:
-Melvin sent native DWG file(s). **Not yet located/inventoried in this session — next step on resume.**
+Two real files, found in `~/Downloads`: `508 Via De La Paz---STRUCT ---FOR MELVIN.DWG` (17MB) and
+`2624 GEORGE ST---STRUCT---FOR MELVIN.dwg` (23MB). Both AutoCAD 2018/2019/2020 native DWG.
 
-Plan (from the original brainstorm, unproven until the file is actually opened):
-1. Locate the DWG file(s) Melvin sent.
-2. DWG → DXF via ODA File Converter (free) — `ezdxf` reads DXF, not native DWG.
-3. Read layers/blocks directly with `ezdxf`. Best case: hardware symbols are reusable CAD blocks —
-   counting block instances gives an EXACT count, not an estimate. Worst case: this firm's CAD file has
-   no clean layer/block separation, and it's the same geometry-clustering problem as before, just with
-   cleaner input than a rasterized PDF.
-4. Do not promise Melvin an accuracy outcome before actually checking which case this is.
+**Toolchain proven:** installed ODA File Converter (free, `.deb`, headless via `xvfb-run`) + `ezdxf`
+1.4.4 in the project venv. `xvfb-run -a ODAFileConverter <in_dir> <out_dir> ACAD2018 DXF 0 1` batch-converts
+DWG→DXF cleanly; `ezdxf.readfile()` then reads it fully (679–715 layers, 1683–2553 block defs per file).
+This is a reusable, working pipeline step for any future DWG Melvin sends.
+
+**What we hoped for (exact block-instance counting) does NOT hold.** Both files DO contain named
+hardware blocks (`A35`, `a35-f`, `HOLDOWN`, `S-FLR STRAP`, `Hardware`) — but verified these are dead
+legend-symbol-library blocks, never actually inserted anywhere in the drawing (traced the full nested-
+INSERT tree, including MINSERT arrays — zero placements). Don't count these; would silently under-report.
+
+**What's actually true of these files (verified directly):**
+- Every hardware model callout (`HDU2`, `HDU5`, `HDU8`, `HDU11`, `MST37`, `U210`, `U412`, `HWU7.25`, etc.)
+  appears in the DXF text layer **exactly once per file** — as the legend/key definition only
+  (`"DENOTES SIMP. HDU2 HOLDOWN"`). Zero per-instance model tagging anywhere on the actual plan.
+- Holdowns DO have a clean dedicated `HOLDOWN` layer with generic circle markers (radius ~2.33, one
+  outlier at ~3.33 which is the legend's own icon) — e.g. 2624 George St has 8 real field-placed holdown
+  markers on this layer. This gives a **real, geometry-verified TOTAL holdown count**, not an estimate.
+  But every marker is visually identical regardless of which HDU size it actually is — type is NOT
+  encoded in the geometry, only inferable by cross-referencing the shear-wall schedule + grid location
+  (real engineering judgment, not a data-extraction problem).
+- Hangers have no equivalent clean dedicated layer (mixed into a generic layer named `"1"`) — no reliable
+  geometric bucket found yet for a hanger total count without further shape-signature work.
+- Ruled out a candidate `arrow-number` block (has a `##` attribute, looked promising) — confirmed via
+  nearest-neighbor mapping that its numbers are generic keynote references shared across unrelated
+  legend items (posts, footings, holdowns all reuse the same numbers), not a hardware-type index.
+
+**Bottom line for Melvin:** DWG geometry is a real accuracy upgrade for *totals* of geometrically-
+distinct hardware (holdowns first), but does not by itself solve "which exact model goes where" for
+TYP-distributed hardware — that gap is unchanged from the PDF-based problem. Have not written any
+pipeline code yet — this was investigation only, per CLAUDE.md rule 3 (discuss before building).
+Next decision: build the holdown-total geometry count now (small, real, low-risk win) vs. invest more in
+schedule-cross-reference type-matching (bigger, uncertain payoff) — needs a call before coding starts.
 
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
