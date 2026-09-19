@@ -38,10 +38,20 @@ INSERT tree, including MINSERT arrays — zero placements). Don't count these; w
 
 **Bottom line for Melvin:** DWG geometry is a real accuracy upgrade for *totals* of geometrically-
 distinct hardware (holdowns first), but does not by itself solve "which exact model goes where" for
-TYP-distributed hardware — that gap is unchanged from the PDF-based problem. Have not written any
-pipeline code yet — this was investigation only, per CLAUDE.md rule 3 (discuss before building).
-Next decision: build the holdown-total geometry count now (small, real, low-risk win) vs. invest more in
-schedule-cross-reference type-matching (bigger, uncertain payoff) — needs a call before coding starts.
+TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
+
+- [x] **BUILT: holdown-total geometry counter** (`app/pipeline/cad_dwg.py`, `scripts/count_dwg_hardware.py`).
+      DWG→DXF (ODA File Converter + xvfb, local/dev tool, not in Docker yet) → count real field-placed
+      holdown circles on the dedicated `HOLDOWN` layer, excluding the legend's own example icon (told
+      apart by radius — legend icon is a different, larger radius than every field marker on both real
+      files). 4 unit tests (`tests/test_cad_dwg.py`) + validated end-to-end against both real DWG files:
+      2624 George St → 8 (matches manual count), 508 Via De La Paz → 22 (matches manual count). Returns
+      `estimated: false` — this is an exact geometry count, not a guess.
+      **Not wired into the web app** (no DWG upload path exists yet) — CLI-only for now, by design.
+- [ ] **Open decision, needs Melvin's input before more is built:** does "total holdown count, verify
+      exact HDU model against the shear-wall schedule yourself" cover his workflow, or does he need the
+      per-model breakdown too? The latter requires spatial schedule-cross-referencing — a materially
+      bigger, less certain build — not worth starting until we know it's actually wanted.
 
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
