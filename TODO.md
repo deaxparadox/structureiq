@@ -1,7 +1,29 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-08-20
+**Last Updated:** 2026-09-19
+
+---
+
+## 2026-09-19 — Melvin has sent DWG files (next up)
+
+The CAD/DXF file ask from 2026-08-20 (proposed as the accuracy unlock for the still-unsolved
+"TYP"-distributed hardware counting problem — see the 2026-08-20 section below) has come through:
+Melvin sent native DWG file(s). **Not yet located/inventoried in this session — next step on resume.**
+
+Plan (from the original brainstorm, unproven until the file is actually opened):
+1. Locate the DWG file(s) Melvin sent.
+2. DWG → DXF via ODA File Converter (free) — `ezdxf` reads DXF, not native DWG.
+3. Read layers/blocks directly with `ezdxf`. Best case: hardware symbols are reusable CAD blocks —
+   counting block instances gives an EXACT count, not an estimate. Worst case: this firm's CAD file has
+   no clean layer/block separation, and it's the same geometry-clustering problem as before, just with
+   cleaner input than a rasterized PDF.
+4. Do not promise Melvin an accuracy outcome before actually checking which case this is.
+
+**Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
+estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
+live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style
+counts), not a prerequisite for anything already built.
 
 ---
 
