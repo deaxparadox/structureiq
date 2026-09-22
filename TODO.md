@@ -55,6 +55,27 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       to become a real input path (upload → parse → report), same as PDF already is. Scope is bigger than
       "run a script locally" — needs a plan before coding starts (see CLAUDE.md rule 3).
 
+- [x] **Feasibility check run before planning (2026-09-22), on both real DWG files — good news + a
+      blocker, both concrete:**
+  - **Good news:** shear walls ARE individually tagged on the plan with exactly the join key we'd need.
+    Each wall segment has a `SHEAR-TEXT1`/`SHEAR-TEXT2`/`SHEAR-TEXT3` block with two real attributes:
+    `##` = shear-wall **type number** (schedule row reference) and `LEN` = wall length. Present and
+    consistent on both files (508: 50 tagged segments across 3 block variants; George St: 26 tagged).
+    This is exactly the structure needed to eventually match "this holdown sits at the end of wall type
+    3" → "schedule row 3 says HDU5."
+  - **Blocker:** the actual Shear Wall Schedule *table* (the thing that turns "type 3" into "HDU5") is
+    not in either file. Both files contain the note `"PER SHEAR WALL SCHEDULE (SHEET S-O)"` — i.e. the
+    schedule lives on a different sheet ("S-O"/S-0, likely the general-notes sheet), which Melvin didn't
+    send. Confirmed by searching for schedule-table content (`SHEATHING`, `SILL PLATE`, `TYPE 1`, etc.)
+    — none present in either file.
+  - **This is a missing-input problem, not a technical dead end.** The matching technique (holdown
+    location → nearest wall segment → its `##` type tag → schedule row → hardware model) is sound and
+    the data supports it — we're just missing one sheet. **Do not guess/hardcode standard shear-wall
+    schedule values instead** — every engineer's schedule differs project to project (violates rule 5,
+    unverified quantities).
+  - **Next step: ask Melvin for the S-O sheet** (as DWG, same as the other two) before designing/building
+    anything further. Once we have it, this becomes a real, scoped, buildable feature.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style

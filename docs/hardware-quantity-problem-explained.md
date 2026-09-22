@@ -157,11 +157,42 @@ real, reusable win. It gave us one genuinely new capability — exact geometry-b
 totals for holdowns. It did **not** hand us a general solution for "TYP."-distributed
 hardware. That remains the open problem, on PDF and DWG alike.
 
-**Update (same day):** the holdown-total counter described above has been built —
+**Update (2026-09-19):** the holdown-total counter described above has been built —
 `app/backend/app/pipeline/cad_dwg.py` (+ `scripts/count_dwg_hardware.py` to run it).
 It's validated against both real files: 8 holdowns on 2624 George St, 22 on 508 Via
 De La Paz, both matching manual verification exactly. It's a CLI tool only — there's
 no DWG upload path in the web app yet, and wiring one up is a separate decision.
+
+**Update (2026-09-22) — Melvin's answer, and a feasibility check on the per-model
+question:** asked whether a verified total (Section 5/8) was enough, or whether he
+needed the exact model breakdown. Melvin: *"I need total breakdown per size,"* and
+*"the goal is to upload the plans and get take off breakdown"* — so this needs to
+become a real per-model, in-app feature, not just a total.
+
+Before planning that build, we checked directly whether it's even possible on the
+real files — same rigor as everything else in this document, no guessing:
+
+- **Good news:** shear wall segments on the plan ARE individually tagged with a
+  type number and length (`SHEAR-TEXT1`/`SHEAR-TEXT2`/`SHEAR-TEXT3` blocks — each
+  one placed on the plan carries an attribute `##` = the wall's type number, and
+  `LEN` = its length). This is present and consistent on both files (50 tagged
+  segments on 508 Via De La Paz, 26 on George St) — and it's exactly the piece we'd
+  need to eventually connect "this holdown sits at the end of wall type 3" to
+  "the schedule says type 3 uses an HDU5."
+- **The blocker:** the actual Shear Wall Schedule *table* — the thing that turns
+  "type 3" into an actual hardware model — isn't in either file. Both plans contain
+  the note `"PER SHEAR WALL SCHEDULE (SHEET S-O)"`, meaning the schedule lives on a
+  different sheet that wasn't included in what Melvin sent. We confirmed this by
+  searching for schedule-table content directly (terms like "SHEATHING," "SILL
+  PLATE," "TYPE 1") — none of it is present in either file.
+
+**This is a missing-input problem, not a technical dead end.** The matching
+approach itself checks out — the data we'd need to join on is really there. We're
+just missing one sheet. The honest next step is to ask Melvin for that schedule
+sheet (as DWG, like the other two), rather than guessing at typical shear-wall
+schedule values as a substitute — every engineer's own schedule differs project to
+project, and guessing here would violate the project's own rule against returning
+unverified quantities.
 
 ---
 
