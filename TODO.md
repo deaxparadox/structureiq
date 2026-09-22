@@ -48,10 +48,12 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       2624 George St → 8 (matches manual count), 508 Via De La Paz → 22 (matches manual count). Returns
       `estimated: false` — this is an exact geometry count, not a guess.
       **Not wired into the web app** (no DWG upload path exists yet) — CLI-only for now, by design.
-- [ ] **Open decision, needs Melvin's input before more is built:** does "total holdown count, verify
-      exact HDU model against the shear-wall schedule yourself" cover his workflow, or does he need the
-      per-model breakdown too? The latter requires spatial schedule-cross-referencing — a materially
-      bigger, less certain build — not worth starting until we know it's actually wanted.
+- [x] **Melvin answered (2026-09-22):** "I need total breakdown per size." "The goal is to upload the
+      plans and get take off breakdown." Two things confirmed: (1) per-model breakdown is required, not
+      optional — the schedule-cross-reference build is now in scope, not speculative; (2) his actual
+      target is an **upload-and-get-takeoff workflow in the app**, not a CLI script run by us — DWG needs
+      to become a real input path (upload → parse → report), same as PDF already is. Scope is bigger than
+      "run a script locally" — needs a plan before coding starts (see CLAUDE.md rule 3).
 
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
