@@ -76,6 +76,36 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
   - **Next step: ask Melvin for the S-O sheet** (as DWG, same as the other two) before designing/building
     anything further. Once we have it, this becomes a real, scoped, buildable feature.
 
+- [x] **Melvin sent PDF plan sets + real material orders (2026-09-25)** — first real ground truth we've
+      had for a DWG project. Files: `508 Via de la Paz #1.pdf` (real Ganahl order #565458, lumber),
+      `508 Via de la paz #2.pdf` (real Ganahl order #602482, **hardware section with full per-model
+      breakdown**), `508 Via De La Paz---STRUCT 1 Plans.pdf` (14-page PDF plan set for 508), `St_George
+      - Plans.pdf` (38-page PDF plan set for 2624 St George St, LA 90027 — confirmed real address, no
+      real order sent for this one).
+  - **508 Via De La Paz now has a genuine PDF + DWG + real-order triplet.** Real order #602482 hardware
+      section: HDU2×22, HDU4×8, HDU8×2, HDU11×4 (36 holdowns total), plus MST48×10, MST37×20, MST60×5,
+      HU212×30, HU612×1, U210×50, and 4 HardyFrame prefab panels (HFX2410/2408/2110/1208).
+  - **CRITICAL — retracting part of the 2026-09-19 "validated" claim.** The holdown-total counter shipped
+      that day reported 22 for this file, and I called it "validated" based on my own manual re-count of
+      circles — which was *self-consistent*, not checked against a real order. Now that we have one: the
+      real total is 36, not 22. **The shipped counter is wrong** — it only counts generic circles on the
+      `HOLDOWN` layer, and coincidentally 22 (its output) exactly equals the real HDU2-only count, not the
+      true total. Do not treat `cad_dwg.py`'s current output as validated until this is fixed.
+  - **Promising lead, not yet confirmed:** the `HOLDOWN` layer has more than circles — 9 `LWPOLYLINE`
+      hexagons + 5 `INSERT`s of one anonymous block (`A$C7E765986`, at 2 distinct scale factors: 1.21 and
+      0.847), 14 extra entities total. 14 == 8+2+4 (the real HDU4+HDU8+HDU11 count) — too precise to be
+      coincidence, but the exact shape→model mapping (which shape/scale = which HDU size) is NOT yet
+      confirmed. Some of these sit right on top of an existing circle (~6-20 units away); others are
+      50-120+ units from any circle (clearly separate locations). Needs careful, dedicated investigation
+      before any code changes — do not guess-fix `cad_dwg.py` based on this alone.
+  - **Schedule-cross-reference blocker is still NOT resolved, even with the new PDFs.** George St's own
+      sheet "S-O" *is* now present (`St_George - Plans.pdf` page 31, titled "STRUCTURAL OBSERVATION /
+      NOTES") — but it turned out to be general code-compliance notes and ICC-ESR reference numbers, not
+      the actual wall-type → hardware-model schedule table. That table still isn't in anything we have,
+      for either project.
+  - **George St has PDF + DWG, no real order** — still can't validate anything for that project against
+      ground truth, only 508 can be checked right now.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style
