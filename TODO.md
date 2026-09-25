@@ -106,6 +106,18 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
   - **George St has PDF + DWG, no real order** — still can't validate anything for that project against
       ground truth, only 508 can be checked right now.
 
+- [x] **FIXED (2026-09-25): `cad_dwg.py` now reports per-model holdown counts, verified exact against
+      the real order.** Confirmed the shape lead: circle=HDU2, 6-point-polyline hex=HDU4, block insert
+      (distinguished from its own legend example by scale)=HDU11 — each shape's legend example is reliably
+      within 150 units of the "...HOLDOWN" legend-text cluster, every real field marker 240+ units away.
+      **First attempt used a >5x distance-ratio check and undercounted circles** (67→240 unit gap is only
+      ~3.5x, not >5x — the ratio that worked for hex/insert didn't hold for circles). Fixed to a fixed
+      150-unit threshold instead, re-verified against the real order: **HDU2=22, HDU4=8, HDU11=4 — exact
+      match on all three.** HDU8 still not detected on this layer (presumed detached-garage scope, not in
+      this file — unverified). Also ran cleanly on George St's DWG (HDU2=8, HDU4=6, total 14) — can't
+      verify those numbers without a real order for that project. 4 unit tests updated for the new
+      per-model return shape, all passing. `by_model`-shaped output replaces the old flat `total`.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style

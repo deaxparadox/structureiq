@@ -1,48 +1,76 @@
+import math
+
 import ezdxf
 
 from app.pipeline.cad_dwg import count_holdown_markers
 
+LEGEND_ANCHOR = (0.0, 0.0)
 
-def _doc_with_circles(circles: list[tuple[float, float, float]], texts: list[tuple[float, float, str]] = ()):
-    """circles: list of (x, y, radius) on layer HOLDOWN. texts: (x, y, content)."""
+
+def _hex_points(cx: float, cy: float) -> list[tuple[float, float]]:
+    return [
+        (cx + (5 if i % 2 == 0 else 3) * math.cos(i * math.pi / 3),
+         cy + (5 if i % 2 == 0 else 3) * math.sin(i * math.pi / 3))
+        for i in range(6)
+    ]
+
+
+def _doc_with_shapes(circles=(), hexes=(), inserts=(), legend_texts=()):
+    """circles/hexes/inserts: list of (x, y) positions on layer HOLDOWN."""
     doc = ezdxf.new()
     doc.layers.add("HOLDOWN")
+    if inserts:
+        doc.blocks.new("DUMMY")
     msp = doc.modelspace()
-    for x, y, r in circles:
-        msp.add_circle((x, y), r, dxfattribs={"layer": "HOLDOWN"})
-    for x, y, content in texts:
+    for x, y in circles:
+        msp.add_circle((x, y), 2.33, dxfattribs={"layer": "HOLDOWN"})
+    for x, y in hexes:
+        msp.add_lwpolyline(_hex_points(x, y), dxfattribs={"layer": "HOLDOWN"})
+    for x, y in inserts:
+        msp.add_blockref("DUMMY", (x, y), dxfattribs={"layer": "HOLDOWN"})
+    for x, y, content in legend_texts:
         msp.add_text(content, dxfattribs={"insert": (x, y)})
     return doc
 
 
-def test_majority_radius_bucket_is_the_real_count():
-    """Mirrors both real files tested: 1 legend icon at a distinct (larger)
-    radius, N field markers at a smaller shared radius -- field bucket wins."""
-    circles = [(0, 0, 3.33)] + [(i * 50, i * 50, 2.33) for i in range(8)]
-    doc = _doc_with_circles(circles)
+def test_per_shape_breakdown_matches_real_order_pattern():
+    """Mirrors 508 Via De La Paz: 1 legend example per shape (close to the
+    legend text), N field markers per shape (far from it) -- field counts,
+    not raw counts, must come out per model."""
+    circles = [(5, 5)] + [(1000 + i * 20, 1000) for i in range(22)]
+    hexes = [(6, 4)] + [(2000 + i * 20, 2000) for i in range(8)]
+    inserts = [(4, 6)] + [(3000 + i * 20, 3000) for i in range(4)]
+    legend_texts = [
+        (0, 2, "DENOTES SIMP. HDU2 HOLDOWN"),
+        (0, -2, "DENOTES SIMP. HDU4 HOLDOWN"),
+        (0, 4, "DENOTES SIMP. HDU11 HOLDOWN"),
+    ]
+    doc = _doc_with_shapes(circles, hexes, inserts, legend_texts)
     result = count_holdown_markers(doc)
-    assert result == {"total": 8, "layer": "HOLDOWN", "legend_icon_excluded": True, "estimated": False}
+    assert result["by_model"] == {"HDU2": 22, "HDU4": 8, "HDU11": 4}
+    assert result["total"] == 34
+    assert result["estimated"] is False
 
 
-def test_single_circle_near_holdown_legend_text_is_zero_real_holdowns():
-    doc = _doc_with_circles(
-        circles=[(0, 0, 3.33)],
-        texts=[(10, 10, "DENOTES SIMP. HDU2 HOLDOWN")],
+def test_shape_with_only_its_legend_example_counts_zero_field():
+    doc = _doc_with_shapes(
+        circles=[(5, 5)],
+        legend_texts=[(0, 0, "DENOTES SIMP. HDU2 HOLDOWN")],
     )
     result = count_holdown_markers(doc)
-    assert result == {"total": 0, "layer": "HOLDOWN", "legend_icon_excluded": True, "estimated": False}
+    assert result["by_model"] == {}
+    assert result["total"] == 0
 
 
-def test_single_circle_far_from_any_legend_text_counts_as_one_real_holdown():
-    doc = _doc_with_circles(
-        circles=[(0, 0, 3.33)],
-        texts=[(5000, 5000, "DENOTES SIMP. HDU2 HOLDOWN")],
-    )
+def test_no_legend_text_returns_unlabeled_raw_total_not_a_guess():
+    doc = _doc_with_shapes(circles=[(5, 5), (1000, 1000)])
     result = count_holdown_markers(doc)
-    assert result == {"total": 1, "layer": "HOLDOWN", "legend_icon_excluded": False, "estimated": False}
+    assert result["by_model"] == {}
+    assert result["total"] == 2
+    assert "note" in result
 
 
-def test_no_holdown_layer_circles_is_zero():
+def test_no_holdown_layer_entities_is_zero():
     doc = ezdxf.new()
     result = count_holdown_markers(doc)
-    assert result == {"total": 0, "layer": "HOLDOWN", "legend_icon_excluded": False, "estimated": False}
+    assert result == {"by_model": {}, "total": 0, "layer": "HOLDOWN", "estimated": False}

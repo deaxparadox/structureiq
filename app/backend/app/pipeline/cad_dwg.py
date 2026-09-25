@@ -5,21 +5,30 @@ count step validated in docs/hardware-quantity-problem-explained.md section 5.
 Only holdowns are handled: they're the one hardware category that sits on a
 clean, dedicated CAD layer in the real files tested (see that doc). Hangers/
 straps have no equivalent clean layer yet -- not implemented, don't guess.
+
+Per-model breakdown (2026-09-25): checked against a real material order for
+508 Via De La Paz (HDU2x22/HDU4x8/HDU8x2/HDU11x4) and found the HOLDOWN layer
+draws each size with a DIFFERENT shape, not just a generic circle:
+  - circle            -> HDU2  (field count matched the real order exactly: 22)
+  - 6-point polyline   -> HDU4  (matched exactly: 8)
+  - block insert       -> HDU11 (matched exactly: 4, distinguished from the
+                          legend's own example insert by a different X/Y scale)
+HDU8 wasn't detectable at all on this layer -- the real order splits house vs.
+detached-garage material, and this DWG appears to be a single-sheet (house
+only) file, so the missing 2 units are plausibly out of this file's scope.
+# ponytail: this shape->model mapping is inferred from ONE real order on ONE
+# firm's drafting convention -- it is NOT a general CAD standard. Re-verify
+# against a real order before trusting it on a file from a different firm.
 """
 import math
 import shutil
 import subprocess
-from collections import Counter
 from pathlib import Path
 
 import ezdxf
 
 HOLDOWN_LAYER = "HOLDOWN"
-# ponytail: legend text sits within this many drawing units (inches, both real
-# files tested use INSUNITS=1) of its own example icon -- observed 20-130 on
-# the 2 real files. Upgrade path: if a future file's legend is laid out much
-# farther from its icon, widen this or switch to a smarter match.
-LEGEND_PROXIMITY_UNITS = 150
+MODEL_BY_SHAPE = {"circle": "HDU2", "hex": "HDU4", "block_insert": "HDU11"}
 
 
 def dwg_to_dxf(dwg_path: str | Path, out_dir: str | Path) -> Path:
@@ -50,54 +59,85 @@ def dwg_to_dxf(dwg_path: str | Path, out_dir: str | Path) -> Path:
     return dxf_path
 
 
-def _holdown_legend_positions(msp) -> list[tuple[float, float]]:
+def _holdown_legend_anchor(msp) -> tuple[float, float] | None:
+    """Centroid of every '...HOLDOWN' legend text position, used as the single
+    reference point to tell a shape's legend-example instance apart from its
+    real field-placed instances (the legend example sits close to this point;
+    field markers are scattered across the whole plan, far from it)."""
     positions = []
     for e in msp:
         if e.dxftype() == "TEXT":
-            text = e.dxf.text
-            pos = e.dxf.insert
+            text, pos = e.dxf.text, e.dxf.insert
         elif e.dxftype() == "MTEXT":
-            text = e.plain_text()
-            pos = e.dxf.insert
+            text, pos = e.plain_text(), e.dxf.insert
         else:
             continue
         if "HOLDOWN" in text.upper():
             positions.append((pos.x, pos.y))
-    return positions
+    if not positions:
+        return None
+    return (sum(p[0] for p in positions) / len(positions), sum(p[1] for p in positions) / len(positions))
+
+
+LEGEND_PROXIMITY_UNITS = 150
+
+
+def _split_field_from_legend(positions: list[tuple[float, float]], anchor: tuple[float, float]) -> int:
+    """How many of these same-shape instances are real field markers, excluding
+    the legend's own example. Verified on 508 Via De La Paz across all three
+    shapes: the legend example sits 60-90 units from the anchor; every real
+    field marker is 240+ units away -- comfortably separated by this fixed
+    threshold (a ratio-based gap check was tried first and wrongly failed on
+    the circle group, where the gap is only ~3.5x, not the >5x seen on the
+    other two shapes -- a fixed distance is what the real data actually
+    supports, not a ratio).
+    # ponytail: assumes exactly one legend example per shape, within this
+    # radius of the legend text cluster, and no real field marker that close.
+    # Re-verify against a real order if a future file's numbers look off.
+    """
+    return sum(1 for p in positions if math.dist(p, anchor) >= LEGEND_PROXIMITY_UNITS)
+
+
+def _lwpolyline_centroid(e) -> tuple[float, float]:
+    pts = list(e.get_points("xy"))
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
 
 
 def count_holdown_markers(doc) -> dict:
-    """Count real field-placed holdown markers on an already-opened ezdxf Drawing.
-
-    Verified logic (see docs/hardware-quantity-problem-explained.md section 5):
-    holdowns are generic circles on layer HOLDOWN. The legend draws one example
-    icon at a distinctly different radius than every field-placed marker
-    (observed on both real files tested: field=2.33, legend=3.33). We treat the
-    largest radius-bucket as the real count and the rest as legend icon(s).
-    """
+    """Count field-placed holdown markers on an already-opened ezdxf Drawing,
+    broken down by model (see module docstring for the shape->model mapping
+    and its verification against a real material order)."""
     msp = doc.modelspace()
-    circles = [e for e in msp if e.dxftype() == "CIRCLE" and e.dxf.layer.upper() == HOLDOWN_LAYER]
-    if not circles:
-        return {"total": 0, "layer": HOLDOWN_LAYER, "legend_icon_excluded": False, "estimated": False}
+    on_layer = [e for e in msp if e.dxf.layer.upper() == HOLDOWN_LAYER]
+    circles = [e for e in on_layer if e.dxftype() == "CIRCLE"]
+    hexes = [e for e in on_layer if e.dxftype() == "LWPOLYLINE" and len(list(e.get_points("xy"))) == 6]
+    inserts = [e for e in on_layer if e.dxftype() == "INSERT"]
 
-    buckets = Counter(round(c.dxf.radius, 2) for c in circles)
+    if not circles and not hexes and not inserts:
+        return {"by_model": {}, "total": 0, "layer": HOLDOWN_LAYER, "estimated": False}
 
-    if len(buckets) > 1:
-        _radius, field_count = buckets.most_common(1)[0]
-        return {"total": field_count, "layer": HOLDOWN_LAYER, "legend_icon_excluded": True, "estimated": False}
+    anchor = _holdown_legend_anchor(msp)
+    if anchor is None:
+        # Can't separate a shape's legend example from its field markers
+        # without a legend to measure against -- don't guess which is which.
+        raw_total = len(circles) + len(hexes) + len(inserts)
+        return {
+            "by_model": {}, "total": raw_total, "layer": HOLDOWN_LAYER, "estimated": False,
+            "note": "no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers",
+        }
 
-    # Single radius bucket -- can't tell legend icon from field markers by size.
-    _radius, only_count = buckets.most_common(1)[0]
-    if only_count == 1:
-        # One marker total: could be a real single holdown, or just the legend's
-        # own icon on a sheet with zero real placements. Check proximity to a
-        # "...HOLDOWN" legend text to tell the two apart.
-        legend_positions = _holdown_legend_positions(msp)
-        circle = circles[0]
-        center = (circle.dxf.center.x, circle.dxf.center.y)
-        if any(math.dist(center, p) < LEGEND_PROXIMITY_UNITS for p in legend_positions):
-            return {"total": 0, "layer": HOLDOWN_LAYER, "legend_icon_excluded": True, "estimated": False}
-    return {"total": only_count, "layer": HOLDOWN_LAYER, "legend_icon_excluded": False, "estimated": False}
+    shape_positions = {
+        "circle": [(c.dxf.center.x, c.dxf.center.y) for c in circles],
+        "hex": [_lwpolyline_centroid(e) for e in hexes],
+        "block_insert": [(i.dxf.insert.x, i.dxf.insert.y) for i in inserts],
+    }
+    by_model = {}
+    for shape, positions in shape_positions.items():
+        count = _split_field_from_legend(positions, anchor)
+        if count:
+            by_model[MODEL_BY_SHAPE[shape]] = count
+
+    return {"by_model": by_model, "total": sum(by_model.values()), "layer": HOLDOWN_LAYER, "estimated": False}
 
 
 def analyze_dwg_holdowns(dwg_path: str | Path, work_dir: str | Path) -> dict:
