@@ -118,6 +118,15 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       verify those numbers without a real order for that project. 4 unit tests updated for the new
       per-model return shape, all passing. `by_model`-shaped output replaces the old flat `total`.
 
+- [ ] **Melvin's reply (2026-09-28): sent `S-0-2025-11-12.pdf`, no George St material order yet.**
+      Checked it directly (diffed against the S-O page we already had from `St_George - Plans.pdf`):
+      **word-for-word identical content**, just a later revision (3/12/2025 vs 1/8/2025) with the LADBS
+      permit-approval stamp added. Still the general code-compliance/ICC-ESR notes sheet — still NOT the
+      wall-type → hardware-model table we're actually missing. He hasn't sent the George St material
+      order either. He also asked "when do you think this will be ready?" — needs a real answer from the
+      dev, not something to guess at; likely worth clarifying to him that "S-O" (as this engineer draws
+      it) may not contain a separate table at all, and asking more precisely instead of by sheet name.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style
