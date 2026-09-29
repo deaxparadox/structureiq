@@ -127,6 +127,25 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       dev, not something to guess at; likely worth clarifying to him that "S-O" (as this engineer draws
       it) may not contain a separate table at all, and asking more precisely instead of by sheet name.
 
+- [x] **Melvin sent `EST_587878_2145640094.pdf`, then flagged "this one is different. Hold down are in
+      1/S.3" (2026-09-29).** Checked both parts:
+  - **The order is for a different address.** Consistently says "2622 ST GEORGE STREET" (4/4 occurrences,
+      never "2624") — not the same address as our project ("2624 St George St, Los Angeles, CA 90027").
+      Same customer (MEL'S BUILDERS AND DESIGN INC), same street, house number off by 2 — could be a
+      genuinely separate adjacent property Melvin is also building, or a data-entry slip on Ganahl's end.
+      Can't tell which from the PDF alone — **needs Melvin to confirm**, don't use this as George St
+      ground truth until he does.
+  - **Sheet S-3 ("DETAILS") does have a real holdown table** — but it's a Simpson HDU *installation spec*
+      table (anchor/SSTB bolt size, embedment depth, edge distance, SDS screw fastener count per model:
+      HDU2=6 SDS, HDU4=10, HDU5=14, HDU8=20, HDU11=30), not the wall-type→model cross-reference we were
+      hunting for. Useful bonus data (screw quantities per holdown, for a fuller takeoff) but doesn't
+      solve "which wall gets which HDU size."
+  - **Re-scoping: we may not need that cross-reference table at all for holdowns anymore.** The shape-based
+      geometry method (2026-09-25 fix) already gives exact per-model holdown counts without it — verified
+      against the real 508 order. The schedule table would still help for hardware categories where no
+      equivalent shape trick exists yet (hangers, straps) — worth keeping the ask alive for those, but the
+      holdown piece specifically is no longer blocked on it.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style
