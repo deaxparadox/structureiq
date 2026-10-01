@@ -157,8 +157,28 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
 
 - [ ] **Unrelated, different project: Melvin reported 2 BuildConnect bugs (2026-10-01)** — can't delete+
       replace a project photo (delete option missing), and clicking a photo in the Feed view doesn't do
-      anything further (can only swipe through). BuildConnect is "maintenance-only" per [[buildconnect_project]]
-      memory — flagging for a priority decision, not yet investigated or actioned.
+      anything further (can only swipe through). BuildConnect is being handled in a separate Claude
+      session now — not actioned here, logged for reference only.
+
+- [x] **Investigated extending the shape-based method to hangers and straps (2026-10-01), while waiting
+      on Melvin's reply. Neither panned out — real, useful negative result, not a dead end to re-try
+      blindly:**
+  - **508's DWG has zero hanger data at all** — exhaustively checked (`U210`/`U212`/`U612`/`HU212`/
+      `HU612`/`HWU` all return 0 text occurrences). This file doesn't include whatever sheet shows the
+      floor/roof framing hanger callouts — same "out of this file's scope" pattern as HDU8.
+  - **George St's hangers use ONE generic symbol regardless of model.** Found the same 6-point-polyline
+      "hex" shape type that worked for HDU4 holdowns — but all 16 field instances on layer `1` are
+      identical in size (18.12×4.61, just rotated 90° in 4 of them) rather than scaled per hanger model.
+      No shape/size signal distinguishes HWU7.25 vs U612 vs U412 vs U212-2 vs U210 in this file.
+  - **Straps (MST37/MST48) have no identifiable field marker at all.** Checked geometry near both legend
+      entries in 508 — only annotation leader-line arrows (`A-CALL-OUT` layer), the same thing every
+      legend label has. Also confirmed via exhaustive text search that the legend sentence itself isn't
+      repeated per physical strap (only 3 total occurrences of "MST37"/"MST48" text, not the real
+      20+10 — consistent with straps being simple line segments with no distinct symbol, much harder to
+      isolate from the hundreds of other framing lines on the sheet).
+  - **Conclusion: the shape-based trick is specific to holdowns** (this firm apparently uses distinct
+      symbols only for that one category). Hangers/straps still need either the schedule-cross-reference
+      approach or a different technique entirely — not pursuing further without new input.
 
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
