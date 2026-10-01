@@ -146,6 +146,20 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       equivalent shape trick exists yet (hangers, straps) — worth keeping the ask alive for those, but the
       holdown piece specifically is no longer blocked on it.
 
+- [x] **Melvin confirmed (2026-09-30): "It's the same one. They made a mistake with the number."** The
+      `EST_587878_2145640094.pdf` order IS for 2624 St George St — Ganahl's own address field has a typo
+      (2622 vs 2624); the job itself is correct. Safe to use as George St ground truth.
+  - **But re-checked the order's actual line items: it's lumber-only** (`Section #1 MATERIAL` —
+      2x4/2x6/2x10/parallam/plywood, 3 pages total) — **no `SST:`/HDU hardware section**, unlike 508 which
+      had a separate 2nd order specifically for hardware (`#602482`). So George St's holdown counts (our
+      tool currently reports HDU2×8, HDU4×6) are **still not validated against a real order**. Worth
+      asking Melvin directly: is there a separate hardware/HDU order for this job, like 508 had?
+
+- [ ] **Unrelated, different project: Melvin reported 2 BuildConnect bugs (2026-10-01)** — can't delete+
+      replace a project photo (delete option missing), and clicking a photo in the Feed view doesn't do
+      anything further (can only swipe through). BuildConnect is "maintenance-only" per [[buildconnect_project]]
+      memory — flagging for a priority decision, not yet investigated or actioned.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style
