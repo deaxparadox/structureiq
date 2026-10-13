@@ -179,6 +179,20 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
   - **Conclusion: the shape-based trick is specific to holdowns** (this firm apparently uses distinct
       symbols only for that one category). Hangers/straps still need either the schedule-cross-reference
       approach or a different technique entirely — not pursuing further without new input.
+  - **CORRECTION (2026-10-13):** the "16 generic hex markers, no size differentiation" claim above was
+      wrong in a more basic way than stated — verified those 16 are clustered in a 60×273 unit area that
+      IS the legend's own location, not scattered across the plan. Re-checked properly: searched for the
+      same 6-point-polyline shape anywhere OUTSIDE the legend cluster, in the whole file, any layer.
+      Found zero as a real field hanger marker. (What IS there outside the legend: `HOLDOWN` layer ×7 —
+      that's the already-correctly-identified HDU4 holdown hex, not a hanger — and `A-CALL-OUT` ×19,
+      generic detail-bubble/leader shapes, unrelated.) **Corrected finding: hangers have no distinguishable
+      field symbol in this file at all**, not even an undifferentiated one.
+  - User found a real, useful lead via search: each hanger model corresponds to a specific lumber width
+      (HWU7.25=7-1/4" member, U612=6x12, U412=4x12, U212-2=double 2x12, U210=2x10). Promising in principle
+      — but since there's no hanger symbol to anchor a search on, using this would mean inferring hanger
+      locations from where a joist/rafter line actually terminates against a labeled beam (connection-
+      geometry inference), a materially bigger build than symbol-counting. Not started — needs a scope
+      discussion first, not a quick attempt.
 
 - [x] **Melvin sent `St George Materials BMC.pdf` (2026-10-12), "the material that was missing for St.
       George."** 12 pages, fully scanned (no text layer) — rendered and read each page directly.
