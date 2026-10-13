@@ -193,6 +193,13 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       locations from where a joist/rafter line actually terminates against a labeled beam (connection-
       geometry inference), a materially bigger build than symbol-counting. Not started — needs a scope
       discussion first, not a quick attempt.
+  - Also checked a Simpson ESR catalog Melvin found via search — not applicable: it's the ESR for the
+      HU/HUC heavy-duty face-mount hanger series (SCL/I-joist/glulam), not the plain U-series
+      (U210/U412/U612/U212-2) actually used on George St. Every apparent match was a substring of an
+      H-prefixed model (`HU412`, `HU612`, etc.), confirmed by checking context around each occurrence.
+
+- [ ] **Sent a specific, named ask for George St's HDU/holdown order (2026-10-13)** — referenced 508's
+      order #602482 as the exact example of what's needed. Melvin: "I'll check tomorrow." Waiting.
 
 - [x] **Melvin sent `St George Materials BMC.pdf` (2026-10-12), "the material that was missing for St.
       George."** 12 pages, fully scanned (no text layer) — rendered and read each page directly.
