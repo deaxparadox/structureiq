@@ -180,6 +180,18 @@ TYP-distributed hardware — that gap is unchanged from the PDF-based problem.
       symbols only for that one category). Hangers/straps still need either the schedule-cross-reference
       approach or a different technique entirely — not pursuing further without new input.
 
+- [x] **Melvin sent `St George Materials BMC.pdf` (2026-10-12), "the material that was missing for St.
+      George."** 12 pages, fully scanned (no text layer) — rendered and read each page directly.
+      **No HDU holdowns anywhere in it.** It's a collection of smaller/incidental purchases from Builders
+      FirstSource/BMC (a different supplier than the Ganahl lumber order), not the main hardware package:
+      sandpaper, bottled water, 3 separate saw-blade purchases, assorted dimensional lumber (2x4/4x12/
+      plywood/treated posts), a drill combo kit, gun nails, wedge anchors, 1 Simpson PC4Z post cap, 50
+      generic SDS25300 screws, and 4 Simpson HH4 header hangers. None of these are HDU holdowns, and HH4
+      doesn't even match George St's own hanger legend (HWU7.25/U612/U412/U212-2/U210). **George St's
+      holdown counts (HDU2=8, HDU4=6 from our tool) remain unverified against a real order** — this file
+      doesn't close that gap. May need to ask Melvin directly and specifically for an HDU/holdown order,
+      rather than "the hardware order" generically, since two good-faith attempts have both missed it.
+
 **Independent of this — already shipped, not blocked on the DWG file:** spacing-based hanger-hardware
 estimate (`estimate_hanger_hardware()`, 15% waste) and callout-engine stage 3 vision resolve are both
 live and working. The DWG file is specifically for the harder full-count problem (e.g. LUS210×410-style
