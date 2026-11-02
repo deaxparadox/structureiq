@@ -73,6 +73,7 @@ async def download_report(
         # excluded — moved to a future per-trade pricing app. estimate_costs() and
         # the /cost-estimate endpoint remain available for that app.
         data = {**analysis.raw_json}
+        data.setdefault("project", {"name": project.name})
         loop = asyncio.get_event_loop()
         await loop.run_in_executor(None, generate_report, data, pdf_path)
         analysis.report_pdf_path = pdf_path

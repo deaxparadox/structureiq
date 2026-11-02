@@ -1,6 +1,7 @@
 """Native-CAD (DWG/DXF) hardware counting. Separate from the PDF pipeline —
-DWG isn't an upload path in the web app yet, this is the standalone geometry-
-count step validated in docs/hardware-quantity-problem-explained.md section 5.
+wired into the web app's upload path via app/pipeline/dwg_worker.py (2026-11-02);
+this module is the geometry-count step validated in
+docs/hardware-quantity-problem-explained.md section 5.
 
 Only holdowns are handled: they're the one hardware category that sits on a
 clean, dedicated CAD layer in the real files tested (see that doc). Hangers/
@@ -34,7 +35,7 @@ MODEL_BY_SHAPE = {"circle": "HDU2", "hex": "HDU4", "block_insert": "HDU11"}
 def dwg_to_dxf(dwg_path: str | Path, out_dir: str | Path) -> Path:
     """Convert a DWG to DXF via the ODA File Converter, run headless under Xvfb.
     Requires `odafileconverter` (apt) and `xvfb-run` installed on the host --
-    this is a local/dev tool today, not wired into Docker/the web app."""
+    both are installed in the backend Docker image (see Dockerfile)."""
     if shutil.which("xvfb-run") is None or shutil.which("ODAFileConverter") is None:
         raise RuntimeError(
             "xvfb-run and/or ODAFileConverter not found on PATH. Install ODA File "

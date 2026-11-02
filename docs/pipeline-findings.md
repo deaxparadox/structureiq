@@ -614,3 +614,38 @@ Output (current, post-fix):
 **Known residual limitation, explicitly not fixed (pre-existing gap in `hardware.py` itself, out of scope for this feature):** `is_real_model()` is blocklist-based, not a strict format validator. `"LRU"` and `"SUL"` aren't on the existing blocklist, so they pass as "real" even though they are arguably just as incomplete an abbreviation as bare `"LUS"` was — they came from the exact same schedule note (`"LUS/LRU/SUL"`, a family of hanger variants for the same beam mark). So the reported `hanger: "LRU"` should be read the same as any other `estimated: true` row: a best-current-effort output, not a confirmed-orderable Simpson SKU. If this pattern (multi-variant hanger families without numeric suffixes) recurs on future plans, the right fix is adding `"lru"`/`"sul"` (and any other bare hanger-family abbreviations found) to `hardware.py`'s existing bare-prefix blocklist, not a new mechanism in `quantities.py`.
 
 Branch `feat/spacing-hardware-quantities` merged to `master` at commit `edea174` after this fix (plus two Important fixes in the same wave: hardware rows now always `estimated: true` instead of sometimes `false`; and a numeric-coercion + isolation fix so a malformed hardware entry can no longer crash and wipe out ALL quantities via `runner.py`'s exception handler). Plan doc: `docs/superpowers/plans/2026-08-20-spacing-based-hardware-quantity-estimation.md`.
+
+---
+
+## 15. DWG Upload — Holdown Takeoff Shipped in the Web App (2026-11-02)
+
+Native `.dwg` upload is now a real input path, parallel to PDF, via `dwg_pipeline_worker`
+(`app/pipeline/dwg_worker.py`). It converts DWG→DXF with the ODA File Converter (headless
+under `xvfb-run`, installed in `app/backend/Dockerfile`) and runs the already-verified
+`cad_dwg.analyze_dwg_holdowns()` geometry-based holdown counter (see section 14's sibling
+work and `TODO.md` 2026-09-19/09-25 for how that counter itself was built and validated).
+
+**Output shape:** `raw_json["dwg_holdowns"]` is `[{"model","qty"}]`, rendered by the
+existing generic `ResultsPanel.tsx` with zero frontend changes, plus a dedicated section in
+the PDF report. `quantities` is set to a present-but-empty stub so the report's sqft-based
+fallback estimate (irrelevant to a DWG-only result) never fires.
+
+**Honest-answer handling:** a DWG can have zero real holdowns (valid `done`, empty list) or
+have holdown markers on its dedicated layer but no legend text to tell field markers apart
+from the legend's own example (`cad_dwg.count_holdown_markers()`'s `note`/`total` fields).
+The first revision of this feature silently dropped that second case's `total` and `note`,
+which would have shown "None" exactly like a verified zero — caught in final-branch review
+and fixed by surfacing it as a non-underscore `dwg_warnings` key (so the generic renderer
+picks it up) stating how many markers were found and why they couldn't be typed.
+
+**Real-file validation (CLAUDE.md rule 4):** run inside the actual built Docker image
+against the real 508 Via De La Paz DWG — `dwg_holdowns` exactly matches the real Ganahl
+order ground truth: `HDU11×4, HDU2×22, HDU4×8`.
+
+**Known gaps, not in this build's scope:** hangers/straps (no reliable geometry marker
+found — see `TODO.md` 2026-10-01/10-13), the wall-type→hardware schedule-table
+cross-reference, and George St's own holdown validation (still waiting on Melvin's
+HDU/holdown order as of 2026-10-13).
+
+Plan + spec: `docs/superpowers/plans/2026-11-02-dwg-upload-holdown-takeoff*.md`. Branch
+`feat/dwg-upload-holdown-takeoff`.
