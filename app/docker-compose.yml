@@ -37,7 +37,11 @@ services:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_API_URL: "http://localhost:8037"
+        # Next.js bakes NEXT_PUBLIC_* vars in at build time -- each host sets this
+        # in its own .env to its own reachable backend address (falls back to
+        # localhost for local dev). A hardcoded value here broke every deployment
+        # whose backend isn't on localhost (see commit f18c793's regression).
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8037}
     ports:
       - "3036:3036"
     depends_on:
