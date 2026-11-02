@@ -41,12 +41,42 @@ subagent-driven-development, 7 tasks, full ledger in
   {"model":"HDU4","qty":8}]` — matches the real Ganahl order ground truth exactly.
   Per-project scratch dir cleanup confirmed (no leftover DXF/DWG accumulation).
 
+**Final whole-branch review caught a blocking gap + 2 important issues, all fixed:**
+- **Blocking:** the upload *form* still only accepted `.pdf` (file-picker `accept`,
+  drag-drop type check, copy) — the backend took `.dwg` but there was no way to actually
+  get one to it through the app. Fixed (`UploadZone.tsx`, `upload/page.tsx`).
+- **Important:** a DWG with real holdown markers but no legend text to type them by model
+  was silently indistinguishable from a verified zero (the count and reason were buried in
+  an underscore-prefixed key the UI skips). Fixed: surfaced as a `dwg_warnings` key.
+- **Important:** a second real pre-existing bug, found while re-validating Task 7 through
+  the actual HTTP API (not just calling the worker directly): `job_db.py`'s raw SQL bound
+  `project_id` as a plain untyped string against a `Uuid` column. On sqlite the ORM stores
+  that column as 32-char hex with no dashes, but the untyped bind sent the dashed
+  `str(uuid)` form, so every `UPDATE ... WHERE id = :pid` silently matched zero rows — no
+  error, the project just stuck at "pending" forever. Invisible on Postgres (production,
+  where a plain string compares fine either way); invisible in the existing test suite too,
+  since every test used non-UUID placeholder ids like `"p1"` that round-trip as literal
+  text. **This affected the PDF pipeline too** (shares `job_db.py`), not just DWG — fixed
+  by binding with an explicit `Uuid(as_uuid=False)` type, test fixtures updated to seed
+  real UUIDs. Re-verified end-to-end: registered a user, uploaded the real 508 DWG through
+  `POST /api/projects/upload`, polled `pending → processing → done`, downloaded the actual
+  PDF report — exact ground-truth match, correct project name.
+- Minor fixes: Dockerfile keyring URL pinned to a permanent `snapshot.debian.org` link
+  (was the live pool, which drops old point releases); a Dockerfile comment corrected
+  (the libstdc++6 backport does transitively pull bookworm's glibc too); DWG-only report
+  header now shows the real project name instead of "—"; stale `cad_dwg.py` docstrings
+  updated.
+- **Deferred, not fixed:** a latent concurrency/orphan-process risk in `cad_dwg.py`'s
+  `xvfb-run` subprocess handling under 2 concurrent executor workers (pre-existing code,
+  fails cleanly rather than corrupting data — ruled out of scope for this plan).
+
 **Not in this scope** (see spec's explicit out-of-scope list): hangers/straps (no reliable
 geometry marker found, per 2026-10-01/10-13 findings), the wall-type→hardware
 schedule-table cross-reference (still blocked on Melvin sending the right sheet), George
 St's own holdown validation (still waiting on his HDU/holdown order).
 
-**Next:** final whole-branch review, then merge via `superpowers:finishing-a-development-branch`.
+**Next:** scoped re-review of the fix round, then merge via
+`superpowers:finishing-a-development-branch`.
 
 ---
 
