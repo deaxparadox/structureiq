@@ -1,13 +1,12 @@
-import json
 import uuid
 from collections.abc import Callable
 from pathlib import Path
 
 from openai import OpenAI
 from pdf2image import convert_from_path
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import Session
+from sqlalchemy import create_engine
 
+from app.pipeline import job_db
 from app.pipeline.aggregate import aggregate_results, inject_hardware_counts, inject_lf_data
 from app.pipeline.hardware import clean_result_hardware
 from app.pipeline.classify import classify_pages
@@ -311,31 +310,10 @@ def pipeline_worker(
     engine = create_engine(db_sync_url)
 
     def write_event(step: str, message: str, pct: int) -> None:
-        with Session(engine) as session:
-            session.execute(
-                text(
-                    "INSERT INTO job_events (project_id, step, message, progress_pct) "
-                    "VALUES (:pid, :step, :msg, :pct)"
-                ),
-                {"pid": project_id, "step": step, "msg": message, "pct": pct},
-            )
-            session.commit()
+        job_db.write_event(engine, project_id, step, message, pct)
 
     def update_status(status: str, set_completed: bool = False) -> None:
-        if set_completed:
-            with Session(engine) as session:
-                session.execute(
-                    text("UPDATE projects SET status = :status, completed_at = CURRENT_TIMESTAMP WHERE id = :pid"),
-                    {"status": status, "pid": project_id},
-                )
-                session.commit()
-        else:
-            with Session(engine) as session:
-                session.execute(
-                    text("UPDATE projects SET status = :status WHERE id = :pid"),
-                    {"status": status, "pid": project_id},
-                )
-                session.commit()
+        job_db.update_status(engine, project_id, status, set_completed=set_completed)
 
     try:
         update_status("processing")
@@ -355,15 +333,7 @@ def pipeline_worker(
         run_callout_engine(pdf_path, result, google_api_key=google_api_key, on_progress=write_event)
 
         result_id = str(uuid.uuid4())
-        with Session(engine) as session:
-            session.execute(
-                text(
-                    "INSERT INTO analysis_results (id, project_id, raw_json) "
-                    "VALUES (:id, :pid, CAST(:json AS jsonb))"
-                ),
-                {"id": result_id, "pid": project_id, "json": json.dumps(result)},
-            )
-            session.commit()
+        job_db.save_result(engine, project_id, result_id, result)
 
         write_event("done", "Analysis complete", 100)
         update_status("done", set_completed=True)
