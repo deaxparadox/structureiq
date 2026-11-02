@@ -18,6 +18,22 @@ RUN apt-get update && \
     rm -f /tmp/oda.deb && \
     rm -rf /var/lib/apt/lists/*
 
+# This ODA build needs a newer libstdc++ ABI (GLIBCXX_3.4.29) and a few Qt runtime libs
+# that bullseye never shipped. Backport just those packages from bookworm (newer
+# libstdc++ releases are additive/backward-ABI-compatible, so this doesn't touch
+# anything else), then drop the bookworm source so no other install can pull from it.
+RUN echo "deb [trusted=yes] http://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+    libopengl0 \
+    libxkbcommon0 \
+    libxkbcommon-x11-0 \
+    libegl1 \
+    libdbus-1-3 \
+    libstdc++6 \
+    && rm -f /etc/apt/sources.list.d/bookworm.list && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /backend
 
 COPY requirements.txt .
