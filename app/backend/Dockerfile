@@ -19,13 +19,19 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # This ODA build needs a newer libstdc++ ABI (GLIBCXX_3.4.29) and a few Qt runtime libs
-# that bullseye never shipped. Backport just those packages from bookworm (newer
-# libstdc++ releases are additive/backward-ABI-compatible, so this doesn't touch
-# anything else). bullseye's bundled debian-archive-keyring predates bookworm's signing
-# key, so fetch the current keyring over HTTPS and verify signatures properly instead of
-# marking the source trusted; drop the bookworm source after so no other install can
-# pull from it.
-RUN curl -fsSL -o /tmp/keyring.deb "https://deb.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2023.3%2bdeb12u2_all.deb" && \
+# that bullseye never shipped. Backport those packages from bookworm (newer libstdc++
+# releases are additive/backward-ABI-compatible with older ones). Note this transitively
+# pulls in bookworm's libc6/gcc-12-base too (apt's dependency resolution, not something
+# this RUN asks for directly) -- the image ends up running bookworm's glibc + libstdc++
+# + Qt/dbus libs on top of an otherwise-bullseye userspace. Verified this doesn't break
+# anything actually exercised here (app.main import + a real PaddleOCR call both still
+# work), but a full rebase onto python:3.11-slim-bookworm would be the cleaner fix if
+# this ever needs touching again. bullseye's bundled debian-archive-keyring predates
+# bookworm's signing key, so fetch the current keyring over HTTPS (pinned to a permanent
+# snapshot.debian.org URL, not the live pool, which only keeps current point releases)
+# and verify signatures properly instead of marking the source trusted; drop the
+# bookworm source after so no other install can pull from it.
+RUN curl -fsSL -o /tmp/keyring.deb "https://snapshot.debian.org/file/2b45099ff48b37494894f36aa9708ddb161fa9e3" && \
     dpkg -i /tmp/keyring.deb && \
     rm -f /tmp/keyring.deb && \
     echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list && \
