@@ -426,7 +426,7 @@ def generate_report(data: dict, output_path: str) -> None:
             ]
             elements.append(_std_table(dwg_hw_rows, [5.5 * inch, 1.5 * inch]))
         for warning in dwg_warnings:
-            elements.append(Paragraph(f"⚠ {warning}", styles["body"]))
+            elements.append(Paragraph(f"Warning: {warning}", styles["body"]))
         elements.append(Spacer(1, 0.1 * inch))
 
     # Pricing/labor intentionally excluded — this is a takeoff-only report

@@ -94,7 +94,7 @@ def test_undetermined_markers_surface_as_warning_not_silent_zero(tmp_path):
     assert raw["dwg_holdowns"] == []
     assert raw["_dwg_source"]["total"] == 7
     assert len(raw["dwg_warnings"]) == 1
-    assert "7 marker(s) found" in raw["dwg_warnings"][0]
+    assert "up to 7 marker(s)" in raw["dwg_warnings"][0]
 
 def test_working_directory_is_cleaned_up_on_both_success_and_failure(tmp_path):
     """dwg_to_dxf() (cad_dwg.py:34-57) writes _dwg_in/ and the converted .dxf

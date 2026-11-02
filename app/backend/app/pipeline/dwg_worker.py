@@ -55,7 +55,9 @@ def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_u
         # and report both show it, instead of silently rendering as "None".
         note = result.get("note")
         if note:
-            raw_json["dwg_warnings"] = [f"{note} ({result.get('total', 0)} marker(s) found, model undetermined)"]
+            # `total` is every shape on the layer, including the legend's own example --
+            # an upper bound on real field markers, not a confirmed count (CLAUDE.md rule 5).
+            raw_json["dwg_warnings"] = [f"{note} (up to {result.get('total', 0)} marker(s), includes legend icon, model undetermined)"]
 
         result_id = str(uuid.uuid4())
         job_db.save_result(engine, project_id, result_id, raw_json)

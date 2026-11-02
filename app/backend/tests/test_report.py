@@ -125,7 +125,7 @@ def test_generate_report_renders_dwg_warnings_for_undetermined_markers(tmp_path)
         "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
         "quantities": {"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
         "dwg_holdowns": [],
-        "dwg_warnings": ["no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers (7 marker(s) found, model undetermined)"],
+        "dwg_warnings": ["no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers (up to 7 marker(s), includes legend icon, model undetermined)"],
         "waste_factors": {},
         "notes": [],
     }
@@ -136,5 +136,5 @@ def test_generate_report_renders_dwg_warnings_for_undetermined_markers(tmp_path)
     doc = fitz.open(str(output_path))
     full_text = "".join(page.get_text() for page in doc)
     doc.close()
-    assert "7 marker(s) found" in full_text
+    assert "up to 7 marker(s)" in full_text
     assert "Holdown Takeoff" in full_text
