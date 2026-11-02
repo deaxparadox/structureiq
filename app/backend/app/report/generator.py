@@ -408,6 +408,23 @@ def generate_report(data: dict, output_path: str) -> None:
             elements.append(_std_table(hw_calc_rows, [2.2*inch, 1.3*inch, 0.9*inch, 0.9*inch, 1.6*inch]))
             elements.append(Spacer(1, 0.1 * inch))
 
+    # ── DWG-derived Holdown Takeoff ─────────────────────────────────────────────
+    # These counts come from exact CAD geometry (shape-based detection), not a
+    # sqft estimate — rendered unconditionally, independent of `quantities`.
+    dwg_hw = data.get("dwg_holdowns", [])
+    if dwg_hw:
+        elements.extend(_section_title("Holdown Takeoff (from DWG geometry)", styles))
+        elements.append(Paragraph(
+            "Exact counts from CAD geometry — not an estimate.",
+            styles["body"]
+        ))
+        elements.append(Spacer(1, 0.08 * inch))
+        dwg_hw_rows = [["Holdown Model", "Qty"]] + [
+            [item.get("model", ""), str(item.get("qty", 0))] for item in dwg_hw
+        ]
+        elements.append(_std_table(dwg_hw_rows, [5.5 * inch, 1.5 * inch]))
+        elements.append(Spacer(1, 0.1 * inch))
+
     # Pricing/labor intentionally excluded — this is a takeoff-only report
     # (per Melvin 2026-06-23). Cost lives in a future per-trade pricing app.
 

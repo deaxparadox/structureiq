@@ -81,3 +81,31 @@ def test_generate_report_renders_calculated_hardware_section(tmp_path):
     # actually render — this is what catches the section silently failing
     # to appear, which a bare "%PDF" magic-bytes check cannot.
     assert "LUS" in full_text
+
+
+def test_generate_report_renders_dwg_holdowns_section(tmp_path):
+    sample_data = {
+        "project": {"name": "508 Via De La Paz", "address": "508 Via De La Paz", "total_sqft": 0},
+        "foundation": {},
+        "simpson_hardware": [],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
+        "dwg_holdowns": [{"model": "HDU11", "qty": 4}, {"model": "HDU2", "qty": 22}, {"model": "HDU4", "qty": 8}],
+        "waste_factors": {},
+        "notes": [],
+    }
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    assert "HDU2" in full_text and "22" in full_text
+    # The explicit present-but-empty `quantities` stub must suppress
+    # generate_report()'s sqft-based fallback estimate (irrelevant to a DWG
+    # takeoff with total_sqft=0) -- this is Review Focus item 4.
+    assert "Preliminary Quantities" not in full_text
