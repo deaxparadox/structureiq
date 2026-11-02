@@ -148,6 +148,47 @@ def analyze_dwg_holdowns(dwg_path: str | Path, work_dir: str | Path) -> dict:
     return count_holdown_markers(doc)
 
 
+SHEAR_WALL_LAYER = "S-SHEAR-WALL"
+# ponytail: only the INSUNITS codes for units this firm's files use (in, ft, mm, cm, m);
+# any other code warns and returns no total rather than guessing a conversion.
+INSUNITS_TO_FEET = {1: 1 / 12, 2: 1.0, 4: 1 / 304.8, 5: 1 / 30.48, 6: 1 / 0.3048}
+
+
+def analyze_shear_wall_lf(doc) -> dict:
+    """Exact shear-wall linear footage: sum of LWPOLYLINE segment lengths on the
+    S-SHEAR-WALL layer, converted to feet via the DXF header's $INSUNITS code."""
+    polylines = [
+        e for e in doc.modelspace()
+        if e.dxftype() == "LWPOLYLINE" and e.dxf.layer.upper() == SHEAR_WALL_LAYER
+    ]
+    native_length = 0.0
+    for e in polylines:
+        pts = list(e.get_points("xy"))
+        pairs = list(zip(pts, pts[1:]))
+        if e.closed and len(pts) > 1:
+            pairs.append((pts[-1], pts[0]))
+        native_length += sum(math.dist(a, b) for a, b in pairs)
+
+    insunits = doc.header.get("$INSUNITS")
+    factor = INSUNITS_TO_FEET.get(insunits)
+    if factor is None:
+        return {
+            "total_lf": None, "segment_count": len(polylines), "estimated": False,
+            "warning": f"unrecognized $INSUNITS code {insunits!r} -- cannot convert shear-wall geometry to feet",
+        }
+    return {
+        "total_lf": round(native_length * factor, 1), "segment_count": len(polylines),
+        "estimated": False, "warning": None,
+    }
+
+
+def analyze_dwg_quantities(dwg_path: str | Path, work_dir: str | Path) -> dict:
+    """Single entry point for DWG uploads: one DWG -> DXF conversion, all geometry counts."""
+    dxf_path = dwg_to_dxf(dwg_path, work_dir)
+    doc = ezdxf.readfile(dxf_path)
+    return {"holdowns": count_holdown_markers(doc), "shear_wall": analyze_shear_wall_lf(doc)}
+
+
 def holdowns_to_hardware_list(by_model: dict[str, int]) -> list[dict]:
     """Convert analyze_dwg_holdowns()['by_model'] to the raw_json hardware shape."""
     return [{"model": m, "qty": q} for m, q in sorted(by_model.items())]

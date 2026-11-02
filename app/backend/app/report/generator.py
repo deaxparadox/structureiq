@@ -413,6 +413,15 @@ def generate_report(data: dict, output_path: str) -> None:
     # sqft estimate — rendered unconditionally, independent of `quantities`.
     dwg_hw = data.get("dwg_holdowns", [])
     dwg_warnings = data.get("dwg_warnings", [])
+    shear_lf = data.get("dwg_shear_wall_lf") or {}
+    if shear_lf.get("total_lf") is not None:
+        elements.extend(_section_title("Shear Wall Linear Footage (from DWG geometry)", styles))
+        elements.append(Paragraph(
+            f"{shear_lf['total_lf']} LF across {shear_lf.get('segment_count', 0)} segment(s) "
+            "on layer S-SHEAR-WALL. Exact CAD geometry — not an estimate.",
+            styles["body"]
+        ))
+        elements.append(Spacer(1, 0.1 * inch))
     if dwg_hw or dwg_warnings:
         elements.extend(_section_title("Holdown Takeoff (from DWG geometry)", styles))
         if dwg_hw:

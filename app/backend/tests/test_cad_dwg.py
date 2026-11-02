@@ -89,3 +89,62 @@ def test_holdowns_to_hardware_list_sorts_by_model_name():
 def test_holdowns_to_hardware_list_empty_dict_is_empty_list():
     from app.pipeline.cad_dwg import holdowns_to_hardware_list
     assert holdowns_to_hardware_list({}) == []
+
+
+def _doc_with_shear_walls(segments, insunits=1):
+    """segments: list of lists of (x, y) vertices, one LWPOLYLINE each, on S-SHEAR-WALL."""
+    doc = ezdxf.new()
+    doc.header["$INSUNITS"] = insunits
+    doc.layers.add("S-SHEAR-WALL")
+    msp = doc.modelspace()
+    for pts in segments:
+        msp.add_lwpolyline(pts, dxfattribs={"layer": "S-SHEAR-WALL"})
+    return doc
+
+
+def test_shear_wall_lf_sums_segments_converted_to_feet():
+    from app.pipeline.cad_dwg import analyze_shear_wall_lf
+    # two straight segments: 120in (10ft) and 240in (20ft)
+    doc = _doc_with_shear_walls([[(0, 0), (120, 0)], [(0, 100), (240, 100)]], insunits=1)
+    result = analyze_shear_wall_lf(doc)
+    assert result == {"total_lf": 30.0, "segment_count": 2, "estimated": False, "warning": None}
+
+
+def test_shear_wall_lf_ignores_other_layers():
+    from app.pipeline.cad_dwg import analyze_shear_wall_lf
+    doc = _doc_with_shear_walls([[(0, 0), (120, 0)]], insunits=1)
+    doc.modelspace().add_lwpolyline([(0, 0), (1200, 0)], dxfattribs={"layer": "WALLS"})
+    result = analyze_shear_wall_lf(doc)
+    assert result["segment_count"] == 1
+    assert result["total_lf"] == 10.0
+
+
+def test_shear_wall_lf_no_layer_entities_is_zero():
+    from app.pipeline.cad_dwg import analyze_shear_wall_lf
+    doc = ezdxf.new()
+    doc.header["$INSUNITS"] = 1
+    result = analyze_shear_wall_lf(doc)
+    assert result == {"total_lf": 0.0, "segment_count": 0, "estimated": False, "warning": None}
+
+
+def test_shear_wall_lf_unrecognized_insunits_warns_instead_of_guessing():
+    from app.pipeline.cad_dwg import analyze_shear_wall_lf
+    doc = _doc_with_shear_walls([[(0, 0), (120, 0)]], insunits=0)  # 0 = unitless/unspecified
+    result = analyze_shear_wall_lf(doc)
+    assert result["total_lf"] is None
+    assert result["segment_count"] == 1
+    assert "INSUNITS" in result["warning"]
+
+
+def test_analyze_dwg_quantities_converts_once_returns_both(tmp_path, monkeypatch):
+    from app.pipeline import cad_dwg
+    fake_doc = object()
+    monkeypatch.setattr(cad_dwg, "dwg_to_dxf", lambda p, w: tmp_path / "f.dxf")
+    monkeypatch.setattr(cad_dwg.ezdxf, "readfile", lambda p: fake_doc)
+    monkeypatch.setattr(cad_dwg, "count_holdown_markers", lambda doc: {"by_model": {"HDU2": 1}, "total": 1, "layer": "HOLDOWN", "estimated": False})
+    monkeypatch.setattr(cad_dwg, "analyze_shear_wall_lf", lambda doc: {"total_lf": 10.0, "segment_count": 1, "estimated": False, "warning": None})
+    result = cad_dwg.analyze_dwg_quantities("fake.dwg", str(tmp_path))
+    assert result == {
+        "holdowns": {"by_model": {"HDU2": 1}, "total": 1, "layer": "HOLDOWN", "estimated": False},
+        "shear_wall": {"total_lf": 10.0, "segment_count": 1, "estimated": False, "warning": None},
+    }

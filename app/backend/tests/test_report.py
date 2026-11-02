@@ -138,3 +138,30 @@ def test_generate_report_renders_dwg_warnings_for_undetermined_markers(tmp_path)
     doc.close()
     assert "up to 7 marker(s)" in full_text
     assert "Holdown Takeoff" in full_text
+
+
+def test_generate_report_renders_shear_wall_lf(tmp_path):
+    sample_data = {
+        "project": {"name": "Test", "address": "Test", "total_sqft": 0},
+        "foundation": {},
+        "simpson_hardware": [],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
+        "dwg_holdowns": [],
+        "dwg_shear_wall_lf": {"total_lf": 805.0, "segment_count": 41, "estimated": False, "warning": None},
+        "waste_factors": {},
+        "notes": [],
+    }
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    assert "Shear Wall Linear Footage" in full_text
+    assert "805.0 LF" in full_text
+    assert "41 segment(s)" in full_text

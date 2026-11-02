@@ -9,7 +9,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 
 from app.pipeline import job_db
-from app.pipeline.cad_dwg import analyze_dwg_holdowns, holdowns_to_hardware_list
+from app.pipeline.cad_dwg import analyze_dwg_quantities, holdowns_to_hardware_list
 
 
 def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_url: str) -> None:
@@ -30,10 +30,13 @@ def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_u
         update_status("processing")
         write_event("started", "DWG analysis started", 0)
 
-        result = analyze_dwg_holdowns(dwg_path, scratch_dir)
+        result = analyze_dwg_quantities(dwg_path, scratch_dir)
+        holdowns = result["holdowns"]
+        shear_wall = result["shear_wall"]
 
         raw_json = {
-            "dwg_holdowns": holdowns_to_hardware_list(result["by_model"]),
+            "dwg_holdowns": holdowns_to_hardware_list(holdowns["by_model"]),
+            "dwg_shear_wall_lf": shear_wall,
             "quantities": {
                 "estimated": False,
                 "floor_framing": [],
@@ -42,10 +45,10 @@ def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_u
                 "hardware": [],
             },
             "_dwg_source": {
-                "layer": result["layer"],
-                "estimated": result["estimated"],
-                "total": result.get("total", 0),
-                "note": result.get("note"),
+                "layer": holdowns["layer"],
+                "estimated": holdowns["estimated"],
+                "total": holdowns.get("total", 0),
+                "note": holdowns.get("note"),
             },
         }
         # A nonzero total with an empty by_model means real markers exist but
@@ -53,11 +56,13 @@ def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_u
         # the legend's own example) -- NOT the same as a verified zero. Surface
         # it as a top-level (non-"_"-prefixed) key so the generic results page
         # and report both show it, instead of silently rendering as "None".
-        note = result.get("note")
+        note = holdowns.get("note")
         if note:
             # `total` is every shape on the layer, including the legend's own example --
             # an upper bound on real field markers, not a confirmed count (CLAUDE.md rule 5).
-            raw_json["dwg_warnings"] = [f"{note} (up to {result.get('total', 0)} marker(s), includes legend icon, model undetermined)"]
+            raw_json["dwg_warnings"] = [f"{note} (up to {holdowns.get('total', 0)} marker(s), includes legend icon, model undetermined)"]
+        if shear_wall["warning"]:
+            raw_json.setdefault("dwg_warnings", []).append(shear_wall["warning"])
 
         result_id = str(uuid.uuid4())
         job_db.save_result(engine, project_id, result_id, raw_json)

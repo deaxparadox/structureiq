@@ -27,8 +27,11 @@ def _setup_project(tmp_path, db_path):
 def test_success_path_writes_done_status_and_sorted_holdowns(tmp_path):
     db_path = tmp_path / "test.db"
     engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
-    with patch("app.pipeline.dwg_worker.analyze_dwg_holdowns") as mock_analyze:
-        mock_analyze.return_value = {"by_model": {"HDU4": 8, "HDU2": 22}, "total": 30, "layer": "HOLDOWN", "estimated": False}
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
+        mock_analyze.return_value = {
+            "holdowns": {"by_model": {"HDU4": 8, "HDU2": 22}, "total": 30, "layer": "HOLDOWN", "estimated": False},
+            "shear_wall": {"total_lf": 0.0, "segment_count": 0, "estimated": False, "warning": None},
+        }
         dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
 
     import json
@@ -43,7 +46,7 @@ def test_success_path_writes_done_status_and_sorted_holdowns(tmp_path):
 def test_conversion_failure_marks_project_failed_not_stuck(tmp_path):
     db_path = tmp_path / "test.db"
     engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
-    with patch("app.pipeline.dwg_worker.analyze_dwg_holdowns", side_effect=RuntimeError("ODA File Converter not found")):
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities", side_effect=RuntimeError("ODA File Converter not found")):
         dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
 
     with engine.connect() as conn:
@@ -57,8 +60,11 @@ def test_zero_holdowns_is_a_valid_done_result_not_a_failure(tmp_path):
     valid answer (dwg_holdowns: []) — must not be treated as an error."""
     db_path = tmp_path / "test.db"
     engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
-    with patch("app.pipeline.dwg_worker.analyze_dwg_holdowns") as mock_analyze:
-        mock_analyze.return_value = {"by_model": {}, "total": 0, "layer": "HOLDOWN", "estimated": False}
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
+        mock_analyze.return_value = {
+            "holdowns": {"by_model": {}, "total": 0, "layer": "HOLDOWN", "estimated": False},
+            "shear_wall": {"total_lf": 0.0, "segment_count": 0, "estimated": False, "warning": None},
+        }
         dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
 
     import json
@@ -78,10 +84,13 @@ def test_undetermined_markers_surface_as_warning_not_silent_zero(tmp_path):
     provenance block, since ResultsPanel.tsx only renders non-"_" keys."""
     db_path = tmp_path / "test.db"
     engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
-    with patch("app.pipeline.dwg_worker.analyze_dwg_holdowns") as mock_analyze:
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
         mock_analyze.return_value = {
-            "by_model": {}, "total": 7, "layer": "HOLDOWN", "estimated": False,
-            "note": "no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers",
+            "holdowns": {
+                "by_model": {}, "total": 7, "layer": "HOLDOWN", "estimated": False,
+                "note": "no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers",
+            },
+            "shear_wall": {"total_lf": 0.0, "segment_count": 0, "estimated": False, "warning": None},
         }
         dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
 
@@ -110,9 +119,51 @@ def test_working_directory_is_cleaned_up_on_both_success_and_failure(tmp_path):
 
     db_path = tmp_path / "test.db"
     Base.metadata.create_all(create_engine(f"sqlite:///{db_path}"))
-    with patch("app.pipeline.dwg_worker.analyze_dwg_holdowns", side_effect=RuntimeError("boom")) as mock_analyze:
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities", side_effect=RuntimeError("boom")) as mock_analyze:
         dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(work_dir), f"sqlite:///{db_path}")
 
     assert not scratch.exists()
-    # the per-project path actually passed to analyze_dwg_holdowns, not just work_dir itself
+    # the per-project path actually passed to analyze_dwg_quantities, not just work_dir itself
     assert mock_analyze.call_args[0][1] == str(scratch)
+
+
+def test_shear_wall_lf_added_alongside_holdowns(tmp_path):
+    db_path = tmp_path / "test.db"
+    engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
+    shear_wall = {"total_lf": 804.9, "segment_count": 41, "estimated": False, "warning": None}
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
+        mock_analyze.return_value = {
+            "holdowns": {"by_model": {"HDU2": 22}, "total": 22, "layer": "HOLDOWN", "estimated": False},
+            "shear_wall": shear_wall,
+        }
+        dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
+
+    import json
+    with engine.connect() as conn:
+        raw = conn.execute(text("SELECT raw_json FROM analysis_results WHERE project_id=:pid"), {"pid": pid_hex}).fetchone()[0]
+    raw = raw if isinstance(raw, dict) else json.loads(raw)
+    assert raw["dwg_shear_wall_lf"] == shear_wall
+    assert raw["dwg_holdowns"] == [{"model": "HDU2", "qty": 22}]
+
+
+def test_shear_wall_warning_appended_not_overwriting_holdown_note(tmp_path):
+    db_path = tmp_path / "test.db"
+    engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
+    with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
+        mock_analyze.return_value = {
+            "holdowns": {
+                "by_model": {}, "total": 7, "layer": "HOLDOWN", "estimated": False,
+                "note": "no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers",
+            },
+            "shear_wall": {"total_lf": None, "segment_count": 3, "estimated": False,
+                           "warning": "unrecognized $INSUNITS code 0 -- cannot convert shear-wall geometry to feet"},
+        }
+        dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
+
+    import json
+    with engine.connect() as conn:
+        raw = conn.execute(text("SELECT raw_json FROM analysis_results WHERE project_id=:pid"), {"pid": pid_hex}).fetchone()[0]
+    raw = raw if isinstance(raw, dict) else json.loads(raw)
+    assert len(raw["dwg_warnings"]) == 2
+    assert "up to 7 marker(s)" in raw["dwg_warnings"][0]
+    assert "$INSUNITS" in raw["dwg_warnings"][1]
