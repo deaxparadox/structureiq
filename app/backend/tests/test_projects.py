@@ -72,6 +72,59 @@ async def test_upload_rejects_unsupported_extension(client: AsyncClient, auth_he
 
 
 @pytest.mark.asyncio
+async def test_upload_combined_pdf_and_dwg_creates_project(client: AsyncClient, auth_headers, tmp_path, monkeypatch):
+    monkeypatch.setattr("app.routers.projects._executor", None)
+    monkeypatch.setattr("app.routers.projects._submit_combined_pipeline", lambda *a, **kw: None)
+    monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path))
+
+    r = await client.post(
+        "/api/projects/upload",
+        headers=auth_headers,
+        data={"name": "Combined"},
+        files={
+            "file": ("test.pdf", io.BytesIO(b"%PDF-1.4 x"), "application/pdf"),
+            "file2": ("test.dwg", io.BytesIO(b"fake dwg"), "application/octet-stream"),
+        },
+    )
+    assert r.status_code == 200
+    assert r.json()["status"] == "pending"
+
+
+@pytest.mark.asyncio
+async def test_upload_combined_file_order_independent(client: AsyncClient, auth_headers, tmp_path, monkeypatch):
+    monkeypatch.setattr("app.routers.projects._executor", None)
+    monkeypatch.setattr("app.routers.projects._submit_combined_pipeline", lambda *a, **kw: None)
+    monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path))
+
+    r = await client.post(
+        "/api/projects/upload",
+        headers=auth_headers,
+        data={"name": "Combined Reversed"},
+        files={
+            "file": ("test.dwg", io.BytesIO(b"fake dwg"), "application/octet-stream"),
+            "file2": ("test.pdf", io.BytesIO(b"%PDF-1.4 x"), "application/pdf"),
+        },
+    )
+    assert r.status_code == 200
+    assert r.json()["status"] == "pending"
+
+
+@pytest.mark.asyncio
+async def test_upload_rejects_two_files_same_extension(client: AsyncClient, auth_headers, tmp_path, monkeypatch):
+    monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path))
+    r = await client.post(
+        "/api/projects/upload",
+        headers=auth_headers,
+        data={"name": "Bad"},
+        files={
+            "file": ("a.pdf", io.BytesIO(b"x"), "application/pdf"),
+            "file2": ("b.pdf", io.BytesIO(b"y"), "application/pdf"),
+        },
+    )
+    assert r.status_code == 400
+
+
+@pytest.mark.asyncio
 async def test_get_project_not_found(client: AsyncClient, auth_headers):
     r = await client.get("/api/projects/00000000-0000-0000-0000-000000000000", headers=auth_headers)
     assert r.status_code == 404

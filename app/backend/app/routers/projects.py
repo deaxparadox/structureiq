@@ -10,6 +10,7 @@ from app.config import settings
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import Project, User
+from app.pipeline.combined_worker import combined_pipeline_worker
 from app.pipeline.dwg_worker import dwg_pipeline_worker
 from app.pipeline.runner import pipeline_worker
 from app.schemas import ProjectDetail, ProjectOut
@@ -40,26 +41,46 @@ def _submit_dwg_pipeline(project_id: str, dwg_path: str, work_dir: str, db_sync_
     )
 
 
+def _submit_combined_pipeline(project_id: str, pdf_path: str, dwg_path: str, work_dir: str, db_sync_url: str, openai_api_key: str, google_api_key: str = "") -> None:
+    _executor.submit(
+        combined_pipeline_worker,
+        project_id,
+        pdf_path,
+        dwg_path,
+        work_dir,
+        db_sync_url,
+        openai_api_key,
+        google_api_key,
+    )
+
+
 @router.post("/upload", response_model=ProjectOut)
 async def upload_project(
     name: str = Form(...),
     file: UploadFile = File(...),
+    file2: UploadFile | None = File(None),
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    ext = Path(file.filename).suffix.lower()
-    if ext not in {".pdf", ".dwg"}:
-        raise HTTPException(status_code=400, detail="Only PDF or DWG files are accepted")
-
     upload_dir = Path(settings.upload_dir)
     upload_dir.mkdir(parents=True, exist_ok=True)
 
-    project_id = uuid.uuid4()
-    safe_filename = f"{project_id}_{Path(file.filename).name}"
-    file_path = upload_dir / safe_filename
+    uploads = [file] + ([file2] if file2 is not None else [])
+    exts = [Path(f.filename).suffix.lower() for f in uploads]
+    for ext in exts:
+        if ext not in {".pdf", ".dwg"}:
+            raise HTTPException(status_code=400, detail="Only PDF or DWG files are accepted")
+    if len(uploads) == 2 and exts[0] == exts[1]:
+        raise HTTPException(status_code=400, detail="Upload one PDF and one DWG, not two of the same type")
 
-    content = await file.read()
-    file_path.write_bytes(content)
+    project_id = uuid.uuid4()
+    paths_by_ext: dict[str, tuple[Path, str]] = {}
+    for upload, ext in zip(uploads, exts):
+        safe_filename = f"{project_id}_{Path(upload.filename).name}"
+        file_path = upload_dir / safe_filename
+        content = await upload.read()
+        file_path.write_bytes(content)
+        paths_by_ext[ext] = (file_path, upload.filename)
 
     project = Project(
         id=project_id,
@@ -67,30 +88,42 @@ async def upload_project(
         name=name,
         status="pending",
     )
-    if ext == ".pdf":
-        project.pdf_path = str(file_path)
-        project.pdf_filename = file.filename
-    else:
-        project.dwg_path = str(file_path)
-        project.dwg_filename = file.filename
+    pdf_path = paths_by_ext.get(".pdf", (None, None))[0]
+    dwg_path = paths_by_ext.get(".dwg", (None, None))[0]
+    if pdf_path is not None:
+        project.pdf_path = str(pdf_path)
+        project.pdf_filename = paths_by_ext[".pdf"][1]
+    if dwg_path is not None:
+        project.dwg_path = str(dwg_path)
+        project.dwg_filename = paths_by_ext[".dwg"][1]
     db.add(project)
     await db.commit()
     await db.refresh(project)
 
-    if ext == ".dwg":
-        _submit_dwg_pipeline(
+    if pdf_path is not None and dwg_path is not None:
+        _submit_combined_pipeline(
             project_id=str(project.id),
-            dwg_path=str(file_path),
+            pdf_path=str(pdf_path),
+            dwg_path=str(dwg_path),
             work_dir=settings.upload_dir,
-            db_sync_url=settings.database_sync_url,
-        )
-    else:
-        _submit_pipeline(
-            project_id=str(project.id),
-            pdf_path=str(file_path),
             db_sync_url=settings.database_sync_url,
             openai_api_key=settings.openai_api_key,
             google_api_key=settings.google_api_key,
+        )
+    elif pdf_path is not None:
+        _submit_pipeline(
+            project_id=str(project.id),
+            pdf_path=str(pdf_path),
+            db_sync_url=settings.database_sync_url,
+            openai_api_key=settings.openai_api_key,
+            google_api_key=settings.google_api_key,
+        )
+    else:
+        _submit_dwg_pipeline(
+            project_id=str(project.id),
+            dwg_path=str(dwg_path),
+            work_dir=settings.upload_dir,
+            db_sync_url=settings.database_sync_url,
         )
 
     return project
