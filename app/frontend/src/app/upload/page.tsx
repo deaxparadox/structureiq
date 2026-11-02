@@ -5,25 +5,33 @@ import Link from 'next/link'
 import { uploadProject } from '@/lib/api'
 import UploadZone from '@/components/UploadZone'
 
+const extOf = (f: File) => f.name.split('.').pop()?.toLowerCase() ?? ''
+
 export default function UploadPage() {
   const router = useRouter()
-  const [file, setFile] = useState<File | null>(null)
+  const [files, setFiles] = useState<File[]>([])
   const [name, setName] = useState('')
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
 
-  function handleFile(f: File) {
-    setFile(f)
-    if (!name) setName(f.name.replace(/\.(pdf|dwg)$/i, ''))
+  // A new selection replaces an earlier file of the same type; two same-type files picked together are caught on submit.
+  function handleFiles(fs: File[]) {
+    setFiles(prev => [...prev.filter(p => !fs.some(f => extOf(f) === extOf(p))), ...fs])
+    setError('')
+    if (!name && fs[0]) setName(fs[0].name.replace(/\.(pdf|dwg)$/i, ''))
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!file) return
+    if (files.length === 0) return
+    if (files.length === 2 && extOf(files[0]) === extOf(files[1])) {
+      setError('Select one PDF and one DWG, not two of the same type.')
+      return
+    }
     setUploading(true)
     setError('')
     try {
-      const project = await uploadProject(name, file)
+      const project = await uploadProject(name, files[0], files[1])
       router.push(`/projects/${project.id}/progress`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed')
@@ -40,12 +48,18 @@ export default function UploadPage() {
 
       <main className="max-w-xl mx-auto px-4 py-10">
         <form onSubmit={handleSubmit} className="space-y-6">
-          <UploadZone onFile={handleFile} />
+          <UploadZone onFiles={handleFiles} />
 
-          {file && (
+          {files.length > 0 && (
             <div className="bg-brand-gray rounded p-3 text-sm text-gray-300">
-              Selected: <span className="text-white font-medium">{file.name}</span>
-              {' '}({(file.size / 1024 / 1024).toFixed(1)} MB)
+              Selected:{' '}
+              {files.map((f, i) => (
+                <span key={f.name}>
+                  {i > 0 && ', '}
+                  <span className="text-white font-medium">{f.name}</span>
+                  {' '}({(f.size / 1024 / 1024).toFixed(1)} MB)
+                </span>
+              ))}
             </div>
           )}
 
@@ -65,7 +79,7 @@ export default function UploadPage() {
 
           <button
             type="submit"
-            disabled={!file || uploading}
+            disabled={files.length === 0 || uploading}
             className="w-full bg-brand-yellow text-brand-black font-bold py-3 rounded hover:opacity-90 disabled:opacity-40 transition"
           >
             {uploading ? 'Uploading...' : 'Start Analysis'}

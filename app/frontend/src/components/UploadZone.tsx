@@ -2,18 +2,25 @@
 import { useCallback, useState } from 'react'
 
 interface Props {
-  onFile: (file: File) => void
+  onFiles: (files: File[]) => void
 }
 
-export default function UploadZone({ onFile }: Props) {
+const PLAN_FILE = /\.(pdf|dwg)$/i
+
+// Keep only PDF/DWG files and cap at two candidates; the page decides what to do with them.
+function pickPlanFiles(list: FileList | File[]): File[] {
+  return Array.from(list).filter(f => PLAN_FILE.test(f.name)).slice(0, 2)
+}
+
+export default function UploadZone({ onFiles }: Props) {
   const [dragging, setDragging] = useState(false)
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault()
     setDragging(false)
-    const file = e.dataTransfer.files[0]
-    if (file && /\.(pdf|dwg)$/i.test(file.name)) onFile(file)
-  }, [onFile])
+    const files = pickPlanFiles(e.dataTransfer.files)
+    if (files.length) onFiles(files)
+  }, [onFiles])
 
   return (
     <div
@@ -29,12 +36,16 @@ export default function UploadZone({ onFile }: Props) {
         id="pdf-input"
         type="file"
         accept=".pdf,.dwg"
+        multiple
         className="hidden"
-        onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f) }}
+        onChange={e => {
+          const files = pickPlanFiles(e.target.files ?? [])
+          if (files.length) onFiles(files)
+        }}
       />
       <p className="text-4xl mb-3">📄</p>
       <p className="text-white font-medium">Drop PDF or DWG here or click to browse</p>
-      <p className="text-gray-500 text-sm mt-1">Structural or architectural plan set (.pdf, .dwg)</p>
+      <p className="text-gray-500 text-sm mt-1">Structural or architectural plan set (.pdf, .dwg). Optionally select both a PDF and a DWG.</p>
     </div>
   )
 }

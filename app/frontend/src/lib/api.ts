@@ -43,10 +43,11 @@ export async function getProject(id: string): Promise<ProjectDetail> {
   return request<ProjectDetail>(`/api/projects/${id}`)
 }
 
-export async function uploadProject(name: string, file: File): Promise<ProjectOut> {
+export async function uploadProject(name: string, file: File, file2?: File): Promise<ProjectOut> {
   const form = new FormData()
   form.append('name', name)
   form.append('file', file)
+  if (file2) form.append('file2', file2)
   return request<ProjectOut>('/api/projects/upload', { method: 'POST', body: form })
 }
 
