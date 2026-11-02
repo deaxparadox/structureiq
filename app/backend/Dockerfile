@@ -21,8 +21,14 @@ RUN apt-get update && \
 # This ODA build needs a newer libstdc++ ABI (GLIBCXX_3.4.29) and a few Qt runtime libs
 # that bullseye never shipped. Backport just those packages from bookworm (newer
 # libstdc++ releases are additive/backward-ABI-compatible, so this doesn't touch
-# anything else), then drop the bookworm source so no other install can pull from it.
-RUN echo "deb [trusted=yes] http://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list && \
+# anything else). bullseye's bundled debian-archive-keyring predates bookworm's signing
+# key, so fetch the current keyring over HTTPS and verify signatures properly instead of
+# marking the source trusted; drop the bookworm source after so no other install can
+# pull from it.
+RUN curl -fsSL -o /tmp/keyring.deb "https://deb.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2023.3%2bdeb12u2_all.deb" && \
+    dpkg -i /tmp/keyring.deb && \
+    rm -f /tmp/keyring.deb && \
+    echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
     libopengl0 \
