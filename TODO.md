@@ -1,7 +1,52 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-09-19 (DWG investigation)
+**Last Updated:** 2026-11-02 (DWG upload shipped in the app)
+
+---
+
+## 2026-11-02 — DWG upload is now a real feature in the app, not just a CLI script
+
+Melvin went quiet after the 2026-10-13 "I'll check tomorrow" on George St's HDU order, so
+rather than keep waiting, built the already-verified holdown-geometry counter
+(`cad_dwg.py`, CLI-only since 2026-09-19) into an actual upload-and-get-takeoff path —
+what Melvin asked for on 2026-09-22 ("the goal is to upload the plans and get take off
+breakdown"). Branch `feat/dwg-upload-holdown-takeoff`, built via
+`docs/superpowers/plans/2026-11-02-dwg-upload-holdown-takeoff.md` (spec +
+subagent-driven-development, 7 tasks, full ledger in
+`.superpowers/sdd/2026-11-02-dwg-upload-holdown-takeoff/progress.md`).
+
+**Shipped:**
+- `.dwg`/`.DWG` is now an accepted upload extension alongside `.pdf` (`routers/projects.py`).
+- New `dwg_pipeline_worker` (`app/pipeline/dwg_worker.py`) converts DWG→DXF (ODA File
+  Converter + xvfb) and runs the existing verified `analyze_dwg_holdowns()`, writing
+  `raw_json["dwg_holdowns"]` as `[{"model","qty"}]` — the shape `ResultsPanel.tsx` already
+  renders with zero frontend changes.
+- PDF report gets a new "Holdowns (from DWG Geometry)" section, captioned as exact counts,
+  not an estimate.
+- Found + fixed a real pre-existing bug along the way: the PDF worker's `CAST(:json AS
+  jsonb)` INSERT is Postgres-only and silently corrupts `raw_json` on sqlite (the test
+  suite's DB) instead of raising — extracted into `app/pipeline/job_db.py` with a
+  dialect-conditional fix, shared by both workers now.
+- Docker: added `xvfb`/`curl`/ODA File Converter to `app/backend/Dockerfile`. Hit a real
+  architecture-level snag — the current ODA build (27.9.0.0; the originally-planned
+  27.1.0.0 is no longer downloadable from the vendor) needs a newer libstdc++ ABI
+  (`GLIBCXX_3.4.29`) than the Debian 11 "bullseye" base image ships. Fixed by backporting
+  just `libstdc++6` + a few Qt runtime libs from Debian 12 "bookworm" (properly signature-
+  verified, not `trusted=yes` — caught and fixed by automated security review) rather than
+  rebasing the whole base image.
+- **Real-file validation (Task 7, per CLAUDE.md rule 4):** ran `dwg_pipeline_worker`
+  against the real 508 Via De La Paz DWG inside the actual built Docker image. Status
+  `done`, `dwg_holdowns` exactly `[{"model":"HDU11","qty":4},{"model":"HDU2","qty":22},
+  {"model":"HDU4","qty":8}]` — matches the real Ganahl order ground truth exactly.
+  Per-project scratch dir cleanup confirmed (no leftover DXF/DWG accumulation).
+
+**Not in this scope** (see spec's explicit out-of-scope list): hangers/straps (no reliable
+geometry marker found, per 2026-10-01/10-13 findings), the wall-type→hardware
+schedule-table cross-reference (still blocked on Melvin sending the right sheet), George
+St's own holdown validation (still waiting on his HDU/holdown order).
+
+**Next:** final whole-branch review, then merge via `superpowers:finishing-a-development-branch`.
 
 ---
 
