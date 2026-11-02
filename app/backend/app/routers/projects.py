@@ -10,6 +10,7 @@ from app.config import settings
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import Project, User
+from app.pipeline.dwg_worker import dwg_pipeline_worker
 from app.pipeline.runner import pipeline_worker
 from app.schemas import ProjectDetail, ProjectOut
 
@@ -29,6 +30,16 @@ def _submit_pipeline(project_id: str, pdf_path: str, db_sync_url: str, openai_ap
     )
 
 
+def _submit_dwg_pipeline(project_id: str, dwg_path: str, work_dir: str, db_sync_url: str) -> None:
+    _executor.submit(
+        dwg_pipeline_worker,
+        project_id,
+        dwg_path,
+        work_dir,
+        db_sync_url,
+    )
+
+
 @router.post("/upload", response_model=ProjectOut)
 async def upload_project(
     name: str = Form(...),
@@ -36,8 +47,9 @@ async def upload_project(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if not file.filename.lower().endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Only PDF files are accepted")
+    ext = Path(file.filename).suffix.lower()
+    if ext not in {".pdf", ".dwg"}:
+        raise HTTPException(status_code=400, detail="Only PDF or DWG files are accepted")
 
     upload_dir = Path(settings.upload_dir)
     upload_dir.mkdir(parents=True, exist_ok=True)
@@ -61,13 +73,21 @@ async def upload_project(
     await db.commit()
     await db.refresh(project)
 
-    _submit_pipeline(
-        project_id=str(project.id),
-        pdf_path=str(file_path),
-        db_sync_url=settings.database_sync_url,
-        openai_api_key=settings.openai_api_key,
-        google_api_key=settings.google_api_key,
-    )
+    if ext == ".dwg":
+        _submit_dwg_pipeline(
+            project_id=str(project.id),
+            dwg_path=str(file_path),
+            work_dir=settings.upload_dir,
+            db_sync_url=settings.database_sync_url,
+        )
+    else:
+        _submit_pipeline(
+            project_id=str(project.id),
+            pdf_path=str(file_path),
+            db_sync_url=settings.database_sync_url,
+            openai_api_key=settings.openai_api_key,
+            google_api_key=settings.google_api_key,
+        )
 
     return project
 
