@@ -1,11 +1,22 @@
 FROM python:3.11.0-slim
 
-RUN apt-get update && apt-get install -y \
+RUN sed -i 's|deb.debian.org/debian-security|archive.debian.org/debian-security|g; s|deb.debian.org/debian|archive.debian.org/debian|g' /etc/apt/sources.list && \
+    sed -i '/bullseye-updates/d' /etc/apt/sources.list && \
+    apt-get update && apt-get install -y \
     poppler-utils \
     libgl1 \
     libglib2.0-0 \
     libgomp1 \
+    xvfb \
+    curl \
     && rm -rf /var/lib/apt/lists/*
+
+# ODA File Converter (DWG -> DXF). Needs apt lists refreshed so its runtime deps resolve.
+RUN apt-get update && \
+    curl -sL -o /tmp/oda.deb "https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_lnxX64_11dll.deb" && \
+    apt-get install -y /tmp/oda.deb && \
+    rm -f /tmp/oda.deb && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /backend
 
