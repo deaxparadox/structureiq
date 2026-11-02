@@ -12,7 +12,7 @@ export default function UploadZone({ onFile }: Props) {
     e.preventDefault()
     setDragging(false)
     const file = e.dataTransfer.files[0]
-    if (file?.type === 'application/pdf') onFile(file)
+    if (file && /\.(pdf|dwg)$/i.test(file.name)) onFile(file)
   }, [onFile])
 
   return (
@@ -28,13 +28,13 @@ export default function UploadZone({ onFile }: Props) {
       <input
         id="pdf-input"
         type="file"
-        accept=".pdf"
+        accept=".pdf,.dwg"
         className="hidden"
         onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f) }}
       />
       <p className="text-4xl mb-3">📄</p>
-      <p className="text-white font-medium">Drop PDF here or click to browse</p>
-      <p className="text-gray-500 text-sm mt-1">Structural or architectural plan set (.pdf)</p>
+      <p className="text-white font-medium">Drop PDF or DWG here or click to browse</p>
+      <p className="text-gray-500 text-sm mt-1">Structural or architectural plan set (.pdf, .dwg)</p>
     </div>
   )
 }

@@ -14,7 +14,7 @@ export default function UploadPage() {
 
   function handleFile(f: File) {
     setFile(f)
-    if (!name) setName(f.name.replace(/\.pdf$/i, ''))
+    if (!name) setName(f.name.replace(/\.(pdf|dwg)$/i, ''))
   }
 
   async function handleSubmit(e: React.FormEvent) {
