@@ -145,3 +145,8 @@ def analyze_dwg_holdowns(dwg_path: str | Path, work_dir: str | Path) -> dict:
     dxf_path = dwg_to_dxf(dwg_path, work_dir)
     doc = ezdxf.readfile(dxf_path)
     return count_holdown_markers(doc)
+
+
+def holdowns_to_hardware_list(by_model: dict[str, int]) -> list[dict]:
+    """Convert analyze_dwg_holdowns()['by_model'] to the raw_json hardware shape."""
+    return [{"model": m, "qty": q} for m, q in sorted(by_model.items())]

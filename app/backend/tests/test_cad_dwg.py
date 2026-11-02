@@ -74,3 +74,18 @@ def test_no_holdown_layer_entities_is_zero():
     doc = ezdxf.new()
     result = count_holdown_markers(doc)
     assert result == {"by_model": {}, "total": 0, "layer": "HOLDOWN", "estimated": False}
+
+
+def test_holdowns_to_hardware_list_sorts_by_model_name():
+    from app.pipeline.cad_dwg import holdowns_to_hardware_list
+    result = holdowns_to_hardware_list({"HDU4": 8, "HDU2": 22, "HDU11": 4})
+    assert result == [
+        {"model": "HDU11", "qty": 4},
+        {"model": "HDU2", "qty": 22},
+        {"model": "HDU4", "qty": 8},
+    ]
+
+
+def test_holdowns_to_hardware_list_empty_dict_is_empty_list():
+    from app.pipeline.cad_dwg import holdowns_to_hardware_list
+    assert holdowns_to_hardware_list({}) == []
