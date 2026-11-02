@@ -44,9 +44,18 @@ def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_u
             "_dwg_source": {
                 "layer": result["layer"],
                 "estimated": result["estimated"],
+                "total": result.get("total", 0),
                 "note": result.get("note"),
             },
         }
+        # A nonzero total with an empty by_model means real markers exist but
+        # couldn't be typed (e.g. no legend text to separate field markers from
+        # the legend's own example) -- NOT the same as a verified zero. Surface
+        # it as a top-level (non-"_"-prefixed) key so the generic results page
+        # and report both show it, instead of silently rendering as "None".
+        note = result.get("note")
+        if note:
+            raw_json["dwg_warnings"] = [f"{note} ({result.get('total', 0)} marker(s) found, model undetermined)"]
 
         result_id = str(uuid.uuid4())
         job_db.save_result(engine, project_id, result_id, raw_json)

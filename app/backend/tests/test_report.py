@@ -109,3 +109,32 @@ def test_generate_report_renders_dwg_holdowns_section(tmp_path):
     # generate_report()'s sqft-based fallback estimate (irrelevant to a DWG
     # takeoff with total_sqft=0) -- this is Review Focus item 4.
     assert "Preliminary Quantities" not in full_text
+
+
+def test_generate_report_renders_dwg_warnings_for_undetermined_markers(tmp_path):
+    """A nonzero marker count that couldn't be typed by model (dwg_holdowns
+    empty, dwg_warnings set) must still show up in the report -- it is not
+    the same as a verified zero and must not render as a blank section."""
+    sample_data = {
+        "project": {"name": "Test", "address": "Test", "total_sqft": 0},
+        "foundation": {},
+        "simpson_hardware": [],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
+        "dwg_holdowns": [],
+        "dwg_warnings": ["no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers (7 marker(s) found, model undetermined)"],
+        "waste_factors": {},
+        "notes": [],
+    }
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    assert "7 marker(s) found" in full_text
+    assert "Holdown Takeoff" in full_text
