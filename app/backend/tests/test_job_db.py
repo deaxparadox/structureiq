@@ -20,7 +20,7 @@ def _engine_with_project(tmp_path):
             f"INSERT INTO users (id, username, hashed_password) VALUES ('{user_id.hex}','m','x')"
         ))
         conn.execute(text(
-            "INSERT INTO projects (id, user_id, name, original_filename, file_path, status) "
+            "INSERT INTO projects (id, user_id, name, dwg_filename, dwg_path, status) "
             f"VALUES ('{project_id.hex}','{user_id.hex}','Test','t.dwg','/tmp/t.dwg','pending')"
         ))
     return engine, str(project_id), project_id.hex

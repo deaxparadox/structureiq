@@ -17,8 +17,8 @@ async def test_stream_returns_events(client: AsyncClient, db_session: AsyncSessi
         id=uuid.uuid4(),
         user_id=user.id,
         name="Test",
-        original_filename="test.pdf",
-        file_path="/tmp/test.pdf",
+        pdf_path="/tmp/test.pdf",
+        pdf_filename="test.pdf",
         status="done",
     )
     db_session.add(project)
@@ -56,8 +56,8 @@ async def test_stream_timeout_closes_quietly_without_reporting_failed(db_session
         id=uuid.uuid4(),
         user_id=user.id,
         name="Test",
-        original_filename="test.pdf",
-        file_path="/tmp/test.pdf",
+        pdf_path="/tmp/test.pdf",
+        pdf_filename="test.pdf",
         status="processing",  # still running -- not done or failed
     )
     db_session.add(project)

@@ -24,8 +24,10 @@ class Project(Base):
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("users.id"), nullable=False)
     name: Mapped[str] = mapped_column(String, nullable=False)
-    original_filename: Mapped[str] = mapped_column(String, nullable=False)
-    file_path: Mapped[str] = mapped_column(String, nullable=False)
+    pdf_path: Mapped[str | None] = mapped_column(String, nullable=True)
+    pdf_filename: Mapped[str | None] = mapped_column(String, nullable=True)
+    dwg_path: Mapped[str | None] = mapped_column(String, nullable=True)
+    dwg_filename: Mapped[str | None] = mapped_column(String, nullable=True)
     status: Mapped[str] = mapped_column(
         Enum("pending", "processing", "done", "failed", name="project_status", native_enum=False),
         default="pending",

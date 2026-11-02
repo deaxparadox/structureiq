@@ -6,7 +6,8 @@ export interface TokenResponse {
 export interface ProjectOut {
   id: string
   name: string
-  original_filename: string
+  pdf_filename: string | null
+  dwg_filename: string | null
   status: 'pending' | 'processing' | 'done' | 'failed'
   created_at: string
   completed_at: string | null

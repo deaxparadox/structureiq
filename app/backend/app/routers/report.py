@@ -68,7 +68,7 @@ async def download_report(
         raise HTTPException(status_code=404, detail="Analysis results not found")
 
     if not analysis.report_pdf_path or not os.path.exists(analysis.report_pdf_path):
-        pdf_path = f"{project.file_path}_report.pdf"
+        pdf_path = f"{project.pdf_path or project.dwg_path}_report.pdf"
         # Takeoff-only report (per Melvin 2026-06-23): pricing/labor intentionally
         # excluded — moved to a future per-trade pricing app. estimate_costs() and
         # the /cost-estimate endpoint remain available for that app.

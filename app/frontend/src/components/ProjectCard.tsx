@@ -27,7 +27,7 @@ export default function ProjectCard({ project, onDelete }: Props) {
           </span>
           <span className="font-semibold text-white truncate">{project.name}</span>
         </div>
-        <p className="text-gray-400 text-sm mt-1 truncate">{project.original_filename}</p>
+        <p className="text-gray-400 text-sm mt-1 truncate">{[project.pdf_filename, project.dwg_filename].filter(Boolean).join(' + ')}</p>
         <p className="text-gray-500 text-xs mt-0.5">
           {new Date(project.created_at).toLocaleDateString('en-US', {
             month: 'short', day: 'numeric', year: 'numeric',

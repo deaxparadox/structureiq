@@ -27,7 +27,8 @@ class ProjectCreate(BaseModel):
 class ProjectOut(BaseModel):
     id: uuid.UUID
     name: str
-    original_filename: str
+    pdf_filename: str | None = None
+    dwg_filename: str | None = None
     status: str
     created_at: datetime
     completed_at: datetime | None = None

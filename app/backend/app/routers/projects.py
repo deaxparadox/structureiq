@@ -65,10 +65,14 @@ async def upload_project(
         id=project_id,
         user_id=current_user.id,
         name=name,
-        original_filename=file.filename,
-        file_path=str(file_path),
         status="pending",
     )
+    if ext == ".pdf":
+        project.pdf_path = str(file_path)
+        project.pdf_filename = file.filename
+    else:
+        project.dwg_path = str(file_path)
+        project.dwg_filename = file.filename
     db.add(project)
     await db.commit()
     await db.refresh(project)
@@ -144,8 +148,10 @@ async def delete_project(
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
 
-    if project.file_path:
-        Path(project.file_path).unlink(missing_ok=True)
+    if project.pdf_path:
+        Path(project.pdf_path).unlink(missing_ok=True)
+    if project.dwg_path:
+        Path(project.dwg_path).unlink(missing_ok=True)
     if project.result and project.result.report_pdf_path:
         Path(project.result.report_pdf_path).unlink(missing_ok=True)
 
