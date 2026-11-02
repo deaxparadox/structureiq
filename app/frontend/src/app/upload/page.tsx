@@ -6,6 +6,8 @@ import { uploadProject } from '@/lib/api'
 import UploadZone from '@/components/UploadZone'
 
 const extOf = (f: File) => f.name.split('.').pop()?.toLowerCase() ?? ''
+const SAME_TYPE_ERROR = 'Select one PDF and one DWG, not two of the same type.'
+const hasSameType = (fs: File[]) => new Set(fs.map(extOf)).size < fs.length
 
 export default function UploadPage() {
   const router = useRouter()
@@ -14,8 +16,13 @@ export default function UploadPage() {
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
 
-  // A new selection replaces an earlier file of the same type; two same-type files picked together are caught on submit.
+  // A new selection replaces an earlier file of the same type. A selection holding two same-type files is rejected
+  // here and never stored, so `files` always holds at most one PDF and one DWG.
   function handleFiles(fs: File[]) {
+    if (hasSameType(fs)) {
+      setError(SAME_TYPE_ERROR)
+      return
+    }
     setFiles(prev => [...prev.filter(p => !fs.some(f => extOf(f) === extOf(p))), ...fs])
     setError('')
     if (!name && fs[0]) setName(fs[0].name.replace(/\.(pdf|dwg)$/i, ''))
@@ -24,8 +31,8 @@ export default function UploadPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (files.length === 0) return
-    if (files.length === 2 && extOf(files[0]) === extOf(files[1])) {
-      setError('Select one PDF and one DWG, not two of the same type.')
+    if (files.length > 2 || hasSameType(files)) {
+      setError(SAME_TYPE_ERROR)
       return
     }
     setUploading(true)
@@ -54,7 +61,7 @@ export default function UploadPage() {
             <div className="bg-brand-gray rounded p-3 text-sm text-gray-300">
               Selected:{' '}
               {files.map((f, i) => (
-                <span key={f.name}>
+                <span key={`${f.name}-${i}`}>
                   {i > 0 && ', '}
                   <span className="text-white font-medium">{f.name}</span>
                   {' '}({(f.size / 1024 / 1024).toFixed(1)} MB)
