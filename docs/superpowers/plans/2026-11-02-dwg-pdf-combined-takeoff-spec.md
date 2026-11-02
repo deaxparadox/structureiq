@@ -7,9 +7,31 @@ only produces holdown counts — everything else on a DWG-only project
 (`quantities.floor_framing/wall_framing/plywood`) is an empty stub. Recon on
 the 2 real client DWG files (508 Via De La Paz, 2624 George St) found one
 more quantity type DWG geometry can give exactly: **shear wall linear
-footage**, via a dedicated `S-SHEAR-WALL` layer (same "clean dedicated layer"
-pattern that made the holdown counter reliable). Nothing else is reliably
-extractable from DWG geometry (see Out of Scope).
+footage**, via the `SHEAR-TEXT1`/`SHEAR-TEXT2`/`SHEAR-TEXT3` block attributes
+the engineer already places on the plan. Nothing else is reliably extractable
+from DWG geometry (see Out of Scope).
+
+**Revision 2026-11-02 (final whole-branch review):** the first implementation
+of this summed `LWPOLYLINE` perimeters on a `S-SHEAR-WALL` layer. The final
+review inspected the real DXFs directly and found every entity on that layer
+is a closed, ~1.5"-wide rectangle (a wall drawn as an outline, not a
+centerline) — summing all 4 sides of a rectangle returns roughly double the
+wall's actual length (2×length + 2×width), and the original "805.0 LF"/
+"389.2 LF" validation targets were themselves computed the same wrong way,
+making the match circular, not a real check (same failure mode as the
+2026-09-25 holdown-count mistake in `TODO.md`). Investigating further found a
+much better real data source already sitting in these files: each
+`SHEAR-TEXT1/2/3` block insert carries a `LEN` attribute
+(`L=7'-0"`-style text) the engineer typed in directly — the real per-wall
+length, needing no geometry inference, no `$INSUNITS` conversion (it's
+already feet-inches text), and no "which edge is the real length" guesswork.
+A `##` attribute on the same block also carries the shear-wall type number —
+this is the same join key `melvin_requirements`/`pipeline_state` memory noted
+on 2026-09-22 as existing but blocked on Melvin sending the schedule sheet;
+it isn't used by this spec (only `LEN` is), but is worth remembering for that
+blocked cross-reference if it's ever revisited. The spec below reflects this
+corrected approach; the original geometry-based section is replaced, not
+patched.
 
 Since DWG will only ever cover 2 item types (holdowns, shear-wall LF) and
 never the full takeoff Melvin asked for, a project should be able to take
@@ -41,9 +63,14 @@ complete-but-estimated.
 ## In scope
 
 1. **Shear wall LF from DWG geometry** (`app/backend/app/pipeline/cad_dwg.py`):
-   sum `LWPOLYLINE` segment lengths on the `S-SHEAR-WALL` layer, convert to
-   feet using the DXF header's `$INSUNITS` code. Exact, not estimated — same
-   trust level as the holdown counter.
+   sum the parsed `LEN` attribute (format `L=F'-I"`, e.g. `L=7'-0"` → 7.0 ft)
+   off every `SHEAR-TEXT1`/`SHEAR-TEXT2`/`SHEAR-TEXT3` block insert in the
+   DXF. An insert whose `LEN` attribute is blank (seen tagged `##=HFX` on
+   both real files — a different, non-length-bearing callout category, not
+   an error) is excluded from the sum, not treated as 0 or as a failure.
+   Exact, not estimated — same trust level as the holdown counter. No DXF
+   unit conversion needed: `LEN` is already feet-inches text regardless of
+   the drawing's `$INSUNITS`.
 2. **Combined upload**: `/api/projects/upload` accepts either one file (PDF
    or DWG, today's behavior, unchanged) or exactly one PDF + one DWG in the
    same request. One project, one `analysis_results` row, one report.
@@ -68,6 +95,12 @@ complete-but-estimated.
    The project only ends up `failed` (nothing saved) if *both* halves raise.
    This is a deliberate, scoped exception to the existing
    total-failure-on-any-exception pattern — see Decisions above.
+   **Revision 2026-11-02 (final review):** when a combined upload's PDF half
+   succeeds and already has its own hardware/quantity estimates (e.g.
+   `simpson_hardware` HDU rows from Vision), and the DWG half also succeeds
+   with `dwg_holdowns`, both are present — the report/results page must say
+   which one a client should trust (the DWG-sourced exact count), not leave
+   two different holdown numbers sitting side by side unlabeled.
 5. **Report + upload UI**: a new report section for shear-wall LF (next to
    the existing holdown section); upload page accepts a PDF and/or a DWG in
    one submission, validates client-side that the two files aren't the same
@@ -84,21 +117,31 @@ complete-but-estimated.
   connection-geometry inference, a materially bigger project. These stay
   PDF/Vision-estimated only, unchanged.
 - **General (non-shear) wall framing LF** from the `WALLS` layer. That
-  layer mixes `LINE`/`HATCH`/`INSERT` (architectural double-wall traces,
-  not a clean centerline-per-wall layer like `S-SHEAR-WALL`) — not
-  validated as reliable this round. Revisit only if a future real file
-  shows it's usable.
+  layer mixes `LINE`/`HATCH`/`INSERT` (architectural double-wall traces, not
+  individually length-tagged like the `SHEAR-TEXT*` blocks) — not validated
+  as reliable this round. Revisit only if a future real file shows it's
+  usable.
 - **Adding a second file to an existing project after creation.** Only a
   single combined upload at project-creation time is supported. No
   "attach a DWG to this already-uploaded PDF project later" flow.
-- **New SE firms' DWG layer-naming conventions.** `S-SHEAR-WALL` is
-  verified against this firm's 2 files only — same caveat the holdown
-  counter already carries. A new firm's DWG needs re-validation before
-  trusting this number for it.
-- **Unrecognized drawing units.** If `$INSUNITS` isn't in the known
-  conversion table (inches, feet, mm, cm, meters), the function returns no
-  LF number plus a warning rather than guessing a conversion factor — per
-  CLAUDE.md rule 5, never return an unverified quantity as confirmed.
+- **New SE firms' DWG layer/block-naming conventions.** `SHEAR-TEXT1/2/3`
+  with a `LEN` attribute is verified against this firm's 2 files only — same
+  caveat the holdown counter already carries. A new firm's DWG needs
+  re-validation before trusting this number for it.
+- **Identifying what the `##=HFX` callout category means.** It's excluded
+  from the LF total because it has no `LEN` value to sum (not because its
+  meaning is known) — correct by construction, not because this spec
+  investigated what HFX itself represents.
+- **The `##` type-number attribute on `SHEAR-TEXT*` blocks.** Present and
+  parseable, matches the join key `melvin_requirements` memory identified on
+  2026-09-22 for the still-blocked wall-type→hardware schedule
+  cross-reference — not used by this spec (only `LEN` is read), noted here
+  only so a future session doesn't have to rediscover it.
+- **Malformed `LEN` text this spec's test files don't exercise.** The 2 real
+  files only produced the `L=F'-I"` format (plus the no-value `HFX` case);
+  any other malformed text is handled by the implementation's parse
+  function returning "unparseable" (excluded + logged), per CLAUDE.md rule
+  5, but isn't separately validated against a third real-world example.
 
 ## Data contract
 
@@ -107,12 +150,12 @@ complete-but-estimated.
 ```json
 {
   "dwg_holdowns": [{"model": "HDU2", "qty": 22}],
-  "dwg_shear_wall_lf": {"total_lf": 805.0, "segment_count": 41, "estimated": false},
+  "dwg_shear_wall_lf": {"total_lf": 323.8, "segment_count": 34, "estimated": false},
   "quantities": {"...": "unchanged — PDF-sourced, empty stub on DWG-only projects"}
 }
 ```
 
-If `$INSUNITS` is unrecognized: `"dwg_shear_wall_lf": {"total_lf": null, "segment_count": 41, "estimated": false, "warning": "unrecognized drawing units (INSUNITS=<n>), cannot convert to feet"}`.
+`segment_count` counts only the `SHEAR-TEXT*` inserts whose `LEN` was actually parsed and summed (not the total insert count including `HFX`-tagged ones). If every insert's `LEN` is blank or unparseable: `"dwg_shear_wall_lf": {"total_lf": null, "segment_count": 0, "estimated": false, "warning": "no parseable SHEAR-TEXT LEN values found"}`.
 
 A combined-upload project's `raw_json` is the PDF pipeline's normal output
 dict with `dwg_holdowns`, `dwg_shear_wall_lf`, and (if present)
@@ -135,9 +178,11 @@ dwg_filename      String, nullable
 ## Acceptance criteria
 
 1. `analyze_shear_wall_lf()` (or equivalent) run against the real DXF files
-   produces exactly: 508 Via De La Paz → `805.0` LF / 41 segments; George
-   St → `389.2` LF / 24 segments (both `$INSUNITS=1`, inches→feet). These
-   are deterministic geometry sums — exact match required, not "close to."
+   produces exactly: 508 Via De La Paz → `323.8` LF / `34` segments (16 of
+   the 50 `SHEAR-TEXT*` inserts are `##=HFX` with no `LEN`, excluded);
+   George St → `189.5` LF / `24` segments (2 of 26 are `##=HFX`, excluded).
+   These are deterministic sums of real engineer-authored text — exact match
+   required, not "close to."
 2. Uploading only a DWG still works exactly as before (holdowns +
    now also `dwg_shear_wall_lf`); uploading only a PDF is byte-for-byte
    unchanged in behavior and output.
@@ -162,3 +207,8 @@ dwg_filename      String, nullable
    `dwg_warnings` entry — not `failed`. The reverse (PDF fails, DWG
    succeeds) finishes `done` with DWG-only results plus an equivalent PDF
    failure note. Only both-halves-failing produces `failed`.
+8. A combined upload where both halves succeed and the PDF half's own
+   `simpson_hardware`/hardware estimate includes an HDU (holdown) row shows,
+   on the report and the results page, a visible note that the DWG-sourced
+   `dwg_holdowns` count is the one to trust — never two unlabeled,
+   potentially different holdown numbers with no indication which is exact.

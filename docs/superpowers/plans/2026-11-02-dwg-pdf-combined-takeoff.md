@@ -12,21 +12,41 @@
 
 ## Global Constraints
 
-- Shear-wall geometry lives on the `S-SHEAR-WALL` DXF layer, as `LWPOLYLINE` entities only.
-- Validation targets (exact, from the spec's recon): 508 Via De La Paz → `805.0` LF / `41` segments; 2624 George St → `389.2` LF / `24` segments (both `$INSUNITS=1`, inches).
-- `$INSUNITS` codes handled: `1` (inches), `2` (feet), `4` (millimeters), `5` (centimeters), `6` (meters). An unmapped code returns `total_lf: null` + a `warning` — never a guessed conversion (CLAUDE.md rule 5).
+- **Corrected 2026-11-02 (final whole-branch review):** shear-wall LF comes
+  from parsing the `LEN` attribute (`L=F'-I"` text, e.g. `L=7'-0"` → 7.0 ft)
+  on every `SHEAR-TEXT1`/`SHEAR-TEXT2`/`SHEAR-TEXT3` block insert, NOT from
+  summing `S-SHEAR-WALL` layer geometry. The geometry approach (summing
+  `LWPOLYLINE` perimeters) was implemented first and found wrong during
+  final review: that layer's entities are closed ~1.5"-wide rectangles
+  (walls drawn as outlines, not centerlines), so summing all 4 sides
+  returns roughly double the real length — and the original validation
+  numbers were computed the same wrong way, so the "exact match" was
+  circular. This section replaces that approach; `S-SHEAR-WALL` geometry is
+  no longer used anywhere in this feature.
+- Validation targets (exact, from direct inspection of the real files'
+  `SHEAR-TEXT*` block attributes): 508 Via De La Paz → `323.8` LF / `34`
+  segments (16 of 50 inserts are `##=HFX` with a blank `LEN`, excluded);
+  2624 George St → `189.5` LF / `24` segments (2 of 26 are `##=HFX`,
+  excluded).
+- No `$INSUNITS`/drawing-unit conversion is needed at all — `LEN` is already
+  feet-inches text written by the engineer, independent of the DXF's
+  internal drawing units. An insert whose `LEN` is blank or doesn't match
+  the `L=F'-I"` pattern is excluded from the sum (not an error, not a 0) —
+  per CLAUDE.md rule 5, never guess a length for unparseable text.
 - Combined-upload partial-failure semantics are non-negotiable, confirmed: one half failing → project `done` with the surviving half's data + a warning. Both halves failing → `failed`. This only changes behavior for the new combined path — existing single-file `pipeline_worker`/`dwg_pipeline_worker` total-failure behavior is unchanged.
 - No DB-level `CHECK` constraint for "at least one file" — enforced only in the upload endpoint (the only code path that creates a project).
 - Single combined upload request only. No "attach a second file to an existing project later" flow (out of scope per spec).
 - Existing single-file PDF-only and DWG-only upload behavior must be functionally unchanged after the schema migration.
+- **New (final review):** a combined upload where both halves succeed and the PDF half's own hardware estimate includes an HDU row must carry a visible note that `dwg_holdowns` is the number to trust — never two unlabeled holdown counts.
 
 ## Review Focus
 
 1. Two files of the same extension in one upload request (two PDFs, or two DWGs) → reject with a clear 400, never silently use one and drop the other.
 2. One half of a combined upload raises (bad DWG conversion, or an exception inside the PDF pipeline) while the other succeeds → project finishes `done` with the surviving half's data plus a warning describing the failure, never `failed`.
-3. `$INSUNITS` code absent from the conversion table → `dwg_shear_wall_lf.total_lf` is `null` with a `warning` field, never a plausible-looking wrong number.
+3. A `SHEAR-TEXT*` insert's `LEN` attribute is blank or doesn't match `L=F'-I"` → excluded from the sum with no change to `total_lf`, never counted as 0 feet and never guessed at.
 4. The Alembic migration runs against a DB that already has existing project rows (not a fresh `upgrade head`) → `pdf_path`/`dwg_path`/`pdf_filename`/`dwg_filename` are correctly backfilled by the old `original_filename`'s extension, no data loss.
 5. Editing `dwg_worker.py`'s `raw_json` assembly a second time doesn't regress the already-shipped `dwg_warnings`/`_dwg_source` behavior for the undetermined-holdown-markers case.
+6. A combined result with both a PDF-estimated HDU row and a DWG-exact `dwg_holdowns` row visibly states which one is authoritative.
 
 ---
 
@@ -47,49 +67,60 @@
 
 - [ ] **Step 1: Write the failing tests for `analyze_shear_wall_lf`**
 
-In `test_cad_dwg.py`, following the existing `_doc_with_shapes`-style synthetic-doc pattern:
+**Corrected 2026-11-02 (final whole-branch review).** The algorithm is
+parsing `SHEAR-TEXT1/2/3` block insert attributes' `LEN` field, not summing
+`S-SHEAR-WALL` layer geometry — the geometry approach was implemented,
+found wrong (that layer's entities are closed ~1.5"-wide rectangles; summing
+all 4 sides doubles the real length), and replaced. No `$INSUNITS`
+conversion is needed: `LEN` is already feet-inches text (`L=7'-0"` style).
+
+In `test_cad_dwg.py`, following the existing synthetic-doc pattern:
 
 ```python
-def _doc_with_shear_walls(segments, insunits=1):
-    """segments: list of lists of (x, y) vertices, one LWPOLYLINE each, on S-SHEAR-WALL."""
+def _doc_with_shear_text(inserts):
+    """inserts: list of (hashtag, len_text) pairs, e.g. ("1", "L=7'-0\"") or ("HFX", "")."""
     doc = ezdxf.new()
-    doc.header["$INSUNITS"] = insunits
-    doc.layers.add("S-SHEAR-WALL")
     msp = doc.modelspace()
-    for pts in segments:
-        msp.add_lwpolyline(pts, dxfattribs={"layer": "S-SHEAR-WALL"})
+    for block_name in ("SHEAR-TEXT1", "SHEAR-TEXT2", "SHEAR-TEXT3"):
+        block = doc.blocks.new(block_name)
+        block.add_attdef("##", dxfattribs={"insert": (0, 0)})
+        block.add_attdef("LEN", dxfattribs={"insert": (0, -1)})
+    for i, (hashtag, len_text) in enumerate(inserts):
+        block_name = ("SHEAR-TEXT1", "SHEAR-TEXT2", "SHEAR-TEXT3")[i % 3]
+        ins = msp.add_blockref(block_name, (i * 10, 0))
+        ins.add_attrib("##", hashtag, (i * 10, 0))
+        ins.add_attrib("LEN", len_text, (i * 10, -1))
     return doc
 
-def test_shear_wall_lf_sums_segments_converted_to_feet():
+def test_shear_wall_lf_sums_parsed_len_attributes():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
-    # two straight segments: 120in (10ft) and 240in (20ft)
-    doc = _doc_with_shear_walls([[(0, 0), (120, 0)], [(0, 100), (240, 100)]], insunits=1)
+    doc = _doc_with_shear_text([("1", "L=7'-0\""), ("1", "L=12'-11\""), ("2", "L=4'-11\"")])
     result = analyze_shear_wall_lf(doc)
-    assert result == {"total_lf": 30.0, "segment_count": 2, "estimated": False, "warning": None}
+    assert result == {"total_lf": 24.8, "segment_count": 3, "estimated": False, "warning": None}
 
-def test_shear_wall_lf_ignores_other_layers():
+def test_shear_wall_lf_excludes_blank_len_without_counting_as_zero():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
-    doc = _doc_with_shear_walls([[(0, 0), (120, 0)]], insunits=1)
-    doc.modelspace().add_lwpolyline([(0, 0), (1200, 0)], dxfattribs={"layer": "WALLS"})
+    doc = _doc_with_shear_text([("1", "L=10'-0\""), ("HFX", "")])
     result = analyze_shear_wall_lf(doc)
-    assert result["segment_count"] == 1
     assert result["total_lf"] == 10.0
+    assert result["segment_count"] == 1  # the HFX insert isn't counted, not counted as 0
 
-def test_shear_wall_lf_no_layer_entities_is_zero():
+def test_shear_wall_lf_no_shear_text_inserts_is_zero():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
     doc = ezdxf.new()
-    doc.header["$INSUNITS"] = 1
     result = analyze_shear_wall_lf(doc)
     assert result == {"total_lf": 0.0, "segment_count": 0, "estimated": False, "warning": None}
 
-def test_shear_wall_lf_unrecognized_insunits_warns_instead_of_guessing():
+def test_shear_wall_lf_unparseable_len_warns_instead_of_guessing():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
-    doc = _doc_with_shear_walls([[(0, 0), (120, 0)]], insunits=0)  # 0 = unitless/unspecified
+    doc = _doc_with_shear_text([("1", "not a length")])
     result = analyze_shear_wall_lf(doc)
-    assert result["total_lf"] is None
-    assert result["segment_count"] == 1
-    assert "INSUNITS" in result["warning"]
+    assert result["total_lf"] == 0.0
+    assert result["segment_count"] == 0
+    assert result["warning"] is not None
 ```
+
+(If `add_attdef`/`add_attrib` on a synthetic `ezdxf.new()` block proves awkward to set up correctly, an equally valid alternative is driving `analyze_shear_wall_lf` directly off a small list of `(tag, len_text)` tuples rather than a full ezdxf `doc` — use your judgment on whichever is cleaner to test reliably, as long as the function's real signature still takes an opened ezdxf `Drawing` as the brief's Interfaces block specifies, since `analyze_dwg_quantities` passes it the already-opened `doc`.)
 
 - [ ] **Step 2: Run tests to verify they fail**
 
@@ -98,7 +129,7 @@ Expected: FAIL with `ImportError` / `AttributeError: module has no attribute 'an
 
 - [ ] **Step 3: Implement `analyze_shear_wall_lf` in `cad_dwg.py`**
 
-Add a module-level `SHEAR_WALL_LAYER = "S-SHEAR-WALL"` and an `INSUNITS_TO_FEET` dict mapping `{1: 1/12, 2: 1.0, 4: 1/304.8, 5: 1/30.48, 6: 1/0.3048}`. For each `LWPOLYLINE` on that layer: get its vertices via `e.get_points("xy")`, sum consecutive-pair distances with `math.dist`, and if `e.closed` is true also include the distance from the last vertex back to the first. Sum all segments' lengths across the layer (native drawing units). Look up `doc.header.get("$INSUNITS")` once; if the code isn't in `INSUNITS_TO_FEET`, return `total_lf: None` and a `warning` naming the unrecognized code; otherwise multiply the native-unit sum by the looked-up factor and round to 1 decimal place (matching the spec's stated precision).
+Add a module-level `_LEN_RE = re.compile(r"L=(\d+)[\x27\"-]+(\d+)")` (matches `L=7'-0"`, and tolerates the real files' occasional missing `'` or `"` typo, e.g. `L=5-10"`). Iterate `msp.query("INSERT")` (or equivalent) for inserts whose block name starts with `SHEAR-TEXT`; for each, read its `LEN` attribute text (via the insert's `attribs`, matching the pattern already used for `dxfattribs`/`attribs` access elsewhere in this file). If `LEN` is blank or doesn't match `_LEN_RE`, skip it entirely (don't count toward `segment_count`, don't treat as 0, don't warn — per the spec, a blank `LEN` is the real `##=HFX` non-length-bearing category, confirmed on both real files, not an error). If nothing in the whole scan parsed and at least one insert existed, consider whether a `warning` is warranted (see test 4 above — a wholly-unparseable file should warn, since that likely indicates a differently-formatted file worth flagging, versus the expected/known `HFX` blanks which should not warn). Sum each parsed value (`feet + inches/12`) and round to 1 decimal place.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
@@ -110,7 +141,7 @@ Expected: PASS
 Run against the real committed DXF files (not pytest — these are large real files, same precedent as the original holdown counter's Task 7):
 
 ```bash
-cd app/backend && source venv/bin/activate && python3 -c "
+cd app/backend && venv/bin/python -c "
 import ezdxf
 from app.pipeline.cad_dwg import analyze_shear_wall_lf
 for path in ['scripts/output/dwg/508 Via De La Paz---STRUCT ---FOR MELVIN.dxf',
@@ -120,7 +151,7 @@ for path in ['scripts/output/dwg/508 Via De La Paz---STRUCT ---FOR MELVIN.dxf',
 "
 ```
 
-Expected: 508 → `{'total_lf': 805.0, 'segment_count': 41, ...}`; George St → `{'total_lf': 389.2, 'segment_count': 24, ...}` (per Global Constraints). If the numbers differ, stop and investigate before continuing — this is the real-data check that keeps the synthetic unit tests honest.
+Expected (per Global Constraints): 508 → `{'total_lf': 323.8, 'segment_count': 34, ...}`; George St → `{'total_lf': 189.5, 'segment_count': 24, ...}`. If the numbers differ, stop and investigate — don't adjust the algorithm to force a match.
 
 - [ ] **Step 6: Write the failing test for `analyze_dwg_quantities`**
 
@@ -160,13 +191,15 @@ Expected: PASS, including the pre-existing `test_undetermined_markers_surface_as
 
 - [ ] **Step 10: Add a report section for shear-wall LF**
 
-In `generator.py`, next to the existing `dwg_hw`/`dwg_warnings` block: read `data.get("dwg_shear_wall_lf")`; if its `total_lf` is not `None`, add a line under the "Holdown Takeoff (from DWG geometry)" section (or its own short section if cleaner given the existing layout) stating the exact LF, captioned as exact geometry, not an estimate — same captioning convention as the holdown table. Add `test_generate_report_renders_shear_wall_lf` to `test_report.py` following the existing `test_generate_report_renders_dwg_warnings_for_undetermined_markers` pattern.
+In `generator.py`, next to the existing `dwg_hw`/`dwg_warnings` block: read `data.get("dwg_shear_wall_lf")`; if its `total_lf` is not `None`, add a line under its own short section (not under "Holdown Takeoff (from DWG geometry)" — a shear-wall-only warning rendering under the holdown heading would be misleading, per final review) stating the exact LF, captioned as exact geometry, not an estimate — same captioning convention as the holdown table. If `dwg_warnings` entries exist that aren't specifically about holdowns (e.g. a shear-wall `LEN`-parsing warning, or — once Task 3 lands — a combined-upload half-failure warning), give warnings their own neutral heading (e.g. "DWG/Analysis Warnings") rather than nesting them under "Holdown Takeoff" regardless of their actual subject. Add `test_generate_report_renders_shear_wall_lf` to `test_report.py` following the existing `test_generate_report_renders_dwg_warnings_for_undetermined_markers` pattern.
+
+**Also add (final review, Decisions/AC8):** when `data` has both `dwg_holdowns` (non-empty) and a PDF-sourced hardware list (e.g. `simpson_hardware`) containing an HDU model row, render a one-line note that the DWG-sourced holdown count is the one to trust. This only ever fires on a combined-upload result (Tasks 3-4, not yet built when this task started) but belongs in `generator.py` since that's the only place both sources are ever rendered together — write it now so Task 3/4 don't need to touch the report again. Add a test seeding `raw_json` with both keys present and asserting the note renders.
 
 - [ ] **Step 11: Commit**
 
 ```bash
 git add app/backend/app/pipeline/cad_dwg.py app/backend/app/pipeline/dwg_worker.py app/backend/app/report/generator.py app/backend/tests/test_cad_dwg.py app/backend/tests/test_dwg_worker.py app/backend/tests/test_report.py
-git commit -m "feat(dwg): extract exact shear-wall linear footage from S-SHEAR-WALL layer"
+git commit -m "feat(dwg): extract exact shear-wall linear footage from SHEAR-TEXT LEN attributes"
 ```
 
 ---
