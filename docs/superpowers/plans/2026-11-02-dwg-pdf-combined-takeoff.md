@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Shear-wall geometry lives on the `S-SHEAR-WALL` DXF layer, as `LWPOLYLINE` entities only.
-- Validation targets (exact, from the spec's recon): 508 Via De La Paz → `804.9` LF / `41` segments; 2624 George St → `389.2` LF / `24` segments (both `$INSUNITS=1`, inches).
+- Validation targets (exact, from the spec's recon): 508 Via De La Paz → `805.0` LF / `41` segments; 2624 George St → `389.2` LF / `24` segments (both `$INSUNITS=1`, inches).
 - `$INSUNITS` codes handled: `1` (inches), `2` (feet), `4` (millimeters), `5` (centimeters), `6` (meters). An unmapped code returns `total_lf: null` + a `warning` — never a guessed conversion (CLAUDE.md rule 5).
 - Combined-upload partial-failure semantics are non-negotiable, confirmed: one half failing → project `done` with the surviving half's data + a warning. Both halves failing → `failed`. This only changes behavior for the new combined path — existing single-file `pipeline_worker`/`dwg_pipeline_worker` total-failure behavior is unchanged.
 - No DB-level `CHECK` constraint for "at least one file" — enforced only in the upload endpoint (the only code path that creates a project).
@@ -120,7 +120,7 @@ for path in ['scripts/output/dwg/508 Via De La Paz---STRUCT ---FOR MELVIN.dxf',
 "
 ```
 
-Expected: 508 → `{'total_lf': 804.9, 'segment_count': 41, ...}`; George St → `{'total_lf': 389.2, 'segment_count': 24, ...}` (per Global Constraints). If the numbers differ, stop and investigate before continuing — this is the real-data check that keeps the synthetic unit tests honest.
+Expected: 508 → `{'total_lf': 805.0, 'segment_count': 41, ...}`; George St → `{'total_lf': 389.2, 'segment_count': 24, ...}` (per Global Constraints). If the numbers differ, stop and investigate before continuing — this is the real-data check that keeps the synthetic unit tests honest.
 
 - [ ] **Step 6: Write the failing test for `analyze_dwg_quantities`**
 

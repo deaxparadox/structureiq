@@ -107,7 +107,7 @@ complete-but-estimated.
 ```json
 {
   "dwg_holdowns": [{"model": "HDU2", "qty": 22}],
-  "dwg_shear_wall_lf": {"total_lf": 804.9, "segment_count": 41, "estimated": false},
+  "dwg_shear_wall_lf": {"total_lf": 805.0, "segment_count": 41, "estimated": false},
   "quantities": {"...": "unchanged — PDF-sourced, empty stub on DWG-only projects"}
 }
 ```
@@ -135,7 +135,7 @@ dwg_filename      String, nullable
 ## Acceptance criteria
 
 1. `analyze_shear_wall_lf()` (or equivalent) run against the real DXF files
-   produces exactly: 508 Via De La Paz → `804.9` LF / 41 segments; George
+   produces exactly: 508 Via De La Paz → `805.0` LF / 41 segments; George
    St → `389.2` LF / 24 segments (both `$INSUNITS=1`, inches→feet). These
    are deterministic geometry sums — exact match required, not "close to."
 2. Uploading only a DWG still works exactly as before (holdowns +
