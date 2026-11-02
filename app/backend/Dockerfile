@@ -13,7 +13,7 @@ RUN sed -i 's|deb.debian.org/debian-security|archive.debian.org/debian-security|
 
 # ODA File Converter (DWG -> DXF). Needs apt lists refreshed so its runtime deps resolve.
 RUN apt-get update && \
-    curl -sL -o /tmp/oda.deb "https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_lnxX64_11dll.deb" && \
+    curl -fsSL -o /tmp/oda.deb "https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_lnxX64_11dll.deb" && \
     apt-get install -y /tmp/oda.deb && \
     rm -f /tmp/oda.deb && \
     rm -rf /var/lib/apt/lists/*
