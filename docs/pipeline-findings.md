@@ -647,5 +647,36 @@ found — see `TODO.md` 2026-10-01/10-13), the wall-type→hardware schedule-tab
 cross-reference, and George St's own holdown validation (still waiting on Melvin's
 HDU/holdown order as of 2026-10-13).
 
+## 16. Live Deploy to Shared VPS — 2 Production Bugs Found, Not Caused by This Feature (2026-11-02)
+
+Deploying section 15's feature to the existing shared VPS (`melvin-ai-ocr`, co-hosted with
+BuildConnect) surfaced two real, pre-existing production bugs — neither introduced by this
+feature, both already present in the running deployment:
+
+1. **Prod Postgres had never been migrated.** `alembic upgrade head` had apparently never
+   run against this DB volume (zero tables, `relation "users" does not exist` on every
+   login). The container had been "up and healthy" for 3 weeks regardless — a healthy
+   container and port-open check say nothing about whether the schema exists.
+2. **`NEXT_PUBLIC_API_URL` hardcoded to `localhost` in `app/docker-compose.yml`**, a
+   regression from commit `f18c793` that deliberately undid an earlier per-host-configurable
+   fix (`a2b47c7`). Broke login for any deployment whose backend isn't reachable as
+   `localhost` from the browser — i.e. every real deployment, this one included. A curl/port
+   check against the backend never catches this class of bug because the backend itself is
+   fine; only the browser's own outbound request fails. Caught via a real browser session
+   (Canary), not via API calls.
+
+**Verification method that actually caught both:** a scripted `curl` smoke test of the API
+would NOT have caught bug 2 (the backend endpoints work fine in isolation) and might not
+have caught bug 1 either depending on call order. Only a real browser session driving the
+actual login form surfaced both. Added to this project's standing e2e-validation discipline
+(see `feedback_real_e2e_validation` memory): for a user-facing deploy, verify through the
+real UI/browser, not just the API.
+
+Fixes: ran the migration directly against prod; restored the configurable build arg
+(commit `2549da4`) and set the VPS's own `.env` to its real public address, then rebuilt the
+frontend image `--no-cache` (Next.js bakes `NEXT_PUBLIC_*` vars in at build time, so a
+runtime env change alone does nothing). Re-verified via a second live Canary session: login
+succeeds, real DWG upload completes, holdown breakdown exactly matches ground truth.
+
 Plan + spec: `docs/superpowers/plans/2026-11-02-dwg-upload-holdown-takeoff*.md`. Branch
 `feat/dwg-upload-holdown-takeoff`.

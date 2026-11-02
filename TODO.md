@@ -1,7 +1,47 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-02 (DWG upload shipped in the app)
+**Last Updated:** 2026-11-02 (DWG upload deployed live on the shared VPS)
+
+---
+
+## 2026-11-02 (same day) — DWG upload deployed to the shared VPS, 2 more real bugs found
+
+Deployed the merged `feat/dwg-upload-holdown-takeoff` branch (commit `e20d2a5`, later
+`2549da4`) to the existing `melvin-ai-ocr` deployment on the shared VPS (also hosts
+BuildConnect via nginx, untouched). Rebased `app/backend/Dockerfile` onto
+`python:3.11-slim-bookworm` (prod had already manually patched its base image the same
+way — matched it properly instead of leaving a drifted Dockerfile) — this also fully
+superseded the libstdc++ backport workaround above with a real supported base.
+
+**Two more real, pre-existing production bugs found and fixed during the deploy itself
+(neither caused by this feature; both would have blocked any user regardless):**
+1. **Production Postgres had zero tables.** `alembic upgrade head` had apparently never
+   been run against this DB volume — every login/register was a 500
+   (`UndefinedTableError: relation "users" does not exist`), even though the `db`
+   container had been healthy for 3 weeks. This means the live site may never have
+   actually worked for a real end user before this fix. Fixed by running the migration
+   (`001_initial_schema`, `002_rate_sheet`) directly against prod.
+2. **`NEXT_PUBLIC_API_URL` regression.** `app/docker-compose.yml`'s frontend build arg had
+   been hardcoded to `"http://localhost:8037"` by commit `f18c793`, which deliberately
+   undid an earlier fix (`a2b47c7`) that made it configurable per-host — breaking login
+   for any deployment whose backend isn't reachable as `localhost` from the browser (i.e.
+   every real deployment). Caught live via a Canary browser session: login visibly failed
+   with "Failed to fetch" / `ERR_CONNECTION_REFUSED`. Fixed (commit `2549da4`) by restoring
+   `${NEXT_PUBLIC_API_URL:-http://localhost:8037}` and setting the VPS's own `.env` to its
+   real public address; rebuilt the frontend image `--no-cache` so the new value actually
+   gets baked in (Next.js inlines `NEXT_PUBLIC_*` at build time, not at runtime).
+
+**Verified live, end-to-end, via a real browser (Canary), not curl/API:** registered demo
+account, logged in, uploaded the real 508 Via De La Paz DWG through the actual upload UI,
+waited for background processing, opened the results page. Exact ground-truth match:
+HDU2×22, HDU4×8, HDU11×4 (HDU8×2 correctly absent — known pre-existing gap, not a
+regression). Report PDF button present and renders the project name correctly.
+
+**Lesson, worth remembering for future deploys to this or any other host:** "the container
+is up and the port responds" is not the same claim as "a real user can log in and use it."
+Both bugs here were invisible to a port/health check and only surfaced through an actual
+login attempt from a real browser.
 
 ---
 
