@@ -1,0 +1,68 @@
+"""DWG upload worker entry point. Parallel to pipeline_worker (runner.py) but
+for the DWG/holdown-takeoff path -- no Vision/OCR/callout passes, just the
+geometry-based holdown count from cad_dwg.py.
+"""
+import shutil
+import uuid
+from pathlib import Path
+
+from sqlalchemy import create_engine
+
+from app.pipeline import job_db
+from app.pipeline.cad_dwg import analyze_dwg_holdowns, holdowns_to_hardware_list
+
+
+def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_url: str) -> None:
+    """
+    Entry point for ProcessPoolExecutor. Runs in a separate OS process.
+    Creates its own synchronous DB connection -- cannot share the async engine.
+    """
+    engine = create_engine(db_sync_url)
+    scratch_dir = str(Path(work_dir) / "dwg_work" / project_id)
+
+    def write_event(step: str, message: str, pct: int) -> None:
+        job_db.write_event(engine, project_id, step, message, pct)
+
+    def update_status(status: str, set_completed: bool = False) -> None:
+        job_db.update_status(engine, project_id, status, set_completed=set_completed)
+
+    try:
+        update_status("processing")
+        write_event("started", "DWG analysis started", 0)
+
+        result = analyze_dwg_holdowns(dwg_path, scratch_dir)
+
+        raw_json = {
+            "dwg_holdowns": holdowns_to_hardware_list(result["by_model"]),
+            "quantities": {
+                "estimated": False,
+                "floor_framing": [],
+                "wall_framing": [],
+                "plywood": [],
+                "hardware": [],
+            },
+            "_dwg_source": {
+                "layer": result["layer"],
+                "estimated": result["estimated"],
+                "note": result.get("note"),
+            },
+        }
+
+        result_id = str(uuid.uuid4())
+        job_db.save_result(engine, project_id, result_id, raw_json)
+
+        write_event("done", "DWG analysis complete", 100)
+        update_status("done", set_completed=True)
+
+    except Exception as e:
+        try:
+            write_event("error", f"DWG analysis failed: {e}", 0)
+        except Exception:
+            pass
+        try:
+            update_status("failed")
+        except Exception:
+            pass
+    finally:
+        shutil.rmtree(scratch_dir, ignore_errors=True)
+        engine.dispose()
