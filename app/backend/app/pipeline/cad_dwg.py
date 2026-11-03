@@ -168,10 +168,10 @@ def analyze_shear_wall_lf(doc) -> dict:
     different, non-length-bearing callout category) is excluded from the
     sum: not counted as 0, not an error. An insert whose LEN is present but
     doesn't match the expected format is also excluded (never guess a
-    length -- CLAUDE.md rule 5); if that happens to every insert in the file,
-    that's flagged with a warning since it likely means a differently
-    formatted file worth a human look, as opposed to the expected/known
-    blank-LEN HFX case, which is not warned about.
+    length -- CLAUDE.md rule 5) and always flagged with a warning naming how
+    many inserts were skipped -- even when most of the file parsed fine, a
+    silently-dropped insert would otherwise make an undercounted total_lf
+    look like a complete, exact number.
     """
     msp = doc.modelspace()
     inserts = [
@@ -181,7 +181,7 @@ def analyze_shear_wall_lf(doc) -> dict:
 
     total_in = 0
     segment_count = 0
-    saw_unparseable_nonblank = False
+    unparseable_count = 0
     for ins in inserts:
         len_text = ""
         for attrib in ins.attribs:
@@ -192,15 +192,18 @@ def analyze_shear_wall_lf(doc) -> dict:
             continue  # blank LEN (##=HFX on both real files) -- not length-bearing, not an error
         match = _LEN_RE.search(len_text)
         if not match:
-            saw_unparseable_nonblank = True
+            unparseable_count += 1
             continue
         feet, inches = int(match.group(1)), int(match.group(2))
         total_in += feet * 12 + inches
         segment_count += 1
 
     warning = None
-    if segment_count == 0 and saw_unparseable_nonblank:
-        warning = "no parseable SHEAR-TEXT LEN values found -- check LEN attribute format"
+    if unparseable_count:
+        warning = (
+            f"{unparseable_count} SHEAR-TEXT insert(s) had a LEN value in an unrecognized "
+            "format and were excluded -- total_lf may be an undercount, check LEN attribute format"
+        )
 
     return {
         "total_lf": round(total_in / 12, 1), "segment_count": segment_count,

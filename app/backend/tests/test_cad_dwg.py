@@ -138,6 +138,19 @@ def test_shear_wall_lf_unparseable_len_warns_instead_of_guessing():
     assert result["warning"] is not None
 
 
+def test_shear_wall_lf_mixed_parseable_and_unparseable_warns_not_silent_undercount():
+    """A partial parse failure must still warn -- an otherwise-exact-looking total_lf
+    that silently dropped one bad insert would be an unflagged undercount
+    (CLAUDE.md rule 5)."""
+    from app.pipeline.cad_dwg import analyze_shear_wall_lf
+    doc = _doc_with_shear_text([("1", "L=7'-0\""), ("1", "garbled"), ("2", "L=4'-11\"")])
+    result = analyze_shear_wall_lf(doc)
+    assert result["total_lf"] == 11.9  # only the 2 parseable inserts: 84in + 59in = 143in
+    assert result["segment_count"] == 2
+    assert result["warning"] is not None
+    assert "1 SHEAR-TEXT insert" in result["warning"]
+
+
 def test_analyze_dwg_quantities_converts_once_returns_both(tmp_path, monkeypatch):
     from app.pipeline import cad_dwg
     fake_doc = object()
