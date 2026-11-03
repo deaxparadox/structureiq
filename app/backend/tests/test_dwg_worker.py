@@ -130,7 +130,7 @@ def test_working_directory_is_cleaned_up_on_both_success_and_failure(tmp_path):
 def test_shear_wall_lf_added_alongside_holdowns(tmp_path):
     db_path = tmp_path / "test.db"
     engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
-    shear_wall = {"total_lf": 804.9, "segment_count": 41, "estimated": False, "warning": None}
+    shear_wall = {"total_lf": 323.8, "segment_count": 34, "estimated": False, "warning": None}
     with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
         mock_analyze.return_value = {
             "holdowns": {"by_model": {"HDU2": 22}, "total": 22, "layer": "HOLDOWN", "estimated": False},
@@ -146,7 +146,7 @@ def test_shear_wall_lf_added_alongside_holdowns(tmp_path):
     assert raw["dwg_holdowns"] == [{"model": "HDU2", "qty": 22}]
 
 
-def test_shear_wall_warning_appended_not_overwriting_holdown_note(tmp_path):
+def test_shear_wall_warning_stays_on_its_own_key_not_mixed_into_holdown_warnings(tmp_path):
     db_path = tmp_path / "test.db"
     engine, project_id, pid_hex = _setup_project(tmp_path, db_path)
     with patch("app.pipeline.dwg_worker.analyze_dwg_quantities") as mock_analyze:
@@ -155,8 +155,8 @@ def test_shear_wall_warning_appended_not_overwriting_holdown_note(tmp_path):
                 "by_model": {}, "total": 7, "layer": "HOLDOWN", "estimated": False,
                 "note": "no HOLDOWN legend text found -- cannot separate legend icon(s) from field markers",
             },
-            "shear_wall": {"total_lf": None, "segment_count": 3, "estimated": False,
-                           "warning": "unrecognized $INSUNITS code 0 -- cannot convert shear-wall geometry to feet"},
+            "shear_wall": {"total_lf": 0.0, "segment_count": 0, "estimated": False,
+                           "warning": "no parseable SHEAR-TEXT LEN values found -- check LEN attribute format"},
         }
         dwg_pipeline_worker(project_id, str(tmp_path / "fake.dwg"), str(tmp_path), f"sqlite:///{db_path}")
 
@@ -164,6 +164,9 @@ def test_shear_wall_warning_appended_not_overwriting_holdown_note(tmp_path):
     with engine.connect() as conn:
         raw = conn.execute(text("SELECT raw_json FROM analysis_results WHERE project_id=:pid"), {"pid": pid_hex}).fetchone()[0]
     raw = raw if isinstance(raw, dict) else json.loads(raw)
-    assert len(raw["dwg_warnings"]) == 2
+    # Only the holdown note belongs in dwg_warnings -- the shear-wall warning stays
+    # inside dwg_shear_wall_lf so the report renders it under the Shear Wall section,
+    # not mislabeled under Holdown Takeoff.
+    assert len(raw["dwg_warnings"]) == 1
     assert "up to 7 marker(s)" in raw["dwg_warnings"][0]
-    assert "$INSUNITS" in raw["dwg_warnings"][1]
+    assert raw["dwg_shear_wall_lf"]["warning"] == "no parseable SHEAR-TEXT LEN values found -- check LEN attribute format"

@@ -61,8 +61,10 @@ def dwg_pipeline_worker(project_id: str, dwg_path: str, work_dir: str, db_sync_u
             # `total` is every shape on the layer, including the legend's own example --
             # an upper bound on real field markers, not a confirmed count (CLAUDE.md rule 5).
             raw_json["dwg_warnings"] = [f"{note} (up to {holdowns.get('total', 0)} marker(s), includes legend icon, model undetermined)"]
-        if shear_wall["warning"]:
-            raw_json.setdefault("dwg_warnings", []).append(shear_wall["warning"])
+        # shear_wall's own "warning" (if any) stays inside raw_json["dwg_shear_wall_lf"]
+        # only -- it's rendered in the report's Shear Wall section, not mixed into the
+        # Holdown section's dwg_warnings (that used to mislabel a shear-wall-only
+        # problem as a holdown finding).
 
         result_id = str(uuid.uuid4())
         job_db.save_result(engine, project_id, result_id, raw_json)

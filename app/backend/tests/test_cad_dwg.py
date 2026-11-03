@@ -91,49 +91,51 @@ def test_holdowns_to_hardware_list_empty_dict_is_empty_list():
     assert holdowns_to_hardware_list({}) == []
 
 
-def _doc_with_shear_walls(segments, insunits=1):
-    """segments: list of lists of (x, y) vertices, one LWPOLYLINE each, on S-SHEAR-WALL."""
+def _doc_with_shear_text(inserts):
+    """inserts: list of (hashtag, len_text) pairs, e.g. ("1", "L=7'-0\"") or ("HFX", "")."""
     doc = ezdxf.new()
-    doc.header["$INSUNITS"] = insunits
-    doc.layers.add("S-SHEAR-WALL")
     msp = doc.modelspace()
-    for pts in segments:
-        msp.add_lwpolyline(pts, dxfattribs={"layer": "S-SHEAR-WALL"})
+    for block_name in ("SHEAR-TEXT1", "SHEAR-TEXT2", "SHEAR-TEXT3"):
+        block = doc.blocks.new(block_name)
+        block.add_attdef("##", dxfattribs={"insert": (0, 0)})
+        block.add_attdef("LEN", dxfattribs={"insert": (0, -1)})
+    for i, (hashtag, len_text) in enumerate(inserts):
+        block_name = ("SHEAR-TEXT1", "SHEAR-TEXT2", "SHEAR-TEXT3")[i % 3]
+        ins = msp.add_blockref(block_name, (i * 10, 0))
+        ins.add_attrib("##", hashtag, (i * 10, 0))
+        ins.add_attrib("LEN", len_text, (i * 10, -1))
     return doc
 
 
-def test_shear_wall_lf_sums_segments_converted_to_feet():
+def test_shear_wall_lf_sums_parsed_len_attributes():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
-    # two straight segments: 120in (10ft) and 240in (20ft)
-    doc = _doc_with_shear_walls([[(0, 0), (120, 0)], [(0, 100), (240, 100)]], insunits=1)
+    doc = _doc_with_shear_text([("1", "L=7'-0\""), ("1", "L=12'-11\""), ("2", "L=4'-11\"")])
     result = analyze_shear_wall_lf(doc)
-    assert result == {"total_lf": 30.0, "segment_count": 2, "estimated": False, "warning": None}
+    assert result == {"total_lf": 24.8, "segment_count": 3, "estimated": False, "warning": None}
 
 
-def test_shear_wall_lf_ignores_other_layers():
+def test_shear_wall_lf_excludes_blank_len_without_counting_as_zero():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
-    doc = _doc_with_shear_walls([[(0, 0), (120, 0)]], insunits=1)
-    doc.modelspace().add_lwpolyline([(0, 0), (1200, 0)], dxfattribs={"layer": "WALLS"})
+    doc = _doc_with_shear_text([("1", "L=10'-0\""), ("HFX", "")])
     result = analyze_shear_wall_lf(doc)
-    assert result["segment_count"] == 1
     assert result["total_lf"] == 10.0
+    assert result["segment_count"] == 1  # the HFX insert isn't counted, not counted as 0
 
 
-def test_shear_wall_lf_no_layer_entities_is_zero():
+def test_shear_wall_lf_no_shear_text_inserts_is_zero():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
     doc = ezdxf.new()
-    doc.header["$INSUNITS"] = 1
     result = analyze_shear_wall_lf(doc)
     assert result == {"total_lf": 0.0, "segment_count": 0, "estimated": False, "warning": None}
 
 
-def test_shear_wall_lf_unrecognized_insunits_warns_instead_of_guessing():
+def test_shear_wall_lf_unparseable_len_warns_instead_of_guessing():
     from app.pipeline.cad_dwg import analyze_shear_wall_lf
-    doc = _doc_with_shear_walls([[(0, 0), (120, 0)]], insunits=0)  # 0 = unitless/unspecified
+    doc = _doc_with_shear_text([("1", "not a length")])
     result = analyze_shear_wall_lf(doc)
-    assert result["total_lf"] is None
-    assert result["segment_count"] == 1
-    assert "INSUNITS" in result["warning"]
+    assert result["total_lf"] == 0.0
+    assert result["segment_count"] == 0
+    assert result["warning"] is not None
 
 
 def test_analyze_dwg_quantities_converts_once_returns_both(tmp_path, monkeypatch):

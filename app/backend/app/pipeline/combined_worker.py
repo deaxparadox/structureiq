@@ -66,14 +66,14 @@ def combined_pipeline_worker(
             run_ocr_passes(pdf_path, pdf_result, write_event)
             run_callout_engine(pdf_path, pdf_result, google_api_key=google_api_key, on_progress=write_event)
         except Exception as e:
-            pdf_error = str(e)
+            pdf_error = f"{type(e).__name__}: {e}"
 
         dwg_result = None
         dwg_error = None
         try:
             dwg_result = analyze_dwg_quantities(dwg_path, scratch_dir)
         except Exception as e:
-            dwg_error = str(e)
+            dwg_error = f"{type(e).__name__}: {e}"
 
         if pdf_error and dwg_error:
             raise RuntimeError(f"PDF analysis failed: {pdf_error}; DWG analysis failed: {dwg_error}")
@@ -105,8 +105,8 @@ def combined_pipeline_worker(
                 dwg_warnings.append(
                     f"{note} (up to {holdowns.get('total', 0)} marker(s), includes legend icon, model undetermined)"
                 )
-            if shear_wall["warning"]:
-                dwg_warnings.append(shear_wall["warning"])
+            # shear_wall's own "warning" (if any) stays inside raw_json["dwg_shear_wall_lf"]
+            # only -- see dwg_worker.py for why it's not mixed into dwg_warnings.
 
         if dwg_warnings:
             raw_json["dwg_warnings"] = dwg_warnings

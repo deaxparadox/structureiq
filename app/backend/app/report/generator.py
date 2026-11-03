@@ -413,14 +413,16 @@ def generate_report(data: dict, output_path: str) -> None:
     # sqft estimate — rendered unconditionally, independent of `quantities`.
     dwg_hw = data.get("dwg_holdowns", [])
     dwg_warnings = data.get("dwg_warnings", [])
-    shear_lf = data.get("dwg_shear_wall_lf") or {}
-    if shear_lf.get("total_lf") is not None:
+    shear_lf = data.get("dwg_shear_wall_lf")
+    if shear_lf is not None:
         elements.extend(_section_title("Shear Wall Linear Footage (from DWG geometry)", styles))
         elements.append(Paragraph(
-            f"{shear_lf['total_lf']} LF across {shear_lf.get('segment_count', 0)} segment(s) "
-            "on layer S-SHEAR-WALL. Exact CAD geometry — not an estimate.",
+            f"{shear_lf['total_lf']} LF across {shear_lf.get('segment_count', 0)} segment(s), "
+            "from engineer-authored SHEAR-TEXT length callouts. Exact — not an estimate.",
             styles["body"]
         ))
+        if shear_lf.get("warning"):
+            elements.append(Paragraph(f"Warning: {shear_lf['warning']}", styles["body"]))
         elements.append(Spacer(1, 0.1 * inch))
     if dwg_hw or dwg_warnings:
         elements.extend(_section_title("Holdown Takeoff (from DWG geometry)", styles))
@@ -434,6 +436,10 @@ def generate_report(data: dict, output_path: str) -> None:
                 [item.get("model", ""), str(item.get("qty", 0))] for item in dwg_hw
             ]
             elements.append(_std_table(dwg_hw_rows, [5.5 * inch, 1.5 * inch]))
+            elements.append(Paragraph(
+                "These exact DWG counts supersede any Simpson HDU estimate elsewhere in this report.",
+                styles["body"]
+            ))
         for warning in dwg_warnings:
             elements.append(Paragraph(f"Warning: {warning}", styles["body"]))
         elements.append(Spacer(1, 0.1 * inch))

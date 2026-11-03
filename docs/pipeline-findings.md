@@ -680,3 +680,49 @@ succeeds, real DWG upload completes, holdown breakdown exactly matches ground tr
 
 Plan + spec: `docs/superpowers/plans/2026-11-02-dwg-upload-holdown-takeoff*.md`. Branch
 `feat/dwg-upload-holdown-takeoff`.
+
+## 17. Shear-Wall LF + Combined PDF+DWG Upload — Built, Not Yet Deployed (2026-11-02)
+
+`cad_dwg.analyze_shear_wall_lf()` extracts exact shear-wall linear footage by parsing the
+`LEN` attribute (e.g. `L=7'-0"`) off `SHEAR-TEXT1/2/3` block inserts — an
+engineer-authored length callout per wall, not a geometry sum. No `$INSUNITS`/drawing-
+unit conversion needed; an insert with a blank `LEN` (`##=HFX` on both real files, a
+different non-length-bearing callout category) is excluded from the sum, not counted as
+zero.
+
+**Real-file validation:** 508 Via De La Paz → `323.8` LF (34 of 50 inserts have a
+parseable LEN, 16 correctly excluded); George St → `189.5` LF (24 of 26).
+
+**This replaced a first version that was silently ~2x wrong.** The original approach
+summed `S-SHEAR-WALL` layer `LWPOLYLINE` segment lengths, converted via `$INSUNITS`. Final
+whole-branch review (independently re-checking the real DXFs, not trusting the dev's own
+prior recon) found that layer's entities are closed ~1.5"-wide rectangle *outlines*
+(walls drawn as a 2D shape, not a single centerline), so summing all 4 sides of each
+rectangle roughly doubled the true wall length. The original 805.0/389.2 "validated"
+targets were circular — computed with the same wrong method as the code being validated,
+the same failure class already on record for the 2026-09-25 holdown-count mistake. The
+LEN-parsing replacement needs no geometry/units handling at all and was verified against
+an independent manual estimate.
+
+**Combined PDF+DWG upload:** a project may now take one PDF + one DWG in a single
+request. New `combined_pipeline_worker` runs the PDF pipeline and the DWG geometry pass
+in the same process, catching each half's exceptions independently — the project
+reaches `done` with whichever half(s) succeeded plus a warning for any half that failed;
+`failed` only when both halves raise. The DWG holdown table's report caption now states
+it supersedes any PDF-estimated Simpson HDU row, since a combined result could otherwise
+show both with no indication which to trust (a real ambiguity the spec's original "just
+key union" merge decision missed).
+
+**Schema:** `projects.file_path`/`original_filename` replaced by nullable
+`pdf_path`/`pdf_filename`/`dwg_path`/`dwg_filename` pairs (migration `003`). The
+downgrade path is lossy for a combined-upload row by construction (the old schema can
+only reference one file) — documented in the migration, not fixable.
+
+**Known gap, not yet closed:** no real combined-upload run has used real OpenAI/Gemini
+keys end-to-end — every test mocks both pipeline halves (the isolated worktree has no
+`.env`). Required before this is considered deploy-ready, matching how the original
+DWG-upload feature's real-file validation was done with real secrets outside the
+worktree, not inside it.
+
+Plan + spec: `docs/superpowers/plans/2026-11-02-dwg-pdf-combined-takeoff*.md`. Branch
+`worktree-feat+dwg-shear-wall-lf-combined-upload`.

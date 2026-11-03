@@ -22,6 +22,7 @@ only) file, so the missing 2 units are plausibly out of this file's scope.
 # against a real order before trusting it on a file from a different firm.
 """
 import math
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -148,37 +149,62 @@ def analyze_dwg_holdowns(dwg_path: str | Path, work_dir: str | Path) -> dict:
     return count_holdown_markers(doc)
 
 
-SHEAR_WALL_LAYER = "S-SHEAR-WALL"
-# ponytail: only the INSUNITS codes for units this firm's files use (in, ft, mm, cm, m);
-# any other code warns and returns no total rather than guessing a conversion.
-INSUNITS_TO_FEET = {1: 1 / 12, 2: 1.0, 4: 1 / 304.8, 5: 1 / 30.48, 6: 1 / 0.3048}
+SHEAR_TEXT_PREFIX = "SHEAR-TEXT"
+# Matches the engineer-authored LEN attribute text, e.g. L=7'-0" -> (7, 0).
+# Tolerates the real files' occasional missing '/" (e.g. L=5-10").
+_LEN_RE = re.compile(r"L=(\d+)[\x27\"-]+(\d+)")
 
 
 def analyze_shear_wall_lf(doc) -> dict:
-    """Exact shear-wall linear footage: sum of LWPOLYLINE segment lengths on the
-    S-SHEAR-WALL layer, converted to feet via the DXF header's $INSUNITS code."""
-    polylines = [
-        e for e in doc.modelspace()
-        if e.dxftype() == "LWPOLYLINE" and e.dxf.layer.upper() == SHEAR_WALL_LAYER
-    ]
-    native_length = 0.0
-    for e in polylines:
-        pts = list(e.get_points("xy"))
-        pairs = list(zip(pts, pts[1:]))
-        if e.closed and len(pts) > 1:
-            pairs.append((pts[-1], pts[0]))
-        native_length += sum(math.dist(a, b) for a, b in pairs)
+    """Exact shear-wall linear footage: sum of the engineer-authored `LEN`
+    attribute (e.g. `L=7'-0"`) off every SHEAR-TEXT1/2/3 block insert. `LEN`
+    is already feet-inches text -- no $INSUNITS/drawing-unit conversion is
+    needed, unlike the geometry this function used to sum (see module history:
+    the original approach summed S-SHEAR-WALL LWPOLYLINE perimeters, which
+    are closed ~1.5"-wide rectangles -- summing all 4 sides roughly doubled
+    the real wall length. Replaced 2026-11-02 after final review.)
 
-    insunits = doc.header.get("$INSUNITS")
-    factor = INSUNITS_TO_FEET.get(insunits)
-    if factor is None:
-        return {
-            "total_lf": None, "segment_count": len(polylines), "estimated": False,
-            "warning": f"unrecognized $INSUNITS code {insunits!r} -- cannot convert shear-wall geometry to feet",
-        }
+    An insert whose LEN is blank (tagged `##=HFX` on both real files -- a
+    different, non-length-bearing callout category) is excluded from the
+    sum: not counted as 0, not an error. An insert whose LEN is present but
+    doesn't match the expected format is also excluded (never guess a
+    length -- CLAUDE.md rule 5); if that happens to every insert in the file,
+    that's flagged with a warning since it likely means a differently
+    formatted file worth a human look, as opposed to the expected/known
+    blank-LEN HFX case, which is not warned about.
+    """
+    msp = doc.modelspace()
+    inserts = [
+        e for e in msp
+        if e.dxftype() == "INSERT" and e.dxf.name.upper().startswith(SHEAR_TEXT_PREFIX)
+    ]
+
+    total_in = 0
+    segment_count = 0
+    saw_unparseable_nonblank = False
+    for ins in inserts:
+        len_text = ""
+        for attrib in ins.attribs:
+            if attrib.dxf.tag.upper() == "LEN":
+                len_text = (attrib.dxf.text or "").strip()
+                break
+        if not len_text:
+            continue  # blank LEN (##=HFX on both real files) -- not length-bearing, not an error
+        match = _LEN_RE.search(len_text)
+        if not match:
+            saw_unparseable_nonblank = True
+            continue
+        feet, inches = int(match.group(1)), int(match.group(2))
+        total_in += feet * 12 + inches
+        segment_count += 1
+
+    warning = None
+    if segment_count == 0 and saw_unparseable_nonblank:
+        warning = "no parseable SHEAR-TEXT LEN values found -- check LEN attribute format"
+
     return {
-        "total_lf": round(native_length * factor, 1), "segment_count": len(polylines),
-        "estimated": False, "warning": None,
+        "total_lf": round(total_in / 12, 1), "segment_count": segment_count,
+        "estimated": False, "warning": warning,
     }
 
 

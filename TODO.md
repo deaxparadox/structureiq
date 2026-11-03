@@ -1,7 +1,54 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-02 (DWG upload deployed live on the shared VPS)
+**Last Updated:** 2026-11-02 (shear-wall LF + combined PDF+DWG upload built, not yet deployed)
+
+---
+
+## 2026-11-02 (3rd) — Shear-wall LF extraction + combined PDF+DWG upload (built, not deployed)
+
+Branch `worktree-feat+dwg-shear-wall-lf-combined-upload`, built via
+`docs/superpowers/plans/2026-11-02-dwg-pdf-combined-takeoff.md` (spec +
+subagent-driven-development, 5 tasks + 1 final-review fix wave). Dev-judgment call, not
+a specific Melvin ask (he's been non-responsive for weeks — see 2026-10-13/11-02) —
+explicitly confirmed acceptable in the spec's Decisions section.
+
+**Shipped:**
+- `cad_dwg.analyze_shear_wall_lf()`: exact shear-wall linear footage, parsed from the
+  `LEN` attribute on `SHEAR-TEXT1/2/3` block inserts (e.g. `L=7'-0"`) — an
+  engineer-authored length callout, not a geometry sum. Real-file validation: 508 Via De
+  La Paz → `323.8` LF (34 of 50 inserts have a parseable LEN); George St → `189.5` LF (24
+  of 26). **Correction from the original approach**, caught by final-branch review: the
+  first version summed `S-SHEAR-WALL` layer `LWPOLYLINE` perimeters, but those are closed
+  ~1.5"-wide rectangle outlines, not centerlines — summing all 4 sides roughly doubled
+  the real length (805.0/389.2, the original "validated" targets, were circular: my own
+  recon used the same wrong method). The LEN-parsing approach needs no `$INSUNITS`
+  conversion at all and is independently verified against the reviewer's own estimate.
+- **Combined PDF+DWG upload**: `/api/projects/upload` now also accepts one PDF + one DWG
+  in a single request (two files of the same extension → 400, clear error). New
+  `combined_pipeline_worker` runs both pipelines, catching each half's exceptions
+  independently — one half failing finishes the project `done` with the surviving
+  half's data plus a warning; only both-halves-failing produces `failed`. Report caption
+  states DWG holdown counts supersede any PDF-estimated Simpson HDU rows, since a
+  combined project could otherwise show both without saying which to trust.
+- **Schema**: `projects.file_path`/`original_filename` replaced with nullable
+  `pdf_path`/`pdf_filename`/`dwg_path`/`dwg_filename` pairs (migration `003`, backfilled
+  by extension; downgrade is lossy for combined rows by construction — documented in the
+  migration file, not fixable).
+- Final-branch review (opus) also caught: a mislabeled report heading (a shear-wall-only
+  warning was rendering under "Holdown Takeoff"), stale `$INSUNITS`/layer-name copy left
+  over from the algorithm correction, vague exception messages in
+  `combined_worker.py` (`str(e)` → `f"{type(e).__name__}: {e}"`), and a stale `804.9`
+  test fixture — all fixed in the same fix-wave as the algorithm rewrite.
+
+**Not yet done:**
+- No real end-to-end combined-upload run with real OpenAI/Gemini keys (every test mocks
+  both halves — isolated worktree has no `.env`). Required before deploy, same as the
+  original DWG-upload feature's own real-file validation step.
+- Not deployed. When it is: back up the VPS's Postgres first, run `alembic upgrade head`
+  as part of the same deploy (the "zero tables" bug from the last deploy was exactly a
+  forgotten-migration risk), and re-verify via a real browser session afterward — not
+  just a port/curl check (see `feedback_real_e2e_validation` memory).
 
 ---
 

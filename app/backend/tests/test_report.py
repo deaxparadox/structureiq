@@ -165,3 +165,59 @@ def test_generate_report_renders_shear_wall_lf(tmp_path):
     assert "Shear Wall Linear Footage" in full_text
     assert "805.0 LF" in full_text
     assert "41 segment(s)" in full_text
+
+
+def test_generate_report_shear_wall_warning_not_mixed_into_holdown_section(tmp_path):
+    """A shear-wall-only warning must render under the Shear Wall section, not get
+    mislabeled as a holdown finding when there's no actual holdown note alongside it."""
+    sample_data = {
+        "project": {"name": "Test", "address": "Test", "total_sqft": 0},
+        "foundation": {},
+        "simpson_hardware": [],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
+        "dwg_holdowns": [],
+        "dwg_shear_wall_lf": {
+            "total_lf": 0.0, "segment_count": 0, "estimated": False,
+            "warning": "no parseable SHEAR-TEXT LEN values found -- check LEN attribute format",
+        },
+        "waste_factors": {},
+        "notes": [],
+    }
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    assert "Shear Wall Linear Footage" in full_text
+    assert "no parseable SHEAR-TEXT LEN values found" in full_text
+    assert "Holdown Takeoff" not in full_text
+
+
+def test_generate_report_dwg_holdowns_caption_states_precedence_over_pdf_estimate(tmp_path):
+    sample_data = {
+        "project": {"name": "Test", "address": "Test", "total_sqft": 0},
+        "foundation": {},
+        "simpson_hardware": [{"model": "HDU2", "qty": 20}],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
+        "dwg_holdowns": [{"model": "HDU2", "qty": 22}],
+        "waste_factors": {},
+        "notes": [],
+    }
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    assert "supersede any Simpson HDU estimate" in full_text

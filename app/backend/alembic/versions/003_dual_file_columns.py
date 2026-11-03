@@ -34,6 +34,12 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # Lossy for a combined-upload row (both pdf_path and dwg_path set): the single
+    # old file_path/original_filename pair can only hold one file, so the second
+    # UPDATE below clobbers the first and the PDF half's path is gone after downgrade.
+    # Not fixable without losing information by construction -- pre-003, a project
+    # could only ever reference one file. Acceptable since this is a down-migration
+    # path (recovery/rollback), not a normal forward flow.
     op.add_column("projects", sa.Column("file_path", sa.String(), nullable=True))
     op.add_column("projects", sa.Column("original_filename", sa.String(), nullable=True))
 
