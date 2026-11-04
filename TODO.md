@@ -50,7 +50,38 @@ regression tests (`tests/test_classify.py`) covering the extracted
 case, the too-short-text case, and confirming pre-existing graphical-category override
 behavior is unchanged. Full suite: 162 passed.
 
-**Not yet done:** fix not yet deployed to the VPS, and not yet re-sent to Melvin.
+**Deployed, then found a real side effect of the fix itself:** after deploying and
+re-processing Melvin's project, spot-checked the result against his *original* run and
+found `lumber_specs`/`concrete_specs` had gone from 23/43 items to **0/0** — not random
+model variance as first assumed, but a reproducible regression confirmed via direct A/B
+testing (same page text, old prompt vs new prompt, real API calls): **adding the
+total_sqft/BLDG-CODE-SF guidance to the shared "schedules" prompt measurably suppressed
+extraction of unrelated fields on other, denser "schedules" pages** (one 24,812-character
+general-notes page went from 23/41 lumber/concrete items with the original prompt to 0/0
+with the area-table guidance added — reproduced 3x, not sampling noise). The extra
+instructions were competing for the model's attention on pages that have nothing to do
+with total_sqft at all.
+
+**Real fix:** split into two prompt variants (`prompts.py`) — the original plain
+"schedules" prompt (untouched) for every page, and a new `SCHEDULES_AREA_TABLE_PROMPT`
+(same schema + the area-table guidance) used **only** for a page whose text actually looks
+like an LA-permit project-data/area-calculation sheet (`schedules_prompt_for()` picks by
+checking for `AREA CALCULATION`/`PROJECT DATA`/`TOTAL RFA`/`BLDG CODE SF` in that specific
+page's text). Validated twice end-to-end against the real file: `total_sqft` stays `2927`
+on both runs, `lumber_specs`/`concrete_specs`/`nailing_schedule` are reliably non-zero
+again (23/42/26 and 31/68/43 across 2 runs — normal count variance between runs, not the
+systematic 0/0 the bloated prompt caused). Also added a bounded safety-net retry
+(`extract.py`) that unions a second independent extraction call's list fields into the
+first's when a "schedules" page's lumber/concrete/nailing/total_sqft look incomplete —
+kept as a defense against genuine call-to-call variance, not the fix for this specific bug.
+4 new tests (`test_prompts.py`, `test_extract.py`). Full suite: 172 passed.
+
+**Lesson:** a one-field prompt fix can regress unrelated fields on *other* pages that share
+the same prompt — always re-check sibling fields on the same category's other real pages,
+not just the field you changed, before calling a prompt edit done.
+
+**Not yet done:** fix not yet re-deployed to the VPS with this correction, and not yet
+re-sent to Melvin.
 
 ---
 

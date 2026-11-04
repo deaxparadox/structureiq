@@ -170,9 +170,43 @@ Extract ALL of the following as JSON:
   "notes": []
 }
 
-For total_sqft: extract ONLY from a structured "AREA CALCULATION" / "PROJECT DATA" table or similar labeled summary block where a building floor-area line item sits directly next to its own numeric value, e.g. "GROSS FLOOR AREA: 2,927 SF", "HABITABLE AREA: 2,750 SF", "BLDG CODE SF: 2,927 SF", "TOTAL RFA: 2,800 SF" (Residential Floor Area, on an LA permit/zoning cover sheet). If several such building-area figures appear in that table, prefer "BLDG CODE SF" (building-code square footage) since it's closest to actual constructed area. Do NOT use:
-- "LOT AREA" (the parcel size, not the building)
-- a general-notes or code-citation SENTENCE that merely mentions an area threshold in passing, e.g. "...special inspection required for buildings over 200,000 SQ. FT. of total floor area..." is a code REQUIREMENT, not this project's size, even though it contains area-sounding words
-- any job number, parcel number, permit number, or other unlabeled number
-Only extract a number that is a labeled building-area table entry FOR THIS PROJECT, never a number embedded in a prose/code-reference sentence. If no such structured building-area entry is found, return 0.""",
+For total_sqft: extract ONLY if the document has an explicitly labeled building area field such as "GROSS FLOOR AREA", "HABITABLE AREA", "TOTAL AREA", "BUILDING AREA", or similar labeled entry with a square footage value. Do NOT extract job numbers, parcel numbers, permit numbers, or any unlabeled number as sqft. If no explicitly labeled area is found, return 0.""",
 }
+
+# A dense general-notes "schedules" page bundles many unrelated things (lumber specs,
+# concrete specs, nailing schedule, sqft...) into one extraction call -- found 2026-11-04
+# that ADDING detailed total_sqft guidance to the shared prompt above measurably
+# suppressed lumber_specs/concrete_specs extraction on dense pages that don't even have
+# an area table (confirmed directly: the same page scored lumber=23/concrete=41 with the
+# plain prompt above, 0/0 with sqft guidance added, regardless of how short that guidance
+# was). So the LA-permit-specific total_sqft guidance lives in its OWN prompt variant,
+# used only for the one page that actually looks like an area-calculation cover sheet
+# (see extract.py::_schedules_prompt_for) -- never mixed into the shared prompt every
+# other "schedules" page uses.
+SCHEDULES_AREA_TABLE_PROMPT = EXTRACTION_PROMPTS["schedules"].replace(
+    'For total_sqft: extract ONLY if the document has an explicitly labeled building area '
+    'field such as "GROSS FLOOR AREA", "HABITABLE AREA", "TOTAL AREA", "BUILDING AREA", or '
+    'similar labeled entry with a square footage value. Do NOT extract job numbers, parcel '
+    'numbers, permit numbers, or any unlabeled number as sqft. If no explicitly labeled area '
+    'is found, return 0.',
+    'For total_sqft: use a labeled building floor-area table entry (e.g. "GROSS FLOOR AREA", '
+    '"BLDG CODE SF", "TOTAL RFA" on an LA permit cover sheet) -- prefer "BLDG CODE SF" if '
+    'several appear. Never "LOT AREA" (the parcel), a code-citation sentence merely '
+    'mentioning an area threshold (e.g. "...buildings over 200,000 SQ. FT..." is a code '
+    'rule, not this project\'s size), or any job/parcel/permit number. If no such labeled '
+    'entry exists, return 0.',
+)
+
+# Phrases that mean this specific page is an LA-permit "PROJECT DATA" / area-calculation
+# cover sheet -- only these pages get SCHEDULES_AREA_TABLE_PROMPT instead of the plain one.
+AREA_TABLE_PAGE_PHRASES = ("AREA CALCULATION", "PROJECT DATA", "TOTAL RFA", "BLDG CODE SF")
+
+
+def schedules_prompt_for(text: str) -> str:
+    """Pick the "schedules" prompt variant for one page's text: the detailed
+    area-table-aware prompt only for a page that actually looks like an LA-permit
+    project-data/area-calculation sheet, the plain prompt for every other schedules page."""
+    text_upper = text.upper()
+    if any(phrase in text_upper for phrase in AREA_TABLE_PAGE_PHRASES):
+        return SCHEDULES_AREA_TABLE_PROMPT
+    return EXTRACTION_PROMPTS["schedules"]

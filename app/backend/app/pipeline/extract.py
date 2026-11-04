@@ -7,7 +7,15 @@ from io import BytesIO
 import google.generativeai as genai
 from openai import OpenAI
 
-from app.pipeline.prompts import DIMENSION_PROMPTS, EXTRACTION_PROMPTS, RETRY_PROMPTS, SYSTEM_PROMPT, is_empty_result, is_refusal
+from app.pipeline.prompts import (
+    DIMENSION_PROMPTS,
+    EXTRACTION_PROMPTS,
+    RETRY_PROMPTS,
+    SYSTEM_PROMPT,
+    is_empty_result,
+    is_refusal,
+    schedules_prompt_for,
+)
 
 
 def _encode_image(image) -> str:
@@ -26,9 +34,11 @@ def _parse_response(content: str) -> dict:
         return {"raw_response": content, "parse_error": True}
 
 
-def extract_text(client: OpenAI, text: str, category: str) -> dict:
-    """Extract structured data from raw page text (no image)."""
-    prompt = EXTRACTION_PROMPTS.get(category, EXTRACTION_PROMPTS["schedules"])
+def _extract_text_once(client: OpenAI, text: str, category: str) -> dict:
+    if category == "schedules":
+        prompt = schedules_prompt_for(text)
+    else:
+        prompt = EXTRACTION_PROMPTS.get(category, EXTRACTION_PROMPTS["schedules"])
     response = client.chat.completions.create(
         model="gpt-4o",
         messages=[
@@ -43,6 +53,55 @@ def extract_text(client: OpenAI, text: str, category: str) -> dict:
     if content is None:
         return {"raw_response": None, "parse_error": True}
     return _parse_response(content.strip())
+
+
+# Secondary safety net, not the main fix for the 2026-11-04 bug: the actual root
+# cause of lumber_specs/concrete_specs coming back completely empty on a real
+# client PDF was prompt instruction bloat (see schedules_prompt_for() in
+# prompts.py), now fixed at the source. This retry stays as a safety net for
+# genuine GPT-4o call-to-call count variance (confirmed real but smaller once the
+# root cause was fixed) -- these 3 fields are independent sub-schedules bundled
+# into one page/prompt, so one can legitimately come back thin while another
+# doesn't; unlike is_empty_result's "all empty" check (meant for a page with no
+# useful content at all), this catches "some of several independent things came
+# back empty."
+_SCHEDULE_RETRY_FIELDS = ("lumber_specs", "concrete_specs", "nailing_schedule")
+
+
+def _schedules_result_looks_incomplete(result: dict) -> bool:
+    return any(not result.get(f) for f in _SCHEDULE_RETRY_FIELDS) or not result.get("total_sqft")
+
+
+def _merge_schedule_retry(primary: dict, retry: dict) -> dict:
+    """Union list fields from two independent extraction calls of the same page --
+    recovers whatever either call's non-determinism dropped, never discards anything
+    the primary call already found."""
+    merged = dict(primary)
+    for field in (*_SCHEDULE_RETRY_FIELDS, "sheet_list", "notes"):
+        seen: set = set()
+        combined = []
+        for item in (primary.get(field) or []) + (retry.get(field) or []):
+            key = json.dumps(item, sort_keys=True) if isinstance(item, dict) else item
+            if key not in seen:
+                seen.add(key)
+                combined.append(item)
+        if combined:
+            merged[field] = combined
+    if not merged.get("total_sqft") and retry.get("total_sqft"):
+        merged["total_sqft"] = retry["total_sqft"]
+    return merged
+
+
+def extract_text(client: OpenAI, text: str, category: str) -> dict:
+    """Extract structured data from raw page text (no image). For "schedules" pages
+    specifically, retries once and unions results if the first call looks like it
+    dropped one of several independent sub-schedules (see _SCHEDULE_RETRY_FIELDS)."""
+    result = _extract_text_once(client, text, category)
+    if category == "schedules" and not result.get("parse_error") and _schedules_result_looks_incomplete(result):
+        retry_result = _extract_text_once(client, text, category)
+        if not retry_result.get("parse_error"):
+            result = _merge_schedule_retry(result, retry_result)
+    return result
 
 
 def extract_dimensions_gemini(google_api_key: str, image, category: str) -> dict:

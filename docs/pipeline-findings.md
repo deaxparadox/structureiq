@@ -767,3 +767,40 @@ pipeline runs (one per fix iteration, including the regression) before landing: 
 result `total_sqft: 2927`, matching `BLDG CODE SF` exactly over the 3 other competing
 figures on the same table. 6 new regression tests in `tests/test_classify.py` test the
 extracted `_apply_schedule_override()` function directly, no Vision/API mocking needed.
+
+### §18 follow-up: deploying this fix broke a different field on a different page
+
+After deploying §18 and re-processing Melvin's project, a spot-check against his
+*original* pre-fix run found `lumber_specs`/`concrete_specs` had dropped from 23/43 items
+to 0/0. First assumption was GPT-4o call-to-call variance (temperature=0 reduces but
+doesn't guarantee determinism) — **wrong, and worth recording why**: direct A/B testing
+(same real page text, old prompt vs new prompt, real API calls, repeated 3x per variant)
+proved it was fully reproducible, not random: the page that normally yields 23/41
+lumber/concrete items returned 0/0 every single time once the total_sqft/BLDG-CODE-SF
+guidance was appended to the shared "schedules" prompt — regardless of how short that
+addition was trimmed to. The extra instructions were measurably competing for the model's
+attention on a 24,812-character general-notes page that has nothing to do with total_sqft
+at all.
+
+**Real fix:** stopped sharing one prompt across all "schedules" pages. `prompts.py` now
+has `EXTRACTION_PROMPTS["schedules"]` (the original, untouched, used for every page) and a
+separate `SCHEDULES_AREA_TABLE_PROMPT` (adds the area-table guidance) selected by
+`schedules_prompt_for(text)` — only a page whose own text contains `AREA CALCULATION`/
+`PROJECT DATA`/`TOTAL RFA`/`BLDG CODE SF` gets the richer prompt; every other "schedules"
+page, however dense, gets the plain one untouched. Re-validated twice end-to-end:
+`total_sqft` stayed `2927` both times, `lumber_specs`/`concrete_specs`/`nailing_schedule`
+were reliably non-zero again (23/42/26, then 31/68/43 — ordinary run-to-run count
+variance, not the systematic 0/0 the bloated prompt caused).
+
+Also added a bounded safety net in `extract.py`: when a "schedules" page's
+lumber/concrete/nailing/total_sqft look incomplete, one additional independent extraction
+call is made and its list fields are unioned into the first's (never removes anything the
+first call found). This is a defense against genuine remaining call-to-call variance, not
+a fix for the regression above — keep that distinction clear, since conflating the two
+was exactly the mistake made mid-investigation here.
+
+**Lesson, the real one this time:** a prompt fix scoped to one field can regress unrelated
+fields on *other* pages that share the same prompt. Before calling a Vision/extraction
+prompt change done, re-run it against every page category it's shared across, not just the
+one page the original bug was on — "it fixed what I was looking at" is not the same claim
+as "it didn't break something else nearby."
