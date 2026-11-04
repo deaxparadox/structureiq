@@ -726,3 +726,44 @@ worktree, not inside it.
 
 Plan + spec: `docs/superpowers/plans/2026-11-02-dwg-pdf-combined-takeoff*.md`. Branch
 `worktree-feat+dwg-shear-wall-lf-combined-upload`.
+
+## 18. total_sqft Lost on LA-Permit Cover Sheets — Found via Real Client Report (2026-11-04)
+
+A real client-reported bug ("missing a lot of information") root-caused by pulling the
+client's actual `raw_json` from production: `project.total_sqft` was `0` for a real LA
+permit PDF, which cascades into the generic 2000-sqft fallback for every quantity estimate
+in `quantities.py`.
+
+**Root cause #1 (the actual bug):** `classify.py`'s text-layer recovery mechanism
+(`_apply_schedule_override`, formerly inline as `_text_schedule_override` usage) exists
+specifically to catch "a dense title/cover sheet Vision mislabels as `skip`" — its own
+comment says so — but its trigger condition never actually included `"skip"` in the tuple
+of categories it's allowed to override. The page carrying this project's real square
+footage (an LA DBS "PROJECT DATA" / "AREA CALCULATION" cover sheet) was being classified
+`skip` by Vision and silently never reached extraction at all. Fixed by adding `"skip"` to
+`_OVERRIDABLE_CATEGORIES`.
+
+**Root cause #2 (a real gap, surfaced once #1 was fixed):** even once that page reaches
+extraction, the `total_sqft` prompt only recognized generic labels ("GROSS FLOOR AREA",
+"HABITABLE AREA", "TOTAL AREA", "BUILDING AREA") — LA permit sets use their own
+terminology (`BLDG CODE SF`, `TOTAL RFA`, `ZONING CODE SF`, `SCHOOL FEE AREA`), none of
+which matched. Fixed by recognizing these labels and instructing the model to prefer
+`BLDG CODE SF` (closest to real constructed area) when several appear on the same table,
+while explicitly excluding `LOT AREA` (the parcel, not the building).
+
+**A real regression caught mid-fix, worth remembering:** the first, looser version of the
+prompt fix extracted `200000` instead of `0` — not an improvement, a new bug. That number
+came from an unrelated code-citation sentence ("special inspection required for buildings
+over 200,000 SQ. FT. of total floor area") that happened to contain area-sounding words in
+prose, not a real labeled value. Fixed by adding an explicit negative example to the
+prompt distinguishing a structured label:value table entry from a number embedded in a
+code-requirement sentence. **Lesson: widening a Vision prompt's recognized-label list can
+trade a false negative for a false positive just as easily — validate every iteration
+against the real failing file before considering the prompt change done, not just the
+first "looks better" result.**
+
+Validated against the real file (`6033 W 74TH FULL SET.pdf`) through 4 full real-API
+pipeline runs (one per fix iteration, including the regression) before landing: final
+result `total_sqft: 2927`, matching `BLDG CODE SF` exactly over the 3 other competing
+figures on the same table. 6 new regression tests in `tests/test_classify.py` test the
+extracted `_apply_schedule_override()` function directly, no Vision/API mocking needed.

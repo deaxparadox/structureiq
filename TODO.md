@@ -1,7 +1,56 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-02 (shear-wall LF + combined PDF+DWG upload built, not yet deployed)
+**Last Updated:** 2026-11-04 (fixed real client-reported bug: total_sqft lost on LA-permit cover sheets)
+
+---
+
+## 2026-11-04 — Melvin's first real post-deploy bug report, root-caused and fixed
+
+Melvin tested the live app with a real new project (`6033 W 74TH FULL SET.pdf`, PDF-only
+upload, no DWG) and reported "missing a lot of information." Pulled his actual project's
+`raw_json` directly from the production DB to diagnose instead of guessing — his quantities
+section was thin (`quantities.hardware: []`, `foundation.hold_downs: []`, etc.) because
+`project.total_sqft` came back `0`, which cascaded into every downstream quantity estimate
+falling back to the generic 2000-sqft default.
+
+**Real root cause, found by inspecting his actual PDF (an LA DBS permit set):** the
+project's real square footage lives on page 1's "PROJECT DATA" / "AREA CALCULATION" table
+(`BLDG CODE SF: 2,927 SF`, `TOTAL RFA: 2,800 SF`, etc.) — LA-specific permit terminology,
+not the generic "GROSS FLOOR AREA"/"TOTAL AREA" labels the extraction prompt recognized.
+Worse: that whole page was being classified `"skip"` by Vision and **never reached
+extraction at all** — a pre-existing text-layer recovery mechanism
+(`classify.py::_apply_schedule_override`, née `_text_schedule_override`) was supposed to
+catch exactly this ("dense title sheet Vision mislabels skip"), but its trigger condition
+never actually included `"skip"` in the tuple of overridable categories — a real,
+previously-undetected bug, not new.
+
+**Two-part fix, each one validated independently against his real file with real OpenAI
+calls (not mocked) before moving to the next:**
+1. `classify.py`: added `"skip"` to the override's category tuple (the actual bug) and
+   added `AREA CALCULATION`/`PROJECT DATA`/`TOTAL RFA`/`BLDG CODE SF` to the phrase list
+   that triggers it, so this sheet type gets reclassified to `schedules` instead of
+   silently dropped.
+2. `prompts.py`: tightened the `total_sqft` extraction instruction to recognize these
+   LA-permit labels and explicitly exclude `LOT AREA` (the parcel, not the building) and
+   generic code-citation prose that merely mentions an area threshold (e.g. "special
+   inspection required for buildings over 200,000 SQ. FT." is a code rule, not the
+   project's size) — caught as a real regression from the first attempt at this fix,
+   where a looser wording extracted `200,000` from exactly that kind of boilerplate
+   sentence.
+
+**Validated:** `project.total_sqft` → `2927` (was `0`), correctly preferring `BLDG CODE SF`
+over `LOT AREA` (6,240), `TOTAL RFA` (2,800), `ZONING CODE SF` (2,750), and
+`SCHOOL FEE AREA` (3,016) — all present on the same table. Downstream
+`quantities.total_sqft` now also `2927`, and every estimate note reads
+`"estimated from 2927 sqft"` instead of the generic fallback. Bonus: the sheet list and
+architect name also came back complete now that page 1 is actually processed. Added 6
+regression tests (`tests/test_classify.py`) covering the extracted
+`_apply_schedule_override()` function directly — the `"skip"`-recovery case, the no-phrase
+case, the too-short-text case, and confirming pre-existing graphical-category override
+behavior is unchanged. Full suite: 162 passed.
+
+**Not yet done:** fix not yet deployed to the VPS, and not yet re-sent to Melvin.
 
 ---
 

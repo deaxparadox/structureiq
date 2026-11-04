@@ -191,6 +191,12 @@ _SCHEDULE_PHRASES = [
     "WIND EXPOSURE CATEGORY",
     "DESIGN CRITERIA",
     "ALLOWABLE SOIL PRESSURE",
+    # LA permit "PROJECT DATA" / cover sheet -- carries total_sqft (BLDG CODE SF /
+    # TOTAL RFA), but Vision commonly labels it "skip" since it's a dense title sheet.
+    "AREA CALCULATION",
+    "PROJECT DATA",
+    "TOTAL RFA",
+    "BLDG CODE SF",
 ]
 
 
@@ -204,6 +210,23 @@ def _text_schedule_override(text: str) -> bool:
     """
     text_upper = text.upper()
     return any(phrase in text_upper for phrase in _SCHEDULE_PHRASES)
+
+
+# Categories the two-signal correction below is allowed to override. "skip" is
+# included deliberately: a dense title/cover/project-data sheet is exactly
+# what Vision mislabels "skip" most often (see _SCHEDULE_PHRASES comment) --
+# leaving "skip" out of this tuple was a real bug (2026-11-04) that silently
+# dropped LA-permit cover sheets carrying total_sqft from extraction entirely.
+_OVERRIDABLE_CATEGORIES = ("foundation", "floor_framing", "roof_framing", "wall_framing", "unknown", "skip")
+
+
+def _apply_schedule_override(cat: str, text: str) -> str:
+    """Two-signal correction: if Vision's category is one the text layer can
+    override and the text has unambiguous schedule/spec phrases, trust the
+    text signal and return "schedules" instead."""
+    if cat in _OVERRIDABLE_CATEGORIES and len(text.strip()) > 500 and _text_schedule_override(text):
+        return "schedules"
+    return cat
 
 
 # ── Public API ────────────────────────────────────────────────────────────────
@@ -264,15 +287,7 @@ def classify_pages(
                 text = batch_texts[j] if j < len(batch_texts) else ""
                 cat  = result["category"]
 
-                # Two-signal correction: if Vision classified this as a
-                # graphical plan type but the text layer has unambiguous
-                # schedule/spec phrases, trust the text signal.
-                if (
-                    cat in ("foundation", "floor_framing", "roof_framing", "wall_framing", "unknown")
-                    and len(text.strip()) > 500
-                    and _text_schedule_override(text)
-                ):
-                    cat = "schedules"
+                cat = _apply_schedule_override(cat, text)
 
                 # Foundation plan override: if the text layer contains an
                 # unambiguous foundation plan title and Vision missed it,

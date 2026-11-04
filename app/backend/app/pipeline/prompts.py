@@ -170,5 +170,9 @@ Extract ALL of the following as JSON:
   "notes": []
 }
 
-For total_sqft: extract ONLY if the document has an explicitly labeled building area field such as "GROSS FLOOR AREA", "HABITABLE AREA", "TOTAL AREA", "BUILDING AREA", or similar labeled entry with a square footage value. Do NOT extract job numbers, parcel numbers, permit numbers, or any unlabeled number as sqft. If no explicitly labeled area is found, return 0.""",
+For total_sqft: extract ONLY from a structured "AREA CALCULATION" / "PROJECT DATA" table or similar labeled summary block where a building floor-area line item sits directly next to its own numeric value, e.g. "GROSS FLOOR AREA: 2,927 SF", "HABITABLE AREA: 2,750 SF", "BLDG CODE SF: 2,927 SF", "TOTAL RFA: 2,800 SF" (Residential Floor Area, on an LA permit/zoning cover sheet). If several such building-area figures appear in that table, prefer "BLDG CODE SF" (building-code square footage) since it's closest to actual constructed area. Do NOT use:
+- "LOT AREA" (the parcel size, not the building)
+- a general-notes or code-citation SENTENCE that merely mentions an area threshold in passing, e.g. "...special inspection required for buildings over 200,000 SQ. FT. of total floor area..." is a code REQUIREMENT, not this project's size, even though it contains area-sounding words
+- any job number, parcel number, permit number, or other unlabeled number
+Only extract a number that is a labeled building-area table entry FOR THIS PROJECT, never a number embedded in a prose/code-reference sentence. If no such structured building-area entry is found, return 0.""",
 }
