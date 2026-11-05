@@ -248,8 +248,7 @@ def classify_pages(
     """
     Classify every page in the PDF via Vision thumbnails using gpt-4o-mini.
 
-    Returns a list in the same format expected by render_vision_pages() and
-    extract_all_pages() in runner.py:
+    Returns a list in the same format expected by extract_all_pages() in runner.py:
     [{"page": N, "category": cat, "sheet_no": str, "text": str, "use_text": bool}]
 
     Works for any PDF type — digital, scanned, or mixed pages within the same file.

@@ -1,10 +1,14 @@
 import io
+from concurrent.futures import Future
+from unittest.mock import patch
+
 import pytest
 import pytest_asyncio
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import create_user
+from app.routers.projects import _fail_project_if_worker_crashed
 
 
 @pytest_asyncio.fixture
@@ -14,6 +18,38 @@ async def auth_headers(client: AsyncClient, db_session: AsyncSession):
     r = await client.post("/api/auth/login", json={"username": "melvin", "password": "pass123"})
     token = r.json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
+
+
+def test_fail_project_if_worker_crashed_marks_failed_on_dead_worker():
+    """Regression test for the 2026-11-05 incident: a worker process OOM-killed by
+    the kernel is a SIGKILL -- it bypasses the worker's own `except Exception`
+    entirely, so nothing marks the project 'failed'. The Future surfaces this as
+    BrokenProcessPool (or similar) when awaited; this callback is the only place
+    left that can catch it and stop the project being stuck at 'processing' forever."""
+    future: Future = Future()
+    future.set_exception(RuntimeError("worker process terminated abruptly"))
+
+    with patch("app.routers.projects.create_engine") as mock_create_engine, \
+         patch("app.routers.projects.job_db") as mock_job_db:
+        fake_engine = mock_create_engine.return_value
+        _fail_project_if_worker_crashed(future, "proj-123", "sqlite:///:memory:")
+
+    mock_job_db.update_status.assert_called_once_with(fake_engine, "proj-123", "failed")
+
+
+def test_fail_project_if_worker_crashed_does_nothing_on_success():
+    """A worker that finished normally (including one that already handled its own
+    exception and set status='failed' itself) must not be touched again here --
+    this callback only reacts when the Future itself never got a result."""
+    future: Future = Future()
+    future.set_result(None)
+
+    with patch("app.routers.projects.create_engine") as mock_create_engine, \
+         patch("app.routers.projects.job_db") as mock_job_db:
+        _fail_project_if_worker_crashed(future, "proj-123", "sqlite:///:memory:")
+
+    mock_create_engine.assert_not_called()
+    mock_job_db.update_status.assert_not_called()
 
 
 @pytest.mark.asyncio

@@ -1,7 +1,67 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-04 (fixed real client-reported bug: total_sqft lost on LA-permit cover sheets)
+**Last Updated:** 2026-11-05 (fixed worker OOM + stuck-forever jobs; invalid-token UX bug diagnosed; output-format change requested by client, not yet scoped)
+
+---
+
+## 2026-11-05 — Melvin's second real project got stuck forever; root-caused two compounding bugs, fixed + validated
+
+Melvin tested the DWG/combined-upload feature announcement, hit a vague "missing
+information" issue (see 2026-11-04 entry below — traced to an old pre-fix cached report,
+not a new bug) and separately uploaded a new project, `13750 Fenton - SHRA - REV0 -
+compressed.pdf` (74 pages, 47.5MB, large-format D-size structural sheets). He also hit an
+"invalid token" error viewing results, and sent `EST653238.PDF` as an example of the output
+format he actually wants (a Ganahl-lumber-order-style list by Level/Section, not our
+narrative report — see "Open: output format" below).
+
+**Found via production DB/log inspection (not guessed):** the Fenton project had been
+stuck at `status: processing` for 12+ hours with the backend container idle (0.27% CPU).
+Two independent, compounding root causes — full technical writeup in
+`docs/pipeline-findings.md` §19:
+
+1. **The OOM itself:** `render_vision_pages()` rendered every vision-relevant page into a
+   dict held in memory for the whole job, at a fixed `dpi=250` regardless of physical page
+   size. Fenton's 36"x24" sheets became 154MB/page at that DPI (vs ~17MB for a normal
+   letter page); with ~37-56 such pages resident simultaneously, that's 5-8GB of raw
+   bitmaps — confirmed via `dmesg` that the worker was OOM-killed at 14.19GB RSS, 15
+   minutes into the job. This is a *scaling* bug: smaller real projects (20-31 pages)
+   never hit it because total memory stayed under budget even with the same per-page
+   bloat.
+2. **Why the row never updated:** `app/routers/projects.py` discarded every submitted
+   job's `Future` — no `.result()`, no `.add_done_callback()`. The worker's own
+   `except Exception` correctly handles ordinary crashes, but an OOM-kill is a SIGKILL,
+   which bypasses Python exception handling entirely — so nothing ever marked the project
+   `failed`. A silent, permanent blind spot for *any* non-catchable worker death, not
+   specific to OOM.
+
+**Fixes, both root-cause level (not a page-count limit, not a retry):**
+1. `extract_all_pages()` now renders each page's image lazily, one at a time
+   (`_render_page_image`), right when needed — `render_vision_pages()` (the eager,
+   whole-job dict) was removed entirely. Peak memory is now bounded by ~1 page, not by
+   how many pages the client's file happens to have.
+2. `_fail_project_if_worker_crashed()`, attached via `.add_done_callback()` on all 3
+   submission paths, marks a project `failed` if its worker dies for any reason the
+   `Future` surfaces as an exception — closes the blind spot for good, independent of
+   whatever caused the crash.
+
+**Validated against the real Fenton file** (not synthetic): a full `extract_all_pages()`
+pass (Vision/Gemini calls stubbed to isolate the memory mechanism) peaked at 7.84GB, down
+from the fatal 14.2GB. A follow-up instrumented run logging RSS before/after every page
+showed memory cycling in a flat 869-1018MB band across all 40 pages that hit the OCR path
+— proving the remaining usage is a stable per-call ceiling, not a leak that grows with
+page count. Full backend suite: 175 passed (4 new tests).
+
+**Still pending:** deploy both fixes to the VPS, manually re-run Melvin's stuck Fenton
+project once deployed, implement + deploy the invalid-token fix (diagnosed: 8h JWT expiry
++ frontend never handles a 401, so every user hits a dead-end error once per ~8h of
+inactivity — fix is a single guard in `api.ts`'s shared `request()`), then reply to Melvin.
+
+**Open: output format.** Melvin's `EST653238.PDF` shows he wants output as a lumber-yard
+order list (by Level/Section, QTY/SIZE/LENGTH/DESCRIPTION/FOOTAGE, board/sq-footage
+totals) rather than our narrative report — a real scope/design decision, not a bug. Not
+started; needs explicit direction before touching the report template (schema-cascade
+risk per project rule: report template + frontend results page must change together).
 
 ---
 

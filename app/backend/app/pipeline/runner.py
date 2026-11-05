@@ -15,15 +15,13 @@ from app.pipeline.extract import extract_dimensions_gemini, extract_text, extrac
 ProgressCallback = Callable[[str, str, int], None]
 
 
-def render_vision_pages(pdf_path: str, pages: list[dict], dpi: int = 250) -> dict[int, object]:
-    """Render vision-only pages to PIL images. Returns {page_num: image}."""
-    vision_pages = [p for p in pages if not p["use_text"] and p["category"] not in ("skip", "unknown")]
-    images = {}
-    for p in vision_pages:
-        page_num = p["page"]
-        rendered = convert_from_path(pdf_path, dpi=dpi, first_page=page_num, last_page=page_num)
-        images[page_num] = rendered[0]
-    return images
+def _render_page_image(pdf_path: str, page_num: int, dpi: int = 250) -> object:
+    """Render a single page to a PIL image. Called lazily, one page at a time, by
+    extract_all_pages -- never pre-renders a whole job's pages into memory at once
+    (see 2026-11-05 OOM: a 74-page large-format plan set held every page's full
+    image simultaneously and crashed the worker)."""
+    rendered = convert_from_path(pdf_path, dpi=dpi, first_page=page_num, last_page=page_num)
+    return rendered[0]
 
 
 GEMINI_CATEGORIES = {"floor_framing", "roof_framing", "foundation"}
@@ -32,7 +30,6 @@ GEMINI_CATEGORIES = {"floor_framing", "roof_framing", "foundation"}
 def extract_all_pages(
     client: OpenAI,
     pages: list[dict],
-    images: dict[int, object],
     google_api_key: str = "",
     pdf_path: str = "",
 ) -> list[dict]:
@@ -56,15 +53,11 @@ def extract_all_pages(
                     data = extract_text(client, ocr_text, category)
                     method = "ocr_text"
                 else:
-                    image = images.get(page_num)
-                    if image is None:
-                        continue
+                    image = _render_page_image(pdf_path, page_num)
                     data = extract_vision(client, image, category)
                     method = "vision"
             else:
-                image = images.get(page_num)
-                if image is None:
-                    continue
+                image = _render_page_image(pdf_path, page_num)
                 if google_api_key and category in GEMINI_CATEGORIES:
                     data = extract_vision_gemini(google_api_key, image, category)
                     method = "vision_gemini"
@@ -106,12 +99,8 @@ def run_pipeline_sync(
     relevant_count = sum(1 for p in pages if p["category"] not in ("skip", "unknown"))
     on_progress("classifying", f"Found {relevant_count} relevant pages out of {len(pages)} total", 38)
 
-    on_progress("rendering", "Rendering pages for visual analysis...", 43)
-    images = render_vision_pages(pdf_path, pages)
-    on_progress("rendering", f"Rendered {len(images)} pages", 48)
-
     on_progress("extracting", f"Extracting data from {relevant_count} pages...", 53)
-    extractions = extract_all_pages(client, pages, images, google_api_key=google_api_key, pdf_path=pdf_path)
+    extractions = extract_all_pages(client, pages, google_api_key=google_api_key, pdf_path=pdf_path)
     errors = sum(1 for e in extractions if e["data"].get("parse_error") or e["data"].get("error"))
     on_progress("extracting", f"Extracted {len(extractions)} pages ({errors} errors)", 80)
 

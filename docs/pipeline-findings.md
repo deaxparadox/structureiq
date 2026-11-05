@@ -804,3 +804,81 @@ fields on *other* pages that share the same prompt. Before calling a Vision/extr
 prompt change done, re-run it against every page category it's shared across, not just the
 one page the original bug was on — "it fixed what I was looking at" is not the same claim
 as "it didn't break something else nearby."
+
+## 19. Worker OOM on Large Page-Count Jobs — Stuck-Forever Project, Found via Real Client Upload (2026-11-05)
+
+A real client project (`13750 Fenton - SHRA - REV0 - compressed.pdf`, 74 pages, 47.5MB,
+large-format 36"x24" structural sheets) uploaded by Melvin sat at `status: processing` for
+12+ hours with the backend container idle (0.27% CPU). Root-caused via production log/DB
+inspection (not guessed) — two independent, compounding bugs.
+
+**Root cause A (the actual OOM mechanism):** `render_vision_pages()` in `runner.py`
+rendered every vision-relevant page via `pdf2image.convert_from_path(dpi=250)` into a
+`dict` returned only after ALL pages finished rendering, and `extract_all_pages()` then
+read from that same dict across its own full pass — meaning every vision-relevant page's
+full-resolution image was resident in memory simultaneously for the whole job, not
+released until extraction finished. A standard 8.5x11 page at 250 DPI is ~17MB; but
+Fenton's sheets are 36"x24" D-size drawings, so the same fixed DPI produces a
+9003x5981px image ≈ **154MB/page**. With ~37-56 vision-relevant pages, that stacks to
+**5-8GB of raw bitmaps** before accounting for PIL/poppler/base64 overhead — confirmed via
+`dmesg`: the worker (a `uvicorn` fork, same process name since forks don't `exec`) was
+OOM-killed at **14.19GB RSS**, 15 minutes into this specific job. Smaller plan sets (20-31
+pages, the previously-validated real projects) never hit this because total accumulated
+memory stayed under budget even with the same per-page bloat — this was a **scaling** bug,
+not something specific to large-format sheets alone.
+
+**Root cause B (why the row was stuck forever, independent of A):** `app/routers/projects.py`
+submits every job via `_executor.submit(...)` (a `ProcessPoolExecutor`) and discarded the
+returned `Future` on all 3 submission paths — no `.result()`, no `.add_done_callback()`
+anywhere. `pipeline_worker()` in `runner.py` DOES have a `try/except Exception` that
+correctly marks the project `failed` on any ordinary Python exception — but a Linux
+**OOM-kill is a SIGKILL**, which terminates the process immediately and bypasses Python's
+exception handling entirely. The `except` block never ran, so nothing ever marked this
+project `failed` — it was orphaned at `processing` forever with zero operator-visible
+signal. This is a general gap: ANY worker death that isn't a catchable Python exception
+(OOM, segfault, `kill -9`) has always had this blind spot, not just this incident.
+
+**Fixes (both root-cause level, validated separately):**
+
+1. **Stream page rendering instead of eager pre-render.** `render_vision_pages()` (the
+   dict-building, all-pages-up-front function) was removed entirely. `extract_all_pages()`
+   now calls a new `_render_page_image(pdf_path, page_num, dpi)` lazily, one page at a
+   time, right when a given page's extraction needs an image — the previous image is
+   already out of scope (and GC'd) before the next page's render starts. Peak memory is
+   now bounded by ~1 page's image, not by total relevant-page count.
+
+2. **Safety-net `Future` callback.** `_fail_project_if_worker_crashed()` is attached via
+   `.add_done_callback()` on all 3 submission paths. It calls `future.result()`; if the
+   worker died for *any* reason the Future surfaces as an exception (crash, broken pool,
+   a failure mode not yet seen), this marks the project `failed` with an error message.
+   A worker that completes normally (including one that already caught its own exception
+   and set `status='failed'` itself) never raises here, so this never double-writes a
+   legitimate outcome — it only fires for the blind-spot case root cause B describes.
+
+**Validation against the real Fenton file (not a synthetic test):**
+- Real `classify_pages()` run: 74 pages → 56 relevant, 40 of them "schedules" pages with
+  no text layer (triggering the separate PaddleOCR-based `extract_text_from_scanned_page`
+  path, used for scanned tabular pages Vision reads poorly).
+- Before fix #1: this exact file previously reached ~14.2GB RSS and was OOM-killed.
+- After fix #1: a full `extract_all_pages()` pass (Vision/Gemini calls stubbed — this
+  validates the memory mechanism, not extraction quality, which is unaffected by this
+  change) peaked at **7.84GB**. A follow-up instrumented run, logging RSS before/after
+  every individual page's call, showed memory cycling in a **flat, bounded 869-1018MB
+  band across all 40 OCR calls** — proving the remaining usage is a stable per-call
+  ceiling (the PaddleOCR "server" model's own resident footprint once loaded), not a
+  leak that compounds with page count. An isolated single-call test (fresh process, fine-
+  grained 0.2s sampling) peaked at 994MB with a smooth load-time ramp, no sudden spike —
+  consistent with that read. The original run's 8GB peak (vs. this file's steady 1GB
+  band) is most plausibly allocator fragmentation accumulated across the real 74-page
+  classify stage in one long-lived process, not a growing leak — the per-page trace
+  afterward never grows, it only cycles. Either way, the number that matters is that the
+  mechanism no longer scales with page count, and the worst observed reading sits well
+  under the 14.2GB that actually killed the job.
+- Full backend test suite: 175 passed (2 new tests for each fix: lazy-rendering bound in
+  `test_runner.py`, Future-crash-callback behavior in `test_projects.py`).
+
+**Lesson:** a per-page memory cost that's fine in isolation (154MB for one D-size sheet)
+becomes a scaling bug the moment it's multiplied across "however many pages the client's
+next upload happens to have" and held simultaneously rather than streamed. The fix that
+actually matters for an unbounded-input pipeline is bounding peak memory to O(1 page), not
+estimating a "safe" page-count ceiling to reject uploads above.

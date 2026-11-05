@@ -1,8 +1,9 @@
 import uuid
+from concurrent.futures import Future
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
-from sqlalchemy import select
+from sqlalchemy import create_engine, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -10,6 +11,7 @@ from app.config import settings
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import Project, User
+from app.pipeline import job_db
 from app.pipeline.combined_worker import combined_pipeline_worker
 from app.pipeline.dwg_worker import dwg_pipeline_worker
 from app.pipeline.runner import pipeline_worker
@@ -19,8 +21,27 @@ router = APIRouter(prefix="/api/projects", tags=["projects"])
 _executor = None  # initialized via lifespan in main.py
 
 
+def _fail_project_if_worker_crashed(future: Future, project_id: str, db_sync_url: str) -> None:
+    """Safety net for a worker process that dies without running its own exception
+    handler -- e.g. OOM-killed by the kernel, which is a SIGKILL and bypasses
+    Python's `except Exception` entirely. Without this, such a project is left at
+    status='processing' forever with no operator-visible signal (2026-11-05
+    incident). A worker that completes normally -- including one that already
+    caught its own exception and set status='failed' itself -- never raises here,
+    so this never double-writes a legitimate outcome."""
+    try:
+        future.result()
+    except Exception as e:
+        engine = create_engine(db_sync_url)
+        try:
+            job_db.update_status(engine, project_id, "failed")
+            job_db.write_event(engine, project_id, "error", f"Worker process crashed: {e}", 0)
+        finally:
+            engine.dispose()
+
+
 def _submit_pipeline(project_id: str, pdf_path: str, db_sync_url: str, openai_api_key: str, google_api_key: str = "") -> None:
-    _executor.submit(
+    future = _executor.submit(
         pipeline_worker,
         project_id,
         pdf_path,
@@ -29,20 +50,22 @@ def _submit_pipeline(project_id: str, pdf_path: str, db_sync_url: str, openai_ap
         openai_api_key,
         google_api_key,
     )
+    future.add_done_callback(lambda f: _fail_project_if_worker_crashed(f, project_id, db_sync_url))
 
 
 def _submit_dwg_pipeline(project_id: str, dwg_path: str, work_dir: str, db_sync_url: str) -> None:
-    _executor.submit(
+    future = _executor.submit(
         dwg_pipeline_worker,
         project_id,
         dwg_path,
         work_dir,
         db_sync_url,
     )
+    future.add_done_callback(lambda f: _fail_project_if_worker_crashed(f, project_id, db_sync_url))
 
 
 def _submit_combined_pipeline(project_id: str, pdf_path: str, dwg_path: str, work_dir: str, db_sync_url: str, openai_api_key: str, google_api_key: str = "") -> None:
-    _executor.submit(
+    future = _executor.submit(
         combined_pipeline_worker,
         project_id,
         pdf_path,
@@ -52,6 +75,7 @@ def _submit_combined_pipeline(project_id: str, pdf_path: str, dwg_path: str, wor
         openai_api_key,
         google_api_key,
     )
+    future.add_done_callback(lambda f: _fail_project_if_worker_crashed(f, project_id, db_sync_url))
 
 
 @router.post("/upload", response_model=ProjectOut)
