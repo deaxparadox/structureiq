@@ -1,4 +1,4 @@
-import { getToken } from './auth'
+import { clearToken, getToken } from './auth'
 import type { ProjectDetail, ProjectOut, TokenResponse } from '@/types'
 
 const API = process.env.NEXT_PUBLIC_API_URL
@@ -15,6 +15,13 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   const res = await fetch(`${API}${path}`, { ...options, headers })
   if (!res.ok) {
+    // An expired/invalid token (8h expiry) otherwise surfaces as a raw "Invalid
+    // token" dead-end error on whatever page made the call. Clear it and send the
+    // user back to log in instead of leaving them stuck with no way forward.
+    if (res.status === 401 && path !== '/api/auth/login') {
+      clearToken()
+      if (typeof window !== 'undefined') window.location.href = '/login'
+    }
     const err = await res.json().catch(() => ({ detail: res.statusText }))
     throw new Error(err.detail ?? `Request failed: ${res.status}`)
   }
