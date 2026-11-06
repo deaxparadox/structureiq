@@ -11,7 +11,8 @@ _HARDWARE_PHASE_TO_LABEL = {
     "general": "GENERAL / CONNECTIONS",
 }
 
-_ENGINEERED_KEYWORDS = ("TJI", "PARALLAM", "MICROLLAM", "LVL", "GLULAM", "I-JOIST", "I JOIST")
+_ENGINEERED_KEYWORDS = ("TJI", "PARALLAM", "MICROLLAM", "LVL", "GLULAM", "GLB", "GLU-LAM",
+                        "I-JOIST", "I JOIST", "PSL", "LSL", "TIMBERSTRAND", "BCI")
 
 _NOMINAL_SIZE_RE = re.compile(r'(\d+(?:\.\d+)?)\s*[xX]\s*(\d+(?:\.\d+)?)')
 
@@ -34,7 +35,10 @@ def _is_engineered(size: str) -> bool:
 
 
 def _board_footage(size: str, length_ft: float, qty: int) -> int | None:
-    if _is_engineered(size):
+    # Sawn nominal dimensional-lumber sizes are always whole numbers -- a
+    # fraction means an engineered product, even one not on the keyword list
+    # (e.g. "3 1/2 X 11 7/8 PSL"), and must never get a fabricated footage.
+    if "/" in size or _is_engineered(size):
         return None
     match = _NOMINAL_SIZE_RE.search(size)
     if not match:
@@ -68,14 +72,30 @@ def _dimensional_lumber_line(item: dict, length_ft: float, grade: str) -> dict:
     stay blank rather than showing a fabricated value (CLAUDE.md Rule 5)."""
     size = item.get("size", "")
     qty = item.get("estimated_qty", 0)
+    estimated = item.get("estimated", True)
     if length_ft <= 0:
-        return {"qty": qty, "size": size, "length": None, "description": grade, "footage": None}
+        return {"qty": qty, "size": size, "length": None, "description": grade,
+                "footage": None, "estimated": estimated}
     footage = _board_footage(size, length_ft, qty)
-    return {"qty": qty, "size": size, "length": int(length_ft), "description": grade, "footage": footage}
+    return {"qty": qty, "size": size, "length": int(length_ft), "description": grade,
+            "footage": footage, "estimated": estimated}
+
+
+def _sheet_sqft(size: str) -> int:
+    """Plywood/sheet-goods area from its size string (e.g. "4x8" -> 32, "4x10"
+    -> 40) -- falls back to the standard 32 sqft/sheet only when unparseable."""
+    match = _NOMINAL_SIZE_RE.search(size)
+    if not match:
+        return 32
+    return round(float(match.group(1)) * float(match.group(2)))
 
 
 def build_order_list(data: dict) -> dict:
-    qty = estimate_quantities(data)
+    # Respect saved quantities when present -- a DWG-only project deliberately
+    # saves estimated=False with every list empty (dwg_worker.py) so no
+    # invented lumber appears; always recomputing would silently discard that.
+    # Mirrors generator.py's own fallback exactly.
+    qty = data.get("quantities") or estimate_quantities(data)
     grade = _project_grade_description(data.get("lumber_specs", []))
 
     working: dict[str, list[dict]] = {
@@ -109,10 +129,29 @@ def build_order_list(data: dict) -> dict:
         section = next((s for prefix, s in _PLYWOOD_SECTION_BY_PREFIX if description.startswith(prefix)), None)
         if section is None:
             continue
-        footage = item.get("estimated_qty", 0) * 32
-        working[section].append({"qty": item.get("estimated_qty", 0), "size": item.get("size", ""),
-                                  "length": None, "description": description, "footage": footage})
+        size = item.get("size", "")
+        footage = item.get("estimated_qty", 0) * _sheet_sqft(size)
+        working[section].append({"qty": item.get("estimated_qty", 0), "size": size,
+                                  "length": None, "description": description, "footage": footage,
+                                  "estimated": item.get("estimated", True)})
         square_ftg_by_section[section] += footage
+
+    # Calculated hanger hardware (qty["hardware"], 15% waste -- confirmed by
+    # Melvin 2026-08-20): a core line in a real lumber-yard order, e.g.
+    # LUS210 x410 in the gold-standard EST618017 order (procurement_format.md).
+    # estimate_hanger_hardware() intentionally sums floor+roof counts for the
+    # same model into one entry with no field saying which phase(s) contributed
+    # (see its own docstring) -- GENERAL / CONNECTIONS is the honest bucket,
+    # not a guessed floor/roof split from note text.
+    for item in qty.get("hardware", []):
+        hanger = item.get("hanger", "")
+        if not hanger:
+            continue
+        working["GENERAL / CONNECTIONS"].append({
+            "qty": item.get("estimated_qty", 0), "size": "", "length": None,
+            "description": f"SST: {hanger}", "footage": None,
+            "estimated": item.get("estimated", True),
+        })
 
     for phase, items in data.get("hardware_by_phase", {}).items():
         label = _HARDWARE_PHASE_TO_LABEL.get(phase)
@@ -124,7 +163,19 @@ def build_order_list(data: dict) -> dict:
             if not model or not is_real_model(model) or not qty_val:
                 continue
             working[label].append({"qty": qty_val, "size": "", "length": None,
-                                    "description": f"SST: {model}", "footage": None})
+                                    "description": f"SST: {model}", "footage": None,
+                                    "estimated": False})
+
+    # DWG-derived holdown counts: the one verified-exact figure this app
+    # produces (shape-based CAD geometry, cad_dwg.py) -- never an estimate.
+    for item in data.get("dwg_holdowns", []):
+        model = item.get("model", "")
+        qty_val = item.get("qty", 0)
+        if not model or not qty_val:
+            continue
+        working["FOUNDATION"].append({"qty": qty_val, "size": "", "length": None,
+                                       "description": f"SST: {model}", "footage": None,
+                                       "estimated": False})
 
     board_ftg_total = sum(board_ftg_by_section.values())
     square_ftg_total = sum(square_ftg_by_section.values())

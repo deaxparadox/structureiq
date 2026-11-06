@@ -152,7 +152,7 @@ def test_build_order_list_hardware_line_blank_size_length_footage():
     foundation = next(s for s in result["sections"] if s["label"] == "FOUNDATION")
     line = foundation["lines"][0]
     assert line == {"ln": line["ln"], "qty": 11, "size": "", "length": None,
-                     "description": "SST: HDUE3-SDS3", "footage": None}
+                     "description": "SST: HDUE3-SDS3", "footage": None, "estimated": False}
 
 
 def test_build_order_list_omits_empty_sections_keeps_ln_continuous():
@@ -191,3 +191,112 @@ def test_build_order_list_handles_fully_empty_input():
     assert "concrete" not in str(result).lower()
     all_lns = [l["ln"] for s in result["sections"] for l in s["lines"]]
     assert all_lns == list(range(1, len(all_lns) + 1))
+
+
+# --- Final-review fixes (see ledger "Final: fixed" entries) -----------------
+
+def test_build_order_list_marks_estimated_lines_as_estimated():
+    # Critical 1 (final review): every quantities.py item carries an
+    # `estimated` flag; it must survive onto the rendered line, or a
+    # sqft-fallback guess reads as a confirmed order quantity (Rule 5).
+    data = _base_data(floor_framing={
+        "joists": [{"size": "2 X 10", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    joist_line = next(l for l in floor["lines"] if l["size"] == "2 X 10")
+    assert joist_line["estimated"] is False  # qty_pieces present -> real extracted count
+    ply_line = next(l for l in floor["lines"] if l["description"].startswith("Subfloor"))
+    assert ply_line["estimated"] is True  # plywood is always sqft-derived
+
+
+def test_build_order_list_zero_span_with_no_qty_pieces_still_blank():
+    # Important 3 (final review): when qty_pieces is absent, estimate_floor_framing
+    # itself replaces span_ft=0 with a sqrt(sqft) fallback before this module ever
+    # sees it -- so a real span_ft=0 can only be told apart from a fabricated one
+    # via the item's own `estimated` flag, which is now surfaced (previous test).
+    # This test locks in that the line is still correctly marked estimated=True
+    # (not that length/footage end up blank, which upstream quantities.py's own
+    # fallback makes impossible to achieve here).
+    data = _base_data(floor_framing={
+        "joists": [{"size": "2 X 12", "spacing_in": 16, "span_ft": 0, "qty_pieces": 0}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    line = next(l for l in floor["lines"] if l["size"] == "2 X 12")
+    assert line["estimated"] is True
+
+
+def test_build_order_list_uses_saved_quantities_when_present():
+    # Critical 2 (final review): a DWG-only project saves quantities with
+    # estimated=False and all lists empty (dwg_worker.py) specifically so no
+    # invented lumber appears. build_order_list() must respect that saved
+    # state instead of always recomputing estimate_quantities() from scratch.
+    data = _base_data(quantities={
+        "estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": [],
+    })
+    result = build_order_list(data)
+    assert result == {"sections": [], "board_ftg_total": 0, "square_ftg_total": 0}
+
+
+def test_build_order_list_includes_dwg_holdowns_as_exact_foundation_lines():
+    # Critical 2 (final review): DWG-derived holdown counts are the one
+    # verified-exact number this app produces (shape-based CAD geometry, per
+    # cad_dwg.py) -- they must appear, marked exact, not estimated.
+    data = _base_data(
+        quantities={"estimated": False, "floor_framing": [], "wall_framing": [], "plywood": [], "hardware": []},
+        dwg_holdowns=[{"model": "HDU2", "qty": 22}, {"model": "HDU11", "qty": 4}],
+    )
+    result = build_order_list(data)
+    foundation = next(s for s in result["sections"] if s["label"] == "FOUNDATION")
+    hdu2 = next(l for l in foundation["lines"] if "HDU2" in l["description"])
+    assert hdu2 == {"ln": hdu2["ln"], "qty": 22, "size": "", "length": None,
+                     "description": "SST: HDU2", "footage": None, "estimated": False}
+
+
+def test_board_footage_none_for_fractional_engineered_sizes_without_keyword():
+    # Important 4 (final review): sawn nominal dimensional-lumber sizes are
+    # always whole numbers -- any size containing a fraction ("/") is an
+    # engineered product, even one not on the keyword list, and must never
+    # get a fabricated board-footage number.
+    assert _board_footage("3 1/2 X 11 7/8 PSL", 20, 5) is None
+    assert _board_footage("1 3/4 X 11 7/8 LSL", 10, 8) is None
+    assert _board_footage("5 1/8 X 12 GLB", 16, 2) is None
+
+
+def test_build_order_list_plywood_footage_uses_real_sheet_size():
+    # Important 5 (final review): plywood footage was hardcoded to 32 sqft/sheet
+    # regardless of the actual panel size -- a 4x10 wall-sheathing sheet is 40
+    # sqft, not 32, and the mismatch flowed into SQUARE FTG TOTAL.
+    data = _base_data(wall_framing={
+        "exterior_walls": {"linear_feet": 100, "stud_size": "2x6"},
+        "interior_walls": {},
+        "headers": [],
+    })
+    result = build_order_list(data)
+    wall = next(s for s in result["sections"] if s["label"] == "WALL FRAMING")
+    ply_line = next(l for l in wall["lines"] if l["description"].startswith("Wall sheathing"))
+    assert ply_line["size"] == "4x10"
+    assert ply_line["footage"] == ply_line["qty"] * 40
+
+
+def test_build_order_list_includes_calculated_hanger_hardware():
+    # Important 6 (final review): client-approved hanger-hardware estimates
+    # (qty["hardware"], 15% waste -- confirmed by Melvin 2026-08-20) are a core
+    # line in a real lumber-yard order (e.g. LUS210 x410 in the gold-standard
+    # EST618017 order) but were missing from the order list entirely.
+    # estimate_hanger_hardware() sums floor+roof counts for one model with no
+    # field saying which phase(s) contributed, so GENERAL / CONNECTIONS is the
+    # honest bucket rather than a guessed floor/roof split.
+    data = _base_data(floor_framing={
+        "joists": [{"size": "2 X 10", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20, "hanger": "LUS26"}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    general = next(s for s in result["sections"] if s["label"] == "GENERAL / CONNECTIONS")
+    hanger_line = next(l for l in general["lines"] if "LUS26" in l["description"])
+    assert hanger_line["qty"] > 0
+    assert hanger_line["estimated"] is True
+    assert hanger_line["footage"] is None

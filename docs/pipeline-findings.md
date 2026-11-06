@@ -882,3 +882,68 @@ becomes a scaling bug the moment it's multiplied across "however many pages the 
 next upload happens to have" and held simultaneously rather than streamed. The fix that
 actually matters for an unbounded-input pipeline is bounding peak memory to O(1 page), not
 estimating a "safe" page-count ceiling to reject uploads above.
+
+## 20. Ganahl Order-List Report — New Additive Output Format (2026-11-06)
+
+Melvin asked for the report to look like a real Ganahl Lumber order (sent
+`EST653238.PDF` as the example), saying our existing narrative report "has a
+lot of information I don't need." Built a second, downloadable PDF — a flat
+materials order list (`LN# | QTY | SIZE | LENGTH | DESCRIPTION | FOOTAGE`,
+section subtotals, `BOARD FTG TOTAL`/`SQUARE FTG TOTAL`) — alongside the
+existing report, with **zero changes** to `raw_json`'s schema, the existing
+report, the pipeline, or the frontend results view. New module
+`app/backend/app/pipeline/order_list.py::build_order_list()` is a pure
+transform of the same aggregated data `estimate_quantities()` already
+consumes; `app/backend/app/report/order_list_generator.py` renders it; new
+route `GET /api/projects/{id}/order-list` (not cached — cheap to regenerate,
+no new DB column); new "Download Order List" button, same mechanism as the
+existing report button. Full design/plan:
+`docs/superpowers/specs/2026-11-06-ganahl-order-list-report-design.md` /
+`docs/superpowers/plans/2026-11-06-ganahl-order-list-report.md`.
+
+**Real-data validation (Rule 4) found a genuine logic bug, not just
+cosmetic issues**, exactly the reason this rule exists: pulled real
+`raw_json` for the richest completed test project ("6033 W 74TH FULL SET",
+23 `lumber_specs` entries) and the recovered Fenton project (0 entries) from
+production and ran the new code against both directly. Real `lumber_specs`
+entries are almost all unique full-sentence code-citation general notes
+("ALL TIMBER DESIGN AND CONSTRUCTION SHALL BE PER 2025 CBC...") rather than
+short repeated grade labels — picking the literal "most common string"
+chose an arbitrary, unrelated sentence as the DESCRIPTION on every
+dimensional-lumber line instead of the real grade note ("DOUGLAS FIR-LARCH
+NO. 2 OR BETTER") buried in a different sentence. Fixed by extracting the
+species+grade phrase via regex from whichever sentence actually states it,
+falling back to blank (never a wrong-looking guess) when none match.
+
+**Final whole-branch review (dispatched on the most capable model, full
+diff + ledger + real-data context) caught two Critical issues before
+merge**, both Rule 5 violations: (1) `estimate_quantities()`'s own
+`estimated: true/false` flag was computed but never carried onto the
+rendered line or disclosed in the PDF — a CA-residential-default guess
+(e.g. on Fenton, which has `total_sqft: 0`) would have shown as an
+unmarked, confirmed order quantity. Fixed: every line now carries
+`estimated`, rendered as a `*` on the QTY cell plus a footnote, mirroring
+the existing report's own "* AI-estimated..." pattern. (2) `build_order_list()`
+always recomputed quantities from scratch and never read `dwg_holdowns` —
+on a DWG-only or combined PDF+DWG project (Melvin's actual current upload
+pattern), this produced an entirely invented stud/plywood list while
+omitting the one verified-exact figure the app produces (shape-based CAD
+holdown counts). Fixed: respect saved `quantities` when present (mirrors
+`generator.py`'s own fallback) and surface `dwg_holdowns` as exact,
+non-estimated FOUNDATION lines. Also fixed two Important findings from the
+same review: engineered-lumber footage could still be fabricated for a
+fractional size not on the keyword list (now: any size containing `/` is
+treated as engineered, not just a keyword match) and plywood footage was
+hardcoded to 32 sqft/sheet regardless of actual panel size (a 4x10 sheet is
+40 sqft, not 32) — plus added the calculated hanger-hardware estimates
+(`qty["hardware"]`, 15% waste, client-approved 2026-08-20) that were
+missing from the order list entirely. 8 new regression tests added during
+this fix pass; full suite 210 passed.
+
+**Known limitation, deliberately out of this round's scope:** beams,
+posts, headers, and rafters have no dedicated quantity estimator in
+`quantities.py` today (only joists and wall studs do) — so the order list
+cannot show these line types even when a real Ganahl order (like the
+reference sample) would. This is a pre-existing upstream gap, not
+something this feature introduced; a future quantity-estimation pass would
+need to add it.

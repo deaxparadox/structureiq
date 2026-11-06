@@ -49,6 +49,30 @@ def test_generate_order_list_report_renders_real_line_items(tmp_path):
     assert "SST: HDUE3-SDS3" in full_text
 
 
+def test_generate_order_list_report_marks_estimated_lines_in_pdf(tmp_path):
+    # Critical 1 (final review): an estimated line (e.g. CA-default wall studs
+    # derived from sqft, not a real extracted count) must be visibly marked in
+    # the rendered PDF, not just carried internally -- otherwise it reads as a
+    # confirmed order quantity (Rule 5). Mirrors the existing report's own
+    # "* AI-estimated..." disclaimer pattern (generator.py).
+    data = {
+        "project": {"name": "Test", "total_sqft": 2000},
+        "lumber_specs": [], "foundation": {},
+        "floor_framing": {"joists": [], "beams": [], "posts": []},
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": []},
+        "roof_framing": {"rafters": []}, "hardware_by_phase": {},
+    }
+    output_path = tmp_path / "order_list.pdf"
+    generate_order_list_report(data, str(output_path))
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    # Wall studs here are always CA-default sqft estimates (no real extraction
+    # in this fixture) -- the qty cell must carry a visible estimate marker.
+    assert "*" in full_text
+    assert "estimated" in full_text.lower()
+
+
 def test_generate_order_list_report_shows_grand_totals(tmp_path):
     data = {
         "project": {"name": "Test", "total_sqft": 2000},

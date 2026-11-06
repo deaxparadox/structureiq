@@ -15,10 +15,18 @@ _GRADE_DISCLAIMER = (
     "Grade/species shown is the plan's default per general notes — verify "
     "member-specific overrides before ordering."
 )
+_ESTIMATE_DISCLAIMER = (
+    "* Estimated quantity (AI-derived from floor area/specs, not a confirmed "
+    "count) — verify before ordering."
+)
 
 
 def _cell(value) -> str:
     return "" if value is None else str(value)
+
+
+def _qty_cell(line: dict) -> str:
+    return f"{line['qty']}*" if line.get("estimated") else str(line["qty"])
 
 
 def _subtotal_display(board_ftg: int, square_ftg: int) -> str:
@@ -32,7 +40,7 @@ def _section_table(section: dict, styles) -> Table:
     rows = [_HEADERS]
     for line in section["lines"]:
         rows.append([
-            _cell(line["ln"]), _cell(line["qty"]), _cell(line["size"]),
+            _cell(line["ln"]), _qty_cell(line), _cell(line["size"]),
             _cell(line["length"]), _cell(line["description"]), _cell(line["footage"]),
         ])
     subtotal_label = f"{section['label']} SUBTOTAL"
@@ -83,5 +91,7 @@ def generate_order_list_report(data: dict, output_path: str) -> None:
     elements.append(Paragraph(f"SQUARE FTG TOTAL: {order_list['square_ftg_total']:,}", styles["label"]))
     elements.append(Spacer(1, 0.1 * inch))
     elements.append(Paragraph(_GRADE_DISCLAIMER, styles["body"]))
+    if any(line.get("estimated") for section in order_list["sections"] for line in section["lines"]):
+        elements.append(Paragraph(_ESTIMATE_DISCLAIMER, styles["body"]))
 
     doc.build(elements)
