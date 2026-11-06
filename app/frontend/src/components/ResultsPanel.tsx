@@ -8,6 +8,7 @@ interface ResultsPanelProps {
   projectName: string
   rawJson: Record<string, unknown> | null
   reportPdfUrl: string | null
+  orderListPdfUrl: string | null
 }
 
 function SectionHeader({ title }: { title: string }) {
@@ -140,6 +141,7 @@ export default function ResultsPanel({
   projectName,
   rawJson,
   reportPdfUrl,
+  orderListPdfUrl,
 }: ResultsPanelProps) {
   async function handleDownload() {
     if (!reportPdfUrl) return
@@ -158,6 +160,23 @@ export default function ResultsPanel({
     URL.revokeObjectURL(url)
   }
 
+  async function handleDownloadOrderList() {
+    if (!orderListPdfUrl) return
+    const token = getToken()
+    if (!token) return
+    const response = await fetch(`${API}${orderListPdfUrl}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    if (!response.ok) return
+    const blob = await response.blob()
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'order-list.pdf'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -172,6 +191,14 @@ export default function ResultsPanel({
             className="bg-brand-yellow text-brand-black font-semibold px-5 py-2.5 rounded-lg hover:bg-yellow-400 transition text-sm shrink-0"
           >
             Download PDF Report
+          </button>
+        )}
+        {orderListPdfUrl && (
+          <button
+            onClick={() => { void handleDownloadOrderList() }}
+            className="bg-brand-yellow text-brand-black font-semibold px-5 py-2.5 rounded-lg hover:bg-yellow-400 transition text-sm shrink-0"
+          >
+            Download Order List
           </button>
         )}
       </div>

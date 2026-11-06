@@ -84,6 +84,7 @@ export default function ResultsPage() {
             projectName={project.name}
             rawJson={project.raw_json}
             reportPdfUrl={project.report_pdf_url}
+            orderListPdfUrl={project.order_list_pdf_url}
           />
         )}
       </main>

@@ -16,6 +16,7 @@ export interface ProjectOut {
 export interface ProjectDetail extends ProjectOut {
   raw_json: Record<string, unknown> | null
   report_pdf_url: string | null
+  order_list_pdf_url: string | null
 }
 
 export interface ProgressEvent {
