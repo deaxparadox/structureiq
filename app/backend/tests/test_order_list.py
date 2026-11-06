@@ -1,4 +1,22 @@
-from app.pipeline.order_list import _board_footage, _project_grade_description, _round_to_stock_length
+from app.pipeline.order_list import (
+    _board_footage,
+    _project_grade_description,
+    _round_to_stock_length,
+    build_order_list,
+)
+
+
+def _base_data(**overrides):
+    data = {
+        "project": {"total_sqft": 2000},
+        "lumber_specs": ["DOUGLAS FIR-LARCH #2 OR BETTER"],
+        "foundation": {}, "floor_framing": {"joists": [], "beams": [], "posts": []},
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": []},
+        "roof_framing": {"rafters": []},
+        "hardware_by_phase": {},
+    }
+    data.update(overrides)
+    return data
 
 
 def test_board_footage_matches_real_ganahl_lines():
@@ -37,3 +55,116 @@ def test_project_grade_description_picks_most_common():
 
 def test_project_grade_description_empty_list_returns_empty_string():
     assert _project_grade_description([]) == ""
+
+
+def test_build_order_list_dimensional_lumber_line():
+    data = _base_data(floor_framing={
+        "joists": [{"size": "2 X 10", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    line = floor["lines"][0]
+    assert line["size"] == "2 X 10"
+    assert line["length"] == 14  # already an even stock length, no rounding needed
+    assert line["description"] == "DOUGLAS FIR-LARCH #2 OR BETTER"
+    assert line["qty"] > 0  # waste-adjusted estimated_qty from estimate_quantities()
+    assert line["footage"] == line["qty"] * 2 * 10 * 14 // 12
+
+
+def test_build_order_list_plywood_contributes_to_square_ftg_not_board_ftg():
+    data = _base_data()  # total_sqft=2000 triggers estimate_plywood() defaults
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    ply_line = next(l for l in floor["lines"] if l["description"].startswith("Subfloor"))
+    assert ply_line["size"] == "4x8"
+    assert ply_line["length"] is None
+    assert ply_line["footage"] == ply_line["qty"] * 32
+    assert result["square_ftg_total"] > 0
+    # NOTE (ruling, see ledger Task 2): estimate_wall_framing() always synthesizes
+    # CA-default stud lines when total_sqft is present (pre-existing, validated
+    # behavior -- not something this feature should suppress), so document-wide
+    # board_ftg_total is nonzero from wall studs even with no joists in this
+    # fixture. The real claim -- plywood itself never feeds board footage -- is
+    # checked at the section level instead.
+    assert floor["board_ftg"] == 0
+
+
+def test_build_order_list_engineered_lumber_blank_footage():
+    # NOTE (ruling, see ledger Task 2): the brief's draft used a "beams" entry,
+    # but estimate_quantities()/estimate_floor_framing() only ever reads
+    # floor_framing["joists"] -- "beams"/"posts" aren't processed into
+    # qty["floor_framing"] at all (pre-existing; out of this task's scope to
+    # add). Using a joist entry exercises the exact same _dimensional_lumber_line
+    # path this test is actually about.
+    data = _base_data(floor_framing={
+        "joists": [{"size": "5 1/4X11 7/8 PARALLAM 2.2E", "spacing_in": 16, "span_ft": 20, "qty_pieces": 13}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    line = next(l for l in floor["lines"] if "PARALLAM" in l["size"])
+    assert line["footage"] is None
+    assert line["qty"] > 0 and line["size"] and line["length"] == 20  # qty/size/length still real
+
+
+def test_build_order_list_zero_span_leaves_length_and_footage_blank():
+    data = _base_data(floor_framing={
+        "joists": [{"size": "2 X 12", "spacing_in": 16, "span_ft": 0, "qty_pieces": 10}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    line = next(l for l in floor["lines"] if l["size"] == "2 X 12")
+    assert line["length"] is None
+    assert line["footage"] is None
+
+
+def test_build_order_list_hardware_line_blank_size_length_footage():
+    data = _base_data(hardware_by_phase={
+        "foundation": [{"model": "HDUE3-SDS3", "qty": 11}],
+        "floor_framing": [], "wall_framing": [], "roof_framing": [], "general": [],
+    })
+    result = build_order_list(data)
+    foundation = next(s for s in result["sections"] if s["label"] == "FOUNDATION")
+    line = foundation["lines"][0]
+    assert line == {"ln": line["ln"], "qty": 11, "size": "", "length": None,
+                     "description": "SST: HDUE3-SDS3", "footage": None}
+
+
+def test_build_order_list_omits_empty_sections_keeps_ln_continuous():
+    data = _base_data(
+        floor_framing={"joists": [{"size": "2 X 10", "spacing_in": 16, "span_ft": 14, "qty_pieces": 5}],
+                       "beams": [], "posts": []},
+        hardware_by_phase={"roof_framing": [{"model": "CMST12", "qty": 6}],
+                            "foundation": [], "floor_framing": [], "wall_framing": [], "general": []},
+    )
+    result = build_order_list(data)
+    labels = [s["label"] for s in result["sections"]]
+    assert "FOUNDATION" not in labels  # no lines -> omitted entirely, not an empty section
+    all_lns = [l["ln"] for s in result["sections"] for l in s["lines"]]
+    assert all_lns == list(range(1, len(all_lns) + 1))
+
+
+def test_build_order_list_excludes_concrete():
+    data = _base_data(foundation={"concrete_cubic_yards": 15})
+    result = build_order_list(data)
+    all_text = str(result)
+    assert "concrete" not in all_text.lower() and "cubic" not in all_text.lower()
+
+
+def test_build_order_list_handles_fully_empty_input():
+    # NOTE (ruling, see ledger Task 2): the brief expected {"sections": [], ...}
+    # for fully-empty input, but estimate_quantities() -- reused unchanged from
+    # the existing report -- always falls back to CA-default wall framing +
+    # plywood sheathing whenever total_sqft is falsy (_TYPICAL_RESIDENTIAL_SQFT
+    # = 2000), by design, so the existing narrative report shows the same
+    # defaults for this input. Matching that (not suppressing it) is correct:
+    # the two reports must not disagree about the same underlying project.
+    # What this test actually verifies: no crash, valid structure, no concrete.
+    data = {"project": {}, "lumber_specs": [], "hardware_by_phase": {}}
+    result = build_order_list(data)
+    assert set(result.keys()) == {"sections", "board_ftg_total", "square_ftg_total"}
+    assert "concrete" not in str(result).lower()
+    all_lns = [l["ln"] for s in result["sections"] for l in s["lines"]]
+    assert all_lns == list(range(1, len(all_lns) + 1))
