@@ -1,6 +1,18 @@
 import fitz
 
-from app.report.order_list_generator import generate_order_list_report
+from app.report.order_list_generator import _subtotal_display, generate_order_list_report
+
+
+def test_subtotal_display_blank_when_section_has_no_footage():
+    # Found during Task 6 real-data validation: a hardware-only section (no
+    # lumber/plywood lines) showed "0" in its subtotal row, which reads as a
+    # real (wrong-looking) figure rather than "not applicable."
+    assert _subtotal_display(0, 0) == ""
+
+
+def test_subtotal_display_shows_whichever_is_nonzero():
+    assert _subtotal_display(1500, 0) == "1,500"
+    assert _subtotal_display(0, 320) == "320"
 
 
 def test_generate_order_list_report_creates_pdf(tmp_path):

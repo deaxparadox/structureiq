@@ -21,6 +21,13 @@ def _cell(value) -> str:
     return "" if value is None else str(value)
 
 
+def _subtotal_display(board_ftg: int, square_ftg: int) -> str:
+    """Blank for a hardware-only section (neither figure applicable) rather
+    than a misleading '0' (found via Task 6 real-data validation)."""
+    value = board_ftg or square_ftg
+    return f"{value:,}" if value else ""
+
+
 def _section_table(section: dict, styles) -> Table:
     rows = [_HEADERS]
     for line in section["lines"]:
@@ -29,8 +36,7 @@ def _section_table(section: dict, styles) -> Table:
             _cell(line["length"]), _cell(line["description"]), _cell(line["footage"]),
         ])
     subtotal_label = f"{section['label']} SUBTOTAL"
-    subtotal_value = section["board_ftg"] or section["square_ftg"]
-    rows.append(["", "", "", "", subtotal_label, _cell(subtotal_value)])
+    rows.append(["", "", "", "", subtotal_label, _subtotal_display(section["board_ftg"], section["square_ftg"])])
 
     table = Table(rows, colWidths=_COL_WIDTHS)
     table.setStyle(TableStyle([

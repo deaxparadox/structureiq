@@ -15,6 +15,18 @@ _ENGINEERED_KEYWORDS = ("TJI", "PARALLAM", "MICROLLAM", "LVL", "GLULAM", "I-JOIS
 
 _NOMINAL_SIZE_RE = re.compile(r'(\d+(?:\.\d+)?)\s*[xX]\s*(\d+(?:\.\d+)?)')
 
+# Real lumber_specs entries are almost always unique full sentences of
+# code-citation general notes (e.g. "ALL TIMBER DESIGN... PER 2025 CBC"), not
+# short repeated grade labels -- picking the literal "most common" string
+# among them returns an arbitrary, unrelated sentence. This extracts just the
+# species+grade phrase from whichever sentence actually states it.
+_GRADE_RE = re.compile(
+    r'(DOUGLAS FIR-LARCH|DOUG(?:LAS)? FIR|HEM-FIR|HEM FIR|SOUTHERN PINE|SPF|SPRUCE-PINE-FIR)'
+    r'[^.]{0,40}?(NO\.\s*\d|#\d|STUD GRADE|CONSTRUCTION GRADE|SELECT STRUCTURAL)'
+    r'(?:[^.]{0,20}?OR BETTER)?',
+    re.IGNORECASE,
+)
+
 
 def _is_engineered(size: str) -> bool:
     size_upper = size.upper()
@@ -39,7 +51,14 @@ def _round_to_stock_length(span_ft: float) -> int:
 
 
 def _project_grade_description(lumber_specs: list[str]) -> str:
-    counts = Counter(s.strip() for s in lumber_specs if s and s.strip())
+    candidates = []
+    for s in lumber_specs:
+        if not s:
+            continue
+        match = _GRADE_RE.search(s)
+        if match:
+            candidates.append(match.group(0).strip().upper())
+    counts = Counter(candidates)
     return counts.most_common(1)[0][0] if counts else ""
 
 

@@ -57,6 +57,29 @@ def test_project_grade_description_empty_list_returns_empty_string():
     assert _project_grade_description([]) == ""
 
 
+def test_project_grade_description_extracts_clean_grade_from_real_general_notes():
+    # Regression (found via Task 6 real-data validation against the real 6033 W
+    # 74th project): real lumber_specs are almost always unique full sentences
+    # of code-citation general notes, not short repeated grade labels -- "most
+    # common" on the raw strings picks an arbitrary, unrelated sentence (every
+    # count is 1). Must extract the actual grade/species phrase instead of
+    # returning a whole run-on sentence as the DESCRIPTION text.
+    specs = [
+        "ALL TIMBER DESIGN AND CONSTRUCTION SHALL BE PER 2025 CBC. ALL SAWN LUMBER SHALL BE GRADED BY EITHER WWPA OR WCLIB.",
+        "U.N.O., ALL 2x ROOF RAFTER AND FLOOR JOIST FRAMING MEMBERS SHALL BE MINIMUM GRADE DOUGLAS FIR-LARCH NO. 2 OR BETTER. ALL STUDS SHALL BE STUD GRADE.",
+        "MOISTURE CONTENT OF SAWN LUMBER AT TIME OF INSTALLATION SHALL NOT EXCEED 19%.",
+    ]
+    assert _project_grade_description(specs) == "DOUGLAS FIR-LARCH NO. 2 OR BETTER"
+
+
+def test_project_grade_description_returns_empty_when_no_grade_sentence_found():
+    # No real guess is better than a wrong/unrelated code-citation sentence
+    # standing in for a grade (CLAUDE.md Rule 5).
+    specs = ["ALL TIMBER DESIGN AND CONSTRUCTION SHALL BE PER 2025 CBC.",
+             "MOISTURE CONTENT OF SAWN LUMBER SHALL NOT EXCEED 19%."]
+    assert _project_grade_description(specs) == ""
+
+
 def test_build_order_list_dimensional_lumber_line():
     data = _base_data(floor_framing={
         "joists": [{"size": "2 X 10", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}],
