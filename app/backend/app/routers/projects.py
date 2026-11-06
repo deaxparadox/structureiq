@@ -186,6 +186,7 @@ async def get_project(
     if project.result:
         out.raw_json = project.result.raw_json
         out.report_pdf_url = f"/api/projects/{project_id}/report"
+        out.order_list_pdf_url = f"/api/projects/{project_id}/order-list"
 
     return out
 

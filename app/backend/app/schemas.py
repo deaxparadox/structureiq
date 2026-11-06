@@ -39,6 +39,7 @@ class ProjectOut(BaseModel):
 class ProjectDetail(ProjectOut):
     raw_json: dict | None = None
     report_pdf_url: str | None = None
+    order_list_pdf_url: str | None = None
 
 
 class JobEventOut(BaseModel):
