@@ -1297,3 +1297,48 @@ diagnosis, not a fix. The fix itself (handling combined-category sheets)
 is a real implementation task, not yet started, and per CLAUDE.md Rule 4
 needs a real test-PDF run (ideally re-running against this exact Lawson
 Residence file) before being considered done.
+
+---
+
+## 25. Fix for §24's combined-sheet bug — implemented and verified against the real Lawson Residence PDF (2026-11-11)
+
+**Change:** `classify.py` gained `_secondary_category(cat, text)` — if a
+page's text layer contains the literal phrase `"FLOOR FRAMING SCHEDULE"`
+and the page's primary category isn't already `floor_framing`, the page
+gets tagged with `secondary_category: "floor_framing"`. `runner.py`'s
+`extract_all_pages()` now runs extraction for both the primary and (if
+present) secondary category on that page, appending both as separate
+entries to `extractions` — `aggregate_results()` already merges purely by
+category regardless of page number, so no aggregation changes were needed.
+Image rendering is hoisted so a combined-sheet page only renders once for
+both extraction calls.
+
+**Verification (real test-PDF run, not code reading):** Re-ran stage 1
+(`run_pipeline_sync` via `_run.py`'s `run_or_load`, fresh — no cache existed
+for this exact local copy) against the actual Lawson Residence source PDF
+pulled off production.
+
+| Field | Before (production, pre-fix) | After (this fix, real run) |
+|---|---|---|
+| `floor_framing.joists` | `[]` | `[{"size": "2x10", "spacing_in": 16, ...}]` — matches real FJ-1/DJ-1 (2x10 @ 16" O.C.) |
+| `floor_framing.beams` | `[]` | `[{"size": "4x10", ...}]` — matches real FG-1 (4x10 DF-L#1) |
+| `foundation.footing_types` width/depth | all `0` | A: 18"/24", B: 12"/24", P1: 24"/18", P2: 48"/18" — matches the real schedule table exactly |
+
+`concrete_cubic_yards` is still 0 in this run — expected, since this was a
+stage-1-only run and CY needs stage 2's OCR linear-feet pass (a separate,
+already-documented mechanism, untouched by this fix) to supply `total_lf`.
+The `hanger` field on the joist entry (real table says `DJ-1` uses "GH
+HANGER") didn't come through — a minor residual gap, not blocking.
+
+**Regression check:** grepped all 6 other local real test PDFs' text
+layers directly for `"FLOOR FRAMING SCHEDULE"` — the phrase appears in
+none of them (Fenton has no text layer at all; LHERT SONG, Whaleon, SVR,
+Woodlane, 508 Via De La Paz, St George all return 0 matches). So
+`_secondary_category` returns `None` for every page in all 6, making this
+change a structural no-op for the existing test set — confirmed by direct
+search, not re-running the expensive full pipeline unnecessarily.
+
+**Status:** Code committed. Not yet deployed — the VPS's deploy key can't
+auto-pull, so this needs the user to `git pull` and restart the backend
+container (or confirm they want it done now), per the engagement's
+established deploy workflow.

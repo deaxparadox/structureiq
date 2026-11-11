@@ -229,6 +229,23 @@ def _apply_schedule_override(cat: str, text: str) -> str:
     return cat
 
 
+# A sheet can legitimately carry two categories' worth of schedule data at
+# once (e.g. a raised-foundation plan that also lists its floor-joist/beam
+# sizes, like Lawson Residence sheet S-1). Vision picks exactly one primary
+# category per sheet (see _CLASSIFY_PROMPT), so without this, the second
+# category's extraction prompt never runs on that page and its schedule is
+# silently dropped -- confirmed 2026-11-11 against Melvin's real Lawson
+# Residence upload (docs/pipeline-findings.md §24).
+_FLOOR_FRAMING_SCHEDULE_PHRASES = ["FLOOR FRAMING SCHEDULE"]
+
+
+def _secondary_category(cat: str, text: str) -> str | None:
+    """Return a second category to also extract from this page, or None."""
+    if cat != "floor_framing" and any(p in text.upper() for p in _FLOOR_FRAMING_SCHEDULE_PHRASES):
+        return "floor_framing"
+    return None
+
+
 # ── Public API ────────────────────────────────────────────────────────────────
 
 def is_text_heavy(text: str, category: str) -> bool:
@@ -315,6 +332,7 @@ def classify_pages(
                     "sheet_no": result["sheet_no"],
                     "text":     text,
                     "use_text": is_text_heavy(text, cat) and cat not in ("skip", "unknown"),
+                    "secondary_category": _secondary_category(cat, text),
                 })
 
             # Progress: classification runs from 8% to 35%

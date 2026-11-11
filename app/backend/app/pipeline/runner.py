@@ -39,43 +39,52 @@ def extract_all_pages(
     extractions = []
     for p in relevant:
         page_num = p["page"]
-        category = p["category"]
-        try:
-            if p["use_text"]:
-                data = extract_text(client, p["text"], category)
-                method = "text"
-            elif category == "schedules" and not p.get("text") and pdf_path:
-                # Scanned schedule page: no PDF text layer, Vision misses dense tabular data.
-                # Run OCR to get raw text, then use text extraction path (same as CAD PDFs).
-                from app.pipeline.ocr import extract_text_from_scanned_page
-                ocr_text = extract_text_from_scanned_page(pdf_path, page_num - 1)
-                if ocr_text:
-                    data = extract_text(client, ocr_text, category)
-                    method = "ocr_text"
-                else:
-                    image = _render_page_image(pdf_path, page_num)
-                    data = extract_vision(client, image, category)
-                    method = "vision"
-            else:
-                image = _render_page_image(pdf_path, page_num)
-                if google_api_key and category in GEMINI_CATEGORIES:
-                    data = extract_vision_gemini(google_api_key, image, category)
-                    method = "vision_gemini"
-                    dim = extract_dimensions_gemini(google_api_key, image, category)
-                    if dim:
-                        data = {**data, **{k: v for k, v in dim.items() if v}}
+        # Usually just the primary category. A page can carry a second
+        # category's schedule table too (combined sheet, e.g. a foundation
+        # plan that also lists its floor-framing schedule) -- see
+        # classify._secondary_category / docs/pipeline-findings.md §24.
+        categories = [p["category"]]
+        if p.get("secondary_category") and p["secondary_category"] not in categories:
+            categories.append(p["secondary_category"])
 
+        image = None
+        for category in categories:
+            try:
+                if p["use_text"] and category == p["category"]:
+                    data = extract_text(client, p["text"], category)
+                    method = "text"
+                elif category == "schedules" and not p.get("text") and pdf_path:
+                    # Scanned schedule page: no PDF text layer, Vision misses dense tabular data.
+                    # Run OCR to get raw text, then use text extraction path (same as CAD PDFs).
+                    from app.pipeline.ocr import extract_text_from_scanned_page
+                    ocr_text = extract_text_from_scanned_page(pdf_path, page_num - 1)
+                    if ocr_text:
+                        data = extract_text(client, ocr_text, category)
+                        method = "ocr_text"
+                    else:
+                        image = image or _render_page_image(pdf_path, page_num)
+                        data = extract_vision(client, image, category)
+                        method = "vision"
                 else:
-                    data = extract_vision(client, image, category)
-                    method = "vision"
-            extractions.append({"page": page_num, "category": category, "data": data, "method": method})
-        except Exception as e:
-            extractions.append({
-                "page": page_num,
-                "category": category,
-                "data": {"error": str(e)},
-                "method": "error",
-            })
+                    image = image or _render_page_image(pdf_path, page_num)
+                    if google_api_key and category in GEMINI_CATEGORIES:
+                        data = extract_vision_gemini(google_api_key, image, category)
+                        method = "vision_gemini"
+                        dim = extract_dimensions_gemini(google_api_key, image, category)
+                        if dim:
+                            data = {**data, **{k: v for k, v in dim.items() if v}}
+
+                    else:
+                        data = extract_vision(client, image, category)
+                        method = "vision"
+                extractions.append({"page": page_num, "category": category, "data": data, "method": method})
+            except Exception as e:
+                extractions.append({
+                    "page": page_num,
+                    "category": category,
+                    "data": {"error": str(e)},
+                    "method": "error",
+                })
     return extractions
 
 
