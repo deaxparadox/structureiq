@@ -1217,3 +1217,83 @@ hold-down-counting machinery already exists and is already running for
 Melvin's real uploads. This section exists to correct the record: §22's
 "structurally dead" framing for concrete CY and hold-downs was itself a
 measurement bug in the research, not a finding about the product.
+
+---
+
+## 24. §22/§23 still understated the real gap — checked Melvin's actual complained-about uploads directly, found a real combined-sheet extraction bug (2026-11-11)
+
+§22/§23 measured 7 generic local test PDFs and concluded the mechanism for
+concrete CY / hold-downs "works." That is true in the narrow sense tested,
+but it is the wrong question — the client's complaint ("is not working",
+"this is 2% of materials that I need") is about *his specific real reports*,
+not about whether the mechanism fires somewhere across a 7-project sample.
+Pulled the two real production projects behind the complaint directly from
+the live DB (`raw_json` on `melvin-godady-vps`) and their real source PDFs
+(one already local, one `docker cp`'d off the backend container) to check
+against the actual documents, not against test PDFs or code reading.
+
+**"13750 Fenton" (local test PDF, also a real upload):** `floor_framing`
+(beams/posts/headers/joists) is empty, and the sheet index (p.24, read
+directly) shows only 10 structural sheets, with floor framing folded into
+"S-4: FOUNDATION PLAN-FIRST & ROOF FRAMING PLAN" — i.e. a slab-on-grade,
+single-story building with no floor-framing scope to extract. Not a bug.
+(Also found 43/74 pages misclassified `schedules`, which turned out to be
+an unrelated bundled Title-24 energy-compliance report — mislabeled, but
+harmless since there's no structural data there to lose.) The remaining
+real gaps here are narrower than §22/§23 implied: `concrete_cy` is 0
+because `width_in` never extracts off the real S-4 footing schedule even
+though `depth_in` does (a real, fixable extraction gap, not yet
+root-caused), and `anchor_bolts.qty` is 0 because there's a spec callout
+with no countable schedule table (expected, consistent with the
+no-schedule-no-count rule).
+
+**"2963 N. Olive, Altadena - Lawson Residence" (his newest real upload,
+the one driving the complaint) — this is the real finding:** Production
+shows `total_lf: 0`, `concrete_cubic_yards: 0`, `floor_framing` entirely
+empty. Pulled the actual source PDF off the VPS and rendered the real
+pages. Page 28, the real structural sheet **S-1 "Foundation Plan,"**
+contains, in plain readable text:
+- **Continuous Spread Footing Schedule** — Mark A: 18" width / 24" depth;
+  Mark B: 12" width / 24" depth, both with reinforcement called out.
+- **Pad Footing Schedule** — P1: 24"×24" / 18" depth; P2: 48"×30" / 18"
+  depth.
+- **Floor Framing Schedule** — FJ-1: 2x10 @ 16" O.C. DF-L#2; DJ-1: 2x10 @
+  16" O.C.; FG-1: 4x10 DF-L#1, with Simpson hangers called out.
+
+That is real footing width+depth data (exactly what the concrete-CY
+formula needs) and real floor-joist/beam data, both sitting as structured
+schedule tables on one sheet — nothing to count, nothing to guess, just
+two tables to read. Yet the full pipeline returned zero for all of it.
+
+Root cause (observed, not guessed): the page classifier tagged **page 12**
+— the *architectural* room-layout floor plan (sheet A2.0, "Primary House
+Floor Plan," rendered and visually confirmed to have no framing members on
+it at all) — as category `floor_framing`, so the floor-framing extraction
+prompt ran on a page that could never have beam/joist data. Meanwhile page
+28, the real foundation sheet that happens to also carry the floor framing
+schedule, was only tagged `foundation` — so the floor-framing prompt never
+touched the page that actually has the data. This is a one-category-per-page
+assumption breaking on a sheet that legitimately carries two categories'
+worth of schedule content, the same combined-sheet pattern as Fenton's
+S-4, except here the combined sheet has real extra data that gets silently
+dropped instead of nothing extra to miss.
+
+**Corrected verdict (supersedes the practical implication of §22/§23):**
+Melvin's "2% of materials" complaint about his actual, most recent real
+upload is accurate, not overstated — real schedule-table data in his
+document (footing geometry and floor framing) is being completely missed,
+not because vision-counting is unreliable (nothing needed counting here)
+and not because the document lacks the data (it's right there, readable),
+but because of a classification bug on combined foundation+floor-framing
+sheets. This is a real, concrete, fixable bug, distinct from the
+counting-reliability problem documented in the 06-20 baseline — it belongs
+in a different remediation bucket (page classification / multi-category
+tagging or a foundation-prompt fallback that also scans for an embedded
+floor-framing schedule table), not the "vision counting is unreliable, do
+not pursue" bucket that §22 recommended against.
+
+No production code was changed by this section either — this is a
+diagnosis, not a fix. The fix itself (handling combined-category sheets)
+is a real implementation task, not yet started, and per CLAUDE.md Rule 4
+needs a real test-PDF run (ideally re-running against this exact Lawson
+Residence file) before being considered done.
