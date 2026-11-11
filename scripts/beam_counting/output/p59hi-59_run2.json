@@ -1,0 +1,89 @@
+{
+ "beams": [
+  {
+   "size": "4x12 Floor",
+   "instances_counted": 7,
+   "locations": [
+    "Grid A, between Grids 1 and 2, west exterior wall of Living Room",
+    "Grid B, between Grids 2 and 3, west edge of stair opening",
+    "Grid C, between Grids 2 and 3, east edge of stair opening",
+    "Grid 4, between Grids C and D, north wall of Powder Room",
+    "Between Grids C and D, south of Grid 4, dividing Powder Room and Entry",
+    "Grid 5, between Grids D and E, north of Entry closet",
+    "Grid 6, between Grids C and D, north wall of Bathroom A"
+   ]
+  },
+  {
+   "size": "6x12 Floor",
+   "instances_counted": 2,
+   "locations": [
+    "Grid 2, between Grids C and E, across middle of Garage",
+    "Grid E/F, between Grids 2 and 4, east wall of Garage"
+   ]
+  },
+  {
+   "size": "5 1/2\"x11 1/4\" LVL Floor",
+   "instances_counted": 2,
+   "locations": [
+    "Grid 3, between Grids B and C, south edge of stair opening",
+    "Between Grids D and E, spanning Grids 5 to 7, east wall of Bedroom A"
+   ]
+  },
+  {
+   "size": "5 1/2\"x11 1/4\" LVL",
+   "instances_counted": 1,
+   "locations": [
+    "Grid 3, between Grids A and B, south edge of Living Room"
+   ]
+  },
+  {
+   "size": "3 1/2\"x11 1/4\" LVL",
+   "instances_counted": 1,
+   "locations": [
+    "Between Grids 1 and 2, spanning Grids A to B, center of Living Room"
+   ]
+  },
+  {
+   "size": "4x10",
+   "instances_counted": 1,
+   "locations": [
+    "Grid 4, between Grids B and C, north edge of Dining Room"
+   ]
+  },
+  {
+   "size": "7\"x11 1/4\" LVL",
+   "instances_counted": 1,
+   "locations": [
+    "Grid C, between Grids 4 and 5, east edge of Dining Room"
+   ]
+  },
+  {
+   "size": "5 1/4\"x11 1/4\" LVL Floor",
+   "instances_counted": 1,
+   "locations": [
+    "Between Grids 5 and 6, spanning Grids B to C, across Kitchen"
+   ]
+  },
+  {
+   "size": "3 1/2\"x14\" LVL Floor",
+   "instances_counted": 1,
+   "locations": [
+    "Grid 5, between Grids C and D, north edge of Pantry and Bedroom A"
+   ]
+  },
+  {
+   "size": "6x10 Rim",
+   "instances_counted": 1,
+   "locations": [
+    "Grid 7, between Grids B and C, south exterior wall of Bathroom A"
+   ]
+  },
+  {
+   "size": "(2)-4x10",
+   "instances_counted": 1,
+   "locations": [
+    "Near Grid 6.5, between Grids D and E, south of Bedroom A closet"
+   ]
+  }
+ ]
+}

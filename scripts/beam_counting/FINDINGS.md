@@ -68,6 +68,87 @@ as a flagged, location-cited draft a human spot-checks before ordering —
 closer to the spirit of Rule 5's `estimated: true` than to a confirmed
 count — but that's a product-UX decision, not decided here.
 
+## 2026-11-12 (same day) — Separating beams from headers fixed the magnitude-inconsistency problem, but not completeness
+
+Re-ran with `test_vision_count_v2.py` (same image, same model/temp, but the
+prompt now explicitly excludes `Hdr.`-suffixed wall headers and repeating
+joist runs, asking only for girder/beam-style callouts). Two independent
+runs, no caching:
+
+| Size | Run 1 | Run 2 |
+|---|---|---|
+| 4x12 Floor | 7 | 7 |
+| 6x12 Floor | 2 | 2 |
+| 5 1/2"x11 1/4" LVL Floor | 2 | 2 |
+| 3 1/2"x11 1/4" LVL | 1 | 1 |
+| 5 1/2"x11 1/4" LVL | 1 | 1 |
+| 5 1/4"x11 1/4" LVL Floor | 1 | 1 |
+| 4x10 | 1 | 1 |
+| (2)-4x10 | 1 | 1 |
+| 7"x11 1/4" LVL | 1 | 1 |
+| 3 1/2"x14" LVL (Floor) | 1 | 1 |
+| 6x10 Rim | 1 | 1 |
+| 3 1/2"x9 1/2" LVL Floor | 1 | **missing in run 2** |
+| 1 3/4"x11 7/8" LVL Floor Bottom Flush | 1 | **missing in run 2** |
+
+**This is a real, meaningful improvement:** once headers are excluded,
+every size both runs agree exists gets the *identical* count both times —
+the magnitude-inconsistency problem from v1 (4x12 Floor: 6 vs 7) is gone
+for this page. But completeness is still not reproducible: run 2 silently
+dropped 2 distinct beam sizes that run 1 found. So the failure mode
+shifted from "same size, different count" to "same size either fully
+found or fully missed" — better, but still not something to trust
+unsupervised; a missed beam size means a real line item missing from an
+order, with no signal to the user that anything was skipped.
+
+## 2026-11-12 (same day) — Vector-graphics angle: CAD-layer approach doesn't transplant to PDF; text-layer search is a new, genuinely mixed result
+
+Checked whether the DWG hold-down method (shape detection on a dedicated
+CAD layer, exact match on real orders) could transplant to this born-
+digital PDF.
+
+**CAD layers: dead end, confirmed, not guessed.** `page.get_drawings()` on
+Lawson's foundation plan returns **11,121 vector paths on one page** —
+unusable by shape alone (dimension-line arrowheads are also small
+triangles, and there are hundreds of them). Checked for Optional Content
+Groups (PDF's layer mechanism): **zero** (`doc.get_ocgs()` returns `{}`).
+The CAD-to-PDF export flattened all layers into one. The DWG method's
+exact approach has no raw material to work with here.
+
+**Text-layer search: promising on one page, actively misleading at
+whole-document scope.** This PDF has a real embedded text layer (born-
+digital, confirmed earlier). Tried the simplest possible thing: search for
+a known hardware model's literal text string and count occurrences.
+Checked against Lawson's own real, already-confirmed production counts
+(`hold_downs: [{"model": "WSWH2", "qty": 6}]`,
+`_ocr_hardware_counts: {"A35": 35, "LTP4": 6}`):
+
+| Model | Real count | `page.search_for()` scoped to the foundation page | Whole-document search |
+|---|---|---|---|
+| WSWH2 | 6 | **6 (exact)** | **17** (pages 28, 29, 37, 38 each show hits) |
+| A35 | 35 | n/a (not on this page) | 38 (close, not exact) |
+| LTP4 | 6 | n/a | **0** — found nothing anywhere |
+
+The page-scoped WSWH2 match looked like a clean win at first and I nearly
+reported it as one — wrong. Searching the *whole document* for the same
+string gives 17, not 6: the model name legitimately appears on multiple
+sheets (likely the same physical hold-downs referenced again on an
+adjacent framing sheet for trade coordination, not 11 additional real
+units) — exactly the kind of double-counting risk a naive implementation
+would hit. And LTP4 isn't findable as text at all, meaning at least one
+real hardware type on this exact project is drawn as a tag/symbol with no
+literal model string next to each instance, not just a legend reference.
+
+**Honest read:** text-layer search is a real, newly-discovered, zero-cost,
+deterministic signal — categorically more precise than vision-counting
+when it works — but it is not a drop-in solution. It needs: (1) scoping
+to the one authoritative page per hardware type, reusing the existing
+page-category logic already in `classify.py`/`runner.py`, not whole-
+document search; (2) a real answer for cross-sheet duplicate references,
+which page-scoping alone may not fully solve; (3) acceptance that it
+simply won't work for hardware drawn as abbreviated symbols rather than
+spelled-out model text (LTP4 here). None of this is solved yet.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
