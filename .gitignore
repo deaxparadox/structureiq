@@ -26,3 +26,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .worktrees/
+
+# Cached real-pipeline-run output (scripts/test_pipeline/*.py are kept; their
+# JSON output is scratch, and may contain real client project data)
+scripts/test_pipeline/output/
