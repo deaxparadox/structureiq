@@ -1065,8 +1065,10 @@ H2.5A → 2x6,2x4") has no honest count to attach and is out of scope for a
 flat quantity-only order list; headers remain empty on all 3 real
 projects tested (unconfirmed whether that's a real gap or just this small
 sample — unlike posts, the aggregate.py merge line for headers does
-exist). Also newly surfaced (not fixed — out of scope for this round,
-blocked real-data validation of the above): `_project_grade_description()`
-raises `TypeError` on a real project (LHERT SONG) where `lumber_specs`
-contains dicts, not strings — a previously-deferred Minor from §20's
-final review, now with a concrete real repro.
+exist). Also newly surfaced and fixed in the same session:
+`_project_grade_description()` raised `TypeError` on a real project
+(LHERT SONG) where `lumber_specs` contains dicts, not strings — a
+previously-deferred Minor from §20's final review, now with a concrete
+real repro. Fixed by skipping non-string entries instead of crashing; the
+`build_order_list()` run against the real LHERT SONG data that surfaced
+this no longer crashes.
