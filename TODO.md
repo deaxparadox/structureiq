@@ -1,7 +1,49 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-05 (fixed worker OOM + stuck-forever jobs; invalid-token UX bug diagnosed; output-format change requested by client, not yet scoped)
+**Last Updated:** 2026-11-11 (Ganahl order-list report built, reviewed, deployed; Melvin's "2% of materials" complaint root-caused and fixed in 2 rounds; see dated entry below)
+
+---
+
+## 2026-11-11 — Ganahl order-list report shipped; Melvin's "2% of materials" complaint root-caused and fixed
+
+Resolves the "Open: output format" item below — Melvin's `EST653238.PDF` request is now
+built as a second, additive "Download Order List" PDF button alongside the existing
+narrative report (zero changes to the existing report/schema/frontend view). Full
+design/plan/review trail: `docs/superpowers/specs/2026-11-06-ganahl-order-list-report-design.md`,
+`docs/superpowers/plans/2026-11-06-ganahl-order-list-report.md`, `docs/pipeline-findings.md` §20-21.
+
+Deployed, Melvin tried it on a real project (LAWSON RESIDENCE) and reported "this is 2% of
+materials I need." Diffed line-by-line against the narrative report for the same project
+rather than assuming — found and fixed, each with TDD + real-data validation:
+- Round 1 (3 rendering bugs): blank wall-stud descriptions, hardware miscategorized vs. the
+  narrative report (phase-redistribution logic now shared between both reports), calculated
+  hanger hardware missing its size.
+- Round 2 (ran the real pipeline against real PDFs, not just stored data, per explicit
+  instruction not to guess): confirmed a real aggregation bug (`floor_framing.posts` was
+  silently dropped, fixed), added missing `estimate_rafters()`/`estimate_beams()` quantity
+  estimators (zero coverage existed before), and fixed a real crash
+  (`_project_grade_description()` on non-string `lumber_specs` entries).
+
+All fixed/deployed/verified live via real browser QA against production (not just curl) —
+see `docs/pipeline-findings.md` §20-21 for full technical detail and what's still open.
+
+**Still pending:**
+- Reply to Melvin confirming the order-list fixes + explaining the remaining known gaps
+  (concrete/anchor-bolt quantities not yet seen on any real project; Framing Connection
+  Details and beams-without-a-schedule-count have no honest quantity to show). Not yet sent.
+- 7 deferred Minor polish items from the order-list final review (none block real usage):
+  subtotal row hides one of board/square footage when a section has both; `hardware_by_phase`
+  lacks a `None`-crash guard; PDF table has no `repeatRows=1` (page 2 loses column headers);
+  long SIZE text can overflow its column; no page numbers/footer; `/order-list` route has no
+  request-level locking; a dimensional line with no grade match and no member-type label
+  (plain joists) still renders a blank DESCRIPTION.
+- Headers quantity gap unconfirmed (empty on all 3 real projects tested so far — small
+  sample; unlike posts, the aggregate.py merge code path for headers does exist, so this
+  isn't confirmed as a bug yet).
+- Pre-existing, unrelated to this feature: `app/backend/tests/test_pipeline.py` fails to
+  collect (imports `classify_page` from `classify.py`, a function that no longer exists —
+  stale test file, never addressed).
 
 ---
 
@@ -52,16 +94,28 @@ showed memory cycling in a flat 869-1018MB band across all 40 pages that hit the
 — proving the remaining usage is a stable per-call ceiling, not a leak that grows with
 page count. Full backend suite: 175 passed (4 new tests).
 
-**Still pending:** deploy both fixes to the VPS, manually re-run Melvin's stuck Fenton
-project once deployed, implement + deploy the invalid-token fix (diagnosed: 8h JWT expiry
-+ frontend never handles a 401, so every user hits a dead-end error once per ~8h of
-inactivity — fix is a single guard in `api.ts`'s shared `request()`), then reply to Melvin.
+**Done (2026-11-05/06):** invalid-token fix (`api.ts` 401 guard, commit `6a628e0`) and the
+OOM/stuck-job fix (commit `e4a579e`) both deployed to the VPS (backend+frontend rebuilt,
+no migration needed). Melvin's stuck Fenton project manually re-run in-container via
+`pipeline_worker()` — reached `status: done` after ~2.5h real processing, memory bounded
+throughout (see pipeline-findings.md §19).
 
-**Open: output format.** Melvin's `EST653238.PDF` shows he wants output as a lumber-yard
-order list (by Level/Section, QTY/SIZE/LENGTH/DESCRIPTION/FOOTAGE, board/sq-footage
-totals) rather than our narrative report — a real scope/design decision, not a bug. Not
-started; needs explicit direction before touching the report template (schema-cascade
-risk per project rule: report template + frontend results page must change together).
+**Investigated separately:** why the recovered Fenton project's `total_sqft`/
+`lumber_specs`/`concrete_specs`/`nailing_schedule` came back empty. Root cause confirmed
+via direct evidence (per-page extraction data, full-text search, visual rendering of 3
+sample pages) — **not a pipeline bug**. The uploaded 74-page PDF is architectural + Title 24
+energy-compliance content for a 10-lot subdivision; it contains no structural general-notes
+sheet anywhere. Secondary, non-blocking finding: Vision's page-classification categories
+have no bucket for "irrelevant Title 24 tabular doc," so ~40 such pages default into
+`"schedules"` and get OCR'd/Vision'd for nothing — wasted effort, not wrong output.
+
+**Still pending:** reply to Melvin (drafted, waiting on user to send/edit) covering the two
+fixes + the missing-general-notes-sheet flag on Fenton. He has not responded since his last
+message as of 2026-11-06.
+
+**Output format: DONE (2026-11-11).** Melvin's `EST653238.PDF` request (lumber-yard order
+list by section, QTY/SIZE/LENGTH/DESCRIPTION/FOOTAGE, board/sq-footage totals) shipped as
+an additive "Download Order List" PDF — see the dated entry at the top of this file.
 
 ---
 
