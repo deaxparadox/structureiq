@@ -116,6 +116,89 @@ def estimate_floor_framing(floor_framing: dict, total_sqft: int) -> list[dict]:
 _TYPICAL_RESIDENTIAL_SQFT = 2000  # fallback when sqft not extracted from plans
 
 
+def estimate_rafters(roof_framing: dict, total_sqft: int) -> list[dict]:
+    """
+    Estimate roof rafter quantities -- mirrors estimate_floor_framing()'s
+    logic (rafters extract with the identical shape: size/spacing_in/span_ft/
+    qty_pieces). No quantity estimator existed for roof_framing at all before
+    this (found via real-data testing, 2026-11-11).
+    """
+    if not total_sqft:
+        total_sqft = _TYPICAL_RESIDENTIAL_SQFT
+
+    seen: dict[tuple, dict] = {}
+    for r in roof_framing.get("rafters", []):
+        key = (r.get("size", ""), r.get("spacing_in", 0))
+        if key not in seen or r.get("qty_pieces", 0) > seen[key].get("qty_pieces", 0):
+            seen[key] = r
+    rafters = list(seen.values())
+
+    results = []
+    for rafter in rafters:
+        size = rafter.get("size", "")
+        spacing_in = rafter.get("spacing_in", 16) or 16
+        span_ft = rafter.get("span_ft", 0)
+        qty_pieces = rafter.get("qty_pieces", 0)
+
+        if not size:
+            continue
+
+        if qty_pieces:
+            w = _with_waste(qty_pieces, "lumber")
+            results.append({
+                "size": size, "spacing_in": spacing_in, "span_ft": span_ft,
+                **w, "estimated": False, "note": "from plan extraction",
+                "member_label": "Rafters",
+            })
+        elif spacing_in and total_sqft:
+            floor_width_ft = math.sqrt(total_sqft) * 1.2
+            spacing_ft = spacing_in / 12
+            base = floor_width_ft / spacing_ft + 2
+            length = span_ft if span_ft else round(math.sqrt(total_sqft) * 0.8)
+            w = _with_waste(base, "lumber")
+            results.append({
+                "size": size, "spacing_in": spacing_in, "span_ft": length,
+                **w, "estimated": True,
+                "note": f"estimated from {total_sqft} sqft floor area @ {spacing_in}\" O.C.",
+                "member_label": "Rafters",
+            })
+
+    return results
+
+
+def estimate_beams(floor_framing: dict) -> list[dict]:
+    """
+    Estimate beam quantities -- real extracted counts only, never a
+    geometric fallback. Beams aren't evenly spaced like joists/studs, so no
+    honest estimate exists without a real schedule-table count (CLAUDE.md
+    Rule 5 -- no guess beats a wrong guess). Found via real-data testing
+    (2026-11-11): beam sizes extract fine on real plans, but qty_pieces is
+    0 on every project tested so far -- this only ever surfaces a real count
+    when one eventually is extracted, never fabricates one.
+    """
+    seen: dict[tuple, dict] = {}
+    for b in floor_framing.get("beams", []):
+        key = (b.get("size", ""), b.get("span_ft", 0))
+        if key not in seen or b.get("qty_pieces", 0) > seen[key].get("qty_pieces", 0):
+            seen[key] = b
+
+    results = []
+    for beam in seen.values():
+        size = beam.get("size", "")
+        qty_pieces = beam.get("qty_pieces", 0)
+        if not size or not qty_pieces:
+            continue
+        span_ft = beam.get("span_ft", 0)
+        w = _with_waste(qty_pieces, "lumber")
+        results.append({
+            "size": size, "span_ft": span_ft, **w,
+            "estimated": False, "note": "from plan extraction",
+            "member_label": "Beams",
+        })
+
+    return results
+
+
 def estimate_wall_framing(wall_framing: dict, total_sqft: int) -> list[dict]:
     """
     Estimate stud quantities from wall linear feet + spacing.
@@ -383,14 +466,22 @@ def estimate_quantities(result: dict) -> dict:
 
     display_sqft = total_sqft or effective_sqft
 
-    # Isolate the (newer, less battle-tested) hardware estimator so a single
-    # malformed hanger-bearing entry can never wipe out the already-validated,
-    # client-confirmed floor_framing/wall_framing/plywood estimates computed
-    # in this same function.
+    # Isolate the newer, less battle-tested estimators so a single malformed
+    # entry can never wipe out the already-validated, client-confirmed
+    # floor_framing/wall_framing/plywood estimates computed in this same
+    # function.
     try:
         hardware_estimate = estimate_hanger_hardware(floor_framing, roof_framing, total_sqft)
     except Exception:
         hardware_estimate = []
+    try:
+        rafters_estimate = estimate_rafters(roof_framing, total_sqft)
+    except Exception:
+        rafters_estimate = []
+    try:
+        beams_estimate = estimate_beams(floor_framing)
+    except Exception:
+        beams_estimate = []
 
     quantities = {
         "total_sqft": display_sqft,
@@ -400,6 +491,8 @@ def estimate_quantities(result: dict) -> dict:
         "wall_framing":  estimate_wall_framing(wall_framing, total_sqft),
         "plywood":       estimate_plywood(total_sqft, has_floor, has_roof, has_walls),
         "hardware":      hardware_estimate,
+        "rafters":       rafters_estimate,
+        "beams":         beams_estimate,
     }
 
     # Concrete waste — 8% buffer for spills, over-pour, and form blow-out

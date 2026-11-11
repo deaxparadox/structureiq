@@ -1,6 +1,6 @@
 import pytest
 
-from app.pipeline.quantities import estimate_hanger_hardware
+from app.pipeline.quantities import estimate_beams, estimate_hanger_hardware, estimate_rafters
 
 
 def test_extracted_qty_pieces_used_directly():
@@ -238,7 +238,9 @@ def test_estimate_hanger_hardware_raises_on_malformed_member():
 def test_estimate_quantities_isolates_hardware_failure():
     """A malformed roof_framing that crashes hardware estimation must not
     take down floor_framing/wall_framing/plywood, which have nothing to do
-    with hardware and are already validated/client-confirmed."""
+    with hardware and are already validated/client-confirmed. estimate_rafters()
+    reads the same roof_framing.rafters data -- it's equally new/unvalidated
+    and must be isolated the same way, not just hardware."""
     from app.pipeline.quantities import estimate_quantities
 
     result = {
@@ -253,6 +255,7 @@ def test_estimate_quantities_isolates_hardware_failure():
     quantities = estimate_quantities(result)
 
     assert quantities["hardware"] == []
+    assert quantities["rafters"] == []
     assert len(quantities["floor_framing"]) == 1
     assert len(quantities["wall_framing"]) == 2
     assert len(quantities["plywood"]) == 3
@@ -297,3 +300,93 @@ def test_same_category_multiple_groups_dedupe_source_label():
     item = result[0]
     assert "(floor+floor)" not in item["note"]
     assert "(floor)" in item["note"]
+
+
+# ── estimate_rafters: roof_framing had zero quantity coverage (2026-11-11) ──
+# Found via real-data testing (scripts/test_pipeline/check_beams_posts_headers_rafters.py):
+# rafters extract with the identical shape as joists (size/spacing_in/span_ft/
+# qty_pieces) on real plans, but no estimator existed for them at all.
+
+def test_estimate_rafters_uses_real_extracted_qty_pieces():
+    roof_framing = {"rafters": [
+        {"size": "2x8", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}
+    ]}
+    result = estimate_rafters(roof_framing, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["size"] == "2x8"
+    assert item["span_ft"] == 14
+    assert item["estimated_qty"] == 22  # ceil(20 * 1.10)
+    assert item["estimated"] is False
+    assert item["note"] == "from plan extraction"
+    assert item["member_label"] == "Rafters"
+
+
+def test_estimate_rafters_falls_back_to_spacing_derived_estimate():
+    roof_framing = {"rafters": [
+        {"size": "2x8", "spacing_in": 16, "span_ft": 0, "qty_pieces": 0}
+    ]}
+    result = estimate_rafters(roof_framing, total_sqft=2000)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["estimated"] is True
+    assert "estimated from 2000 sqft" in item["note"]
+
+
+def test_estimate_rafters_empty_when_no_rafters():
+    assert estimate_rafters({"rafters": []}, total_sqft=2000) == []
+
+
+# ── estimate_beams: real counts only, never a geometric fallback ───────────
+# Beams aren't evenly spaced like joists/studs, so no honest estimate exists
+# without a real schedule-table count (CLAUDE.md Rule 5).
+
+def test_estimate_beams_uses_real_extracted_qty_pieces():
+    floor_framing = {"beams": [
+        {"size": "3-1/2\"x11-7/8\" LVL", "span_ft": 12, "qty_pieces": 4}
+    ]}
+    result = estimate_beams(floor_framing)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["size"] == "3-1/2\"x11-7/8\" LVL"
+    assert item["span_ft"] == 12
+    assert item["estimated_qty"] == 5  # ceil(4 * 1.10)
+    assert item["estimated"] is False
+    assert item["note"] == "from plan extraction"
+    assert item["member_label"] == "Beams"
+
+
+def test_estimate_beams_never_fabricates_a_count_without_qty_pieces():
+    # The real-data test found qty_pieces is always 0 on every project tested
+    # so far (beams aren't evenly spaced -- no geometric fallback is honest).
+    floor_framing = {"beams": [
+        {"size": "3-1/2\"x11-7/8\" LVL", "span_ft": 0, "qty_pieces": 0}
+    ]}
+    assert estimate_beams(floor_framing) == []
+
+
+def test_estimate_beams_empty_when_no_beams():
+    assert estimate_beams({"beams": []}) == []
+
+
+def test_estimate_quantities_includes_rafters_and_beams_keys():
+    from app.pipeline.quantities import estimate_quantities
+
+    result = {
+        "project": {"total_sqft": 2000},
+        "floor_framing": {"beams": [
+            {"size": "3-1/2\"x11-7/8\" LVL", "span_ft": 12, "qty_pieces": 4}
+        ]},
+        "wall_framing": {},
+        "roof_framing": {"rafters": [
+            {"size": "2x8", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}
+        ]},
+        "foundation": {},
+    }
+    quantities = estimate_quantities(result)
+
+    assert quantities["rafters"][0]["size"] == "2x8"
+    assert quantities["beams"][0]["size"] == "3-1/2\"x11-7/8\" LVL"
