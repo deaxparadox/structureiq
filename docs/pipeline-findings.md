@@ -947,3 +947,47 @@ cannot show these line types even when a real Ganahl order (like the
 reference sample) would. This is a pre-existing upstream gap, not
 something this feature introduced; a future quantity-estimation pass would
 need to add it.
+
+**Follow-up (2026-11-11): Melvin reported the order-list "is not working,
+this is 2% of materials I need"** on his real LAWSON RESIDENCE project,
+attaching both the narrative report and the order-list PDF. Diffed the two
+line by line (not just an overview check) rather than assuming the
+complaint meant missing quantities — all 17 material/hardware lines were
+actually present in both; the real problem was three confirmable rendering
+bugs making the document look broken/empty:
+
+1. **Blank description on the two largest lumber lines.** `_dimensional_lumber_line()`
+   set `description: grade` only, discarding the `wall_type` field
+   (`estimate_wall_framing()` tags each item "Exterior"/"Interior") that
+   `generator.py` already uses to label these lines "Exterior/Interior Wall
+   Studs". On this project the grade regex *also* didn't match (species and
+   grade number were ~140 chars apart in the general notes, outside the
+   40-char window), so both fields were empty — leaving the 423 2x6 + 636
+   2x4 stud lines (100% of WALL FRAMING's board footage) with zero
+   description. Fixed: fall back to `"{wall_type} Wall Studs"` (+ grade if
+   present) when `wall_type` is set.
+2. **Hardware phase mismatch vs. the narrative report.** `build_order_list()`
+   read `hardware_by_phase` raw; `generator.py` reclassifies it at render
+   time via `hw_phase()`/`redistribute_hw_phases()` (prefix-based, e.g.
+   anything matching no known foundation/floor/roof prefix falls to
+   "general"). The same WSWH2/VFS814FC/VDHR1224 entries landed in different
+   sections between the two PDFs for the same project — exactly the
+   "hardware_by_phase fallback parity with generator.py" item deferred as
+   Minor in the original final review, now a real client-visible defect.
+   Fixed: moved the phase-redistribution logic into
+   `app/pipeline/hardware.py` as a shared utility (`redistribute_hw_phases`)
+   both `generator.py` and `order_list.py` now call, so the two reports
+   can no longer disagree.
+3. **Calculated hanger-hardware lines dropped their size.** `estimate_hanger_hardware()`
+   does return a real `size` (e.g. "2x8" for a generic HU hanger spanning
+   many sizes), shown correctly in the narrative ("HU 2x8"), but the
+   order-list's hanger loop hardcoded `"size": ""`. Fixed to use the real
+   value.
+
+All three verified by (a) three new regression tests (RED→GREEN, full
+suite 213 passed) and (b) pulling Melvin's actual Lawson Residence
+`raw_json` from production and re-rendering the PDF to PNG to visually
+confirm each line now reads correctly. Not yet fixed/out of scope for this
+round: the grade regex's 40-char proximity window is still too tight for
+some real general-notes phrasing (pre-existing, separate from the
+description bug above).
