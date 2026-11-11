@@ -1338,7 +1338,56 @@ Woodlane, 508 Via De La Paz, St George all return 0 matches). So
 change a structural no-op for the existing test set — confirmed by direct
 search, not re-running the expensive full pipeline unnecessarily.
 
-**Status:** Code committed. Not yet deployed — the VPS's deploy key can't
-auto-pull, so this needs the user to `git pull` and restart the backend
-container (or confirm they want it done now), per the engagement's
-established deploy workflow.
+**Status:** Code committed, pushed, pulled on the VPS, backend image
+rebuilt and container restarted (host confirmed `git pull`; rebuild/
+restart done by us after confirming the baked image hadn't picked up the
+pull — `backend: build: ./backend` has no source bind-mount, so a bare
+restart alone would not have deployed it). Verified live in the container:
+`classify.py`/`runner.py` on disk inside `app-backend-1` match the fix.
+
+---
+
+## 26. Live production verification — real browser upload through the actual app, not just a pipeline script (2026-11-11/12)
+
+Per this project's standing norm ("the client is not going to run CLI
+tests, he needs apps"), ran a real end-to-end check through the live UI
+rather than stopping at the stage-1 script test in §25. Registered a fresh
+test account on the live app (`http://64.202.191.230:3036`, self-service
+register, invite code in VPS `.env`), uploaded the actual Lawson Residence
+source PDF as a new project, and waited out the real full pipeline
+(~25 minutes for this 39-page file: classify → extract → aggregate → OCR
+footing dimensions → hardware-callout counting → callout engine).
+
+**Confirmed on the real results page (screenshots captured):**
+- `Floor Framing > Joists`: `{"size": "2x10", "spacing_in": 16, ...}` —
+  previously always empty for this file.
+- `Floor Framing > Beams`: `{"size": "4x10", ...}` — previously always
+  empty.
+- `Foundation` footing schedule: marks A (18"×24"), B (12"×24"),
+  P1 (24"×18"), P2 (48"×18") — exact match to the real schedule table.
+
+This is the same result §25's script run showed, now confirmed through the
+real app a client would actually use, not just a diagnostic script.
+
+**New, separate finding surfaced by this test — not yet fixed:** the
+downloaded Ganahl order-list PDF for this project shows the 2x10 floor
+joist lumber correctly as a Floor Framing line item (`47* 2x10 36 ...
+2820` board feet), but the 4x10 floor beam does **not** appear as a floor
+framing line. Instead, a `4x10` quantity shows up under the **Wall
+Framing** subtotal, mislabeled as "Wall sheathing (15/32 CD STR 1)" — i.e.
+the extracted beam data is reaching the order-list builder, but
+`order_list.py`'s category/label assignment for this item is wrong. This
+is a distinct, narrower bug from §24/§25 (which was about data never being
+*extracted* at all) — this one is about extracted data being
+*mis-categorized* in the order-list output. Not investigated or fixed yet;
+logged here so it isn't lost.
+
+Session artifacts: Canary report at
+`/home/lap-68/.canary/sessions/lawson-floor-framing-fix-verify-mwcfrag8-407889/report.html`,
+screenshots at `/home/lap-68/.canary/tmp/floor-framing-section.png` and
+`/home/lap-68/.canary/tmp/foundation-section.png`, order-list PDF at
+`/tmp/claude-1000/order-list.pdf`. Test project left live in the app at
+`http://64.202.191.230:3036/projects/c7675b87-2f80-4640-8f6a-ab87ebd63c11/results`
+("Lawson Fix Verification Test") under a throwaway test account
+(`fixcheck-verify@example.com`) — not Melvin's real account, does not
+affect his real projects.
