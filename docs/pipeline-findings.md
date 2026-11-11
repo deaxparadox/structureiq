@@ -1369,18 +1369,28 @@ footing dimensions → hardware-callout counting → callout engine).
 This is the same result §25's script run showed, now confirmed through the
 real app a client would actually use, not just a diagnostic script.
 
-**New, separate finding surfaced by this test — not yet fixed:** the
-downloaded Ganahl order-list PDF for this project shows the 2x10 floor
-joist lumber correctly as a Floor Framing line item (`47* 2x10 36 ...
-2820` board feet), but the 4x10 floor beam does **not** appear as a floor
-framing line. Instead, a `4x10` quantity shows up under the **Wall
-Framing** subtotal, mislabeled as "Wall sheathing (15/32 CD STR 1)" — i.e.
-the extracted beam data is reaching the order-list builder, but
-`order_list.py`'s category/label assignment for this item is wrong. This
-is a distinct, narrower bug from §24/§25 (which was about data never being
-*extracted* at all) — this one is about extracted data being
-*mis-categorized* in the order-list output. Not investigated or fixed yet;
-logged here so it isn't lost.
+**New, separate finding surfaced by this test — investigated and retracted,
+not a bug:** the live-app check read the downloaded order-list PDF's "4x10"
+under WALL FRAMING ("Wall sheathing (15/32 CD STR 1)") as the FG-1 beam
+having been mis-categorized by `order_list.py`. Checked the actual PDF text
+and the code directly before touching anything, and that diagnosis is
+wrong: that line's "58* 4x10 ... 2320" is `estimate_plywood()`'s hardcoded,
+always-present generic wall-sheathing estimate (a 4ft×10ft plywood sheet
+size), computed from floor area on every project regardless of input data.
+It has nothing to do with the FG-1 beam — the "4x10" match is a pure
+notation coincidence (plywood sheet size vs. dimensional lumber size both
+get written "4x10").
+
+The real beam doesn't appear anywhere in this order list — not mislabeled,
+simply absent. Root cause: `estimate_beams()` in `quantities.py` requires
+both `size` and `qty_pieces` to be nonzero before emitting a line
+(`if not size or not qty_pieces: continue`), and `qty_pieces` is still 0
+for this beam (confirmed in §26's own extraction: the floor_framing.beams
+entry has `size: "4x10"` but no piece count). This is pre-existing,
+deliberate, and already documented in that function's own docstring,
+citing Rule 5 and the 06-20 baseline's 55-80x vision-counting error —
+not something §25's fix introduced or something to "fix" by moving a line
+to a different section. No code change made here.
 
 Session artifacts: Canary report at
 `/home/lap-68/.canary/sessions/lawson-floor-framing-fix-verify-mwcfrag8-407889/report.html`,
