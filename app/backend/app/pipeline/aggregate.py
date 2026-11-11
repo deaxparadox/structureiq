@@ -99,6 +99,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
                     existing_joists[key] = joist
             result["floor_framing"]["joists"] = list(existing_joists.values())
             result["floor_framing"]["beams"].extend(data.get("beams") or [])
+            result["floor_framing"]["posts"].extend(data.get("posts") or [])
             result["floor_framing"]["hardware"].extend(data.get("hardware") or [])
             if data.get("estimated"):
                 result["floor_framing"]["estimated"] = True
