@@ -68,15 +68,18 @@ def _project_grade_description(lumber_specs: list[str]) -> str:
 
 def _lumber_line_description(item: dict, grade: str) -> str:
     """estimate_wall_framing() tags each item with wall_type ("Exterior"/
-    "Interior") -- the one member-type label this pipeline extracts for
-    dimensional lumber. Without it (e.g. floor joists), grade alone is all
+    "Interior"); estimate_rafters()/estimate_beams() tag theirs with a plain
+    member_label ("Rafters"/"Beams"). Without a label, grade alone is all
     there is to show; losing wall_type left the project's two biggest lumber
     lines (ext/int studs) with no description at all when grade also failed
     to match (found validating against a real project, 2026-11-11)."""
     wall_type = item.get("wall_type")
-    if not wall_type:
+    if wall_type:
+        label = f"{wall_type} Wall Studs"
+    else:
+        label = item.get("member_label")
+    if not label:
         return grade
-    label = f"{wall_type} Wall Studs"
     return f"{label} — {grade}" if grade else label
 
 
@@ -132,6 +135,20 @@ def build_order_list(data: dict) -> dict:
         working["WALL FRAMING"].append(line)
         if line["footage"]:
             board_ftg_by_section["WALL FRAMING"] += line["footage"]
+
+    for item in qty.get("beams", []):
+        length_ft = _round_to_stock_length(item.get("span_ft", 0) or 0)
+        line = _dimensional_lumber_line(item, length_ft, grade)
+        working["FLOOR FRAMING"].append(line)
+        if line["footage"]:
+            board_ftg_by_section["FLOOR FRAMING"] += line["footage"]
+
+    for item in qty.get("rafters", []):
+        length_ft = _round_to_stock_length(item.get("span_ft", 0) or 0)
+        line = _dimensional_lumber_line(item, length_ft, grade)
+        working["ROOF FRAMING"].append(line)
+        if line["footage"]:
+            board_ftg_by_section["ROOF FRAMING"] += line["footage"]
 
     square_ftg_by_section: dict[str, int] = {k: 0 for k in working}
     _PLYWOOD_SECTION_BY_PREFIX = (

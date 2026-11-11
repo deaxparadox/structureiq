@@ -343,6 +343,36 @@ def test_build_order_list_redistributes_hardware_phase_like_narrative_report():
     assert any("WSWH2" in l["description"] for l in general["lines"])
 
 
+def test_build_order_list_includes_rafters_in_roof_framing():
+    # Found via real-data testing (2026-11-11): roof_framing never had any
+    # quantity coverage in the order list at all -- estimate_rafters() now
+    # provides it, this wires it into ROOF FRAMING with a clear member label
+    # (rafters have no wall_type field, unlike studs).
+    data = _base_data(roof_framing={
+        "rafters": [{"size": "2x8", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}],
+    })
+    result = build_order_list(data)
+    roof = next(s for s in result["sections"] if s["label"] == "ROOF FRAMING")
+    line = next(l for l in roof["lines"] if l["size"] == "2x8")
+    assert line["description"].startswith("Rafters")
+    assert line["footage"] is not None
+
+
+def test_build_order_list_includes_beams_in_floor_framing():
+    # Found via real-data testing (2026-11-11): beams extract with real sizes
+    # on real plans but had zero representation anywhere in the order list.
+    data = _base_data(floor_framing={
+        "joists": [], "posts": [],
+        "beams": [{"size": "3-1/2\"x11-7/8\" LVL", "span_ft": 12, "qty_pieces": 4}],
+    })
+    result = build_order_list(data)
+    floor = next(s for s in result["sections"] if s["label"] == "FLOOR FRAMING")
+    line = next(l for l in floor["lines"] if "LVL" in l["size"])
+    assert line["description"].startswith("Beams")
+    # Engineered lumber (LVL) -- footage must stay blank, never fabricated.
+    assert line["footage"] is None
+
+
 def test_build_order_list_calculated_hanger_hardware_includes_size():
     # Found validating against Melvin's real LAWSON RESIDENCE project
     # (2026-11-11): estimate_hanger_hardware() returns a real `size` field
