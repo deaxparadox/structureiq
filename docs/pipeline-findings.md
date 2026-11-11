@@ -991,3 +991,82 @@ confirm each line now reads correctly. Not yet fixed/out of scope for this
 round: the grade regex's 40-char proximity window is still too tight for
 some real general-notes phrasing (pre-existing, separate from the
 description bug above).
+
+## 21. Beams/Posts/Rafters Quantity Gaps — Confirmed by Running the Real Pipeline, Not by Reading Code (2026-11-11)
+
+Melvin reported the order-list "is not working, this is 2% of materials I
+need" on a real upload (LAWSON RESIDENCE). Investigation split into two
+rounds: round 1 (see §20's trailing note — not written up as its own
+section, folded in here for continuity) found and fixed 3 order-list
+rendering bugs (blank wall-stud descriptions, hardware-phase mislabeling
+vs. the narrative report, dropped hanger size on calculated hardware).
+Round 2 asked the bigger question the "2%" complaint was really pointing
+at: were beams/posts/headers/rafters — which have zero quantity coverage
+anywhere in the pipeline — an extraction gap or a quantities.py gap? Per
+explicit instruction ("I don't want guess. Do test from yourside, not just
+code reading"), built 3 isolated scripts under `scripts/test_pipeline/`
+(`check_concrete_anchor_bolts.py`, `check_foundation_holddowns.py`,
+`check_beams_posts_headers_rafters.py`, sharing `_run.py`) that call
+`app.pipeline.runner.run_pipeline_sync()` unmodified against real PDFs —
+not stored `raw_json`, not mocked data — and ran one full real pipeline
+pass (LHERT SONG, 64 pages, real Gemini/OpenAI calls) plus cross-checked 2
+already-processed real projects (Fenton, 6033 W 74th).
+
+**Findings, each confirmed empirically:**
+- **Concrete CY / anchor-bolt quantities are dead paths on every real
+  project tested** — `concrete_cubic_yards` and `anchor_bolts.qty` came
+  back `0` on all 3, even though `anchor_bolts.size`/`spacing_in` *text*
+  extracts fine on 2 of 3. Not fixed this round (nothing to surface on any
+  tested project yet) — flagged for whenever a real plan set does produce
+  a nonzero value.
+- **`foundation.hold_downs` is empty `[]` on all 3 real projects** — the
+  earlier assumption that it "always merges into `hardware_by_phase`"
+  (§20) was based on reading `aggregate.py`, not on real data. What's
+  actually true: real foundation hardware does correctly reach
+  `hardware_by_phase["foundation"]`, but via the `framing_details`/
+  schedule-table extraction path, not via `hold_downs` — which looks
+  vestigial in practice. No action taken (nothing is actually missing).
+- **Posts: confirmed code bug, fixed.** `aggregate_results()`'s
+  `floor_framing` merge block extended `joists`/`beams`/`hardware` from
+  every page's extraction but never `posts` — initialized to `[]`, nothing
+  ever appended, so whatever a real PDF's post schedule contains was
+  silently dropped regardless of content. Fixed: one line added to the
+  merge block, 2 new regression tests (`tests/test_aggregate.py`, new
+  file — no prior direct unit coverage of `aggregate_results()` existed).
+- **Rafters: real data extracts fine, no estimator existed.** Same shape
+  as joists (size/spacing_in/span_ft/qty_pieces). Added
+  `estimate_rafters()` mirroring `estimate_floor_framing()`'s
+  extracted-count/spacing-fallback logic, wired into `build_order_list()`
+  → ROOF FRAMING. Verified against the real LHERT SONG run: rafters now
+  render with real footage (previously ROOF FRAMING only ever showed roof
+  sheathing + hardware).
+- **Beams: real sizes extract, piece counts never do.** No `spacing_in`
+  field (beams aren't evenly spaced) and `qty_pieces` is 0 on every real
+  project tested — so no honest geometric fallback is possible (Rule 5).
+  Added `estimate_beams()` as real-counts-only: it will surface a beam
+  line the moment a real schedule-table count is ever extracted, but
+  fabricates nothing today. Both new estimators wired into
+  `build_order_list()` reuse the existing `_dimensional_lumber_line()`
+  path via a new generic `member_label` field on
+  `_lumber_line_description()` (generalized from the wall-stud-only
+  `wall_type` handling added in §20's fix round), so "Rafters"/"Beams"
+  render as a clear label instead of a blank description.
+- Both new estimators are isolated with the same try/except pattern as
+  the existing hardware estimator (`estimate_quantities()`) — they read
+  the same floor_framing/roof_framing data a single malformed entry can
+  crash, and are equally new/unvalidated, so a bad entry in either must
+  never wipe out the already-validated floor_framing/wall_framing/plywood
+  estimates computed in the same call.
+
+**Still not covered (unchanged from §20):** the Framing Connection
+Details table (56 of 72 real entries on LAWSON RESIDENCE carry no
+quantity anywhere — pure reference callouts like "Roof truss connection →
+H2.5A → 2x6,2x4") has no honest count to attach and is out of scope for a
+flat quantity-only order list; headers remain empty on all 3 real
+projects tested (unconfirmed whether that's a real gap or just this small
+sample — unlike posts, the aggregate.py merge line for headers does
+exist). Also newly surfaced (not fixed — out of scope for this round,
+blocked real-data validation of the above): `_project_grade_description()`
+raises `TypeError` on a real project (LHERT SONG) where `lumber_specs`
+contains dicts, not strings — a previously-deferred Minor from §20's
+final review, now with a concrete real repro.
