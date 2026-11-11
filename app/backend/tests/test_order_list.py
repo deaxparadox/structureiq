@@ -80,6 +80,20 @@ def test_project_grade_description_returns_empty_when_no_grade_sentence_found():
     assert _project_grade_description(specs) == ""
 
 
+def test_project_grade_description_skips_non_string_entries():
+    # Found via real-pipeline testing (LHERT SONG, 2026-11-11): real
+    # lumber_specs can contain dicts (e.g. a mis-shaped extraction entry),
+    # and _GRADE_RE.search() raised TypeError on one, crashing the whole
+    # order-list build for that project. A malformed entry must be skipped,
+    # never crash the report.
+    specs = [
+        {"not": "a string"},
+        "U.N.O., ALL 2x ROOF RAFTER AND FLOOR JOIST FRAMING MEMBERS SHALL BE MINIMUM GRADE DOUGLAS FIR-LARCH NO. 2 OR BETTER. ALL STUDS SHALL BE STUD GRADE.",
+        None,
+    ]
+    assert _project_grade_description(specs) == "DOUGLAS FIR-LARCH NO. 2 OR BETTER"
+
+
 def test_build_order_list_dimensional_lumber_line():
     data = _base_data(floor_framing={
         "joists": [{"size": "2 X 10", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20}],

@@ -57,7 +57,7 @@ def _round_to_stock_length(span_ft: float) -> int:
 def _project_grade_description(lumber_specs: list[str]) -> str:
     candidates = []
     for s in lumber_specs:
-        if not s:
+        if not s or not isinstance(s, str):
             continue
         match = _GRADE_RE.search(s)
         if match:
