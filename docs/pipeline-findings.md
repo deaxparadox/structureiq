@@ -1140,3 +1140,80 @@ plausible-looking but unvalidated number, which is a worse outcome for
 Melvin's real ordering than the current gap, even flagged
 `estimated: true`. No production code changed as a result of either
 fork's findings.
+
+## 23. Correction to §22 — concrete CY and hold-downs are NOT structurally dead, the measurement was incomplete (2026-11-11)
+
+§22's coverage matrix only ran stage 1 of the real pipeline
+(`run_pipeline_sync` — vision extraction). The real production entry
+point for every PDF upload, `pipeline_worker()` in `runner.py` (confirmed
+via `grep` in `routers/projects.py`: this is what `ProcessPoolExecutor`
+actually dispatches for plain PDF projects), runs two more real stages
+on top: a PaddleOCR footing-length pass (`run_ocr_passes`, feeds an
+already-shipped concrete-CY formula in `aggregate.py` —
+`concrete_cubic_yards = total_lf * avg_footing_width_ft * avg_footing_depth_ft / 27`)
+and a callout-engine pass (`run_callout_engine`, hardware/hold-down counts
+from detail sheets). §22 never invoked either, so its "concrete_cy 0/7,
+hold_downs 1/7" readings measured an incomplete pipeline, not the real one.
+
+**Confirmed before re-measuring:** PaddleOCR imports cleanly in the
+deployed production container (checked live on the VPS — not a repeat of
+the earlier `paddlepaddle` pip-install scare), and two of Melvin's actual
+production projects already have real OCR-derived data in their stored
+`raw_json` today: Lawson Residence (2026-11-10) has
+`hold_downs: [{qty: 6, model: WSWH2}]` and real `_ocr_hardware_counts`;
+Fenton (2026-11-04) has `total_lf: 6.0` (real, nonzero). This machinery is
+already live, not dormant.
+
+Re-ran the full 3-stage pipeline (new script, `scripts/test_pipeline/
+full_pipeline_run.py`, reuses `run_pipeline_sync` + `run_ocr_passes` +
+`run_callout_engine` unmodified — exactly `pipeline_worker()`'s sequence
+minus the DB-writing side effects) against all 7 real PDFs via a new
+driver, `scripts/test_pipeline/full_coverage_matrix.py`:
+
+| project | total_lf | concrete_cy | anchor_qty | hold_downs_n (dedicated field) | simpson_hw_n | ocr_callout_n |
+|---|---|---|---|---|---|---|
+| LHERT SONG | 76.8 | **7.1** | 0 | 0 | 24 | 11 |
+| Fenton | 6.0 | 0 | 0 | 0 | 21 | 15 |
+| 508 Via De La Paz | 0 | 0 | 0 | 0 | 14 | 5 |
+| St George | 0 | 0 | — | 0 | 18 | 5 |
+| Whaleon | 0 | 0 | 0 | 0 | 20 | 5 |
+| SVR | 77.7 | 0 | 0 | **6** | 32 | 15 |
+| Woodlane | 738.4 | **131.2** | 0 | 0 | 25 | 9 |
+
+**N/7 nonzero:** total_lf 4/7, concrete_cy 2/7, anchor_qty 0/7,
+hold_downs (dedicated field) 1/7, simpson_hw_n 7/7, ocr_callout_n 7/7.
+The 3 nonzero `total_lf` values (76.8, 77.7, 738.4) exactly match this
+project's previously-validated LF ground truth for these same 3 projects
+(`docs/pdf_test_results.md` / memory `lf_extraction_findings.md`) — strong
+independent confirmation the OCR pass is working correctly, not producing
+noise.
+
+**Corrected verdict:**
+- **Concrete CY is NOT structurally dead — it's rarer than either input
+  alone, not absent.** The formula needs *both* a nonzero OCR-derived
+  total LF *and* usable footing width/depth simultaneously (SVR has LF=77.7
+  but CY=0 because its footing dimensions didn't extract — the formula
+  correctly declined rather than guessing). It fires on 2/7 here
+  (LHERT SONG, Woodlane) and is demonstrably live in production. Retracts
+  §22's "genuinely dead, 0/7" claim for this field.
+- **Hold-down/strap hardware is NOT structurally dead either — it mostly
+  doesn't land in the dedicated `foundation.hold_downs` field, but it does
+  land in `hardware_by_phase["foundation"]`,** which is what the order-list
+  report's FOUNDATION section actually reads (`order_list.py` never
+  consumes `foundation.hold_downs` directly). Checked directly: every one
+  of the 7 projects has real, nonzero HDU/SSTB-model counts with
+  `qty_source: "ocr_callout"` in `hardware_by_phase["foundation"]` (e.g.
+  SVR: HDU2×8, HDU4×14, HDU8×28, HDU11×13, HDU14×24). This data already
+  reaches Melvin's reports through the existing hardware-phase pipeline —
+  no gap to close here.
+- **`anchor_bolts.qty` is now a solidly confirmed genuine gap** — still
+  0/7 even with the full 3-stage pipeline included. This is the one part
+  of §22's original verdict that holds up stronger than before: not a
+  measurement artifact, a real absence across every real document and
+  every real extraction stage tried.
+
+No production code was changed by this correction — the concrete-CY and
+hold-down-counting machinery already exists and is already running for
+Melvin's real uploads. This section exists to correct the record: §22's
+"structurally dead" framing for concrete CY and hold-downs was itself a
+measurement bug in the research, not a finding about the product.
