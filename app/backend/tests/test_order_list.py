@@ -300,3 +300,61 @@ def test_build_order_list_includes_calculated_hanger_hardware():
     assert hanger_line["qty"] > 0
     assert hanger_line["estimated"] is True
     assert hanger_line["footage"] is None
+
+
+def test_build_order_list_wall_stud_line_includes_member_type_label():
+    # Found validating against Melvin's real LAWSON RESIDENCE project
+    # (2026-11-11): wall stud lines carried only the grade string as
+    # DESCRIPTION, and on this project the grade regex didn't match the
+    # general notes' phrasing -- so the two biggest lumber lines in the whole
+    # document (exterior + interior studs, 100% of WALL FRAMING's board
+    # footage) rendered with a blank description, with no way to tell what
+    # they were for. estimate_wall_framing() already tags each item with
+    # wall_type ("Exterior"/"Interior"); generator.py's narrative report uses
+    # it (f"{wall_type} Wall Studs") but order_list.py discarded it.
+    data = _base_data(wall_framing={
+        "exterior_walls": {"linear_feet": 100, "stud_size": "2x6"},
+        "interior_walls": {"linear_feet": 80, "stud_size": "2x4"},
+        "headers": [],
+    })
+    result = build_order_list(data)
+    wall = next(s for s in result["sections"] if s["label"] == "WALL FRAMING")
+    ext_line = next(l for l in wall["lines"] if l["size"] == "2x6")
+    int_line = next(l for l in wall["lines"] if l["size"] == "2x4")
+    assert ext_line["description"].startswith("Exterior Wall Studs")
+    assert int_line["description"].startswith("Interior Wall Studs")
+
+
+def test_build_order_list_redistributes_hardware_phase_like_narrative_report():
+    # Found validating against Melvin's real LAWSON RESIDENCE project
+    # (2026-11-11): the narrative report (generator.py) reclassifies
+    # hardware_by_phase entries at render time via redistribute_hw_phases()
+    # (WSWH2 matches no recognized foundation/floor/roof prefix -> "general"),
+    # but order_list.py read hardware_by_phase raw -- so the exact same data
+    # landed in FOUNDATION here but in General/Connections in the narrative,
+    # the two reports visibly disagreeing about the same project.
+    data = _base_data(hardware_by_phase={
+        "foundation": [{"model": "WSWH2", "qty": 6}],
+        "floor_framing": [], "wall_framing": [], "roof_framing": [], "general": [],
+    })
+    result = build_order_list(data)
+    assert not any(s["label"] == "FOUNDATION" for s in result["sections"])
+    general = next(s for s in result["sections"] if s["label"] == "GENERAL / CONNECTIONS")
+    assert any("WSWH2" in l["description"] for l in general["lines"])
+
+
+def test_build_order_list_calculated_hanger_hardware_includes_size():
+    # Found validating against Melvin's real LAWSON RESIDENCE project
+    # (2026-11-11): estimate_hanger_hardware() returns a real `size` field
+    # (e.g. "2x8" for a generic HU hanger that spans many sizes -- the model
+    # name alone doesn't say which), and the narrative report shows it
+    # ("HU 2x8"), but order_list.py hardcoded size to "" for every calculated
+    # hanger line, silently dropping real ordering information.
+    data = _base_data(floor_framing={
+        "joists": [{"size": "2 X 8", "spacing_in": 16, "span_ft": 14, "qty_pieces": 20, "hanger": "HU"}],
+        "beams": [], "posts": [],
+    })
+    result = build_order_list(data)
+    general = next(s for s in result["sections"] if s["label"] == "GENERAL / CONNECTIONS")
+    hanger_line = next(l for l in general["lines"] if "HU" in l["description"])
+    assert hanger_line["size"] == "2 X 8"

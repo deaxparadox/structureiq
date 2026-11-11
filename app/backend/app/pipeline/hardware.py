@@ -22,6 +22,50 @@ def normalise_model(m: str) -> str:
     return m
 
 
+_HW_PHASE_MAP = {
+    # Foundation: hold-downs, anchor rods
+    "foundation":    ("HDU", "PHD", "HDUE", "SSTB", "SB1", "CNW"),
+    # Wall: straps
+    "wall_framing":  ("CMST", "MSTC", "MST", "CS14", "CS16", "ST62", "LSTA"),
+    # Roof: hurricane ties
+    "roof_framing":  ("HGA", "H2.5", "H10"),
+    # Floor: joist hangers, beam connectors
+    "floor_framing": ("LUS", "ITS", "HUS", "HUC", "HUCQ", "HHUS", "HGUS"),
+}
+_HW_EXACT_PHASE = {"H1": "roof_framing", "H2": "roof_framing", "H2.5A": "roof_framing",
+                   "H10": "roof_framing", "H2.5": "roof_framing"}
+
+
+def hw_phase(model: str) -> str:
+    m = model.upper()
+    if m in _HW_EXACT_PHASE:
+        return _HW_EXACT_PHASE[m]
+    if m.startswith("HDU") or m.startswith("PHD") or m.startswith("SSTB"):
+        return "foundation"
+    for phase, prefixes in _HW_PHASE_MAP.items():
+        if any(m.startswith(p.upper()) for p in prefixes):
+            return phase
+    return "general"
+
+
+def redistribute_hw_phases(hw_by_phase: dict) -> dict:
+    """Re-apply phase assignment by model (via hw_phase()) rather than trusting
+    the upstream-extracted phase key -- used at render time so cached results
+    are also correct, and shared by every consumer of hardware_by_phase so two
+    outputs never disagree about which section a model belongs in."""
+    out: dict[str, list] = {k: [] for k in hw_by_phase}
+    for phase, items in hw_by_phase.items():
+        for item in items:
+            model = normalise_model(item.get("model", ""))
+            if not model:
+                continue
+            correct = hw_phase(model)
+            if correct not in out:
+                out[correct] = []
+            out[correct].append(item)
+    return out
+
+
 # Exact-match junk: generic words + drawing labels + incomplete prefix-only codes.
 _PHASE_GENERIC = {
     "nails", "nail", "bolts", "bolt", "screws", "screw", "welds", "weld",

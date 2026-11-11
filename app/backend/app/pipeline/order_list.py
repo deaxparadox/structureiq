@@ -2,7 +2,7 @@ import math
 import re
 from collections import Counter
 
-from app.pipeline.hardware import is_real_model, normalise_model
+from app.pipeline.hardware import is_real_model, normalise_model, redistribute_hw_phases
 from app.pipeline.quantities import estimate_quantities
 
 _HARDWARE_PHASE_TO_LABEL = {
@@ -66,6 +66,20 @@ def _project_grade_description(lumber_specs: list[str]) -> str:
     return counts.most_common(1)[0][0] if counts else ""
 
 
+def _lumber_line_description(item: dict, grade: str) -> str:
+    """estimate_wall_framing() tags each item with wall_type ("Exterior"/
+    "Interior") -- the one member-type label this pipeline extracts for
+    dimensional lumber. Without it (e.g. floor joists), grade alone is all
+    there is to show; losing wall_type left the project's two biggest lumber
+    lines (ext/int studs) with no description at all when grade also failed
+    to match (found validating against a real project, 2026-11-11)."""
+    wall_type = item.get("wall_type")
+    if not wall_type:
+        return grade
+    label = f"{wall_type} Wall Studs"
+    return f"{label} — {grade}" if grade else label
+
+
 def _dimensional_lumber_line(item: dict, length_ft: float, grade: str) -> dict:
     """Build a line for a dimensional/sawn lumber item (joist, stud, beam, etc).
     length_ft of 0 means no real span/height was extracted -- length and footage
@@ -73,11 +87,12 @@ def _dimensional_lumber_line(item: dict, length_ft: float, grade: str) -> dict:
     size = item.get("size", "")
     qty = item.get("estimated_qty", 0)
     estimated = item.get("estimated", True)
+    description = _lumber_line_description(item, grade)
     if length_ft <= 0:
-        return {"qty": qty, "size": size, "length": None, "description": grade,
+        return {"qty": qty, "size": size, "length": None, "description": description,
                 "footage": None, "estimated": estimated}
     footage = _board_footage(size, length_ft, qty)
-    return {"qty": qty, "size": size, "length": int(length_ft), "description": grade,
+    return {"qty": qty, "size": size, "length": int(length_ft), "description": description,
             "footage": footage, "estimated": estimated}
 
 
@@ -148,12 +163,12 @@ def build_order_list(data: dict) -> dict:
         if not hanger:
             continue
         working["GENERAL / CONNECTIONS"].append({
-            "qty": item.get("estimated_qty", 0), "size": "", "length": None,
+            "qty": item.get("estimated_qty", 0), "size": item.get("size", ""), "length": None,
             "description": f"SST: {hanger}", "footage": None,
             "estimated": item.get("estimated", True),
         })
 
-    for phase, items in data.get("hardware_by_phase", {}).items():
+    for phase, items in redistribute_hw_phases(data.get("hardware_by_phase", {})).items():
         label = _HARDWARE_PHASE_TO_LABEL.get(phase)
         if label is None:
             continue
