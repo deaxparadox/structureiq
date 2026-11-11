@@ -1471,3 +1471,7 @@ After scoping OCR to foundation-only, this number would be re-validated on next 
 **Constraints:** Claude Code usage limit reached 2026-06-25 (Opus-1M high context — use Sonnet + fresh sessions; project OpenAI/Gemini budget is fine, runs NOT blocked); installs venv-only; rotate exposed GitHub PAT + 1-day security hardening (app is public); validate fresh runs (no reproducible baseline).
 
 **Asks of Melvin:** full plan sets **incl. detail sheets**; **which EST pairs with which plan** (for scoring).
+
+## 2026-11-11 — Coverage matrix across 7 real projects: which quantity gaps are structural vs. not
+
+Ran `scripts/test_pipeline/coverage_matrix.py` (real pipeline, no shortcuts) against all 7 real local plan PDFs. **Confirmed structurally dead (0/7, not a bug):** `concrete_cubic_yards`, `anchor_bolts.qty`. **NOT structural — fixed by §21's posts/beams/rafters work, now measured working:** beams/posts/headers/hold-downs all get real counts on at least one project (Woodlane: 13/13 beams + 4/4 posts; SVR: 6 hold-downs). Evaluated (and rejected) a candidate prompt change that would vision-count individual beam/post marks to fill the remaining gap — this project's own prior hardware-counting benchmark (06-20 baseline) already showed that technique is 55-80x off on this firm's drawings; not adopted. Full matrix + verdict in `docs/pipeline-findings.md` §22.

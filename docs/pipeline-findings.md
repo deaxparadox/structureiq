@@ -1072,3 +1072,71 @@ previously-deferred Minor from §20's final review, now with a concrete
 real repro. Fixed by skipping non-string entries instead of crashing; the
 `build_order_list()` run against the real LHERT SONG data that surfaced
 this no longer crashes.
+
+## 22. Coverage Matrix — Which Quantity Gaps Are Structural vs. Project-Dependent (2026-11-11)
+
+Ran the real pipeline (`scripts/test_pipeline/coverage_matrix.py`, reuses
+`run_pipeline_sync` unmodified) against all 7 real local plan PDFs to
+settle, with n=7 instead of n=3, which of the remaining quantity gaps
+(concrete CY, anchor-bolt qty, hold-downs, posts, headers, beams, rafters)
+are a genuine structural ceiling vs. just not having come up yet.
+
+| project | concrete_cy | anchor_size | anchor_spacing | anchor_qty | hold_downs | posts | posts_w/qty | headers | beams | beams_w/qty | rafters | rafters_w/qty |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LHERT SONG | 0 | ✓ | — | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 2 | 0 |
+| Fenton | 0 | ✓ | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 508 Via De La Paz | 0 | ✓ | ✓ | 0 | 0 | 2 | 0 | 0 | 9 | 0 | 0 | 0 |
+| St George | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Whaleon | 0 | ✓ | ✓ | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 3 | 0 |
+| SVR | 0 | — | — | 0 | 6 | 9 | 1 | 0 | 11 | 5 | 3 | 0 |
+| Woodlane | 0 | ✓ | ✓ | 0 | 0 | 4 | 4 | 0 | 13 | 13 | 3 | 0 |
+
+**N/7 nonzero/nonempty:** concrete_cy 0/7, anchor_size 5/7, anchor_spacing
+3/7, anchor_qty 0/7, hold_downs 1/7, posts 3/7 (2/7 with real qty), headers
+1/7, beams 4/7 (2/7 with real qty_pieces), rafters 5/7 (0/7 with real
+qty_pieces).
+
+**Verdict:**
+- **Genuinely dead (structural, not a bug):** `concrete_cubic_yards` and
+  `anchor_bolts.qty` are 0/7 — never populate on any real project sampled.
+  Anchor bolt *size*/*spacing* text extracts fine on most sheets; it's
+  specifically the piece count that's absent from the source PDFs. This
+  matches the independent 2026-06-20 baseline's conclusion for this exact
+  project (`docs/analysis-2026-06-20/06-baseline-lhert-vs-ganahl.md`):
+  "Not reachable without detection/DXF/service — every QTY and LENGTH
+  column... is the procurement substance."
+- **NOT a structural ceiling — a small-sample artifact:** beams, posts,
+  headers, and hold-downs all get real schedule-table `qty`/`qty_pieces`
+  on at least one real project once posts-aggregation (§21) and the
+  beams/rafters estimators (§21) exist. Woodlane: 13/13 beams and 4/4
+  posts fully counted from a real schedule table. SVR: 5/11 beams, 1/9
+  posts, 6 hold-downs. The earlier "vestigial" read on these fields (from
+  a 3-project sample, pre-dating the §21 fixes) does not hold at n=7 —
+  when the source plan has a legible schedule table, the existing
+  (already-shipped) extraction correctly reads it. Projects without one
+  (LHERT SONG, Fenton, St George) legitimately show 0, because the table
+  genuinely isn't on their sheets, not because the code can't read it.
+- **Rafters are murky, not yet a verdict either way:** rafters extract
+  broadly (5/7) but never carry a real piece count in this sample. Same
+  profile as concrete/anchor-qty, but n=7 isn't a large enough sample to
+  call this a hard ceiling the way beams/posts now clearly aren't.
+
+**Implication for the counting-guidance prompt experiment (same session,
+`scripts/test_pipeline/prompt_experiment.py`):** that experiment found
+that adding explicit "count individually-labeled marks" guidance to the
+`floor_framing` prompt makes Gemini produce nonzero beam/post counts on a
+page (LHERT SONG p.59) where the real schedule table is genuinely absent
+and the baseline correctly returns 0. Given (a) this coverage matrix shows
+the *existing* prompt already correctly extracts real counts whenever a
+schedule table exists, and (b) this project's own prior benchmark
+(06-20 baseline, hardware-hanger counting: A35 extracted ×9 vs. real
+×500, LTP4 ×10 vs. real ×800 — 55–80x off, inconsistent direction) already
+demonstrated that vision-counting of individually-labeled plan symbols
+(as opposed to reading a table value) is unreliable on this exact firm's
+drawings — **recommendation is to NOT adopt the candidate counting-guidance
+prompt for beams/posts in production.** It would replace an honest 0
+(correctly signaling "no schedule table on this sheet") with a
+plausible-looking but unvalidated number, which is a worse outcome for
+Melvin's real ordering than the current gap, even flagged
+`estimated: true`. No production code changed as a result of either
+fork's findings.
