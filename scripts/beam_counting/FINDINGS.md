@@ -421,6 +421,69 @@ presence alone doesn't guarantee it was ever the deciding factor for any
 of this project's pages; the fix doesn't do anything on a file where it
 didn't matter, which is the expected, safe outcome.
 
+## 2026-11-12 (continued) — St George is the same firm as 508, and its real DWG ground truth confirms an already-flagged risk in shipped code is real, not theoretical
+
+St George turns out to be the exact same firm as 508 Via De La Paz
+(M&N Home Design, same engineer, same legend style/convention) — not a
+coincidence; the classification bug hits this firm's drawing convention
+repeatedly. It also has real, independently-derived ground truth
+available: the already-shipped `app/backend/app/pipeline/cad_dwg.py`
+(built earlier this engagement, exact-matched against 508's real order)
+against the real George St DWG files.
+
+**Ran it against both real DWG revisions (Sep 19 and Sep 25) — identical
+result both times:** `HDU2=8, HDU4=6, total=14` (`estimated: false`,
+geometry-derived from the dedicated `HOLDOWN` CAD layer).
+
+**But this conflicts with the PDF's own printed legend for this exact
+project:** 508's legend maps circle→HDU2, triangle→HDU4, diamond→HDU8,
+star→HDU11. St George's legend maps circle→HDU2, **triangle→HDU5**,
+diamond→HDU8, **square→HDU11**. The same firm assigns a different model
+to the same shape across projects. `cad_dwg.py`'s
+`MODEL_BY_SHAPE = {"circle": "HDU2", "hex": "HDU4", "block_insert":
+"HDU11"}` is a single, global, hardcoded mapping — and its own existing
+comment already flagged this exact risk (`"ponytail: this shape->model
+mapping is inferred from ONE real order on ONE project"`). This is the
+first time that flagged risk has actually been confirmed to manifest on
+real data, not just a theoretical caveat: the 8+6 shape *counts* are
+still trustworthy (real geometry, not guesses), but the **"HDU4" label on
+the 6 triangle-shaped hold-downs is wrong for this project** — per its
+own legend, those are HDU5. Not fixed here — would need per-project
+legend parsing, not a quick patch, and is a DWG-pipeline question
+distinct from the PDF-classification research this section is otherwise
+about.
+
+**Real total ground truth for George St, corrected: HDU2=8, HDU5=6 (not
+HDU4), total=14.**
+
+**Tested vision-counting against the now-fixed PDF page (32) using this
+project's own legend — got 0/0/0/0 across the board. Before writing that
+off as a model failure, checked by eye, carefully, across all 4
+quadrants of the rendered page (learned that lesson earlier this
+session) — and the model was right.** There are no filled circle/
+triangle/diamond/square symbols drawn anywhere on this sheet's plan
+area, despite it being the exact sheet titled "FOUNDATION PLAN" with
+that legend printed on it. The right half of the page is entirely
+notes/legend/title block — the whole plan lives in the left half, and
+it's genuinely not there.
+
+**This is a different, bigger kind of finding than anything else this
+session:** the real hold-downs exist — confirmed via the dedicated
+`HOLDOWN` CAD layer in the actual DWG file — but they are not rendered
+anywhere in this particular PDF export of the same sheet. Most likely
+explanation: the `HOLDOWN` layer was set to non-plot (or similar) when
+this PDF was generated from the CAD source, so the symbols were silently
+excluded from the printed output while the static legend defining them
+remained. **If this is right, no PDF-based method — vision, text search,
+or vector-path extraction — could ever recover this data from this file.
+It was never in the artifact to begin with.** That's a fundamentally
+different failure mode from everything else found this session
+(unreliable counting, misclassification, a hardcoded shape-to-model map)
+— those are all problems with the *method*; this is a problem with the
+*source document itself* being incomplete relative to the real design.
+For a project like this, the DWG isn't a nice-to-have cross-check — it
+may be the only way to ever get this data at all.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
