@@ -495,6 +495,30 @@ reports `HDU2=8, HDU5=6` (was mislabeling the second one HDU4); 508 is
 unchanged (`HDU2=22, HDU4=8, HDU11=4`, still an exact match to its real
 order).
 
+## 2026-11-12 (continued) — Checked the "non-plot layer" theory directly; it's wrong
+
+The theory from the previous section (hold-downs missing from St
+George's PDF because the `HOLDOWN` layer was set non-plot at export
+time) was inference, never checked. Converted the real DWG to DXF and
+inspected the actual layer table and viewports directly:
+
+- `doc.layers.get("HOLDOWN")`: `is_on() == True`, `is_frozen() == False`,
+  `dxf.plot == 1` (plottable). Not off, not frozen, not non-plot.
+- Both `VIEWPORT` entities in the PDF's paper-space layout
+  (`Layout1`): `frozen_layers == []`. Not frozen in the specific
+  viewport used to compose this sheet either.
+
+**Both candidate mechanisms are ruled out, not just unconfirmed.** The
+real explanation for why these symbols don't render in the PDF is still
+open. Tried one cheap alternative check — whether the PDF (title block
+date "1/8/2025") is simply an older revision than the DWG files
+(filesystem dates ~Sept 2026, a ~20-month gap) — but couldn't find a
+date attribute in the DXF's title block to confirm or rule this out (it
+may be an external reference not captured in this export). Not chased
+further; this is a secondary question beyond what was asked, and the
+main ask (check the theory, don't leave it as inference) is answered:
+the specific mechanism I guessed is wrong.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
