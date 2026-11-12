@@ -570,6 +570,40 @@ symbols] found St George's hold-down symbols aren't rendered in that
 PDF at all by any method, so this specific project may not benefit even
 with layers present).
 
+## 2026-11-12 (continued) — Tried to extend the HOLDOWN-layer vector method to HDU4/HDU8/HDU11; caught my own wrong interpretation before trusting it
+
+Tried to find the other 3 hold-down shapes among the 439 non-circle
+(`'l'`-type) paths on 508's `HOLDOWN` layer. Naive size-rounding first
+suggested a clean match (a `4.4×4.4`-ish cluster counted 8 — exactly
+HDU4's real count), but redoing it with proper tolerance-based binning
+changed that count to 16, and spatial clustering (union-find on path
+centers) produced a messy, inconsistent picture: clusters of 3, 12, 16,
+19, and 32 raw paths with no clean single "N fragments per symbol"
+rule.
+
+**Checked visually before trusting any of it — glad I did.** Rendered a
+tight, high-DPI crop directly at the coordinates of one of the
+"12-path" clusters: it's a **diagonal hatching pattern** (almost
+certainly concrete/footing fill), not a hold-down symbol at all. It
+just happens to share the `HOLDOWN` layer name, contaminating the
+naive "count every path on this layer" approach for anything that
+isn't the clean, isolated circle shape. A second crop near where the
+legend-scale outlier circle sits came back blank — my coordinate
+conversion for that one was off, not re-derived.
+
+**This doesn't undercut the circle/HDU2 result** (still a real,
+layer-confirmed, verified-by-position match, 21 vs 22) — but it does
+mean "filter by layer name, cluster by path geometry" does not
+straightforwardly extend to the other 3 shapes. The likely reason: 508's
+legend uses triangle/diamond/star for HDU4/HDU8/HDU11, and those may be
+rendered as PDF Form XObjects (an embedded `Do` operator invoking a
+reusable block definition — the natural PDF equivalent of the DWG's
+`INSERT` entity for HDU11) rather than raw path operations at all, which
+`page.get_drawings()` does not return. Not pursued further this round —
+would need a genuinely different technique (inspecting XObject
+invocations in the content stream, cross-referenced with OCG
+membership), not a continuation of path-clustering.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
