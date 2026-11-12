@@ -1440,6 +1440,32 @@ OCR pass against the real Lawson Residence roof framing page (not a
 synthetic test) — before the fix: nothing. After: `{'WSWH1': 2, 'WSWH2': 5,
 'WSWH3': 1, 'A35': 1, 'LTP4': 1}`.
 
+**Deployed and verified live through the real app (2026-11-12):** pushed,
+pulled on the VPS, backend image rebuilt and container restarted (same
+deploy workflow as §25/§26), confirmed the fix is present on disk in the
+running container. Then did a fresh real upload through the production UI
+(not a reprocess of old data — a brand-new upload of the same real Lawson
+Residence PDF), waited out the full ~24-minute real pipeline, and
+confirmed on the real results page:
+- Overall "Simpson Hardware" summary: WSWH1 ×5, WSWH2 ×18, WSWH3 ×6,
+  WSWH4 ×5, WSWH12 ×10, WSWH18 ×11, WSWH24 ×11 — all present. Previously
+  all of this was completely invisible.
+- Foundation phase: WSWH2 ×4, SSTB ×2.
+- Order-list PDF: confirmed `SST: WSWH2 x18`, `SST: WSWH1 x5`, etc. appear
+  as real line items in the GENERAL/CONNECTIONS and FOUNDATION sections.
+
+**New, separate, minor finding from this live test:** the roof-plan-
+sourced WSWH entries don't land in the `hardware_by_phase["roof_framing"]`
+bucket (which still only shows VDHR1224/H2.5A) — they land in the
+`"general"` phase bucket instead, alongside the foundation-page WSWH
+entries which correctly land under `"foundation"`. The hardware is not
+invisible (it's in the overall summary and the order-list PDF's
+GENERAL/CONNECTIONS section, so it still reaches a real order), but a
+user looking specifically at the Roof Framing section's hardware list
+won't see it there. This is a phase-classification detail, separate from
+the pattern-recognition bug this section fixes — not investigated or
+fixed here.
+
 **Honest caveat, not swept under the rug:** the OCR pass found 5 for
 WSWH2 on this page; my own careful manual quadrant-by-quadrant recount of
 the same page found 4 (§[beam_counting FINDINGS.md]'s central finding —
