@@ -17,9 +17,15 @@ draws each size with a DIFFERENT shape, not just a generic circle:
 HDU8 wasn't detectable at all on this layer -- the real order splits house vs.
 detached-garage material, and this DWG appears to be a single-sheet (house
 only) file, so the missing 2 units are plausibly out of this file's scope.
-# ponytail: this shape->model mapping is inferred from ONE real order on ONE
-# firm's drafting convention -- it is NOT a general CAD standard. Re-verify
-# against a real order before trusting it on a file from a different firm.
+
+Shape->model mapping is read from EACH FILE'S OWN legend text (2026-11-12
+fix), not a hardcoded global table. A hardcoded `{"hex": "HDU4", ...}`
+table was tried first (inferred from the one real order above) and was
+confirmed wrong on a second real project (St George, same firm) that
+draws its legend the same way but assigns the hex shape to HDU5, not
+HDU4 -- the firm's drafting convention fixes which SHAPE means "a
+holdown", not which MODEL a given shape represents; that varies per
+job and must be read from the job's own legend every time.
 """
 import math
 import re
@@ -30,7 +36,7 @@ from pathlib import Path
 import ezdxf
 
 HOLDOWN_LAYER = "HOLDOWN"
-MODEL_BY_SHAPE = {"circle": "HDU2", "hex": "HDU4", "block_insert": "HDU11"}
+_LEGEND_MODEL_RE = re.compile(r"\b(HDU\d+)\b", re.I)
 
 
 def dwg_to_dxf(dwg_path: str | Path, out_dir: str | Path) -> Path:
@@ -105,10 +111,65 @@ def _lwpolyline_centroid(e) -> tuple[float, float]:
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
 
 
+def _legend_rows(msp) -> list[tuple[tuple[float, float], str | None]]:
+    """Every '...HOLDOWN' legend line as (text position, model name). model
+    name is None when the line's text has no HDU-model token -- kept in
+    the list (not dropped) so a shape whose OWN row is this one gets
+    correctly recognised as unresolved, rather than matching a different,
+    more distant row that happens to be parseable (see
+    test_shape_with_no_matching_legend_text_is_excluded_with_a_warning_not_guessed)."""
+    rows = []
+    for e in msp:
+        if e.dxftype() == "TEXT":
+            text, pos = e.dxf.text, e.dxf.insert
+        elif e.dxftype() == "MTEXT":
+            text, pos = e.plain_text(), e.dxf.insert
+        else:
+            continue
+        if "HOLDOWN" not in text.upper():
+            continue
+        m = _LEGEND_MODEL_RE.search(text.upper())
+        rows.append(((pos.x, pos.y), m.group(1) if m else None))
+    return rows
+
+
+def _shape_model_for_file(
+    shape_positions: dict[str, list[tuple[float, float]]],
+    anchor: tuple[float, float],
+    legend_rows: list[tuple[tuple[float, float], str | None]],
+) -> dict[str, str]:
+    """Resolve each shape category to its real model name for THIS file:
+    find the shape's own legend-example instance (nearest the aggregate
+    anchor, within the same radius _split_field_from_legend uses to tell
+    a legend example apart from field markers), then pair it with its
+    nearest legend ROW -- a real legend is a table of (symbol, text)
+    rows, so the closest row to a given shape's symbol is that row's own
+    label. Only resolves the shape if that nearest row actually parsed a
+    model name; a shape whose own row didn't parse is left out of the
+    mapping rather than matching some other, more distant row that did.
+    A shape with no legend example nearby, or no legend rows at all, is
+    also left out -- the caller must treat that as unresolved, never
+    guess a label for it.
+    """
+    mapping = {}
+    if not legend_rows:
+        return mapping
+    for shape, positions in shape_positions.items():
+        legend_examples = [p for p in positions if math.dist(p, anchor) < LEGEND_PROXIMITY_UNITS]
+        if not legend_examples:
+            continue
+        example = legend_examples[0]
+        _, model = min(legend_rows, key=lambda row: math.dist(row[0], example))
+        if model:
+            mapping[shape] = model
+    return mapping
+
+
 def count_holdown_markers(doc) -> dict:
     """Count field-placed holdown markers on an already-opened ezdxf Drawing,
-    broken down by model (see module docstring for the shape->model mapping
-    and its verification against a real material order)."""
+    broken down by model -- the model name for each shape is read from
+    this file's own legend text (see module docstring and
+    _shape_model_for_file), not a hardcoded shape->model table."""
     msp = doc.modelspace()
     on_layer = [e for e in msp if e.dxf.layer.upper() == HOLDOWN_LAYER]
     circles = [e for e in on_layer if e.dxftype() == "CIRCLE"]
@@ -133,13 +194,29 @@ def count_holdown_markers(doc) -> dict:
         "hex": [_lwpolyline_centroid(e) for e in hexes],
         "block_insert": [(i.dxf.insert.x, i.dxf.insert.y) for i in inserts],
     }
-    by_model = {}
+    legend_rows = _legend_rows(msp)
+    shape_model_map = _shape_model_for_file(shape_positions, anchor, legend_rows)
+
+    by_model: dict[str, int] = {}
+    unresolved_shapes = []
     for shape, positions in shape_positions.items():
         count = _split_field_from_legend(positions, anchor)
-        if count:
-            by_model[MODEL_BY_SHAPE[shape]] = count
+        if not count:
+            continue
+        model = shape_model_map.get(shape)
+        if model is None:
+            unresolved_shapes.append(shape)
+            continue
+        by_model[model] = by_model.get(model, 0) + count
 
-    return {"by_model": by_model, "total": sum(by_model.values()), "layer": HOLDOWN_LAYER, "estimated": False}
+    result = {"by_model": by_model, "total": sum(by_model.values()), "layer": HOLDOWN_LAYER, "estimated": False}
+    if unresolved_shapes:
+        result["warning"] = (
+            f"could not match this file's own legend text to a model name for shape(s): "
+            f"{', '.join(unresolved_shapes)} -- their field markers are excluded from "
+            "by_model/total, not guessed"
+        )
+    return result
 
 
 def analyze_dwg_holdowns(dwg_path: str | Path, work_dir: str | Path) -> dict:

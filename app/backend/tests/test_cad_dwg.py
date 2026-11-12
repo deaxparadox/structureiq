@@ -34,22 +34,61 @@ def _doc_with_shapes(circles=(), hexes=(), inserts=(), legend_texts=()):
 
 
 def test_per_shape_breakdown_matches_real_order_pattern():
-    """Mirrors 508 Via De La Paz: 1 legend example per shape (close to the
-    legend text), N field markers per shape (far from it) -- field counts,
-    not raw counts, must come out per model."""
-    circles = [(5, 5)] + [(1000 + i * 20, 1000) for i in range(22)]
-    hexes = [(6, 4)] + [(2000 + i * 20, 2000) for i in range(8)]
-    inserts = [(4, 6)] + [(3000 + i * 20, 3000) for i in range(4)]
+    """Mirrors 508 Via De La Paz: 1 legend example per shape, placed in the
+    same row (same Y) as its own legend text -- same real layout as an
+    actual legend table -- N field markers per shape (far from the
+    anchor). Field counts, not raw counts, must come out per model, with
+    the model name read from THIS file's own legend text, not a hardcoded
+    table (see test_shape_to_model_mapping_is_read_per_file_not_hardcoded
+    for why that distinction matters)."""
+    circles = [(5, 10)] + [(1000 + i * 20, 1000) for i in range(22)]
+    hexes = [(6, 0)] + [(2000 + i * 20, 2000) for i in range(8)]
+    inserts = [(4, -10)] + [(3000 + i * 20, 3000) for i in range(4)]
     legend_texts = [
-        (0, 2, "DENOTES SIMP. HDU2 HOLDOWN"),
-        (0, -2, "DENOTES SIMP. HDU4 HOLDOWN"),
-        (0, 4, "DENOTES SIMP. HDU11 HOLDOWN"),
+        (20, 10, "DENOTES SIMP. HDU2 HOLDOWN"),
+        (20, 0, "DENOTES SIMP. HDU4 HOLDOWN"),
+        (20, -10, "DENOTES SIMP. HDU11 HOLDOWN"),
     ]
     doc = _doc_with_shapes(circles, hexes, inserts, legend_texts)
     result = count_holdown_markers(doc)
     assert result["by_model"] == {"HDU2": 22, "HDU4": 8, "HDU11": 4}
     assert result["total"] == 34
     assert result["estimated"] is False
+
+
+def test_shape_to_model_mapping_is_read_per_file_not_hardcoded():
+    """Regression (St George, 2026-11-12): a different real project assigns
+    a DIFFERENT model to the same hex shape than 508 did (HDU5, not HDU4).
+    A hardcoded global shape->model table gets this wrong; the model name
+    must come from THIS file's own legend text."""
+    circles = [(5, 10)] + [(1000 + i * 20, 1000) for i in range(8)]
+    hexes = [(6, 0)] + [(2000 + i * 20, 2000) for i in range(6)]
+    legend_texts = [
+        (20, 10, "DENOTES SIMP. HDU2 HOLDOWN"),
+        (20, 0, "DENOTES SIMP. HDU5 HOLDOWN"),  # not HDU4, unlike 508's legend
+    ]
+    doc = _doc_with_shapes(circles, hexes, legend_texts=legend_texts)
+    result = count_holdown_markers(doc)
+    assert result["by_model"] == {"HDU2": 8, "HDU5": 6}
+
+
+def test_shape_with_no_matching_legend_text_is_excluded_with_a_warning_not_guessed():
+    """A shape with real field markers but no legend text this file's own
+    legend can resolve to a model (e.g. the legend line doesn't match the
+    expected HDU-model pattern) must not silently guess a label or vanish
+    without a trace -- excluded from by_model/total, flagged in a warning
+    (same discipline as analyze_shear_wall_lf's unparseable-LEN warning)."""
+    circles = [(5, 10)] + [(1000 + i * 20, 1000) for i in range(3)]
+    hexes = [(6, 0)] + [(2000 + i * 20, 2000) for i in range(5)]
+    legend_texts = [
+        (20, 10, "DENOTES SIMP. HDU2 HOLDOWN"),
+        (20, 0, "DENOTES SOMETHING ELSE HOLDOWN"),  # no HDU-model token to read
+    ]
+    doc = _doc_with_shapes(circles, hexes, legend_texts=legend_texts)
+    result = count_holdown_markers(doc)
+    assert result["by_model"] == {"HDU2": 3}
+    assert result["total"] == 3
+    assert "hex" in result["warning"]
 
 
 def test_shape_with_only_its_legend_example_counts_zero_field():

@@ -1545,3 +1545,61 @@ which is what the order-list report actually reads); (2) roof framing
 quantities are correctly flagged `estimated: true` per Rule 5 (not a
 confirmed count) — matches the known, separate LF/quantity-estimation
 gap, not something this classification fix was meant to address.
+
+---
+
+Not yet deployed — same push/pull/rebuild/restart workflow as every prior
+fix this engagement.
+
+---
+
+## 29. `cad_dwg.py`'s hardcoded shape→model table was wrong on a second real project — fixed (2026-11-12)
+
+Root-caused and fixed the `cad_dwg.py` bug flagged in
+`scripts/beam_counting/FINDINGS.md` while chasing the St George
+classification recovery: `MODEL_BY_SHAPE = {"circle": "HDU2", "hex":
+"HDU4", "block_insert": "HDU11"}` was a single hardcoded table inferred
+from one real project (508 Via De La Paz) — and its own existing comment
+already flagged the exact risk this section confirms actually happened:
+`"this shape->model mapping is inferred from ONE real order on ONE
+firm's drafting convention"`. St George (same firm, same drafting
+convention) assigns its hex-shaped hold-down to **HDU5**, not HDU4 — the
+firm's convention fixes which *shape* means "a holdown," not which
+*model* a given shape represents; that varies per job.
+
+**Fix:** read the shape→model mapping from each file's own legend text
+instead of a hardcoded table. For each shape category, find its
+legend-example instance (same logic already used to separate legend
+examples from field markers), then pair it with its nearest legend
+*row* — not just the nearest parseable one — so a shape whose own row
+doesn't parse a model name is correctly left unresolved rather than
+borrowing a different, more distant row's label.
+
+**TDD:** `tests/test_cad_dwg.py` — updated the existing
+`test_per_shape_breakdown_matches_real_order_pattern` fixture to use
+realistic row-aligned legend geometry (same assertions, since 508's real
+legend does say HDU4 for that shape); added
+`test_shape_to_model_mapping_is_read_per_file_not_hardcoded` (the real
+St George case: hex→HDU5) and
+`test_shape_with_no_matching_legend_text_is_excluded_with_a_warning_not_guessed`
+(a shape whose own legend row doesn't parse a model must be excluded
+with a warning, not silently mislabeled by borrowing the nearest
+parseable row — caught this exact failure mode in my own first attempt
+at the fix, before correcting it). Watched both new tests fail, fixed,
+watched them pass. Full suite: 229 passed, 1 skipped (pre-existing
+unrelated `test_pipeline.py` collection error).
+
+**Real-file validation, both real DWG projects:**
+- **George St** (the file that found the bug): `HDU2=8, HDU5=6` — was
+  `HDU2=8, HDU4=6` before the fix. Matches the real ground truth
+  established from this project's own printed legend.
+- **508 Via De La Paz** (the file the old table was inferred from): no
+  change — `HDU2=22, HDU4=8, HDU11=4`, exactly matching its real
+  material order, same as before. Confirms the fix doesn't regress the
+  project it was originally validated against.
+
+**Deployment note:** confirmed `cad_dwg.py` is genuinely wired into the
+live DWG upload path (`dwg_worker.py` imports and calls
+`analyze_dwg_quantities`, which calls the fixed function) — this needs
+the same push/pull/rebuild/restart deploy as every other fix this
+engagement, not just a docs update.
