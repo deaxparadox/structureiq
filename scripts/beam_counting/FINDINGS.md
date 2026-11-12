@@ -704,6 +704,57 @@ HDU4/HDU8/HDU11 were actually recovered this way.**
   Whatever shape 508 actually uses for these 3 types was not identified
   this session.
 
+## 2026-11-12 (continued) — One more pass at HDU4/HDU8/HDU11: a promising lead, a second real PyMuPDF bug, and a methodology limit reached
+
+Tried several more signals to isolate the real triangle/diamond/star
+symbols from drafting noise:
+
+- **Closed-path filtering**: zero paths on the layer have `closePath`
+  set, including the confirmed-real circles — not a usable signal here.
+- **Stroke-width filtering** (real symbols should share the circle's
+  0.72pt weight, vs. hairline-width noise): found 9 paths at the right
+  weight, but visually checked 3 and they're dimension-tick/leader-line
+  fragments, not symbols. Weight alone isn't enough to discriminate.
+- **Every distinct (shape-kind, item-count) signature on the layer**:
+  only 4 exist — the confirmed circles, the already-disproven 6-item
+  noise, a 5-item group (the stroke-weight false lead above), and a
+  previously-unchecked **3-item, solid-filled** group.
+- **The 3-item filled group is a real, promising lead**: 4 positions,
+  each paired with an adjacent 6-item filled fragment of similar
+  narrow proportions (~2.6-3.7pt × 6.9pt) — a plausible real,
+  multi-fragment symbol (e.g. a narrow arrow or triangle), at 4 distinct
+  real-looking positions. **Not confirmed** — every attempt to visually
+  render this specific pair at tight zoom came back blank.
+
+**Chasing that blank crop found a second real PyMuPDF coordinate bug.**
+`get_pixmap(clip=...)` does not reliably use the same coordinate space
+as a plain `get_pixmap()` (no clip) on this rotated page — tried
+transforming the clip rect through `page.derotation_matrix` (the
+natural fix given the `search_for()` bug found earlier), and it still
+came back blank. **Then sanity-checked the *method itself* against a
+circle already confirmed real via the whole-page marker overlay — that
+also failed**, with both the `clip=`-based approach and a full-page-
+render-then-PIL-crop approach (the method that worked for the earlier
+hatching/noise checks). This means the failure isn't specific to the
+triangle candidate; tight, small-window crops of these thin (0.72pt
+stroke, ~7pt) shapes are not reliably reproducible with the tooling
+used this session, for reasons not fully root-caused.
+
+**Honest stopping point for this sub-thread:** the 3-item/6-item paired
+filled shape at 4 positions remains a real, plausible, unconfirmed
+candidate for one of HDU4/HDU8/HDU11 (likely HDU11=4, numerically, if
+it holds up) — but "plausible and numerically clean" is exactly the
+standard that already failed three times earlier in this same
+investigation (the hatching, the dimension ticks, the stroke-weight
+group), so it is reported as a lead, not a finding. HDU4/HDU8/HDU11
+remain genuinely unrecovered this session. Confirming this lead, or
+finding the real symbols another way, would need either a working
+tight-zoom render method for this specific file (not yet achieved) or a
+different verification approach entirely (e.g. checking the real
+material order for a second, independent project using this exact firm
+and legend convention, the way 508 and George St both had DWG-derived
+ground truth available).
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
