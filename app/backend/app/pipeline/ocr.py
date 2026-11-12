@@ -151,6 +151,11 @@ _STRAP_PATTERNS = [
     (re.compile(r'SSTB\d+', re.I), None),
     (re.compile(r'A35\b', re.I),   'A35'),
     (re.compile(r'LTP4\b', re.I),  'LTP4'),
+    # Simpson Strong-Wall shearwall panels (WSWH-1/2/3) -- real, orderable
+    # hardware missing from this list entirely until found on a real
+    # project (Lawson Residence roof framing plan), where it made these
+    # panels invisible to hardware counting everywhere, not just undercounted.
+    (re.compile(r'WSWH-?\d+', re.I), None),
 ]
 _CALLOUT_DEDUP_PX = 80  # two callouts within 80px = same location
 
@@ -170,7 +175,7 @@ def count_hardware_callouts(items: list[dict]) -> dict[str, int]:
         for pattern, fixed_name in _STRAP_PATTERNS:
             m = pattern.search(text)
             if m:
-                model = fixed_name if fixed_name else m.group(0).upper()
+                model = fixed_name if fixed_name else m.group(0).upper().replace('-', '')
                 if model not in counts:
                     counts[model] = []
                 # Deduplicate: skip if we already have a callout within DEDUP px
