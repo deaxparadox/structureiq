@@ -519,6 +519,57 @@ further; this is a secondary question beyond what was asked, and the
 main ask (check the theory, don't leave it as inference) is answered:
 the specific mechanism I guessed is wrong.
 
+## 2026-11-12 (continued) — "No CAD layers survive in PDF" is firm-specific, not universal — and it reopens a real, much more accurate method
+
+Checked whether the "zero OCGs" finding (Lawson/Sierra) generalizes, as
+flagged in `RESUME_HERE.md`. It does not — **this is firm-specific, not
+a PDF-format limitation:**
+
+| Firm | Project | OCGs (real CAD layers) in the PDF |
+|---|---|---|
+| Sierra (Lawson) | Lawson Residence | 0 |
+| Ashley & Vance | LHERT SONG | 0 |
+| **M&N Home Design** | **508 Via De La Paz** | **127** |
+| **M&N Home Design** | **St George** | **38** |
+
+**508's PDF has a `HOLDOWN` OCG layer, matching the DWG's own layer name
+exactly.** PyMuPDF's `get_drawings()` carries a `'layer'` key per path —
+confirmed, not assumed — so vector paths can be filtered by real CAD
+layer membership directly in the PDF, the same mechanism that made the
+DWG method work, without needing the DWG file at all.
+
+**Tested it on the real page (3, S-1 Foundation Plan):** filtering
+`HOLDOWN`-layer paths for the circle shape (4-curve, consistent
+bounding box) found **22 circle paths total** — one clear outlier at
+`(291, 1503)`, sized `10.0×10.0` (every real field marker is `7.0×7.0`,
+positioned in a tight cluster matching the real building footprint) —
+almost certainly the legend's own example, drawn at a different scale,
+exactly the pattern already documented for the DWG method
+(`cad_dwg.py`'s own comment: "distinguished from the legend's own
+example insert by a different X/Y scale"). Excluding it: **21 real
+field-placed circles, vs. the real confirmed ground truth of 22 (HDU2).**
+
+**This is the single best counting result of the entire session** — a
+deterministic, zero-API-cost, layer-filtered vector method landing
+within 1 of the real count, on the exact project and exact field
+(HDU2 hold-downs) where every vision-counting attempt this session
+landed far worse (best vision result: 16/22 at low resolution, *worse*
+(8/22) at higher resolution). Confirms the vector-layer approach isn't
+dead in general — it's dead specifically for firms whose PDF export
+discards layer data (Sierra, Ashley & Vance), and very much alive for
+firms that don't (M&N Home Design, at least for 508 and St George).
+
+**Not yet done:** check whether the other 3 shapes (HDU4/HDU8/HDU11)
+are similarly recoverable this way (found some roughly-square 6-segment
+candidates on the HOLDOWN layer, sizes clustering around 4.4×4.4 and
+6.4×6.4 — not yet matched against real counts); explain the exact 1-off
+discrepancy on the circle count; test the same layer-filter approach
+against St George's PDF (which also has real OCGs, including — need to
+check — whether it has its own `HOLDOWN` layer, though recall §[missing
+symbols] found St George's hold-down symbols aren't rendered in that
+PDF at all by any method, so this specific project may not benefit even
+with layers present).
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
