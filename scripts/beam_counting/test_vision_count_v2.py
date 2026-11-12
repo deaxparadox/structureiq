@@ -48,7 +48,10 @@ The "locations" list must have exactly "instances_counted" entries -- if you can
 def _call_gemini(prompt: str, image, api_key: str) -> dict:
     genai.configure(api_key=api_key)
     model = genai.GenerativeModel(model_name="gemini-flash-latest", system_instruction=SYSTEM_PROMPT)
-    config = genai.GenerationConfig(temperature=0, max_output_tokens=16000, response_mime_type="application/json")
+    # 16000 was observed to truncate mid-JSON on a long beams list (run 5,
+    # 2026-11-12 repeatability test) -- the whole response became unparseable,
+    # not just the members past the cutoff. Raised with headroom.
+    config = genai.GenerationConfig(temperature=0, max_output_tokens=32000, response_mime_type="application/json")
     response = model.generate_content([prompt, image], generation_config=config)
     content = (response.text or "").strip()
     if content.startswith("```"):

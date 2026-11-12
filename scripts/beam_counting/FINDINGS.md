@@ -196,6 +196,64 @@ honestly" (which is exactly the spirit of Rule 5's `estimated: true`,
 just extended to needing a second, higher-confidence tier above "no guess
 at all").
 
+## 2026-11-12 (continued) — Real repeatability data: 5 runs, not 2
+
+Ran `test_vision_count_v2.py` 3 more times against the same LHERT SONG
+page 59 image (runs 3-5), on top of the 2 runs already done, for a real
+sample size instead of a single pair.
+
+**New failure mode found: run 5 didn't return a low count, it failed
+outright.** Its raw response is truncated mid-JSON — it hit the
+`max_output_tokens=16000` cap partway through the beams array, so the
+*entire* response became unparseable (`parse_error: true`), not just the
+members past the cutoff. **1 full response failure in 5 runs (20%).**
+This is a distinct, simpler, fixable problem from counting accuracy —
+raise the token budget or add a retry-on-parse-failure — not something
+to average into an accuracy number.
+
+**Among the 4 valid runs (1-4), per-size completeness and consistency:**
+
+| Size | r1 | r2 | r3 | r4 | Found | Consistent? |
+|---|---|---|---|---|---|---|
+| (2)-4x10 | 1 | 1 | 1 | 1 | 4/4 | yes |
+| 3 1/2"x11 1/4" LVL | 1 | 1 | 1 | 1 | 4/4 | yes |
+| 4x10 | 1 | 1 | 1 | 1 | 4/4 | yes |
+| 6x10 Rim | 1 | 1 | 1 | 1 | 4/4 | yes |
+| 6x12 Floor | 2 | 2 | 2 | 2 | 4/4 | yes |
+| 7"x11 1/4" LVL | 1 | 1 | 1 | 1 | 4/4 | yes |
+| 4x12 Floor | 7 | 7 | 7 | 6 | 4/4 | **no** |
+| 3 1/2"x14" LVL | 1 | - | 1 | 1 | 3/4 | yes |
+| 5 1/2"x11 1/4" LVL Floor | 2 | 2 | 3 | - | 3/4 | **no** |
+| 5 1/4"x11 1/4" LVL Floor | 1 | 1 | - | 3 | 3/4 | **no** |
+| 3 1/2"x9 1/2" LVL Floor | 1 | - | - | 1 | 2/4 | yes |
+| 5 1/2"x11 1/4" LVL | 1 | 1 | - | - | 2/4 | yes |
+| 1 3/4"x11 7/8" LVL Floor Bottom Flush | 1 | - | - | - | 1/4 | yes |
+| 3 1/2"x14" LVL Floor | - | 1 | - | - | 1/4 | yes |
+| 5 1/4"x11 1/4" LVL | - | - | - | 1 | 1/4 | yes |
+| 4x12 BM | - | - | - | 1 | 1/4 | yes |
+
+**6 of 16 distinct labels are rock-solid: found in all 4 runs with the
+identical count every time** — (2)-4x10, 3 1/2"x11 1/4" LVL, 4x10, 6x10
+Rim, 6x12 Floor, 7"x11 1/4" LVL. These read as genuinely high-confidence.
+
+**A real nuance that softens the "4x12 Floor" instability:** run 4 is the
+only run with a separate "4x12 BM" entry (1 instance) — and run 4's
+"4x12 Floor" count (6) plus its "4x12 BM" count (1) sums to 7, matching
+every other run's single "4x12 Floor" count exactly. The same member may
+be getting split across two slightly different labels in that one run,
+not actually miscounted. The same pattern likely explains "5 1/4x11 1/4
+LVL" (found once, in run 4 only) vs "5 1/4x11 1/4 LVL Floor" (found in
+3 runs, itself inconsistent) — probably the same real beam type, labeled
+with or without "Floor" depending on the run.
+
+**This is itself an actionable engineering finding, independent of the
+accuracy question:** naive aggregation by exact label string is unsafe —
+a production implementation would need to normalize/fuzzy-match lumber-
+size labels (strip suffix words like "Floor"/"BM", normalize fraction
+formatting) before summing counts across runs or pages, or it will
+double-count or undercount the same real member depending on which
+wording a given run happened to use.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
