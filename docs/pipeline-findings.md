@@ -1546,3 +1546,53 @@ live DWG upload path (`dwg_worker.py` imports and calls
 `analyze_dwg_quantities`, which calls the fixed function) — this needs
 the same push/pull/rebuild/restart deploy as every other fix this
 engagement, not just a docs update.
+
+---
+
+## 30. Chased the Whaleon `roof_framing → wall_framing` classification non-determinism — real cause found, but the flip doesn't reproduce reliably enough to fix
+
+Investigated the non-determinism flagged earlier (`scripts/beam_counting/FINDINGS.md`'s audit §: Whaleon page 69 classified `roof_framing` pre-fix, `wall_framing` in one fresh re-run).
+
+**Real content explanation, confirmed by viewing the actual page:**
+page 69 (sheet S-2.1) is a genuine hybrid sheet. The drawing itself is
+explicitly titled "ROOF FRAMING PLAN" (shows rafters, ceiling joists,
+beams), but the same sheet also carries a large, prominent "SHEAR WALL
+SCHEDULE (S.W.S.)" table occupying a significant fraction of the page.
+Both categories are defensible reads of genuinely mixed content — this
+is the same combined-sheet pattern as §24/§25/§28, just a new
+combination (roof framing + wall-framing schedule).
+
+**Real consequence, confirmed in code, not assumed:** `wall_framing` is
+in neither `VISION_ONLY_CATEGORIES` nor `GEMINI_CATEGORIES`
+(`classify.py`/`runner.py`). If this page lands on `wall_framing`
+instead of `roof_framing`, a different extraction prompt runs (asking
+for wall studs/headers, not rafters/beams) — the real roof framing data
+on this sheet would be silently missed whenever the non-deterministic
+classifier call happens to land there, with no visible signal to the
+user that anything was lost.
+
+**Why this wasn't fixed the way §24/§28 were:** this page has **no real
+extractable text layer** for the drawing content — `pdftotext` on page
+69 returns only title-block boilerplate (~51 lines), confirming the
+main sheet content (including the "SHEAR WALL SCHEDULE" text) is
+scanned/raster, not born-digital. The existing phrase-trigger mechanism
+(`_secondary_category`, `_apply_schedule_override`) depends on
+`pypdfium2`'s real text extraction — there's no accessible text here for
+it to match against.
+
+**Tried to re-baseline the flip rate before attempting a prompt fix, and
+it didn't reproduce:** ran the real `classify_pages()` 3 fresh times
+against the actual file — all 3 returned `roof_framing`, 0/3 flips. The
+one `wall_framing` result that prompted this investigation (from the
+earlier audit) stands as a real, confirmed occurrence (that audit was a
+genuine fresh run, not a measurement artifact), but across 4 total
+observations now (1 old + 3 new) this is a rare event, not a reliable
+50/50 split.
+
+**Decision: did not ship a speculative prompt fix.** Without being able
+to reproduce the problem reliably, there's no way to measure whether a
+prompt refinement actually reduces the flip rate — shipping one anyway
+would be guessing, which this whole investigation has specifically been
+built on not doing. The real risk (silent roof-data loss on the rare
+occasions this does flip) is now documented and understood, even though
+no fix is being made.
