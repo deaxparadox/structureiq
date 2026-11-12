@@ -634,6 +634,76 @@ example (confirmed isolated), vs. the real ground truth of 22. The
 real — this isn't an artifact of a measurement bug, which was the
 genuine risk this check was run to rule out.
 
+## 2026-11-12 (continued) — Going deep on 508's vector-layer method: a real PyMuPDF bug discovered, 3 more candidate shapes all turned out to be noise, final honest state
+
+Pushed hard on explaining the circle's 1-off gap and recovering
+HDU4/HDU8/HDU11 the same way. Found one real, significant technical bug
+and one more self-caught overreach.
+
+**Real discovery: PyMuPDF's `search_for()` and `get_drawings()`/
+`get_pixmap()` use different coordinate spaces on a rotated page.**
+508's page 3 has `page.rotation == 270` (confirmed: mediabox is
+1728×2592 portrait, but the displayed `page.rect` is 2592×1728
+landscape). `search_for("FOUNDATION PLAN")` returned a rect 35pt wide ×
+230pt tall — impossible for a horizontal title string — proving it
+returns coordinates in the raw, *unrotated* content-stream space, while
+`get_drawings()`/`get_pixmap()` return the rotated *display* space.
+Applying `page.rotation_matrix` fixes it (confirmed: the same title
+then lands at a sensible bottom-left position matching every render
+seen). **This means every earlier comparison this session between a
+`search_for()` position and a `get_drawings()` position, on any page
+with non-zero rotation, was comparing two different coordinate spaces.**
+Checked which pages this affects: Lawson's pages 28 and 29 (rotation
+270 — the WSWH2 text/shape proximity analysis earlier this session used
+exactly this pattern) and St George's page 32 (rotation 270) are
+affected; LHERT SONG's pages 58/59 (rotation 0) are not.
+
+**Critically, this does NOT affect the shipped WSWH production fix** —
+`ocr.py`'s `count_hardware_callouts()` runs on PaddleOCR bounding boxes
+from a rendered image, a completely different code path that never
+touches `fitz.search_for()` or page rotation at all. The bug is confined
+to this session's own diagnostic scripts, not production code.
+
+**With the rotation bug fixed, re-checked where the real legend
+actually is (x≈1737, far right side) vs. my earlier assumed "legend
+outlier" (x≈291, far left) — they're over 1400pt apart, nowhere near
+each other.** The x=291 circle isn't the legend example after all (that
+assumption was never checked against the real legend position — an
+unverified guess that happened to look plausible). Checked what's
+actually at that isolated spot: genuinely blank space, confirmed with a
+wide, validated crop. Most likely an orphaned/leftover CAD entity, not a
+legend reference. Separately discovered 508's legend icons are
+**rasterized images**, same as St George (confirmed via `rawdict` block
+type, same check used before) — meaning there's no vector "legend
+example" mixed into the field-marker counts at all, for any shape.
+
+**Tried to recover HDU4/HDU8/HDU11 with cleaner, fragment-aware
+clustering (distinct from the earlier hatching-contaminated attempt) —
+found 3 candidate shape-clusters with clean position counts (4, 4, and
+2) that looked promising. Visually verified each at high zoom before
+trusting any of them, the same discipline that already caught one
+overreach this session. All three turned out to be noise:** one is the
+same hatching pattern already found; the other two are dimension-line
+and leader-line fragments, not hold-down symbols at all. **None of
+HDU4/HDU8/HDU11 were actually recovered this way.**
+
+**Final, honest state of the 508 vector-layer investigation:**
+- **Circles (HDU2): the one real, visually-confirmed result.** 22 real
+  field-marker-shaped circles found on the `HOLDOWN` layer, 21 of them
+  position-confirmed to sit on the real building (the 22nd sits in
+  genuinely blank space, likely an orphaned entity — not confirmed as a
+  legend reference as previously assumed, since the legend is a raster
+  image and isn't where that circle sits either). Against the real
+  ground truth of 22, this is either an exact match (22, if the blank-
+  space circle is real) or a 1-off undercount (21) — genuinely one of
+  the two, not resolved further, but either way far better than any
+  vision-counting result this session.
+- **HDU4, HDU8, HDU11: not recovered.** Every candidate shape found by
+  size/fragment-count clustering turned out, on direct visual check, to
+  be hatching or dimension/leader-line art, not real hold-down symbols.
+  Whatever shape 508 actually uses for these 3 types was not identified
+  this session.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
