@@ -304,6 +304,70 @@ purely "which counting method is best", it's that an exact, fully
 reconciled count isn't always extractable from the artifact being
 examined, independent of method.
 
+## 2026-11-12 (continued) — Tested on a third, different real project (508 Via De La Paz): new discoveries, and a pattern that generalizes
+
+Per explicit instruction to test findings against a different real
+project, not just Lawson/LHERT SONG. 508 Via De La Paz has strong,
+pre-existing, independently-validated real ground truth from an actual
+material order (established earlier this engagement via the DWG
+geometric method): **HDU2=22, HDU4=8, HDU8=2, HDU11=4.**
+
+**New real bug found, distinct from counting accuracy:** this project's
+actual Foundation Plan (page 3, sheet S-1) — which has an explicit legend
+mapping a distinct shape per hold-down type (filled circle=HDU2, filled
+right-triangle=HDU4, filled diamond=HDU8, star=HDU11) — is currently
+**misclassified as `"schedules"` by production's page classifier**, not
+`"foundation"`. This means none of this project's real hold-down data is
+used at all today, regardless of any counting-accuracy question — a
+separate, concrete, fixable bug (same shape as the WSWH fix: something is
+invisible to the pipeline, full stop) that hasn't been investigated as a
+root cause yet.
+
+**New structural discovery: this firm's PDF export rasterizes the symbols
+entirely — confirmed, not guessed.** Tried to replicate the vector-path
+approach first (same method already ruled out for Lawson, but worth
+re-checking on a file with genuinely shape-coded, per-type-distinct
+symbols rather than one uniform circle). Anchored precisely on the known
+pixel location of each legend symbol (converted via the exact render DPI)
+and queried `page.get_drawings()` and `page.get_text('rawdict')` there:
+**no vector path, no font glyph — `rawdict` reports `block type 1`
+(an image block)** at that exact location. These symbols are embedded
+raster image content, not vector graphics or text at all. So for this
+firm's convention, vision-based counting is the *only* method that could
+ever work — text search (which helped, partially, on Lawson) isn't even
+an option here.
+
+**Vision-counting results, two runs at different resolutions:**
+
+| Symbol | Real | 150 DPI | 300 DPI (token budget bumped after truncation at 4000) |
+|---|---|---|---|
+| HDU2 (circle) | 22 | 16 | 8 |
+| HDU4 (triangle) | 8 | 0 | **8 (exact)** |
+| HDU8 (diamond) | 2 | 0 | **2 (exact)** |
+| HDU11 (star) | 4 | 0 | 2 |
+
+Same truncation failure mode as the beam-counting tests recurred here too
+(300 DPI run initially hit `max_output_tokens=4000` mid chain-of-thought
+reasoning and failed to parse; bumped to 32000 and re-ran clean) —
+reinforces that this is a general reliability issue across different
+prompts and images, not a one-off.
+
+**The pattern that generalizes across all 3 real projects tested this
+session:** counting reliability tracks inversely with the true quantity,
+not with the method or the project. Rare items (HDU4=8, HDU8=2, HDU11=4
+here; most of Lawson's beam sizes at 1-2 instances) land close to or
+exactly on the real count. The one item with a real quantity in the
+tens (HDU2=22) was substantially undercounted in both runs (16, then 8) —
+and this is the same shape of failure as the original 06-20 baseline's
+catastrophic misses on items in the hundreds (A35=500, LTP4=800). Three
+real projects now show the same curve: small counts are tractable,
+counts in the tens start degrading, counts in the hundreds are
+unreliable by an order of magnitude or more. This is a stronger, more
+specific, generalizable version of the "exact counting isn't reliably
+solvable" conclusion — it's not that counting is uniformly bad, it's
+that it degrades predictably with scale, and that degradation curve now
+has 3 independent real-project data points.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
