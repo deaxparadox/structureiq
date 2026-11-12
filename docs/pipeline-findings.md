@@ -1401,3 +1401,51 @@ screenshots at `/home/lap-68/.canary/tmp/floor-framing-section.png` and
 ("Lawson Fix Verification Test") under a throwaway test account
 (`fixcheck-verify@example.com`) — not Melvin's real account, does not
 affect his real projects.
+
+---
+
+## 27. Simpson Strong-Wall (WSWH) panels were entirely invisible to hardware counting — fixed (2026-11-12)
+
+Found on branch `research/beam-piece-counting` while investigating a
+counting-reliability question (`scripts/beam_counting/FINDINGS.md`), but
+this is a real, separate, root-caused product bug, not a reliability
+finding — fixed here on the main branch.
+
+`ocr.py`'s `_STRAP_PATTERNS` — the hardcoded regex whitelist
+`count_hardware_callouts()` uses to recognize hardware model callouts —
+had no pattern at all for Simpson Strong-Wall shearwall panels
+(`WSWH-1/2/3`). Confirmed on Lawson Residence's real roof framing plan:
+real `WSWH-2` tags are drawn on the sheet with their own leader lines into
+distinct wall locations, but production's `hardware_by_phase["roof_framing"]`
+has never once contained a WSWH entry, in every run checked (live
+production DB, local cache, fresh re-run) — because the OCR pass runs on
+that page but the regex whitelist can't match the text at all, not
+because of a counting failure.
+
+**Fix:** added `(re.compile(r'WSWH-?\d+', re.I), None)` to
+`_STRAP_PATTERNS`, and normalized the hyphen out of all whole-match model
+names (`"WSWH-2"` → `"WSWH2"`, matching the existing model-name
+convention) — safe globally since no other pattern in this list ever
+matches a literal hyphen.
+
+**TDD, per CLAUDE.md Rule 4:** wrote `tests/test_ocr.py` first (2 tests:
+recognizes WSWH-1/2/3 as distinct models with correct per-location counts;
+dedups a tag + its adjacent detail-reference bubble as one location, not
+two) — watched both fail (model simply never recognized), implemented the
+fix, watched both pass. Full suite: 226 passed, 1 skipped (pre-existing
+`test_pipeline.py` collection error unrelated, already documented).
+
+**Real-file validation:** ran the actual `count_hardware_from_pages()`
+OCR pass against the real Lawson Residence roof framing page (not a
+synthetic test) — before the fix: nothing. After: `{'WSWH1': 2, 'WSWH2': 5,
+'WSWH3': 1, 'A35': 1, 'LTP4': 1}`.
+
+**Honest caveat, not swept under the rug:** the OCR pass found 5 for
+WSWH2 on this page; my own careful manual quadrant-by-quadrant recount of
+the same page found 4 (§[beam_counting FINDINGS.md]'s central finding —
+three different methods gave three different numbers for the *foundation*
+page's WSWH2 count this same session). This fix closes the "model is
+completely invisible" gap, which is unambiguous and real. It does **not**
+resolve the separate, harder "is the exact count reliable" question —
+that's still open, documented in `scripts/beam_counting/FINDINGS.md`, and
+not something this specific fix claims to solve.
