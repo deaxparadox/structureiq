@@ -484,6 +484,17 @@ different failure mode from everything else found this session
 For a project like this, the DWG isn't a nice-to-have cross-check — it
 may be the only way to ever get this data at all.
 
+## 2026-11-12 (continued) — cad_dwg.py's hardcoded shape→model bug: fixed
+
+The `MODEL_BY_SHAPE` bug found above while chasing St George is fixed —
+see `docs/pipeline-findings.md` §29 for the full writeup (TDD, real-file
+validation against both George St and 508's actual DWGs, deployment
+note). Short version: the mapping is now read from each file's own
+legend text instead of a hardcoded table. George St now correctly
+reports `HDU2=8, HDU5=6` (was mislabeling the second one HDU4); 508 is
+unchanged (`HDU2=22, HDU4=8, HDU11=4`, still an exact match to its real
+order).
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
