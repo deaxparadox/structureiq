@@ -186,7 +186,13 @@ _SCHEDULE_PHRASES = [
     # Structural title sheet phrases — appear on S-1.x sheets Vision often
     # labels as "skip" (cover sheet). Catching these recovers total_sqft.
     "SEISMIC DESIGN CATEGORY",
-    "SPECIAL INSPECTION",
+    # "SPECIAL INSPECTION" removed 2026-11-12 -- it's a routine footing/
+    # detail annotation that appears directly on real foundation/framing
+    # PLAN pages, not just schedule/spec sheets (found on 508 Via De La
+    # Paz's real Foundation Plan; confirmed present 2-25+ times across
+    # every other real project PDF tested this engagement, including
+    # plainly graphical plan pages). Violated this list's own invariant
+    # of only unambiguous schedule-exclusive phrases.
     "SOIL BEARING CAPACITY",
     "WIND EXPOSURE CATEGORY",
     "DESIGN CRITERIA",

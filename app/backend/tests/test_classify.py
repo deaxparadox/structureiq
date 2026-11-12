@@ -42,3 +42,23 @@ def test_graphical_category_with_schedule_phrase_still_overrides():
 def test_other_category_unaffected():
     text = _long("SEISMIC DESIGN CATEGORY D")
     assert _apply_schedule_override("framing_details", text) == "framing_details"
+
+
+def test_foundation_plan_with_incidental_special_inspection_note_not_overridden():
+    """Regression: "SPECIAL INSPECTION" is a routine footing/detail annotation
+    that appears directly on real foundation PLAN pages (not just schedule/
+    spec sheets) -- found 2026-11-12 on 508 Via De La Paz's real Foundation
+    Plan (sheet S-1), whose real text includes "...TIES fc = 3000 PSI
+    (DETAIL 2/ HFX-1) SPECIAL INSPECTION REQUIRED DENOTES 4 X 8 POST FOR 7X
+    BEAMS...". Vision correctly classified this page "foundation", but the
+    override reclassified it to "schedules" solely on this one incidental
+    phrase, silently dropping the page's real hold-down/footing data from
+    extraction entirely (confirmed: this exact phrase also appears 2-25+
+    times across every other real project PDF tested this engagement,
+    including plainly graphical plan pages -- not schedule-exclusive)."""
+    text = _long(
+        "FOUNDATION PLAN DENOTES 4 X 4 POST U.N.O. DENOTES NEW CONT. FTG. "
+        "DENOTES SIMP. HDU2 HOLDOWN LEGEND ... TIES fc = 3000 PSI "
+        "(DETAIL 2/ HFX-1) SPECIAL INSPECTION REQUIRED DENOTES 4 X 8 POST FOR 7X BEAMS"
+    )
+    assert _apply_schedule_override("foundation", text) == "foundation"
