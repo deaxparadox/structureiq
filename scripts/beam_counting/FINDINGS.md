@@ -604,6 +604,36 @@ would need a genuinely different technique (inspecting XObject
 invocations in the content stream, cross-referenced with OCG
 membership), not a continuation of path-clustering.
 
+## 2026-11-12 (continued) — Chased a real scare (wrong coordinate space?), resolved: the 21-vs-22 circle result is visually confirmed, not a fluke
+
+Tried to explain the circle count's 1-off gap by visually spot-checking
+individual circle positions — and hit a real scare: tight crops at the
+exact reported coordinates of a *confirmed* field circle came back
+blank, repeatedly, even after switching from poppler-rendered crops to
+fitz's own pixmap (same library as `get_drawings()`, ruling out a
+cross-library rotation mismatch — the page does have `rotation == 270`,
+which was the first suspect).
+
+**Resolved by marking every one of the 22 circle positions directly on
+a full rendered page instead of guessing crop windows.** All 22 land
+exactly where real hold-downs should be — scattered sensibly along the
+building's actual walls and corners — except **one, clearly isolated in
+blank space below-left of the building entirely**, matching the
+earlier-identified outlier (different size, far from the main cluster).
+That's a strong, direct visual confirmation this is the legend's own
+example, not a coordinate-system artifact. The individual tight-crop
+blankness was a visibility/precision issue (a 0.72pt stroke-only circle
+with no fill is nearly invisible at a narrow zoom unless the crop window
+is exactly centered), not a real problem with the underlying coordinate
+data.
+
+**Verdict stands, now on firmer ground than before:** 21 real
+field-placed circles (confirmed by position, not just count), 1 legend
+example (confirmed isolated), vs. the real ground truth of 22. The
+1-off gap itself is still unexplained, but the method and the result are
+real — this isn't an artifact of a measurement bug, which was the
+genuine risk this check was run to rule out.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
