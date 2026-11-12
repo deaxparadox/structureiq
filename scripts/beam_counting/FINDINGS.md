@@ -254,6 +254,56 @@ formatting) before summing counts across runs or pages, or it will
 double-count or undercount the same real member depending on which
 wording a given run happened to use.
 
+## 2026-11-12 (continued) — Invoice reconciliation: solved the floor-mapping problem, hit a more fundamental wall
+
+Picked up `RESUME_HERE.md`'s #2 priority: map EST618017's invoice line
+items to their real LHERT SONG plan pages by floor.
+
+**Floor-to-page mapping: solved, confirmed by reading the real sheet
+titles, not guessed.** Page 58 is sheet **S-2.1, "Foundation and Basement
+Plans"** — and it also shows ground-floor framing directly on the same
+sheet (a `"6x10 Floor"` callout is visible on it, plus the General Framing
+Notes box's blanket joist spec) — the same combined-sheet pattern already
+found and fixed for Lawson, just without the "FLOOR FRAMING SCHEDULE"
+trigger phrase (no schedule table here, just direct callouts on the
+plan — §25's fix would not catch this variant). Page 59 is confirmed
+**S-2.2, "2nd Floor Framing Plan"**. So: invoice Section #2 "1ST FLOOR" ↔
+page 58, Section #3 "2ND FLOOR" ↔ page 59 — a clean, sheet-title-
+confirmed mapping, not an assumption.
+
+**Then tried to validate a specific line against the correctly-mapped
+page, and it doesn't check out — for a more fundamental reason than a
+wrong page.** EST618017 line 23 is unambiguous: `1x 4X10, 14ft, #2 & BTR
+DF S4S` (solid lumber, not plywood — confirmed by the grade string), filed
+under Section #2 "1ST FLOOR". Searched page 58's real text layer for
+"4x10": the only hit is `WSWH24x10` (a Strong-Wall model number that
+contains the digit sequence "4x10" as a pure substring coincidence, not a
+real beam callout — the same kind of notation trap found earlier with
+plywood sheet sizes). Then visually scanned the entire page, all 4
+quadrants, at 300 DPI: **no "4x10" callout exists anywhere on this sheet.**
+
+**What this means:** the floor-page mapping is right, and the invoice line
+is real, but there is no individually-labeled plan callout for it to
+reconcile against. The most likely explanation: not every real ordered
+lumber item is drawn as a discrete, individually-labeled instance on the
+overview plan — some quantity comes from blanket framing notes (e.g. "all
+non-labeled headers shall be per header schedule", visible in page 29's
+own general notes), standard blocking/backing, or similar non-primary
+framing that a lumber yard estimator (or the engineer's quantity takeoff)
+accounts for without it ever appearing as its own labeled symbol on the
+sheet a page-by-page visual count could find.
+
+**This caps what invoice reconciliation can ever achieve, structurally, not
+just practically:** getting the right page is necessary but not
+sufficient — some real invoice quantities were never going to be
+recoverable by "find and count the labeled instances on the drawing",
+because they were never represented as countable discrete instances in
+the source document at all. This is the same shape of finding as the
+central hold-down result (§[central finding]): the bottleneck isn't
+purely "which counting method is best", it's that an exact, fully
+reconciled count isn't always extractable from the artifact being
+examined, independent of method.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
