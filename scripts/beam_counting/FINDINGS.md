@@ -149,6 +149,53 @@ which page-scoping alone may not fully solve; (3) acceptance that it
 simply won't work for hardware drawn as abbreviated symbols rather than
 spelled-out model text (LTP4 here). None of this is solved yet.
 
+## 2026-11-12 (same day) — The "confirmed" ground truth itself doesn't survive a careful recount. This is the central finding.
+
+While checking why WSWH2 text hits appear on multiple sheets (page 29,
+roof framing, not just the foundation page), found something bigger than
+the original question.
+
+**Page 29 (roof framing) does show real, additional WSWH-2 panel tags**
+— rectangular boxes with their own leader lines into distinct wall
+locations, visually confirmed, not detail-reference bubbles. Quadrant-by-
+quadrant count: 2 in the left-top quadrant, 2 in the left-bottom quadrant,
+0 in either right-side quadrant (checked directly, not assumed) = **4
+real instances**, separate from whatever is on the foundation page.
+Current production extraction finds **zero** WSWH2/WSWHD entries anywhere
+under `roof_framing` hardware, in every run checked — a real, reproducible
+gap, independent of the counting-reliability question.
+
+**Then, checking whether the foundation page's "6" was solid, it fell
+apart under the same scrutiny:**
+
+| Method | WSWH2 count on the foundation page |
+|---|---|
+| Production vision-extraction (treated as confirmed ground truth all session) | 6 |
+| Naive whole-page text search (`page.search_for`) | 6 — this is what made it look like a clean validation |
+| Careful quadrant-by-quadrant manual recount, same disciplined method used successfully on the beam page, all 4 quadrants checked | **4** |
+
+Three methods, three attempts, and the number I had been treating as solid
+ground truth for this entire session does not survive a careful recount
+by my own hand. I don't know which of 4 or 6 is actually right without a
+fourth, even-more-careful pass (or the real as-built count from Melvin) —
+and that uncertainty is itself the finding, not a gap to paper over.
+
+**What this means for the whole investigation:** this isn't "vision models
+are unreliable, humans are the ground truth." A careful human, using two
+different tools and one manual recount, produced three different answers
+across a single research session. The underlying problem — reliably
+extracting exact instance counts of small repeated symbols scattered
+across a large, dense, multi-sheet drawing set — may not have a clean
+"confirmed count" answer available from the document at all, by any
+method, without either (a) much more rigorous verification machinery than
+a single pass of any kind, or (b) the real as-built/as-ordered count from
+the people who actually built it. This reframes the product question: the
+goal may not be "find the method that gets the exact count" but "decide
+what confidence level is good enough to show the client, and label it
+honestly" (which is exactly the spirit of Rule 5's `estimated: true`,
+just extended to needing a second, higher-confidence tier above "no guess
+at all").
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
