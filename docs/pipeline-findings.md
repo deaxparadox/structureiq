@@ -1517,5 +1517,31 @@ fixed** — `roof_framing`, was `schedules` — recovering a second real plan
 page in the same single-project test, not just the one originally
 chased.
 
-Not yet deployed — same push/pull/rebuild/restart workflow as every prior
-fix this engagement.
+**Deployed and verified live through the real app (2026-11-12):** pushed,
+pulled on the VPS, backend rebuilt and restarted, confirmed the running
+container's `_SCHEDULE_PHRASES` no longer contains `"SPECIAL INSPECTION"`
+(checked directly in Python inside the container, not just the file
+text). Then did a fresh real upload of the actual 508 Via De La Paz PDF
+through the production UI (not a reprocess). Took ~31 minutes despite
+being only 14 pages — slower than expected for its size, noted but not
+investigated.
+
+Confirmed on the real results page and the downloaded order-list PDF:
+- **Foundation**: `Simpson Hardware` and `Hardware By Phase → Foundation`
+  both show `HDU2 x2, HDU4 x1, HDU8 x1, HDU11 x1, SSTB20 x1, SSTB28 x1` —
+  real, phase-tagged, present in the order list's FOUNDATION SUBTOTAL.
+  Before this fix, all of this was empty (page classified `schedules`,
+  never extracted at all).
+- **Roof Framing**: rafters (`2x10`, hanger `SIMP U210`), hip/valley
+  (`2x12`), and ridge beam (`3.5x11.25 PSL / 2x12`) geometry now present;
+  also previously completely empty.
+
+Two things noticed, neither a regression from this fix: (1) the
+dedicated top-level "Hold Downs" field still shows empty/"None" even
+though the real data is correctly present under Simpson
+Hardware/Hardware By Phase — the same already-documented pattern from
+§23 (dedicated `hold_downs` field is sparser than `hardware_by_phase`,
+which is what the order-list report actually reads); (2) roof framing
+quantities are correctly flagged `estimated: true` per Rule 5 (not a
+confirmed count) — matches the known, separate LF/quantity-estimation
+gap, not something this classification fix was meant to address.
