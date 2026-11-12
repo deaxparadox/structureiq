@@ -368,6 +368,59 @@ solvable" conclusion — it's not that counting is uniformly bad, it's
 that it degrades predictably with scale, and that degradation curve now
 has 3 independent real-project data points.
 
+## 2026-11-12 (continued) — Audited the §28 classification fix's blast radius across all 7 real projects
+
+Re-ran the real, current `classify_pages()` fresh (no cache, real API
+calls) against all 7 real local test PDFs and diffed every page's
+category against the pre-fix cached categories.
+
+**Caveat on the raw diff, found before trusting it:** most of the raw
+output was noise, not signal — the old pre-fix caches only ever stored
+non-skip/non-unknown pages (`_pages` is built from `extractions`, which
+`extract_all_pages()` filters to `relevant` pages only), so every page
+that was already `skip` before shows up as `<missing> -> skip` in a naive
+diff — that's not a real change, just an artifact of comparing against an
+incomplete baseline. Filtered those out before drawing any conclusion.
+
+**Real, attributable changes (old category known and different):**
+
+| Project | Page | Old | New |
+|---|---|---|---|
+| 508 Via De La Paz | 3 | schedules | **foundation** |
+| 508 Via De La Paz | 5 | schedules | **roof_framing** |
+| St George | 32 | schedules | **foundation** |
+| St George | 33 | schedules | **roof_framing** |
+| 508 Via De La Paz | 12 | framing_details | schedules |
+| Whaleon | 69 | roof_framing | wall_framing |
+| Whaleon, SVR, Woodlane | several | schedules/framing_details | skip |
+
+**St George confirmed as a second real project hit by the same bug, not
+a coincidence:** checked its real text directly — pages 32-33 contain
+`"SPECIAL INSPECTION"` (2 occurrences). Same root cause, same fix,
+same exact pattern as 508 (a real foundation plan + a real roof framing
+plan both wrongly bucketed as `schedules`, now both recovered). **4 real
+plan pages recovered across 2 projects so far**, from the corpus this
+session happened to have cached baselines for.
+
+**Honest caveat on the rest of the diff:** the `schedules/framing_details
+-> skip` changes (Whaleon, SVR, Woodlane) and the `roof_framing ->
+wall_framing` change (Whaleon page 69) are **not** attributable to this
+fix — `_apply_schedule_override` never assigns `"skip"` as an output, so
+those can only be explained by the underlying Vision classifier
+(gpt-4o-mini) giving a different raw answer on this fresh run than it did
+whenever the old cache was built. Temperature=0 does not guarantee full
+determinism across separate API calls, especially for a vision model —
+this is the same repeatability caveat already documented for the beam-
+counting prompts, now showing up in the classification stage too, and
+worth remembering before attributing every diff in a before/after
+comparison to the one code change that prompted it.
+
+**LHERT SONG showed no real category changes** despite having 3 real
+occurrences of "SPECIAL INSPECTION" in its text — confirms the phrase's
+presence alone doesn't guarantee it was ever the deciding factor for any
+of this project's pages; the fix doesn't do anything on a file where it
+didn't matter, which is the expected, safe outcome.
+
 ## Next steps (not yet done)
 
 1. Re-run with a prompt that asks ONLY for `floor_framing.beams`-style
