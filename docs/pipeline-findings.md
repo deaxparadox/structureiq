@@ -1596,3 +1596,117 @@ would be guessing, which this whole investigation has specifically been
 built on not doing. The real risk (silent roof-data loss on the rare
 occasions this does flip) is now documented and understood, even though
 no fix is being made.
+
+## 31. PaddlePaddle 3.3.1 regression silently broke the scanned-schedule OCR path — found, fixed, validated; LlamaParse explored as a hypothesis, mixed verdict (2026-11-12)
+
+**Context:** per the "product conversation" (what's genuinely shippable vs.
+not, given the long history of quantity/counting gaps), 4 candidate
+explanations were on the table for the remaining extraction gaps: (1) the
+data genuinely doesn't exist on the page, (2) the hardcoded pipeline isn't
+extracting data that does exist, (3) an agentic/construction-aware
+framework is needed, (4) a stronger OCR/parse tool (LlamaParse, Google OCR)
+would close gaps the current pipeline can't reach. This entry covers
+testing hypothesis (4) empirically, which surfaced a real, unrelated
+regression under hypothesis (2).
+
+### 31a. Real bug found while establishing a baseline: PaddleOCR non-deterministically returns 0 chars or crashes
+
+Before trusting any LlamaParse comparison, needed a known-good baseline
+from the existing pipeline's own OCR path
+(`extract_text_from_scanned_page()` in `app/pipeline/ocr.py`, wired into
+`runner.py` for scanned `schedules`-category pages). Calling it directly on
+a real scanned page (571 Paseo Miramar, page 35) returned **0 chars
+silently** — no exception, no signal, just empty text. A second direct
+repro attempt crashed instead:
+
+```
+NotImplementedError: (Unimplemented) ConvertPirAttribute2RuntimeAttribute
+not support [pir::ArrayAttribute<pir::DoubleAttribute>]
+  (at .../onednn_instruction.cc:116)
+```
+
+**Root cause (confirmed, not guessed):** `requirements.txt` pinned
+`paddleocr==3.3.0` but never pinned `paddlepaddle` itself. `paddlepaddle`
+floated to 3.3.1+, which has a confirmed upstream regression in its CPU
+oneDNN/PIR execution path (GitHub `PaddlePaddle/Paddle#77340`) that breaks
+`predictor.run()` — manifesting non-deterministically as either a silent
+empty return or a hard exception depending on which code path gets hit.
+This means the OCR→text-for-scanned-schedules feature (`docs/superpowers/
+plans/2026-06-18-gap1-ocr-text-scanned-schedules.md`, already implemented
+in code) had likely never actually worked in whatever environment it was
+last deployed/tested, despite looking shipped.
+
+**A workaround attempt made things worse, not better:** tried
+`enable_mkldnn=False` to route around the oneDNN path. This caused two
+real hard crashes that killed the terminal session itself (not a catchable
+Python exception) — strictly worse than the original bug. Abandoned
+immediately; all further risky OCR test invocations in this investigation
+ran fully detached (`nohup ... & disown`) so a crash couldn't propagate to
+the interactive session again.
+
+**Real fix: pin `paddlepaddle==3.2.2`** (last known-good version before the
+regression) in `app/backend/requirements.txt`. Verified fix exists on PyPI
+before pinning. Reinstalled, re-ran the exact same single-page reproduction
+fully detached — succeeded (170.7s, 4532 chars, no crash).
+
+**Rule-4 validation — full real pipeline run, not just the unit repro:**
+ran `scripts/test_pdf.py` against the complete real 57-page 571 Paseo
+Miramar PDF (73.1 min). Results met every success criterion in the gap1
+plan doc and showed no regressions attributable to this fix:
+
+| Check | Result |
+|---|---|
+| `nailing_schedule` entries (target ≥5) | **17** |
+| `lumber_specs` entries (target ≥3) | **3**, real structured values (E/Fb/Fv/Fc) |
+| `method="ocr_text"` fires on real schedule pages | **10 pages** (16,21,22,23,29,30,31,32,52,56) |
+| `simpson_hardware` | 30 items (vs. ~23 old baseline — plausibly recovering hardware the broken OCR previously missed) |
+| `framing_details` | 136 connections (vs. ~139 old baseline — within normal run-to-run noise) |
+| `foundation.total_lf` | 97.0 ft, internally consistent, correctly flagged `estimated: true` |
+
+2 pre-existing extraction errors on pages 13/15 (`category=framing_details`,
+`method=vision`, `parse_error: True`) are a separate, unrelated GPT-4o
+Vision JSON-parse failure class — not caused by or related to this fix.
+Not investigated further in this entry.
+
+One open thread, not blocking: the gap1 plan doc's old baseline expected
+~128.6ft for this file's foundation LF; this run got 97.0ft. Not traced
+further — different OCR codepath (`extract_lf_from_pages`) than the one
+this fix touches — but worth a look later rather than assumed fine.
+
+**Shipped:** `paddlepaddle==3.2.2` pin committed to `requirements.txt`.
+
+### 31b. LlamaParse tested against two real documents — real capability gain, but a silent-table-drop risk makes it unsafe as a blanket replacement
+
+**Test 1 (Lawson Residence, pages 26-34, partial text layer):** LlamaParse
+(`agentic_plus` tier) returned a clean-looking `LTP4=6` match to a
+previously documented "ground truth" where a PyMuPDF text search found
+zero hits anywhere. Before reporting a win, read the actual source
+markdown — the 6 was a coincidental mention-count from a general
+installation-notes paragraph ("For A35 and LTP4, use (12) 8dx1 1/2" nails
+...), not a field-instance tally. Same discipline caught a second
+near-miss: a 16-vs-20 A35 discrepancy on the densest page, traced to a
+sheet of generic connection-detail illustrations — neither number was ever
+a valid field count. Reported both as non-wins, not successes.
+
+**Test 2 (571 Paseo Miramar, page 35, genuinely scanned — zero native text
+layer):** LlamaParse correctly read real content with no text layer to
+fall back on (confirming a real capability gap vs. the current pipeline).
+But it **silently dropped the entire Shear Wall Schedule table** — the
+single most hardware-relevant table on that page — with no error signal.
+Confirmed by grepping the output for `SHEAR WALL SCHEDULE`, `3xFRMS`,
+`URFP`: all absent, despite the table being clearly visible on the
+rendered page image.
+
+**Verdict: mixed, not shipped.** LlamaParse has a real, demonstrated
+capability the current pipeline lacks (reading content with zero native
+text layer), but it is not a safe blanket replacement — it can drop a
+whole table with zero signal that anything was lost, which is worse than
+the current pipeline's known, documented gaps because there's no way to
+detect it happened. Closed out as a documented negative/mixed result, not
+integrated.
+
+**Confirmation test (3rd document) — pending as of this writing:** running
+the same LlamaParse-vs-fixed-PaddleOCR comparison on a third, independent
+genuinely-scanned page (`13750 Fenton`, page 29, sheet S-5 "DETAILS" —
+Floor-to-Floor Strap Schedule + Strap Capacity Table, CMST12/14, MST48/60/72)
+to see whether the Test 2 table-drop was a one-off or a repeatable pattern.

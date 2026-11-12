@@ -1,9 +1,40 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-11 (Ganahl order-list report built, reviewed, deployed; Melvin's "2% of materials" complaint root-caused and fixed in 2 rounds; see dated entry below)
+**Last Updated:** 2026-11-12 (paddlepaddle regression found+fixed+validated; LlamaParse hypothesis tested, mixed verdict; see dated entry below)
 
 ---
+
+## 2026-11-12 — "Product conversation" detour: paddlepaddle regression fixed; LlamaParse tested as a 4th hypothesis for the counting gaps
+
+During the product-scope conversation about what's genuinely shippable,
+tested whether a stronger parse tool (LlamaParse) could close the
+remaining quantity/counting gaps. Found a real, unrelated production bug
+along the way: `paddlepaddle` floated to a broken 3.3.1 (unpinned
+transitive dependency), silently breaking the existing OCR→text-for-
+scanned-schedules feature (returns 0 chars or crashes, non-deterministically).
+Fixed by pinning `paddlepaddle==3.2.2`; validated with a full real
+73.1-min pipeline run against 571 Paseo Miramar (17 nailing entries, 3
+lumber specs, `method="ocr_text"` firing on 10 real schedule pages, no
+regressions). Full writeup: `docs/pipeline-findings.md` §31.
+
+LlamaParse tested against 2 real documents: real capability (reads scanned
+pages with zero text layer) but a real risk (silently dropped the Shear
+Wall Schedule table on one test page, no error signal) — not integrated.
+A 3rd confirmation test (Fenton, a different project) is running to see if
+the table-drop was a one-off.
+
+**Still pending:**
+- Commit the `paddlepaddle==3.2.2` pin (ready, awaiting go-ahead).
+- Finish the 3rd LlamaParse confirmation test and record the result in
+  `docs/pipeline-findings.md` §31b.
+- Deploy the paddlepaddle fix to the live VPS (not yet raised with the
+  user) — same cherry-pick pattern as other fixes on this branch.
+- Return to the original "product conversation" — what's shippable vs.
+  not — once this fix/tooling detour is closed out.
+- The 2 pre-existing GPT-4o Vision `parse_error: True` failures on Paseo
+  Miramar pages 13/15 are a separate, unrelated issue class — noted, not
+  investigated.
 
 ## 2026-11-11 — Ganahl order-list report shipped; Melvin's "2% of materials" complaint root-caused and fixed
 
