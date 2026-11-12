@@ -1705,8 +1705,34 @@ the current pipeline's known, documented gaps because there's no way to
 detect it happened. Closed out as a documented negative/mixed result, not
 integrated.
 
-**Confirmation test (3rd document) — pending as of this writing:** running
-the same LlamaParse-vs-fixed-PaddleOCR comparison on a third, independent
-genuinely-scanned page (`13750 Fenton`, page 29, sheet S-5 "DETAILS" —
-Floor-to-Floor Strap Schedule + Strap Capacity Table, CMST12/14, MST48/60/72)
-to see whether the Test 2 table-drop was a one-off or a repeatable pattern.
+**Confirmation test (3rd document, independent project) — complete, and it
+sharpens the concern rather than resolving it.** Ran the same comparison
+on `13750 Fenton`, page 29, sheet S-5 "DETAILS" (genuinely scanned, 0
+native text chars) — Floor-to-Floor Strap Schedule (CMST12/14,
+MST48/60/72) + a split capacity table (Coiled Strap Capacity Table:
+CMST12/14, CS14/16; Capacity Table: MST37/48/60/72).
+
+This time LlamaParse (`agentic_plus`) got **everything**, cleanly: both
+tables came through as correctly structured markdown tables, every row
+and column matching the rendered page image exactly, including correctly
+splitting the two visually-separate capacity tables on the page. Nothing
+dropped.
+
+The fixed PaddleOCR path, on the same page, returned both tables' content
+too but as badly scrambled raw text — rows from different tables
+interleaved (`MST48 3983 1bs` and `CMST14 26` land mid-sentence in the
+wrong table's block). Not directly structured, but this is expected and
+consistent with how the real pipeline already uses this text (fed to
+GPT-4o/Gemini as context for structured extraction, not read as
+structured data directly) — the full pipeline run in §31a already
+validated that this reconstruction works end to end.
+
+**So: the Paseo Miramar Shear-Wall-Schedule drop was not a deterministic,
+every-page failure.** On this independent document LlamaParse did a
+complete, accurate job with no drop at all. But 2-for-2 real tests now
+show one total win and one total, silent loss of the single most
+relevant table — with zero error signal distinguishing the two outcomes.
+That unpredictability, not a fixed failure rate, is the real reason this
+stays unintegrated: there is no way to know which outcome a given real
+page will get without independently verifying it against ground truth,
+which defeats the purpose of trusting the tool's output at all.
