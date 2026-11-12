@@ -1449,3 +1449,47 @@ completely invisible" gap, which is unambiguous and real. It does **not**
 resolve the separate, harder "is the exact count reliable" question —
 that's still open, documented in `scripts/beam_counting/FINDINGS.md`, and
 not something this specific fix claims to solve.
+
+---
+
+## 28. Real foundation/roof plan pages misclassified as "schedules" because of one over-broad phrase — fixed (2026-11-12)
+
+Root-caused the misclassification bug flagged in §27's sibling research
+(`scripts/beam_counting/FINDINGS.md`): 508 Via De La Paz's real Foundation
+Plan (page 3, sheet S-1 — the page with the shape-coded hold-down legend)
+was classified `"schedules"`, not `"foundation"`, meaning none of its real
+plan data was ever extracted.
+
+**Root cause:** `classify.py`'s `_SCHEDULE_PHRASES` included
+`"SPECIAL INSPECTION"` — meant to catch dense title/spec sheets, per its
+own docstring's promise of "unambiguous phrases that cannot appear on
+graphical plan pages." This one doesn't hold up: 508's real Foundation
+Plan text includes `"...TIES fc = 3000 PSI (DETAIL 2/ HFX-1) SPECIAL
+INSPECTION REQUIRED DENOTES 4 X 8 POST FOR 7X BEAMS..."` — a routine
+footing/detail annotation directly on the plan view itself, not a
+schedule table. Checked how common this phrase actually is across every
+other real project PDF tested this engagement: **2–25+ occurrences per
+file** (LHERT SONG 3, SVR 25, Woodlane 2, St George 2) — strong evidence
+this was a systemic false-positive risk, not a one-off quirk of this one
+project.
+
+**TDD:** added `test_foundation_plan_with_incidental_special_inspection_note_not_overridden`
+to `tests/test_classify.py`, using the real 508 text excerpt as the
+fixture — watched it fail (`schedules` instead of `foundation`), removed
+the phrase from `_SCHEDULE_PHRASES`, watched it pass. Checked the
+existing regression tests weren't relying on this specific phrase (they
+weren't — `test_graphical_category_with_schedule_phrase_still_overrides`
+uses `"SEISMIC DESIGN CATEGORY"`/`"SOIL BEARING CAPACITY"`, unaffected).
+Full suite: 227 passed, 1 skipped (same pre-existing unrelated
+`test_pipeline.py` collection error).
+
+**Real-file validation, more impact than expected:** re-ran the actual
+`classify_pages()` against the real 508 PDF. Page 3 (S-1, Foundation
+Plan) now correctly classifies `foundation`. **Page 5 (S-3, "2nd floor"
+roof framing plan) was also being caught by the same bug and is now also
+fixed** — `roof_framing`, was `schedules` — recovering a second real plan
+page in the same single-project test, not just the one originally
+chased.
+
+Not yet deployed — same push/pull/rebuild/restart workflow as every prior
+fix this engagement.
