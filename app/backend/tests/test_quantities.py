@@ -565,6 +565,70 @@ def test_fallback_not_used_when_multiple_pages_have_their_own_schedule():
     assert estimate_shear_transfer_hardware(wall_framing) == []
 
 
+def test_double_sided_suffix_type_falls_back_to_base_numeric_type_row():
+    """Real SVR finding (live-deploy validation, 2026-11-13): plan sheets tag
+    double-sided shear walls with a letter-suffixed type ("2D", "4D"), but
+    the schedule table only has bare numeric rows ("1"-"6") -- no "2D" row
+    exists at all. Exact-string matching silently dropped these segments
+    (120.83 LF / ~62 pieces undercounted on the real plan). §35's assumption
+    that "the type code already handles it" was never actually verified
+    against a schedule missing the suffixed row -- it wasn't. A type with no
+    exact-match row must fall back to its base numeric type before giving up."""
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "2D", "total_lf": 24, "_page": 128},
+        ],
+        "shearwall_schedule": [
+            {"type": "2", "transfer_spacing_in": 12, "transfer_hardware": "A35", "_page": 128},
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    assert result[0]["hanger"] == "A35"
+    assert result[0]["base_qty"] == 24  # ceil(24*12/12)
+
+
+def test_double_sided_suffix_type_uses_base_type_via_single_schedule_fallback():
+    """Same gap, but through the cross-sheet single-schedule fallback path
+    (the exact real-SVR shape: schedule on its own page, "2D" plan tags on a
+    different page with no schedule of its own)."""
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "2D", "total_lf": 36, "_page": 127},
+        ],
+        "shearwall_schedule": [
+            {"type": "2", "transfer_spacing_in": 24, "transfer_hardware": "A35", "_page": 138},
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    assert result[0]["hanger"] == "A35"
+    assert result[0]["base_qty"] == 18  # ceil(36*12/24)
+
+
+def test_exact_match_row_for_suffixed_type_is_preferred_over_base_type_fallback():
+    """If the schedule DOES have its own row for the suffixed type (e.g. a
+    firm that gives double-sided walls their own spacing/hardware), that
+    exact row wins -- the base-type fallback only applies when no exact
+    match exists."""
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "2D", "total_lf": 24, "_page": 128},
+        ],
+        "shearwall_schedule": [
+            {"type": "2", "transfer_spacing_in": 12, "transfer_hardware": "A35", "_page": 128},
+            {"type": "2D", "transfer_spacing_in": 6, "transfer_hardware": "LTP4", "_page": 128},
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    assert result[0]["hanger"] == "LTP4"
+    assert result[0]["base_qty"] == 48  # ceil(24*12/6), using the exact "2D" row
+
+
 def test_estimate_quantities_merges_shear_transfer_into_hardware_key():
     from app.pipeline.quantities import estimate_quantities
 

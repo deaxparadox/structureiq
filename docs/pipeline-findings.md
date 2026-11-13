@@ -1960,5 +1960,59 @@ ways the rest of this pipeline has to live with everywhere else.
 
 **Status: both real-PDF validations complete, mechanism confirmed sound,
 documented non-determinism is a known/accepted limitation (same class as
-the rest of the pipeline's Vision-based reads) — not deployed yet; commit
-pending user go-ahead.**
+the rest of the pipeline's Vision-based reads). Deployed to the VPS
+2026-11-13 (`research/beam-piece-counting`, replacing
+`feature/ganahl-order-list-report`) — see §36 for a 4th real gap found
+during that deploy's live validation.**
+
+## 36. Live-deploy validation (2026-11-13) found a 4th real gap: double-sided wall types ("2D"/"4D") never matched a schedule row at all — fixed
+
+Deployed `research/beam-piece-counting` to the VPS (also required a separate
+fix, not a pipeline bug: `app/backend/requirements.txt`'s `paddlepaddle==3.2.2`
+pin from §31 conflicted with `Dockerfile`'s own older, already-correct
+`paddlepaddle==3.2.0` pin via the official PaddlePaddle CPU-wheel mirror —
+`d608be2`'s fix was validated against a local venv, never an actual Docker
+build, so the conflict was never caught until this deploy. Root cause:
+production was never actually affected by the original 3.3.1 regression
+(confirmed via the then-running container already had 3.2.0) — only local/
+venv dev testing was. Fixed by aligning `requirements.txt` to `3.2.0` to
+match the Dockerfile's already-proven production version, instead of
+maintaining two separate pins.)
+
+After deploying, re-ran both LHERT SONG and SVR through the live app itself
+(real account, real upload, real pipeline run via the production API — not
+a local script) to compare results. LHERT SONG: A35 base_qty=78/
+estimated_qty=90, LTP4 base_qty=42/estimated_qty=49, LTP5 base_qty=25/
+estimated_qty=29 (LTP5 matched the earlier local validation exactly; A35/LTP4
+differed from the earlier local run — the already-documented §35 Vision
+non-determinism surfacing again on a fresh run, not a regression).
+
+**SVR's result exposed a real, previously-unverified gap.** §35 had assumed
+"the type code already handles [double-sided walls] correctly with zero
+extra code" (type "2" vs type "2D") — but that was never actually verified
+against a schedule table that *lacks* a matching suffixed row. On this real
+run, SVR's plan pages tag double-sided segments as "2D"/"4D" (120.83 LF
+total across pages 127-128), but its schedule table (page 138) only has
+bare numeric rows "1"-"6" — never "2D". Exact-string matching silently
+dropped all of it: no error, no note, just missing. By hand: ~62 A35 pieces
+(~71 with waste) uncounted, a ~36% undercount on this project's A35 total
+(170 counted vs the correct 232).
+
+**Fixed at the root, not just for SVR:** `estimate_shear_transfer_hardware()`
+now strips a trailing letter suffix (`re.sub(r"[A-Za-z]+$", "", wtype)`) to
+get a wall type's base numeric form, and falls back to it — both in the
+page-scoped lookup and the single-schedule cross-sheet fallback — only
+after an exact match on the full type string fails. A firm that *does* give
+the suffixed type its own schedule row (different spacing/hardware) still
+gets that exact row first; the base-type fallback only fires when no exact
+row exists. 3 new TDD tests cover: base-type fallback via page-scoped
+lookup, base-type fallback via the single-schedule fallback, and exact-match
+precedence over the fallback. Re-validated against the real SVR extraction
+data captured during this deploy's live test: A35 base_qty now 232 (was
+170) — matches the hand-calculated correct total exactly. Full backend
+suite: 250 passed, 1 skipped (pre-existing `test_pipeline.py` collection
+issue), 0 failures.
+
+Not yet redeployed — same push(local)/scp(workaround for the VPS's dead
+GitHub key, see TODO.md)/rebuild/restart workflow as every prior fix this
+engagement.

@@ -1,9 +1,46 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-13 (A35/LTP4 shear-transfer-clip hardware built, validated against 2 real projects (LHERT SONG + SVR), 3 real bugs found+fixed, 1 real non-determinism limitation documented; see dated entry below)
+**Last Updated:** 2026-11-13 (deployed `research/beam-piece-counting` to the VPS; found + fixed a Docker build conflict and a 4th real A35/LTP4 bug via live-deploy validation; see dated entry below)
 
 ---
+
+## 2026-11-13 (2nd) — Deployed to VPS; found + fixed a Docker pin conflict and a 4th real A35/LTP4 bug (double-sided wall types)
+
+Deployed `research/beam-piece-counting` to the VPS, replacing the previously-live
+`feature/ganahl-order-list-report` (confirmed first: every functional commit unique to
+that branch already existed on `research/beam-piece-counting` too, cherry-picked
+independently — no functional loss from switching).
+
+**Docker build failed on the first attempt** — real conflict, not caught locally:
+`requirements.txt`'s `paddlepaddle==3.2.2` pin (§31, `d608be2`) was never validated
+against an actual Docker build, and conflicted with `Dockerfile`'s own older, already-
+correct `paddlepaddle==3.2.0` pin (official CPU-wheel mirror + constraints file,
+`a0c72fb`). Confirmed production was never actually affected by the original 3.3.1
+regression (the then-running container already had 3.2.0) — fixed by aligning
+`requirements.txt` to `3.2.0` instead of maintaining two pins. Also routed around the
+VPS's already-documented dead GitHub deploy key (see below) via `scp` for this one file.
+
+**After deploying, re-ran LHERT SONG and SVR through the live app itself** (real account,
+real upload, real pipeline run via the production API) to compare results — not just a
+local script. This surfaced a 4th real bug in the A35/LTP4 feature: §35 had assumed
+double-sided wall types ("2D"/"4D") were already handled correctly by the type-keyed
+lookup, but never verified that against a schedule table lacking a matching suffixed row.
+On SVR's real plan, 120.83 LF of "2D"/"4D" segments silently dropped out of the A35 count
+(~62 pieces, ~36% undercount) because the schedule only has bare numeric rows. Fixed by
+falling back to the base numeric type (stripping a trailing letter suffix) only when no
+exact-match row exists. 3 new TDD tests; full backend suite 250 passed/1 skipped. Full
+writeup: `docs/pipeline-findings.md` §36.
+
+**Still pending:**
+- Redeploy with this fix (not yet rebuilt/restarted on the VPS).
+- The VPS's GitHub deploy key is dead (`Permission denied (publickey)` on `git pull`) —
+  known/pre-existing, not caused by this session. Worked around via `scp` for single-file
+  fixes; a real `git pull`-based deploy will keep failing until it's rotated.
+- Return to the original "product conversation" — what's shippable vs. not.
+- LUS210 remains a confirmed, harder, unbuilt open gap (§33).
+- The 2 pre-existing GPT-4o Vision `parse_error: True` failures on Paseo Miramar pages
+  13/15 remain unrelated/uninvestigated.
 
 ## 2026-11-13 — A35/LTP4 shear-transfer-clip hardware built, validated against 2 real projects, 3 real bugs fixed
 
@@ -53,21 +90,11 @@ phase-prefix mapping at all (fell through to "general" instead of
 "wall_framing" if ever extracted via another path) — fixed in
 `hardware.py` and `aggregate.py`.
 
-247 backend tests passing (1 pre-existing skip, unrelated). Not yet
-committed — awaiting user go-ahead.
+247 backend tests passing (1 pre-existing skip, unrelated).
 
-**Still pending:**
-- Commit this feature (code + 13 new tests + §34/§35 doc entries).
-- Deploy both this feature and the `paddlepaddle==3.2.2` fix (already
-  committed 2026-11-12) to the live VPS — not yet raised with the user.
-- Return to the original "product conversation" — what's shippable vs.
-  not — once this build is closed out.
-- LUS210 remains a confirmed, harder, unbuilt open gap (§33) — needs a
-  cross-sheet architectural↔structural join plus a bearing-condition
-  judgment call that doesn't exist today.
-- The 2 pre-existing GPT-4o Vision `parse_error: True` failures on Paseo
-  Miramar pages 13/15 (noted 2026-11-12) are a separate, unrelated issue
-  class — still not investigated.
+**Done since:** committed (`0476cfb`) and deployed to the VPS — see the
+2026-11-13 (2nd) entry above for the deploy itself and a 4th real bug it
+surfaced.
 
 ## 2026-11-12 — "Product conversation" detour: paddlepaddle regression fixed; LlamaParse tested as a 4th hypothesis for the counting gaps
 

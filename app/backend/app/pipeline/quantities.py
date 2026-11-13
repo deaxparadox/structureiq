@@ -498,7 +498,19 @@ def estimate_shear_transfer_hardware(wall_framing: dict) -> list[dict]:
         total_lf = _as_number(wt.get("total_lf", 0))
         if not wtype or not total_lf:
             continue
-        row = schedule_by_key.get((wt.get("_page"), wtype)) or global_schedule_by_type.get(wtype)
+        page = wt.get("_page")
+        # Letter-suffixed types (real SVR finding: "2D"/"4D" for double-sided
+        # walls) often have no schedule row of their own -- the schedule only
+        # lists the bare numeric type. Fall back to that base type, but only
+        # after an exact match fails, so a firm that *does* give the suffixed
+        # type its own row (different spacing/hardware) still gets that row.
+        base_type = re.sub(r"[A-Za-z]+$", "", wtype) or wtype
+        row = (
+            schedule_by_key.get((page, wtype))
+            or schedule_by_key.get((page, base_type))
+            or global_schedule_by_type.get(wtype)
+            or global_schedule_by_type.get(base_type)
+        )
         if not row:
             continue
         spacing_in = _as_number(row.get("transfer_spacing_in", 0))
