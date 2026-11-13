@@ -1,4 +1,4 @@
-from app.pipeline.classify import _apply_schedule_override
+from app.pipeline.classify import _apply_schedule_override, _secondary_category
 
 
 def _long(text: str) -> str:
@@ -62,3 +62,42 @@ def test_foundation_plan_with_incidental_special_inspection_note_not_overridden(
         "(DETAIL 2/ HFX-1) SPECIAL INSPECTION REQUIRED DENOTES 4 X 8 POST FOR 7X BEAMS"
     )
     assert _apply_schedule_override("foundation", text) == "foundation"
+
+
+# ── _secondary_category: combined sheets carrying a second category's
+# schedule table (docs/pipeline-findings.md §24, extended in §32) ──────────
+
+def test_floor_framing_schedule_phrase_adds_floor_framing_secondary():
+    text = "SOME SHEET WITH A FLOOR FRAMING SCHEDULE TABLE ON IT"
+    assert _secondary_category("foundation", text) == "floor_framing"
+
+
+def test_floor_framing_primary_has_no_secondary_for_its_own_phrase():
+    text = "SOME SHEET WITH A FLOOR FRAMING SCHEDULE TABLE ON IT"
+    assert _secondary_category("floor_framing", text) is None
+
+
+def test_shearwall_schedule_one_word_adds_wall_framing_secondary():
+    """Real LHERT SONG sheet S-2.2 (combined 2nd floor framing plan + shear
+    wall schedule): classified 'floor_framing' by Vision, but carries its own
+    SHEARWALL SCHEDULE table -- the A35/LTP4 extraction (§32) never ran on it
+    until this secondary-category path existed. Real text from that sheet:
+    '...10" SHEARWALL SCHEDULE NAIL...'."""
+    text = '10"\nSHEARWALL SCHEDULE\nNAILING'
+    assert _secondary_category("floor_framing", text) == "wall_framing"
+
+
+def test_shear_wall_schedule_two_words_also_adds_wall_framing_secondary():
+    """Some firms space it as two words (Whaleon's 'SHEAR WALL SCHEDULE
+    (S.W.S.)', §30) -- both spellings must trigger."""
+    text = "SHEAR WALL SCHEDULE (S.W.S.)"
+    assert _secondary_category("roof_framing", text) == "wall_framing"
+
+
+def test_shearwall_schedule_phrase_on_wall_framing_primary_has_no_secondary():
+    text = "SHEARWALL SCHEDULE"
+    assert _secondary_category("wall_framing", text) is None
+
+
+def test_no_matching_phrase_returns_none():
+    assert _secondary_category("foundation", "GENERAL NOTES ONLY") is None

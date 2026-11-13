@@ -1,9 +1,73 @@
 # Project TODO
 
 **Project:** AI Construction Estimator — Mel's Builders Pro Systems  
-**Last Updated:** 2026-11-12 (paddlepaddle regression found+fixed+validated; LlamaParse hypothesis tested, mixed verdict; see dated entry below)
+**Last Updated:** 2026-11-13 (A35/LTP4 shear-transfer-clip hardware built, validated against 2 real projects (LHERT SONG + SVR), 3 real bugs found+fixed, 1 real non-determinism limitation documented; see dated entry below)
 
 ---
+
+## 2026-11-13 — A35/LTP4 shear-transfer-clip hardware built, validated against 2 real projects, 3 real bugs fixed
+
+**2nd real project (SVR 80% CD Set) tested per explicit request before committing.** Found a 3rd
+real bug: SVR splits the Shearwall Schedule onto its own legend sheet, cross-referenced by detail
+callout from the actual type-tagged plan sheets elsewhere — a different, probably more common
+convention than LHERT SONG's same-sheet bundling. Fixed by asking for `shearwall_types` on every
+plan category (not just `wall_framing`) and adding a cross-sheet schedule fallback for the
+single-global-schedule case. Re-validated: 3 different real pages (foundation + floor_framing)
+returned real, non-zero, plausible wall LF across the whole 167-page document, and this
+firm's "BOTH SIDES" double-sided-wall spacing turned out to be a non-issue (encoded in the type
+code itself, e.g. "2" vs "2D" — already handled by the existing type-keyed lookup).
+
+**Also surfaced a real, separate limitation: schedule-table reading is not deterministic.**
+The same schedule page read correctly in SVR's 1st run, empty in its 2nd. Types-reading and
+schedule-reading have each independently been proven to work on real data, just not reliably in
+the same run. The calculation layer's never-fabricate guard means this can't silently produce a
+wrong number — it just limits real-world reliability to whatever that run's Vision calls happened
+to get right. Documented as a known, accepted limitation (same class of risk the rest of the
+Vision-based pipeline already lives with), not something more prompt wording is expected to fix.
+Full writeup: `docs/pipeline-findings.md` §35.
+
+### Original build (1st real project, LHERT SONG)
+
+Built the feature §32 (2026-11-12) found a mechanism for: `estimate_shear_transfer_hardware()`
+in `quantities.py`, reading a sheet's shear-wall type tags + its own
+Shearwall Schedule spacing column, flowing into the existing
+`quantities.hardware` list (zero report/frontend template changes needed
+— Rule 6 satisfied by reuse). TDD, 32+1 new unit tests.
+
+Real-PDF validation (Rule 4, against LHERT SONG — the document §32 was
+spiked against) found 2 real bugs unit tests couldn't catch: (1) the
+combined sheet carrying the schedule classified as `floor_framing`, so
+the new extraction never ran on it — fixed via `classify.py`'s existing
+combined-sheet mechanism, extended for `SHEARWALL SCHEDULE`/`SHEAR WALL
+SCHEDULE`; (2) once that was fixed, real data showed 3 different sheets
+each reuse type numbers 1-4 for different wall types with different
+spacing/hardware — a global type→schedule lookup was silently cross-
+contaminating sheets. Fixed by page-scoping the lookup. Final validated
+result: 3 correctly-separated hardware entries (A35, LTP4, LTP5), each
+sanity-checked as a plausible partial-building fraction of the real
+Ganahl order ground truth (A35=500pcs, LTP4=800pcs). Full writeup:
+`docs/pipeline-findings.md` §34.
+
+Also fixed a related latent bug while wiring this in: A35/LTP4 had no
+phase-prefix mapping at all (fell through to "general" instead of
+"wall_framing" if ever extracted via another path) — fixed in
+`hardware.py` and `aggregate.py`.
+
+247 backend tests passing (1 pre-existing skip, unrelated). Not yet
+committed — awaiting user go-ahead.
+
+**Still pending:**
+- Commit this feature (code + 13 new tests + §34/§35 doc entries).
+- Deploy both this feature and the `paddlepaddle==3.2.2` fix (already
+  committed 2026-11-12) to the live VPS — not yet raised with the user.
+- Return to the original "product conversation" — what's shippable vs.
+  not — once this build is closed out.
+- LUS210 remains a confirmed, harder, unbuilt open gap (§33) — needs a
+  cross-sheet architectural↔structural join plus a bearing-condition
+  judgment call that doesn't exist today.
+- The 2 pre-existing GPT-4o Vision `parse_error: True` failures on Paseo
+  Miramar pages 13/15 (noted 2026-11-12) are a separate, unrelated issue
+  class — still not investigated.
 
 ## 2026-11-12 — "Product conversation" detour: paddlepaddle regression fixed; LlamaParse tested as a 4th hypothesis for the counting gaps
 
@@ -18,18 +82,19 @@ Fixed by pinning `paddlepaddle==3.2.2`; validated with a full real
 lumber specs, `method="ocr_text"` firing on 10 real schedule pages, no
 regressions). Full writeup: `docs/pipeline-findings.md` §31.
 
-LlamaParse tested against 2 real documents: real capability (reads scanned
-pages with zero text layer) but a real risk (silently dropped the Shear
-Wall Schedule table on one test page, no error signal) — not integrated.
-A 3rd confirmation test (Fenton, a different project) is running to see if
-the table-drop was a one-off.
+LlamaParse tested against 3 real documents total (2 here + 1 confirmation
+test): real capability (reads scanned pages with zero text layer) but a
+real, confirmed-inconsistent risk (clean win on one page, silently
+dropped the entire Shear Wall Schedule table with no error signal on
+another) — not integrated. `docs/pipeline-findings.md` §31b has the full
+3-document result.
+
+**Done since:** `paddlepaddle==3.2.2` pin committed (2026-11-12).
 
 **Still pending:**
-- Commit the `paddlepaddle==3.2.2` pin (ready, awaiting go-ahead).
-- Finish the 3rd LlamaParse confirmation test and record the result in
-  `docs/pipeline-findings.md` §31b.
-- Deploy the paddlepaddle fix to the live VPS (not yet raised with the
-  user) — same cherry-pick pattern as other fixes on this branch.
+- Deploy the paddlepaddle fix (and the 2026-11-13 A35/LTP4 feature above)
+  to the live VPS (not yet raised with the user) — same cherry-pick
+  pattern as other fixes on this branch.
 - Return to the original "product conversation" — what's shippable vs.
   not — once this fix/tooling detour is closed out.
 - The 2 pre-existing GPT-4o Vision `parse_error: True` failures on Paseo

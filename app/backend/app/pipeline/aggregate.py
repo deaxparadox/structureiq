@@ -9,6 +9,16 @@ def _most_common(values: list[str]) -> str:
     return counts.most_common(1)[0][0] if counts else ""
 
 
+def _tag_page(items: list[dict] | None, page) -> list[dict]:
+    """Tag each shearwall_types/shearwall_schedule entry with its originating
+    page. Shear-wall type tags can appear on any plan sheet (floor/roof
+    framing, foundation, wall_framing), and different sheets reuse the same
+    type numbers for different wall types — the per-page tag is what lets
+    estimate_shear_transfer_hardware's lookup stay scoped to the right
+    sheet instead of collapsing them (docs/pipeline-findings.md §34)."""
+    return [{**item, "_page": page} for item in (items or [])]
+
+
 def _resolve_project_field(records: list[dict], field: str) -> str:
     """Most-common value for a project field, preferring records that also carry a
     structural_engineer (true structural title-block pages). Early pages (vicinity
@@ -32,7 +42,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
             "drawing_scale": "", "estimated": False,
         },
         "floor_framing":   {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": [], "drawing_scale": "", "estimated": False},
-        "wall_framing":    {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": [], "drawing_scale": "", "estimated": False},
+        "wall_framing":    {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": [], "shearwall_types": [], "shearwall_schedule": [], "drawing_scale": "", "estimated": False},
         "roof_framing":    {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": [], "drawing_scale": "", "estimated": False},
         "framing_details": [],
         "simpson_hardware": [],
@@ -52,6 +62,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
     for item in extractions:
         cat  = item["category"]
         data = item["data"]
+        page = item.get("page")
         if not isinstance(data, dict):
             continue
 
@@ -79,6 +90,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
             if isinstance(_cy, (int, float)):
                 result["foundation"]["concrete_cubic_yards"] += _cy
             result["foundation"]["hold_downs"].extend(data.get("hold_downs") or [])
+            result["wall_framing"]["shearwall_types"].extend(_tag_page(data.get("shearwall_types"), page))
             if data.get("anchor_bolts"):
                 result["foundation"]["anchor_bolts"] = data["anchor_bolts"]
             if data.get("estimated"):
@@ -101,6 +113,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
             result["floor_framing"]["beams"].extend(data.get("beams") or [])
             result["floor_framing"]["posts"].extend(data.get("posts") or [])
             result["floor_framing"]["hardware"].extend(data.get("hardware") or [])
+            result["wall_framing"]["shearwall_types"].extend(_tag_page(data.get("shearwall_types"), page))
             if data.get("estimated"):
                 result["floor_framing"]["estimated"] = True
             if data.get("drawing_scale") and not result["floor_framing"]["drawing_scale"]:
@@ -111,6 +124,8 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["wall_framing"]["exterior_walls"] = data["exterior_walls"]
             result["wall_framing"]["headers"].extend(data.get("headers") or [])
             result["wall_framing"]["hardware"].extend(data.get("hardware") or [])
+            result["wall_framing"]["shearwall_types"].extend(_tag_page(data.get("shearwall_types"), page))
+            result["wall_framing"]["shearwall_schedule"].extend(_tag_page(data.get("shearwall_schedule"), page))
             if data.get("estimated"):
                 result["wall_framing"]["estimated"] = True
             if data.get("drawing_scale") and not result["wall_framing"]["drawing_scale"]:
@@ -122,6 +137,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["roof_framing"]["ridge_beam"] = data["ridge_beam"]
             result["roof_framing"]["hip_valley"].extend(data.get("hip_valley") or [])
             result["roof_framing"]["hardware"].extend(data.get("hardware") or [])
+            result["wall_framing"]["shearwall_types"].extend(_tag_page(data.get("shearwall_types"), page))
             if data.get("estimated"):
                 result["roof_framing"]["estimated"] = True
             if data.get("drawing_scale") and not result["roof_framing"]["drawing_scale"]:
@@ -177,8 +193,9 @@ def _phase_for_model(model: str) -> str:
     # Foundation: hold-downs, anchor rods
     if any(m.startswith(p) for p in ("HDU", "PHD", "HDUE", "SSTB", "SB1", "CNW")):
         return "foundation"
-    # Straps → wall framing (check before joist hangers to avoid false matches)
-    if any(m.startswith(p) for p in ("CMST", "MSTC", "MST", "CS14", "CS16", "ST62", "LSTA")):
+    # Straps + shear-transfer clips → wall framing (check before joist hangers
+    # to avoid false matches)
+    if any(m.startswith(p) for p in ("CMST", "MSTC", "MST", "CS14", "CS16", "ST62", "LSTA", "A35", "LTP")):
         return "wall_framing"
     # Hurricane ties + roof connectors → roof framing
     if any(m.startswith(p) for p in ("HGA", "H2.5", "H10", "H1 ", "H1\t")):

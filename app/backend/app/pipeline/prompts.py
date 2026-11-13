@@ -98,12 +98,21 @@ Extract ALL of the following as JSON:
   "concrete_cubic_yards": 0,
   "anchor_bolts": {"size": "", "spacing_in": 0, "qty": 0},
   "hold_downs": [{"model": "", "qty": 0}],
+  "shearwall_types": [{"type": "", "total_lf": 0}],
   "notes": []
 }
 
 For top_rf and bottom_rf: extract the reinforcement string exactly as shown (e.g. "3-#5", "5-#7").
 For stirrups: extract spacing (e.g. "#4 @12\" O.C.").
-If no schedule table is visible, extract what you can from callouts.""",
+If no schedule table is visible, extract what you can from callouts.
+
+This sheet may also show shear walls, tagged with a small numbered symbol
+(often a triangle, e.g. "6", "4", "3", "2" — see legend for its exact
+shape). If so, read each segment's type number and its length using the
+drawing scale, and report the TOTAL linear feet per type across the whole
+sheet in `shearwall_types` (one entry per distinct type number, summed —
+do not list individual segments). Leave it empty if no shear-wall type
+tags are visible — do not guess.""",
 
     "floor_framing": """This is a floor framing plan or detail sheet.
 Extract ALL of the following as JSON:
@@ -113,12 +122,24 @@ Extract ALL of the following as JSON:
   "posts": [{"size": "", "height_ft": 0, "qty": 0}],
   "blocking": {"size": "", "linear_feet": 0},
   "hardware": [{"model": "", "qty": 0}],
+  "shearwall_types": [{"type": "", "total_lf": 0}],
   "notes": []
 }
 
 IMPORTANT: For TJI or engineered I-joists (e.g. 11-7/8" TJI-210 @ 16" O.C., 9-1/2" TJI-230), include them in the joists array with the exact model number as the size field (e.g. size: "11-7/8 TJI-210"). Capture spacing_in and span_ft from callouts or the framing plan.
 
-If a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" or similar legend table is present (mapping a joist mark like "FJ1" to a hanger model like "LUS"), read the hanger model for each joist mark and set it as the `hanger` field on the matching joists entry. Leave `hanger` empty if no such table is visible — do not guess.""",
+If a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" or similar legend table is present (mapping a joist mark like "FJ1" to a hanger model like "LUS"), read the hanger model for each joist mark and set it as the `hanger` field on the matching joists entry. Leave `hanger` empty if no such table is visible — do not guess.
+
+This sheet may also show shear walls, tagged with a small numbered symbol
+(often a triangle, e.g. "6", "4", "3", "2" — see legend for its exact
+shape). If so, read each segment's type number and its length using the
+drawing scale, and report the TOTAL linear feet per type across the whole
+sheet in `shearwall_types` (one entry per distinct type number, summed —
+do not list individual segments). This sheet's own schedule for what
+hardware applies at each type may be on a different sheet (a detail
+callout like "SEE 2/S2.44") — that's expected, leave `shearwall_schedule`
+out of this response entirely. Leave `shearwall_types` empty if no
+shear-wall type tags are visible — do not guess.""",
 
     "wall_framing": """This is a floor plan or shear wall plan.
 Extract ALL of the following as JSON:
@@ -128,8 +149,26 @@ Extract ALL of the following as JSON:
   "headers": [{"size": "", "span_ft": 0, "qty": 0}],
   "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0},
   "hardware": [{"model": "", "qty": 0}],
+  "shearwall_types": [{"type": "", "total_lf": 0}],
+  "shearwall_schedule": [{"type": "", "transfer_spacing_in": 0, "transfer_hardware": ""}],
   "notes": []
-}""",
+}
+
+If the plan tags shear-wall segments with a small numbered symbol (often a
+triangle, e.g. "6", "4", "3", "2"), read each segment's type number and its
+length using the drawing scale, and report the TOTAL linear feet per type
+across the whole sheet in `shearwall_types` (one entry per distinct type
+number, summed — do not list individual segments).
+
+If a "SHEARWALL SCHEDULE" table is present, find its transfer-hardware
+column (often labeled "A35, LTP4,6,8 or LTP5" or similar) and read, for
+each schedule row, the type number, the on-center spacing in inches shown
+in that column, and the hardware model name(s) exactly as printed in the
+column header or cell. If a row's transfer column shows "-" or is blank
+(no transfer clip required at that wall type), set transfer_spacing_in to
+0 and transfer_hardware to "". Leave both arrays empty if this sheet has
+neither a type-tagged shear-wall plan nor a Shearwall Schedule table — do
+not guess or invent entries.""",
 
     "roof_framing": """This is a roof framing plan or detail sheet.
 Extract ALL of the following as JSON:
@@ -140,10 +179,19 @@ Extract ALL of the following as JSON:
   "blocking": {"size": "", "linear_feet": 0},
   "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0},
   "hardware": [{"model": "", "qty": 0}],
+  "shearwall_types": [{"type": "", "total_lf": 0}],
   "notes": []
 }
 
-If a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" or similar legend table is present (mapping a rafter mark like "RJ1" to a hanger model like "LUS"), read the hanger model for each rafter mark and set it as the `hanger` field on the matching rafters entry. Leave `hanger` empty if no such table is visible — do not guess.""",
+If a "TYPICAL WOOD JOIST/BEAM, HANGER SCHEDULE" or similar legend table is present (mapping a rafter mark like "RJ1" to a hanger model like "LUS"), read the hanger model for each rafter mark and set it as the `hanger` field on the matching rafters entry. Leave `hanger` empty if no such table is visible — do not guess.
+
+This sheet may also show shear walls, tagged with a small numbered symbol
+(often a triangle, e.g. "6", "4", "3", "2" — see legend for its exact
+shape). If so, read each segment's type number and its length using the
+drawing scale, and report the TOTAL linear feet per type across the whole
+sheet in `shearwall_types` (one entry per distinct type number, summed —
+do not list individual segments). Leave it empty if no shear-wall type
+tags are visible — do not guess.""",
 
     "framing_details": """This is a structural framing detail sheet.
 Extract ALL of the following as JSON:

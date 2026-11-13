@@ -244,11 +244,24 @@ def _apply_schedule_override(cat: str, text: str) -> str:
 # Residence upload (docs/pipeline-findings.md §24).
 _FLOOR_FRAMING_SCHEDULE_PHRASES = ["FLOOR FRAMING SCHEDULE"]
 
+# Same combined-sheet problem, different category: a 2nd-floor framing plan
+# can also carry its own Shearwall Schedule table (the A35/LTP4 transfer-clip
+# spacing-per-wall-type mechanism, docs/pipeline-findings.md §32) -- Vision
+# classifies the sheet "floor_framing" since that's the dominant drawing, so
+# without this, wall_framing's extraction (and the new shearwall_types/
+# shearwall_schedule fields) never runs on it. Confirmed 2026-11-13 against
+# the real LHERT SONG sheet S-2.2. Two spellings seen across firms: one word
+# ("SHEARWALL SCHEDULE", LHERT SONG) and two ("SHEAR WALL SCHEDULE", Whaleon §30).
+_WALL_FRAMING_SCHEDULE_PHRASES = ["SHEARWALL SCHEDULE", "SHEAR WALL SCHEDULE"]
+
 
 def _secondary_category(cat: str, text: str) -> str | None:
     """Return a second category to also extract from this page, or None."""
-    if cat != "floor_framing" and any(p in text.upper() for p in _FLOOR_FRAMING_SCHEDULE_PHRASES):
+    upper = text.upper()
+    if cat != "floor_framing" and any(p in upper for p in _FLOOR_FRAMING_SCHEDULE_PHRASES):
         return "floor_framing"
+    if cat != "wall_framing" and any(p in upper for p in _WALL_FRAMING_SCHEDULE_PHRASES):
+        return "wall_framing"
     return None
 
 

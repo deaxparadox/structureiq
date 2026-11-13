@@ -54,10 +54,11 @@ def test_inject_hardware_runs_without_lf():
     models = {h["model"]: h for h in r["simpson_hardware"]}
     assert models["A35"]["qty"] == 120
     assert models["HDU4"]["qty"] == 8
-    # phase assignment (existing _phase_for_model heuristic): HDU* -> foundation,
-    # A35 (general-purpose angle, no specific prefix) -> general
+    # phase assignment (_phase_for_model heuristic): HDU* -> foundation,
+    # A35 -> wall_framing (real shear-transfer clip, see docs/pipeline-findings.md §32 —
+    # previously fell through to "general" since A35/LTP weren't in the prefix map)
     assert "HDU4" in [h["model"] for h in r["hardware_by_phase"]["foundation"]]
-    assert "A35" in [h["model"] for h in r["hardware_by_phase"]["general"]]
+    assert "A35" in [h["model"] for h in r["hardware_by_phase"]["wall_framing"]]
 
 
 def test_inject_hardware_takes_higher_count():

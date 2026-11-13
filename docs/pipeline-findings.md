@@ -1823,3 +1823,142 @@ matches the old `scope_gap.md` characterization of full quantity takeoff
 as "4-6 weeks R&D, accuracy not guaranteed" (Path B) — not a quick
 feature like A35/LTP4 turned out to be. No fix attempted; documented as a
 genuine, now well-understood open gap.
+
+## 34. A35/LTP4 shear-transfer-clip hardware — built, TDD, 2 real bugs found via real-PDF validation, both fixed (2026-11-13)
+
+**Built per §32's finding:** `estimate_shear_transfer_hardware()` in
+`quantities.py` — computes shear-transfer-clip quantity (A35/LTP4/LTP5...)
+from two new extraction fields on the `wall_framing` category prompt:
+`shearwall_types` (total LF per shear-wall type-tag on the sheet) and
+`shearwall_schedule` (the sheet's own Shearwall Schedule, giving an
+on-center transfer-clip spacing + hardware model per type). A type with no
+matching schedule row, or a schedule row with no spacing (the `-` meaning
+"not required"), is skipped — never fabricates a count or model. Output
+flows into the existing `quantities["hardware"]` list using the same shape
+as the pre-existing `estimate_hanger_hardware()`, so the report PDF and
+order-list PDF render it correctly with **zero template changes** — both
+already consume that list generically. Factored the shared
+"split/normalise/validate a comma-separated hardware-model cell"
+helper (`_valid_hw_tokens`) out of `estimate_hanger_hardware` to module
+level so both estimators use it. Also fixed a real, pre-existing latent
+gap found while wiring this in: `A35`/`LTP4` had no entry in either
+hardware-phase-prefix map (`hardware.py`'s `_HW_PHASE_MAP`, `aggregate.py`'s
+`_phase_for_model`), so if either model was ever extracted via another
+path it fell through to "general" instead of "wall_framing" — fixed in
+both places; one pre-existing test (`test_inject_hardware_runs_without_lf`)
+had encoded the bug as expected behavior and was updated. 9 new unit tests
+(32 total in `test_quantities.py`, +1 phase test in `test_hardware.py`),
+all TDD (written first, watched fail, then made to pass).
+
+**Real-PDF validation (Rule 4) found two real bugs the unit tests
+couldn't catch, on the real LHERT SONG CD Bid Set PDF — the exact document
+§32 was spiked against:**
+
+**Bug 1 — the combined sheet never got the new extraction at all.** First
+run: `wall_framing.shearwall_types`/`shearwall_schedule` both came back
+completely empty. Root cause: sheet S-2.2 (where the Shearwall Schedule
+and type tags live) is primarily a 2nd-floor framing plan, so Vision
+classifies it `floor_framing` — the exact same combined-sheet problem as
+§24/§28/§30, just a new pairing (floor framing + shear-wall schedule).
+Fixed the same established way: extended `classify.py`'s
+`_secondary_category()` to add `wall_framing` as a secondary category
+whenever `SHEARWALL SCHEDULE` or `SHEAR WALL SCHEDULE` (two spellings
+confirmed across firms — LHERT SONG uses one word, Whaleon per §30 uses
+two) appears on a page classified as something else. 6 new tests in
+`test_classify.py`. Re-ran the real pipeline: extraction count went from
+31 to 35 pages (the secondary-category extractions firing), confirming
+the fix.
+
+**Bug 2 — real data immediately exposed the cross-sheet type-number
+collision risk flagged (but not yet observed) when this was designed.**
+With Bug 1 fixed, 3 different sheets (S-1.1, S-2.2, S-2.3 equivalents)
+each turned out to have their *own* Shearwall Schedule, all reusing type
+numbers "1"-"4" for genuinely different wall types with different
+spacing/hardware (sheet A: types 1-4 all → 12" o.c./A35; sheet B: type 1
+→ 24"/A35, type 2 → 16"/LTP4, type 3 → none, type 4 → 12"/LTP5; sheet C:
+types 1-6 all → 24"/A35). The first implementation's global
+`type → schedule row` lookup collapsed all of these to whichever row came
+last in the flattened list — silently matching page B's real wall
+segments against page C's unrelated schedule. Fixed by tagging every
+`shearwall_types`/`shearwall_schedule` entry with its originating page in
+`aggregate.py` (`_page`) and scoping the lookup to `(page, type)` instead
+of `type` alone. 1 new test (`test_cross_sheet_type_number_reuse_does_not_cross_contaminate`).
+
+**Final validated result, re-derived from the real extraction (confirmed
+against the saved real output, not a fresh guess):** 3 separate, correctly
+page-scoped hardware entries — A35: base 54 (order qty 63), LTP4: base 12
+(order qty 14), LTP5: base 25 (order qty 29) — each with a note naming
+exactly which sheet/type/spacing it came from. Sanity check against the
+real ground truth for this exact project (A35=500pcs, LTP4=800pcs,
+`memory/procurement_format.md`): this correctly covers only 2 of several
+sheets' worth of shear wall, not the whole building, so a small fraction
+of the real total is the expected, honest result — not a discrepancy.
+245 backend tests passing (1 pre-existing skip, unrelated).
+
+## 35. A35/LTP4 tested against a 2nd real project (SVR) — found a 3rd real gap (schedule/plan split across sheets), fixed; exposed real schedule-reading non-determinism, not fixed
+
+**2nd real-PDF validation, SVR 80% CD Set (167 pages), run per explicit
+request to test on another project before committing §34.** Confirmed the
+first real limitation: SVR's Shearwall Schedule lives on its own legend
+sheet (page 138, no plan geometry on it at all — its own
+`shearwall_types` came back `total_lf: 0` for every type), while the real
+type-tagged walls are drawn on *separate* sheets (floor framing page 128)
+whose legend just cross-references the schedule by detail callout ("SEE
+2/S2.44"), never repeating the table. §34's mechanism only reads
+`shearwall_types` on `wall_framing`-classified pages, so this split-sheet
+convention — probably the *more* common one for any project with more
+than a sheet or two of shear wall, not LHERT SONG's convenient same-sheet
+bundling — produced nothing.
+
+**Fixed two ways:** (1) `shearwall_types` is now asked for on every
+plan-type extraction prompt (`foundation`, `floor_framing`, `roof_framing`,
+in addition to the existing `wall_framing`) — shear-wall type tags can
+appear on any structural plan sheet, not only ones Vision happens to
+classify `wall_framing`. `aggregate.py` gained a shared `_tag_page()`
+helper (replacing 1 duplicated inline version) so all four categories'
+entries flow into the same page-tagged `wall_framing.shearwall_types`
+bucket. (2) `estimate_shear_transfer_hardware()` gained a cross-sheet
+fallback: when exactly one page in the whole project contributed schedule
+rows, that page's schedule is used for any type with no page-matched row
+of its own — safe because a *single* global schedule can't collide with
+itself, unlike §34's multi-schedule LHERT SONG case (where the fallback
+is correctly never used: 2 new tests cover both the fallback firing and
+it correctly NOT firing when multiple schedule pages exist).
+
+**Real-PDF re-validation of the fix, 2 runs:** a quick single-page direct
+test (page 128) showed Vision now attempting `shearwall_types` but
+returning `total_lf: 0` for all 3 entries — inconclusive on its own. A
+full 2nd SVR run gave the authoritative answer: **3 different pages (127,
+128, 131 — foundation and floor_framing, not wall_framing) returned real,
+non-zero, plausible linear-footage values** across the whole document,
+confirming the universal extension genuinely works. It also resolved a
+concern noted when SVR was first read (§32's investigation): some
+schedule rows specify spacing "BOTH SIDES" for double-sided-sheathed
+walls, which this implementation has no explicit multiplier for — real
+data showed this is a non-issue, because this firm encodes it directly in
+the type code itself (type "2" vs type "2D" for double-sided), which the
+existing type-keyed lookup already handles correctly with zero extra code.
+
+**But the same run exposed a real, separate problem: schedule-table
+reading is not deterministic.** Page 138's `shearwall_schedule` came back
+completely empty (`transfer_spacing_in: 0`, `transfer_hardware: ''` for
+all 6 rows) in this run, despite the *first* SVR run reading the exact
+same page correctly (`12" / A35` for all 6 types). Same page, same
+prompt, different sampling. Because of this, `quantities.hardware` ended
+up with zero A35/LTP4 entries in this run — not because the logic is
+wrong, but because there was no valid schedule row to pair the real wall
+LF against. Across the two SVR runs, types-reading and schedule-reading
+have each independently been proven to work on real data, just not
+reliably in the same run — a real, honestly-documented limitation
+inherent to LLM sampling variance, not something more prompt wording is
+expected to fully resolve. The calculation layer's existing
+never-fabricate guard (skip rather than guess when a schedule row is
+missing or empty) is what keeps this from ever silently producing a wrong
+number — it just means the feature is only as reliable as the
+underlying Vision call's schedule-reading, which is already imperfect in
+ways the rest of this pipeline has to live with everywhere else.
+
+**Status: both real-PDF validations complete, mechanism confirmed sound,
+documented non-determinism is a known/accepted limitation (same class as
+the rest of the pipeline's Vision-based reads) — not deployed yet; commit
+pending user go-ahead.**

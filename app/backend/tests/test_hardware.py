@@ -1,4 +1,12 @@
-from app.pipeline.hardware import clean_result_hardware
+from app.pipeline.hardware import clean_result_hardware, hw_phase
+
+
+def test_shear_transfer_clips_phase_as_wall_framing():
+    """A35/LTP4 are real shear-transfer clips (procurement_format.md: A35 x500,
+    LTP4 x800 on the real LHERT-SONG order) -- previously fell through to
+    "general" since neither prefix was in the phase map."""
+    assert hw_phase("A35") == "wall_framing"
+    assert hw_phase("LTP4") == "wall_framing"
 
 
 def test_clean_result_hardware_drops_zero_qty_from_per_phase_lists():

@@ -1,6 +1,9 @@
 import pytest
 
-from app.pipeline.quantities import estimate_beams, estimate_hanger_hardware, estimate_rafters
+from app.pipeline.quantities import (
+    estimate_beams, estimate_hanger_hardware, estimate_rafters,
+    estimate_shear_transfer_hardware,
+)
 
 
 def test_extracted_qty_pieces_used_directly():
@@ -390,3 +393,194 @@ def test_estimate_quantities_includes_rafters_and_beams_keys():
 
     assert quantities["rafters"][0]["size"] == "2x8"
     assert quantities["beams"][0]["size"] == "3-1/2\"x11-7/8\" LVL"
+
+
+# ── estimate_shear_transfer_hardware (docs/pipeline-findings.md §32) ───────
+# Shear-wall transfer clips (A35/LTP4) are driven by shear-wall LF per type
+# x the Shearwall Schedule's spacing-per-type column -- NOT a sqft guess and
+# NOT a vision-counting problem. See §32 for the real-plan mechanism.
+
+def test_basic_type_schedule_match_computes_qty():
+    wall_framing = {
+        "shearwall_types": [{"type": "6", "total_lf": 100}],
+        "shearwall_schedule": [
+            {"type": "6", "transfer_spacing_in": 10, "transfer_hardware": "A35"}
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["hanger"] == "A35"
+    assert item["base_qty"] == 120       # ceil(100ft * 12 / 10")
+    assert item["waste_pct"] == 15
+    assert item["estimated_qty"] == 138  # ceil(120 * 1.15)
+    assert item["estimated"] is True
+    assert "shear wall" in item["note"].lower()
+
+
+def test_type_with_no_matching_schedule_row_is_skipped():
+    """A wall type with no corresponding Shearwall Schedule row must never
+    invent a spacing or a hardware model."""
+    wall_framing = {
+        "shearwall_types": [{"type": "99", "total_lf": 50}],
+        "shearwall_schedule": [
+            {"type": "6", "transfer_spacing_in": 10, "transfer_hardware": "A35"}
+        ],
+    }
+    assert estimate_shear_transfer_hardware(wall_framing) == []
+
+
+def test_dash_spacing_means_no_transfer_required_and_is_skipped():
+    """Schedule rows where the transfer column is '-' (no clip required at
+    that wall type) extract as transfer_spacing_in=0 -- must not fabricate
+    a count."""
+    wall_framing = {
+        "shearwall_types": [{"type": "44", "total_lf": 30}],
+        "shearwall_schedule": [
+            {"type": "44", "transfer_spacing_in": 0, "transfer_hardware": ""}
+        ],
+    }
+    assert estimate_shear_transfer_hardware(wall_framing) == []
+
+
+def test_multiple_types_same_primary_model_are_summed():
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "6", "total_lf": 50},
+            {"type": "4", "total_lf": 30},
+        ],
+        "shearwall_schedule": [
+            {"type": "6", "transfer_spacing_in": 10, "transfer_hardware": "A35, LTP4"},
+            {"type": "4", "transfer_spacing_in": 7, "transfer_hardware": "A35, LTP4"},
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    item = result[0]
+    assert item["hanger"] == "A35"
+    # type 6: ceil(50*12/10)=60 ; type 4: ceil(30*12/7)=52 -> base 112
+    assert item["base_qty"] == 112
+    assert item["estimated_qty"] == 129  # ceil(112 * 1.15)
+
+
+def test_alternate_hardware_models_are_noted_not_double_counted():
+    wall_framing = {
+        "shearwall_types": [{"type": "6", "total_lf": 100}],
+        "shearwall_schedule": [
+            {"type": "6", "transfer_spacing_in": 10, "transfer_hardware": "A35, LTP4"}
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    assert result[0]["hanger"] == "A35"
+    assert "LTP4" in result[0]["note"]
+    assert "verify which applies" in result[0]["note"]
+
+
+def test_bare_prefix_transfer_hardware_is_filtered_out():
+    wall_framing = {
+        "shearwall_types": [{"type": "6", "total_lf": 100}],
+        "shearwall_schedule": [
+            {"type": "6", "transfer_spacing_in": 10, "transfer_hardware": "A3"}
+        ],
+    }
+    assert estimate_shear_transfer_hardware(wall_framing) == []
+
+
+def test_missing_shearwall_data_returns_empty():
+    assert estimate_shear_transfer_hardware({}) == []
+    assert estimate_shear_transfer_hardware(
+        {"shearwall_types": [], "shearwall_schedule": []}
+    ) == []
+
+
+def test_cross_sheet_type_number_reuse_does_not_cross_contaminate():
+    """Real LHERT SONG finding: different sheets each have their own
+    Shearwall Schedule and reuse the same type numbers (1-4) with genuinely
+    different spacing/hardware per sheet. Each shearwall_types/
+    shearwall_schedule entry carries its originating page (_page, set by
+    aggregate.py) -- lookups must be scoped per page, not collapse to a
+    single global type->row map."""
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "1", "total_lf": 11, "_page": 58},
+            {"type": "1", "total_lf": 20, "_page": 59},
+        ],
+        "shearwall_schedule": [
+            {"type": "1", "transfer_spacing_in": 12, "transfer_hardware": "A35", "_page": 58},
+            {"type": "1", "transfer_spacing_in": 24, "transfer_hardware": "LTP4", "_page": 59},
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    models = {item["hanger"]: item for item in result}
+    # page 58's type 1: ceil(11*12/12) = 11
+    assert models["A35"]["base_qty"] == 11
+    # page 59's type 1: ceil(20*12/24) = 10
+    assert models["LTP4"]["base_qty"] == 10
+
+
+def test_single_project_wide_schedule_used_as_fallback_for_uncoscheduled_page():
+    """Real SVR finding: the Shearwall Schedule lives on its own legend sheet
+    (no plan geometry on it, so its shearwall_types entries are absent or
+    total_lf=0), while the actual type-tagged walls are drawn on a SEPARATE
+    floor-framing sheet that has no schedule of its own -- the plan sheet's
+    legend just says "SEE 2/S2.44" (a detail cross-reference). When exactly
+    ONE page in the whole project contributed a schedule, it's safe to use
+    as a fallback for any type with no co-located schedule row."""
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "6", "total_lf": 40, "_page": 128},  # plan sheet, no schedule of its own
+        ],
+        "shearwall_schedule": [
+            {"type": "1", "transfer_spacing_in": 12, "transfer_hardware": "A35", "_page": 138},
+            {"type": "6", "transfer_spacing_in": 12, "transfer_hardware": "A35", "_page": 138},
+        ],
+    }
+    result = estimate_shear_transfer_hardware(wall_framing)
+
+    assert len(result) == 1
+    assert result[0]["hanger"] == "A35"
+    assert result[0]["base_qty"] == 40  # ceil(40*12/12)
+
+
+def test_fallback_not_used_when_multiple_pages_have_their_own_schedule():
+    """Real LHERT SONG finding (test_cross_sheet_type_number_reuse_...):
+    when MORE than one page contributes a schedule, each sheet's numbering
+    is its own -- falling back to "the" global schedule would silently
+    re-introduce the cross-contamination bug that page-scoping fixed. A
+    type with no co-located schedule row must be skipped, not guessed."""
+    wall_framing = {
+        "shearwall_types": [
+            {"type": "9", "total_lf": 40, "_page": 99},  # no schedule row anywhere for page 99
+        ],
+        "shearwall_schedule": [
+            {"type": "1", "transfer_spacing_in": 12, "transfer_hardware": "A35", "_page": 58},
+            {"type": "1", "transfer_spacing_in": 24, "transfer_hardware": "LTP4", "_page": 59},
+        ],
+    }
+    assert estimate_shear_transfer_hardware(wall_framing) == []
+
+
+def test_estimate_quantities_merges_shear_transfer_into_hardware_key():
+    from app.pipeline.quantities import estimate_quantities
+
+    result = {
+        "project": {"total_sqft": 2000},
+        "floor_framing": {},
+        "wall_framing": {
+            "shearwall_types": [{"type": "6", "total_lf": 100}],
+            "shearwall_schedule": [
+                {"type": "6", "transfer_spacing_in": 10, "transfer_hardware": "A35"}
+            ],
+        },
+        "roof_framing": {},
+        "foundation": {},
+    }
+    quantities = estimate_quantities(result)
+
+    models = [item["hanger"] for item in quantities["hardware"]]
+    assert "A35" in models

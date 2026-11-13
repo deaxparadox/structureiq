@@ -25,8 +25,9 @@ def normalise_model(m: str) -> str:
 _HW_PHASE_MAP = {
     # Foundation: hold-downs, anchor rods
     "foundation":    ("HDU", "PHD", "HDUE", "SSTB", "SB1", "CNW"),
-    # Wall: straps
-    "wall_framing":  ("CMST", "MSTC", "MST", "CS14", "CS16", "ST62", "LSTA"),
+    # Wall: straps + shear-transfer clips (A35/LTP4 — real order qty confirmed
+    # in procurement_format.md: A35 x500, LTP4 x800)
+    "wall_framing":  ("CMST", "MSTC", "MST", "CS14", "CS16", "ST62", "LSTA", "A35", "LTP"),
     # Roof: hurricane ties
     "roof_framing":  ("HGA", "H2.5", "H10"),
     # Floor: joist hangers, beam connectors

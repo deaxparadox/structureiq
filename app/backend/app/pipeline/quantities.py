@@ -59,6 +59,28 @@ def _waste(qty: float, pct: float = 0.10) -> int:
     return math.ceil(qty * (1 + pct))
 
 
+def _valid_hw_tokens(raw: str) -> list[str]:
+    """Split a raw hardware-model field on commas/slashes (schedules sometimes
+    list several models in one cell, e.g. "LUS, LRU, SUL" or "A35, LTP4"),
+    normalise each token the same way every other hardware model in this
+    codebase is normalised, and keep only tokens that pass is_real_model() —
+    a bare prefix like "LUS" or "HDU" with no numeric suffix is not an
+    orderable SKU and must never reach the output. Order-preserving, deduped."""
+    tokens: list[str] = []
+    seen_tok: set[str] = set()
+    for tok in re.split(r'[,/]', raw or ""):
+        tok = tok.strip()
+        if not tok:
+            continue
+        norm = normalise_model(tok)
+        if not norm or not is_real_model(norm):
+            continue
+        if norm.upper() not in seen_tok:
+            seen_tok.add(norm.upper())
+            tokens.append(norm)
+    return tokens
+
+
 def estimate_floor_framing(floor_framing: dict, total_sqft: int) -> list[dict]:
     """
     Estimate floor joist quantities from spacing + floor area.
@@ -333,35 +355,13 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
     if not total_sqft:
         total_sqft = _TYPICAL_RESIDENTIAL_SQFT
 
-    def _valid_hanger_tokens(raw: str) -> list[str]:
-        """Split a raw `hanger` field on commas/slashes (schedules sometimes list
-        several models in one cell, e.g. "LUS, LRU, SUL"), normalise each token
-        the same way every other hardware model in this codebase is normalised
-        (strip "Simpson "/"Simpson Strong-Tie " prefixes, trailing footnote
-        asterisks), and keep only tokens that pass is_real_model() — a bare
-        prefix like "LUS" or "HDU" with no numeric suffix is not an orderable
-        SKU and must never reach the output. Order-preserving, deduped."""
-        tokens: list[str] = []
-        seen_tok: set[str] = set()
-        for tok in re.split(r'[,/]', raw or ""):
-            tok = tok.strip()
-            if not tok:
-                continue
-            norm = normalise_model(tok)
-            if not norm or not is_real_model(norm):
-                continue
-            if norm.upper() not in seen_tok:
-                seen_tok.add(norm.upper())
-                tokens.append(norm)
-        return tokens
-
     def _collect(members: list[dict], is_joist: bool) -> dict[tuple, dict]:
         # Dedup WITHIN one category (floor or roof) by (hanger, size, spacing) —
         # the same run re-extracted across multiple pages should not double count.
         # Prioritize extracted counts (real data) over spacing-derived guesses.
         seen: dict[tuple, dict] = {}
         for member in members:
-            tokens = _valid_hanger_tokens(member.get("hanger") or "")
+            tokens = _valid_hw_tokens(member.get("hanger") or "")
             if not tokens:
                 # No hanger token survived validation (empty field, or every
                 # token was a bare/incomplete prefix like "LUS") — never
@@ -441,6 +441,98 @@ def estimate_hanger_hardware(floor_framing: dict, roof_framing: dict, total_sqft
     return results
 
 
+def estimate_shear_transfer_hardware(wall_framing: dict) -> list[dict]:
+    """
+    Estimate shear-wall transfer-clip hardware quantities (A35/LTP4) from
+    two already-extractable pieces on a shear-wall plan sheet:
+    `shearwall_types` (total LF of shear wall tagged with each type number
+    on the plan) and `shearwall_schedule` (the sheet's own Shearwall
+    Schedule table, giving an on-center transfer-clip spacing per type).
+
+    qty for one type = ceil(total_lf_in_inches / spacing_in). A type with
+    no matching schedule row, or a schedule row with no spacing (the
+    schedule's "-" meaning no transfer clip required at that wall type),
+    is skipped entirely — never fabricates a count or a hardware model.
+    See docs/pipeline-findings.md §32: this is a deterministic calculation
+    from real plan data, not a vision-counting or agentic-reasoning problem.
+
+    The schedule's transfer-hardware cell often lists more than one
+    acceptable model (e.g. "A35, LTP4,6,8 or LTP5") with no way to tell
+    which one a given field condition actually used — the first valid
+    token is treated as the primary model and the total qty is reported
+    under it; every other listed model is noted as an alternate, matching
+    the same ambiguity-handling already used by estimate_hanger_hardware.
+    """
+    # Keyed by (page, type) rather than just type: different sheets reuse the
+    # same type numbers (1, 2, 3...) for entirely different wall types with
+    # their own spacing/hardware (confirmed on the real LHERT SONG plan set —
+    # sheets S-1.1/S-2.2/S-2.3 each have their own Shearwall Schedule, all
+    # reusing "1"-"4"). Without page-scoping, one sheet's type 1 silently
+    # overwrites another's in a flat lookup, matching the wrong spacing.
+    schedule_rows = wall_framing.get("shearwall_schedule") or []
+    schedule_by_key = {
+        (row.get("_page"), row.get("type", "")): row
+        for row in schedule_rows
+        if row.get("type")
+    }
+
+    # Cross-sheet fallback (real SVR finding): a plan sheet's shear-wall type
+    # tags often reference a schedule that lives on a *different* sheet (a
+    # detail callout like "SEE 2/S2.44"), so that plan page never has its own
+    # co-located schedule rows at all. When the whole project contributed
+    # rows from exactly ONE page, it's safe to treat that as the project's
+    # single schedule and fall back to it for any type with no page-matched
+    # row. With MORE than one schedule-bearing page, each sheet's numbering
+    # is its own (the real LHERT SONG case) — falling back would silently
+    # re-introduce the cross-contamination page-scoping was built to fix, so
+    # no fallback is used in that case; an unmatched type is simply skipped.
+    schedule_pages = {row.get("_page") for row in schedule_rows if row.get("type")}
+    global_schedule_by_type = (
+        {row.get("type", ""): row for row in schedule_rows if row.get("type")}
+        if len(schedule_pages) == 1 else {}
+    )
+
+    totals: dict[str, dict] = {}
+    for wt in (wall_framing.get("shearwall_types") or []):
+        wtype = wt.get("type", "")
+        total_lf = _as_number(wt.get("total_lf", 0))
+        if not wtype or not total_lf:
+            continue
+        row = schedule_by_key.get((wt.get("_page"), wtype)) or global_schedule_by_type.get(wtype)
+        if not row:
+            continue
+        spacing_in = _as_number(row.get("transfer_spacing_in", 0))
+        if not spacing_in:
+            continue
+        tokens = _valid_hw_tokens(row.get("transfer_hardware") or "")
+        if not tokens:
+            continue
+        primary, alternates = tokens[0], tokens[1:]
+        qty = math.ceil(total_lf * 12 / spacing_in)
+        entry = totals.setdefault(primary, {
+            "base": 0, "types": [], "alternates": set(),
+        })
+        entry["base"] += qty
+        entry["types"].append(f'type {wtype}: {total_lf:g} lf @ {spacing_in:g}" o.c.')
+        entry["alternates"].update(alternates)
+
+    results = []
+    for model, entry in totals.items():
+        w = _with_waste(entry["base"], "hardware")
+        note = "derived from shear wall LF x schedule spacing (" + "; ".join(entry["types"]) + ")"
+        alt_models = sorted(m.upper() for m in entry["alternates"] if m.upper() != model.upper())
+        if alt_models:
+            note += (
+                f" (schedule also lists alternate models: {', '.join(alt_models)}"
+                " — verify which applies before ordering)"
+            )
+        results.append({
+            "hanger": model, "size": "", "spacing_in": 0,
+            **w, "estimated": True, "note": note,
+        })
+    return results
+
+
 def estimate_quantities(result: dict) -> dict:
     """
     Main entry point. Takes the aggregated pipeline result dict and returns
@@ -474,6 +566,10 @@ def estimate_quantities(result: dict) -> dict:
         hardware_estimate = estimate_hanger_hardware(floor_framing, roof_framing, total_sqft)
     except Exception:
         hardware_estimate = []
+    try:
+        hardware_estimate = hardware_estimate + estimate_shear_transfer_hardware(wall_framing)
+    except Exception:
+        pass
     try:
         rafters_estimate = estimate_rafters(roof_framing, total_sqft)
     except Exception:
