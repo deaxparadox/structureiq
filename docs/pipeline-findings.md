@@ -1727,6 +1727,16 @@ GPT-4o/Gemini as context for structured extraction, not read as
 structured data directly) — the full pipeline run in §31a already
 validated that this reconstruction works end to end.
 
+**So: the Paseo Miramar Shear-Wall-Schedule drop was not a deterministic,
+every-page failure.** On this independent document LlamaParse did a
+complete, accurate job with no drop at all. But 2-for-2 real tests now
+show one total win and one total, silent loss of the single most
+relevant table — with zero error signal distinguishing the two outcomes.
+That unpredictability, not a fixed failure rate, is the real reason this
+stays unintegrated: there is no way to know which outcome a given real
+page will get without independently verifying it against ground truth,
+which defeats the purpose of trusting the tool's output at all.
+
 ## 32. A35/LTP4 "TYP callout" quantity gap turns out NOT to need vision-counting or an agentic framework — correction to the old "geometry problem" framing (2026-11-13)
 
 **Context:** per the "product conversation," hypothesis 3 (build a
@@ -1778,12 +1788,38 @@ it did not implement or validate the feature). LUS210 remains a real,
 harder open gap requiring floor/roof area geometry extraction that
 doesn't exist today.
 
-**So: the Paseo Miramar Shear-Wall-Schedule drop was not a deterministic,
-every-page failure.** On this independent document LlamaParse did a
-complete, accurate job with no drop at all. But 2-for-2 real tests now
-show one total win and one total, silent loss of the single most
-relevant table — with zero error signal distinguishing the two outcomes.
-That unpredictability, not a fixed failure rate, is the real reason this
-stays unintegrated: there is no way to know which outcome a given real
-page will get without independently verifying it against ground truth,
-which defeats the purpose of trusting the tool's output at all.
+## 33. LUS210 spike — confirmed genuinely harder than A35, with a specific reason why (2026-11-13)
+
+**Context:** §32 flagged LUS210 (joist/rafter hangers) as "a real,
+harder open gap" but left it unverified in detail. Ran a narrow spike on
+the same real plan (LHERT SONG, sheet S-2.2) to confirm what, specifically,
+makes it harder than A35, instead of leaving it as a vague "needs
+geometry" claim.
+
+**What's actually on the sheet:** each `2x10 D.F. #2 @ 16" oc` joist
+callout is attached to a double-headed arrow. Rendered and visually
+inspected one (the callout near column line B-1): the arrow runs
+**parallel to the joists**, so its length is each individual joist's
+*span* — not the joist *count*. Getting the count requires the
+*perpendicular* bay width (room width ÷ 16" = joist count), and that
+dimension is not on this sheet: a full-text scan of every dimension-like
+string on the page (`\d+'-?\d*"`) found only 10 matches, and all 10 are
+beam-span labels attached to truss/beam symbols (e.g. the `17'6"`
+triangle-6 label), not room or bay widths. Room widths exist only on a
+separate architectural floor plan sheet (page 18), dimensioned by room,
+with no existing cross-reference to structural joist-direction zones.
+
+**Also unresolved even with the width in hand:** each joist's hanger
+count per end depends on what it bears on — in the inspected example, one
+end lands on an LVL beam (clearly a hanger condition) and the other on a
+wall top plate (not obviously a hanger condition) — a bearing-condition
+judgment call, not a lookup.
+
+**Verdict: confirmed, not just assumed, as the harder gap.** Getting a
+real LUS210 count would need: (1) a cross-sheet join (architectural room
+width → structural joist-direction zone), that doesn't exist in the
+pipeline today, (2) a per-joist-end bearing-condition judgment. This
+matches the old `scope_gap.md` characterization of full quantity takeoff
+as "4-6 weeks R&D, accuracy not guaranteed" (Path B) — not a quick
+feature like A35/LTP4 turned out to be. No fix attempted; documented as a
+genuine, now well-understood open gap.
