@@ -1727,6 +1727,57 @@ GPT-4o/Gemini as context for structured extraction, not read as
 structured data directly) — the full pipeline run in §31a already
 validated that this reconstruction works end to end.
 
+## 32. A35/LTP4 "TYP callout" quantity gap turns out NOT to need vision-counting or an agentic framework — correction to the old "geometry problem" framing (2026-11-13)
+
+**Context:** per the "product conversation," hypothesis 3 (build a
+construction-domain-aware agentic framework) was the one remaining
+untested idea from the original 4. The long-standing assumption (memory
+`scope_gap.md`, confirmed 2026-06-15) was: "A35 (500 real): distributed
+TYP pattern — requires computer vision geometry (count structural grid)
+— NOT a fixable prompt or retry issue." Ran a narrow, falsifiable spike
+against this specific claim, on the real document it came from, instead
+of accepting it at face value.
+
+**What was actually on the page (real 2nd Floor Framing Plan, 2025_09-30
+LHERT SONG CD Bid Set.pdf, page 58 0-indexed / sheet S-2.2):** the plan tags every
+shear-wall segment with a small numbered triangle symbol (type 2, 3, 4,
+6, 22, 33, 44 observed), and the page's own **Shearwall Schedule table**
+has a column literally titled `A35, LTP4,6,8 or LTP5` giving an **on-center
+spacing in inches per shear-wall type** (type 6 → 10" o.c., type 4 → 7",
+type 3 → 5", type 2 → 4", types 22/33/44 → none required). Footnote 6 on
+the same table: "See details for permitted transfer clip types and
+locations."
+
+**This means A35/LTP4 quantity is a deterministic calculation, not a
+vision-counting problem:** `count = sum over every shear-wall segment of
+(segment_length_inches / spacing_for_that_segment's_type)`. Two of the
+three inputs already exist and are validated: shear-wall LF per segment
+(§17, exact match: 323.8 LF / 34 segments on a comparable project) and
+schedule-table extraction (memory: "schedule-table items extract well").
+The one missing input is reading each segment's small triangle type-tag
+off the plan and joining it to the schedule row — a targeted extraction
+addition, not a new reasoning framework and not a better OCR tool.
+
+**LUS210 (joist/rafter hangers) is a genuinely different, harder
+problem — the old framing wasn't wrong here.** The same page's General
+Framing Notes read: "Floor Joists — 2x10 D.F. #2 @ 16" oc in Simpson LUS
+Hangers, Typ." / "Roof Rafters — 2x12 D.F. #2 @ 24" oc in Simpson LUS
+Hangers, Typ." / "Deck Joists — 2x10 PT D.F. #2 @ 16" oc in Simpson LUS
+Hangers, Typ." Unlike A35 (driven by already-extracted linear wall
+footage), this is driven by joist/rafter **bay span length** per
+floor/roof area — a real floor-area/geometry quantity that isn't
+currently extracted at all. This one still needs real work, not a quick
+cross-reference.
+
+**Net result:** the single "TYP callout = geometry problem, needs
+vision/agentic reasoning" bucket from `scope_gap.md` was actually two
+different problems conflated together. A35/LTP4 is tractable now, as a
+scoped extraction+calculation feature (not built yet, not validated
+end-to-end — this spike confirmed the mechanism exists on a real plan,
+it did not implement or validate the feature). LUS210 remains a real,
+harder open gap requiring floor/roof area geometry extraction that
+doesn't exist today.
+
 **So: the Paseo Miramar Shear-Wall-Schedule drop was not a deterministic,
 every-page failure.** On this independent document LlamaParse did a
 complete, accurate job with no drop at all. But 2-for-2 real tests now
