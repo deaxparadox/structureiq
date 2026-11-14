@@ -371,7 +371,107 @@ layer, so it can still surface in raw JSON fields like this one.
 ================================================================================
 PROJECT 5/8: Paseo Miramar
 ================================================================================
-(pending — not yet started)
+Folder: output/run/v1/paseo_miramar/
+PDF type: SCANNED (0/57 pages have any usable text layer, 0.0% ratio) —
+the FIRST fully-scanned project in this audit; projects 1-4 were all
+90-100% digital text-layer PDFs. Project name per title block: "HUNT
+RESIDENCE", 571 PASEO MIRAMAR (RTI-stamped set).
+Run: fresh (not cached), 77.1 min, 1 extraction error (page 15, category
+framing_details, Vision returned an empty response — same failure shape as
+Woodlane's page 40, not classification variance).
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL, WORSE THAN TEXT PDFS    | Real: concrete 2.0 CY, footing LF 35.2 (OCR dimension pass), 31 Simpson hardware models. But EVERY floor_framing joist/beam/post entry (3 joists, 12 beams, 3 posts) has span_ft=0, linear_feet=0, qty_pieces=0 — a complete raw-dimension-read failure, not partial like earlier projects. Roof framing is fully empty (no rafters, no ridge beam, nothing). Studs/sheathing/rafters fall back to a flat 2000 sqft default (total_sqft extracted as 0 — area not explicitly labeled on this stamped set). |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Same as all prior projects — rate-sheet-dependent, not exercised in this CLI run. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same as above. |
+| 4 | Waste factors                       | PRESENT                         | 10% applied uniformly across every sqft-estimated lumber/sheathing line, visible in `quantities`. |
+| 5 | Simpson hardware list                | PRESENT, STRONGER THAN TEXT PDFS | 31 models total. 13 of them (HDU4, HDU5, HDU8×2, HDU14, SSTB20/24/28, A35×36, LTP4×16, CS16, CMST12×10, MST48, ST6236×24, etc.) come from the OCR-callout counting pass (`qty_source: "ocr_callout"`), which is image-based and NOT dependent on the PDF text layer — it worked just as well on this scanned set as on the text-layer projects, meaningfully supplementing the raw per-page extraction. |
+| 6 | Foundation quantities                | PARTIAL                          | Real footing LF (35.2) and concrete CY (2.0). anchor_bolts.qty = 0 (same dead path as every other project — nothing computes it). Raw `foundation.hold_downs` lists only 2 items (HDU11×1, HDU2×2); the other 7 real hold-down models only surface via the separate `hardware_by_phase.foundation` OCR-callout pass — the two fields disagree in coverage, same pattern flagged (and downgraded to cosmetic) on SVR/Whaleon, confirmed here as well. |
+| 7 | Framing lumber quantities (LF, pcs)  | WORSE THAN ANY TEXT-PDF PROJECT  | Floor framing: 0 LF / 0 pieces for 100% of joist/beam/post entries (contrast LHERT SONG, which had real per-piece LF for floor joists/beams). Roof framing: completely empty — no rafters, no ridge beam LF, nothing extracted at all. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | Subfloor 69, wall 58, roof 90 sheets — all `estimated:true`, pure sqft-area math off the 2000 sqft default (no real building area was found in this stamped title block). |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 5.6KB, no render errors. |
+| 10| Suggested construction schedule      | NOT BUILT                        | No schedule data anywhere in the output. Confirmed absent, as expected. |
+
+Also notable: `nailing_schedule_count` = 16 (present and non-trivial here,
+unlike LHERT SONG's 0 — a real positive). `wall_framing.shearwall_types` has
+exactly ONE entry (type "1", 117.25 LF, from page 38) while
+`wall_framing.shearwall_schedule` is completely empty (`[]`) — see root
+mechanism #1 below. The callout engine found zero TYP-style callouts across
+the 3 plan pages it checked, including a Vision-based fallback attempt — this
+may be a genuine absence on this particular sheet set or a detection miss;
+it was not checked against a ground-truth count, so it is reported as
+uncertain, not as a confirmed gap.
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — Paseo Miramar
+--------------------------------------------------------------------------------
+
+Root mechanism #1 (NEW to this audit, specific to scanned/0%-text-layer
+PDFs) — every deterministic, text-layer-based safety net in
+app/pipeline/classify.py is silently and completely disabled on this
+project, because all three of them are gated on `text`, and `text` is read
+straight from the PDF's own embedded text layer (pdfium's
+`page.get_textpage().get_text_range()`, classify.py:308-311) — which is
+empty on every one of this file's 57 pages:
+
+  - `_apply_schedule_override()` (classify.py:229-235) only overrides
+    Vision's category to "schedules" when `len(text.strip()) > 500` — never
+    true here, so it never fires.
+  - The foundation-plan title-block override (classify.py:331-334) is
+    explicitly guarded `if ... and text:` — never true here either.
+  - `_secondary_category()` (classify.py:258-265) keyword-matches
+    "SHEARWALL SCHEDULE" / "FLOOR FRAMING SCHEDULE" against `text.upper()`
+    — with `text == ""` this unconditionally returns `None` for all 57
+    pages, every time, not just occasionally as on the text-layer projects.
+
+This is the direct, confirmed cause of `wall_framing.shearwall_schedule`
+being empty while `shearwall_types` has one entry (page 38): on LHERT SONG,
+SVR, Whaleon and Woodlane, this exact secondary-category mechanism is what
+RESCUES a shear-wall schedule table living on a combined sheet whose Vision
+primary category is something else (documented in each of their own
+"why" sections as the thing working correctly). On a scanned PDF it cannot
+rescue anything, because the signal it depends on — embedded text — does
+not exist. This is a real, distinct failure mode this audit had not yet
+seen: not Vision picking the wrong category (the variance already
+documented for projects 1-4), but every corrective mechanism for a wrong
+category being structurally unavailable from the start. It is a direct,
+unavoidable consequence of this project being scanned, not a bug introduced
+by this run.
+
+Root mechanism #2 — Vision direct-dimension-reading degrades on raster scans
+in a way it does not on clean vector PDFs. `prompts.py:47` asks Vision to
+read `span_ft`, `linear_feet`, and `qty_pieces` directly off the floor
+framing drawing, with no "return 0 if unreadable" escape hatch (unlike the
+LF/sqft prompts, which explicitly allow a 0). On this project, Vision
+returned 0 for every single one of these fields across all 3 joist types,
+12 beam types, and 3 post types — a totals failure, not the narrower,
+single-field gap seen on SVR (empty rafters only). The most likely
+contributing factor is image fidelity: a flattened scan of a framing plan
+gives Vision a lower-resolution, higher-noise image to read small
+dimension strings and tick marks from than a sharp vector-rendered page —
+the same category of problem already noted in project memory for
+Whaleon's CAD-OCR footing-LF variance, but here affecting Vision's own
+direct reads rather than the separate PaddleOCR regex pass. This is a
+plausible explanation grounded in how the extraction prompt and image
+pipeline work, not a confirmed root cause traced step-by-step through a
+debugger — flagged as a hypothesis for that reason.
+
+Root mechanism #3 — the single parse_error (page 15, "framing_details",
+`{"raw_response": None, "parse_error": true}`) is the same failure shape
+already found on Woodlane (page 40): an outright empty Vision API response
+on one page, with no retry logic anywhere in the pipeline to recover it.
+Confirms this is a recurring, not one-off, characteristic of the
+extraction call, independent of whether the source PDF is scanned or
+digital.
+
+The callout engine's "no callouts found" result (3 plan pages checked, text-
+layer detection skipped because there is no text layer to check, Vision-
+based detection also returned nothing) is reported above as uncertain
+rather than as a confirmed gap, in keeping with Rule 5 — there is no
+ground-truth TYP-callout count for this project to compare against, so a
+"zero found" result could equally mean "none exist on these 3 sheets" or
+"detection missed them."
 
 ================================================================================
 PROJECT 6/8: 3611 Locke Ave
@@ -387,28 +487,3 @@ PROJECT 7/8: 508 Via De La Paz
 PROJECT 8/8: 2624 St George St
 ================================================================================
 (pending — not yet started)
-
-================================================================================
-PROJECT 4/8: Woodlane Court
-================================================================================
-(pending)
-
-================================================================================
-PROJECT 5/8: Paseo Miramar
-================================================================================
-(pending)
-
-================================================================================
-PROJECT 6/8: 3611 Locke Ave
-================================================================================
-(pending)
-
-================================================================================
-PROJECT 7/8: 508 Via De La Paz
-================================================================================
-(pending)
-
-================================================================================
-PROJECT 8/8: 2624 St George St
-================================================================================
-(pending)

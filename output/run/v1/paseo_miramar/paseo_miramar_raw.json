@@ -1,0 +1,3679 @@
+{
+  "project": {
+    "name": "HUNT RESIDENCE",
+    "address": "571 PASEO MIRAMAR",
+    "architect": "WAHEED MIRPOR",
+    "structural_engineer": "WAHEED MIRPOOR",
+    "total_sqft": 0,
+    "sheet_list": [
+      {
+        "sheet_no": "SD2.1",
+        "title": "NG DETAILS"
+      },
+      {
+        "sheet_no": "SD2.4",
+        "title": "LEVEL FRAMING PLAN"
+      },
+      {
+        "sheet_no": "SD3.1",
+        "title": "STEEL DETAILS"
+      },
+      {
+        "sheet_no": "SD1",
+        "title": "DIAPHRAGM"
+      },
+      {
+        "sheet_no": "SD1.3",
+        "title": "FOUNDATION DETAILS"
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "GBM1",
+        "width_in": 12,
+        "depth_in": 18,
+        "top_rf": "2-#5",
+        "bottom_rf": "2-#5",
+        "stirrups": "#4 @12\" O.C.",
+        "linear_feet": 0
+      },
+      {
+        "type": "GBM2",
+        "width_in": 12,
+        "depth_in": 18,
+        "top_rf": "2-#5",
+        "bottom_rf": "2-#5",
+        "stirrups": "#4 @12\" O.C.",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 2.0,
+    "total_lf": 35.2,
+    "anchor_bolts": {
+      "size": "5/8\" DIA.",
+      "spacing_in": 0,
+      "qty": 0
+    },
+    "hold_downs": [
+      {
+        "model": "HDU11",
+        "qty": 1
+      },
+      {
+        "model": "HDU2",
+        "qty": 2
+      }
+    ],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "2x10 DF#2",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2-2x6 DF#2",
+        "spacing_in": 0,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x6 DF#2",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "beams": [
+      {
+        "size": "5.25x16 PSL 2.2E",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "7x24 PSL 2.2E",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x14 PSL 2.2E",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "4x10",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "3.5x9.25 PSL 2.2E",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x11.25 PSL 2.2E",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x10",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x8",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x6",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x18 PSL 2.2E",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "4x6",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "4x8",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      }
+    ],
+    "posts": [
+      {
+        "size": "4x6 DF#1",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "4x4",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "6x6",
+        "height_ft": 0,
+        "qty": 0
+      }
+    ],
+    "blocking": {},
+    "hardware": [],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "wall_framing": {
+    "exterior_walls": {},
+    "interior_walls": {},
+    "headers": [],
+    "sheathing": {},
+    "hardware": [],
+    "shearwall_types": [
+      {
+        "type": "1",
+        "total_lf": 117.25,
+        "_page": 38
+      }
+    ],
+    "shearwall_schedule": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "roof_framing": {
+    "rafters": [],
+    "ridge_beam": {
+      "size": "",
+      "linear_feet": 0
+    },
+    "hip_valley": [],
+    "sheathing": {},
+    "hardware": [],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": false
+  },
+  "framing_details": [
+    {
+      "description": "Head Detail",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6",
+        "2x8"
+      ]
+    },
+    {
+      "description": "Sill Detail",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "model": "H2.5A",
+      "description": "Hurricane Tie",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "LUS26",
+      "description": "Joist Hanger",
+      "qty_mentioned": 8
+    },
+    {
+      "description": "Stair stringer connection to floor",
+      "hardware": "Simpson LUS26",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "description": "Guardrail post connection",
+      "hardware": "Simpson DTT2Z",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "model": "Simpson LUS26",
+      "description": "Joist hanger",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "Simpson DTT2Z",
+      "description": "Deck tension tie",
+      "qty_mentioned": 2
+    },
+    {
+      "description": "Typical grade beam reinforcement",
+      "hardware": "Rebar",
+      "lumber_sizes": []
+    },
+    {
+      "model": "Rebar",
+      "description": "Used in grade beam reinforcement",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Nailing at splice",
+      "hardware": "16d nails",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "Typical blocking at framing",
+      "hardware": "16d nails",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "Outrigger detail",
+      "hardware": "16d nails",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "model": "Simpson A35",
+      "description": "Framing angle",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "Simpson LUS26",
+      "description": "Joist hanger",
+      "qty_mentioned": 2
+    },
+    {
+      "description": "TYP. CONC. GBM CONN. DETAIL",
+      "hardware": "Anchor bolts",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "TYP. HOLDOWN CONNECTION W/ (E)CRNN GBM/CONC. WALL",
+      "hardware": "Holdown strap",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "model": "AB",
+      "description": "Anchor Bolt",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "HD",
+      "description": "Holdown Strap",
+      "qty_mentioned": 2
+    },
+    {
+      "description": "WOOD STAIR DETAIL W/ CONC. RET. WALL",
+      "hardware": "SIM. HANGER",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "description": "WOOD POST DETAIL AT EXISTING CONC. WALL",
+      "hardware": "POST BASE",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "(N)CONC. BRACKET TO (E)GBM CONN. DETAIL",
+      "hardware": "CONC. BRACKET",
+      "lumber_sizes": []
+    },
+    {
+      "description": "(E)GBM TO (N)GBM CONN. DETAIL",
+      "hardware": "BOLTS",
+      "lumber_sizes": [
+        "6x12"
+      ]
+    },
+    {
+      "description": "(N)STEEL COLUMN AT (E)PILE",
+      "hardware": "BASE PLATE",
+      "lumber_sizes": []
+    },
+    {
+      "description": "(N)GBM CONN. W/ (E)GBM",
+      "hardware": "BOLTS",
+      "lumber_sizes": [
+        "6x12"
+      ]
+    },
+    {
+      "description": "FBM TO CONC. WALL CONN.",
+      "hardware": "ANCHOR BOLTS",
+      "lumber_sizes": []
+    },
+    {
+      "description": "(N)WOOD POST DETAIL AT (E)GBM",
+      "hardware": "POST BASE",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "SHEAR WALL AT (E) EXTERIOR GBM",
+      "hardware": "HOLDOWN",
+      "lumber_sizes": []
+    },
+    {
+      "description": "STEEL PIPE COL. BASE PLATE CONN. AT (E)GBM",
+      "hardware": "BASE PLATE",
+      "lumber_sizes": []
+    },
+    {
+      "model": "SIM. HANGER",
+      "description": "Hanger for wood stair",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "POST BASE",
+      "description": "Base for wood post",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "CONC. BRACKET",
+      "description": "Concrete bracket for connection",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "BOLTS",
+      "description": "Bolts for GBM connection",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "BASE PLATE",
+      "description": "Base plate for steel column",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "ANCHOR BOLTS",
+      "description": "Anchor bolts for wall connection",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HOLDOWN",
+      "description": "Holdown for shear wall",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "Typical Pile Detail",
+      "hardware": "Anchor bolts",
+      "lumber_sizes": [
+        "6x6"
+      ]
+    },
+    {
+      "description": "Infloor Joist Conn. w/ (E)GBM",
+      "hardware": "Joist hangers",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "description": "Floor Joist Conn. w/ Conc. Ret. Wall",
+      "hardware": "Anchor bolts",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "description": "Shear Transfer Detail",
+      "hardware": "Shear plates",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Infloor Joist Conn. Detail",
+      "hardware": "Joist hangers",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "description": "Conc. Ret. Wall (RW1) Detail",
+      "hardware": "Anchor bolts",
+      "lumber_sizes": []
+    },
+    {
+      "model": "AB123",
+      "description": "Anchor bolts",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "JH456",
+      "description": "Joist hangers",
+      "qty_mentioned": 8
+    },
+    {
+      "model": "SP789",
+      "description": "Shear plates",
+      "qty_mentioned": 2
+    },
+    {
+      "description": "INFJ CONN. DETAIL W/ @RET. WALL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6",
+        "2x8"
+      ]
+    },
+    {
+      "model": "Simpson Strong-Tie",
+      "description": "Metal connector for framing",
+      "qty_mentioned": 4
+    },
+    {
+      "description": "Wood post detail at new stem wall",
+      "hardware": "Simpson ABU66",
+      "lumber_sizes": [
+        "6x6"
+      ]
+    },
+    {
+      "model": "Simpson ABU66",
+      "description": "Post base",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "K.P./POST TO HDR/BEAM CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4",
+        "4x6"
+      ]
+    },
+    {
+      "description": "RIDGE CONN. DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "description": "EXTERIOR SHEAR AT WINDOW",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "SHEAR AT EXTERIOR WALL DOOR OPENING",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "TYP. POST TO BEAM CONNECTION",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4",
+        "4x6"
+      ]
+    },
+    {
+      "description": "RAFTER TO WALL DETAIL/VAULTED CEILING",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "NON-BEARING STUD WALL AT NEW WOOD FLOOR",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "TYP. ROOF / FLOOR PLYWOOD SHEATHING",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "TYP. COLLECTOR DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "TYPICAL FLOOR HOLDOWN",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "JOIST/BEAM TO BEAM HANGER CONNECTION",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "model": "Simpson Strong-Tie",
+      "description": "Metal connectors for wood framing",
+      "qty_mentioned": 10
+    },
+    {
+      "model": "Nails",
+      "description": "Fasteners for wood connections",
+      "qty_mentioned": 50
+    },
+    {
+      "description": "Ridge Beam to Post Connection",
+      "hardware": "Simpson Strong-Tie HUCQ410",
+      "lumber_sizes": [
+        "4x10",
+        "4x12"
+      ]
+    },
+    {
+      "description": "Interior Shearwall Roof Transfer",
+      "hardware": "Simpson Strong-Tie LUS26",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "HDR to RR Connection",
+      "hardware": "Simpson Strong-Tie H1",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "model": "HUCQ410",
+      "description": "Heavy Duty Joist Hanger",
+      "qty_mentioned": 3
+    },
+    {
+      "model": "LUS26",
+      "description": "Face Mount Joist Hanger",
+      "qty_mentioned": 5
+    },
+    {
+      "model": "H1",
+      "description": "Hurricane Tie",
+      "qty_mentioned": 8
+    },
+    {
+      "description": "TYP. WOOD POST DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4",
+        "2x4"
+      ]
+    },
+    {
+      "description": "PERP. CJ TO STUD WALL CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "RBM/FBM TO POST CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "SKEWED BEAM TO POST CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "BENT STRAP DETAIL AT CORNER",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "SLOPED DRAG STRAP DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "ROOF JOIST TO RJ CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "SHEAR TRANSFER DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "RR AT DBM CONNECTION",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "BEAM TO POST CONN. DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "TYP. GLASS GUARDRAIL DETAIL",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "DJ TO FBM CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "DBM TO FBM CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "WOOD BEAM TO BEAM CONCEALED CONN.",
+      "hardware": "Simpson Strong-Tie",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "model": "Simpson Strong-Tie",
+      "description": "Various connectors",
+      "qty_mentioned": 14
+    },
+    {
+      "description": "Shear Transfer Detail at Beam",
+      "hardware": "Simpson Strong-Tie A35",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "Interior Floor Shear Transfer Detail",
+      "hardware": "Simpson Strong-Tie LUS26",
+      "lumber_sizes": [
+        "2x8"
+      ]
+    },
+    {
+      "description": "Section Thru California Framing at Vaulted Ceiling",
+      "hardware": "Simpson Strong-Tie H1",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "description": "Shear Wall at New FBM w/ FJ",
+      "hardware": "Simpson Strong-Tie LUS28",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "description": "Shearwall Post at FBM",
+      "hardware": "Simpson Strong-Tie A35",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "Typical Floor Strap Detail",
+      "hardware": "Simpson Strong-Tie MSTC",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Section Thru FBM w/ Parall. FJ",
+      "hardware": "Simpson Strong-Tie LUS210",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "description": "FJ to DBM Conn.",
+      "hardware": "Simpson Strong-Tie H2.5A",
+      "lumber_sizes": [
+        "2x8"
+      ]
+    },
+    {
+      "description": "FBM to DBM Conn. Detail",
+      "hardware": "Simpson Strong-Tie LUS26",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Shear Wall at New FBM w/ FJ",
+      "hardware": "Simpson Strong-Tie LUS28",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "model": "A35",
+      "description": "Framing Angle",
+      "qty_mentioned": 3
+    },
+    {
+      "model": "LUS26",
+      "description": "Joist Hanger",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "H1",
+      "description": "Hurricane Tie",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "LUS28",
+      "description": "Joist Hanger",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "MSTC",
+      "description": "Strap Tie",
+      "qty_mentioned": 5
+    },
+    {
+      "model": "LUS210",
+      "description": "Joist Hanger",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "H2.5A",
+      "description": "Hurricane Tie",
+      "qty_mentioned": 3
+    },
+    {
+      "description": "Typical top plate splice at corner",
+      "hardware": "3-16d nails",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "Perimeter BM connection detail",
+      "hardware": "Simpson LUS26",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Shear transfer at floor depression",
+      "hardware": "Simpson A35",
+      "lumber_sizes": [
+        "2x8"
+      ]
+    },
+    {
+      "description": "Section thru FBM with parallel DJ",
+      "hardware": "Simpson H2.5A",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "description": "Section thru floor to deck",
+      "hardware": "Simpson LUS28",
+      "lumber_sizes": [
+        "2x12"
+      ]
+    },
+    {
+      "description": "DBM to FJ connection",
+      "hardware": "Simpson H1",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "model": "Simpson LUS26",
+      "description": "Joist hanger",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "Simpson A35",
+      "description": "Framing angle",
+      "qty_mentioned": 8
+    },
+    {
+      "model": "Simpson H2.5A",
+      "description": "Hurricane tie",
+      "qty_mentioned": 6
+    },
+    {
+      "model": "Simpson LUS28",
+      "description": "Joist hanger",
+      "qty_mentioned": 10
+    },
+    {
+      "model": "Simpson H1",
+      "description": "Hurricane tie",
+      "qty_mentioned": 12
+    },
+    {
+      "description": "FBM/HDR to Post Conn.",
+      "hardware": "Simpson Strong-Tie HUCQ410",
+      "lumber_sizes": [
+        "4x10"
+      ]
+    },
+    {
+      "description": "FBM to FBM Conn. Detail",
+      "hardware": "Simpson Strong-Tie LUS26",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Shear Transfer Detail",
+      "hardware": "Simpson Strong-Tie A35",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "model": "HUCQ410",
+      "description": "Simpson Strong-Tie",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "LUS26",
+      "description": "Simpson Strong-Tie",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "A35",
+      "description": "Simpson Strong-Tie",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "WF BM TO POST CONN DETAIL",
+      "hardware": "Bolts, Welds",
+      "lumber_sizes": [
+        "W10x22",
+        "W12x26"
+      ]
+    },
+    {
+      "description": "TYPICAL FLOOR HOLDDOWN AT STEEL BEAM",
+      "hardware": "Holdown",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "description": "FJ TO STEEL BEAM CONN",
+      "hardware": "Joist Hanger",
+      "lumber_sizes": [
+        "2x8"
+      ]
+    },
+    {
+      "description": "POST ABV AT WF STEEL BEAM",
+      "hardware": "Base Plate",
+      "lumber_sizes": [
+        "W8x10"
+      ]
+    },
+    {
+      "description": "HSS HDR TO WOOD BEAM CONN",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "HSS 6x6"
+      ]
+    },
+    {
+      "description": "DRAG STRAP DETAIL W/ HDR",
+      "hardware": "Strap",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "HSS HDR TO WOOD POST DETAIL",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "HSS 4x4"
+      ]
+    },
+    {
+      "description": "SECTION THRU WF BM",
+      "hardware": "Welds",
+      "lumber_sizes": [
+        "W10x22"
+      ]
+    },
+    {
+      "description": "SHEARWALL POST AT FBM",
+      "hardware": "Anchor Bolts",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "WFBM TO WOOD BM CONN. DETAIL",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "W12x26"
+      ]
+    },
+    {
+      "description": "STEEL BEAM TO STEEL BEAM CONN. DETAIL",
+      "hardware": "Bolts, Welds",
+      "lumber_sizes": [
+        "W10x22",
+        "W12x26"
+      ]
+    },
+    {
+      "model": "H1",
+      "description": "Holdown",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "B1",
+      "description": "Bolt",
+      "qty_mentioned": 12
+    },
+    {
+      "model": "W1",
+      "description": "Weld",
+      "qty_mentioned": 8
+    },
+    {
+      "model": "S1",
+      "description": "Strap",
+      "qty_mentioned": 6
+    },
+    {
+      "description": "WD BM-WF BM (WITH NAILER) CONN.",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "2x6",
+        "2x8"
+      ]
+    },
+    {
+      "description": "STEEL BEAM TO DJ CONN. DETAIL",
+      "hardware": "Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "TYPICAL WF BM WELDED CONN. DETAIL",
+      "hardware": "Welds",
+      "lumber_sizes": []
+    },
+    {
+      "description": "WF BEAM MOMENT CONNECTION",
+      "hardware": "Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "STEEL BEAM TO STEEL BEAM CONN. DETAIL",
+      "hardware": "Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SECTION THRU DECK",
+      "hardware": "Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "TYP. WF. CONN. TO STEEL PIPE COLUMN",
+      "hardware": "Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "STEEL BEAM NOTCHING DETAIL",
+      "hardware": "Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "model": "A325",
+      "description": "High-strength bolts",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "Weld",
+      "description": "Welds for connections",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Connection at beam to post",
+      "hardware": "2x6 for structural frame",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Connection at joist to beam",
+      "hardware": "Joist hanger",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "model": "Simpson LUS210",
+      "description": "Joist hanger",
+      "qty_mentioned": 3
+    }
+  ],
+  "simpson_hardware": [
+    {
+      "model": "HDU11",
+      "qty": 1
+    },
+    {
+      "model": "HDU2",
+      "qty": 2
+    },
+    {
+      "model": "H2.5A",
+      "qty": 6
+    },
+    {
+      "model": "LUS26",
+      "qty": 8
+    },
+    {
+      "model": "DTT2Z",
+      "qty": 2
+    },
+    {
+      "model": "A35",
+      "qty": 36,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HD",
+      "qty": 2
+    },
+    {
+      "model": "CONC. BRACKET",
+      "qty": 1
+    },
+    {
+      "model": "ABU66",
+      "qty": 1
+    },
+    {
+      "model": "HUCQ410",
+      "qty": 3
+    },
+    {
+      "model": "H1",
+      "qty": 12
+    },
+    {
+      "model": "LUS28",
+      "qty": 10
+    },
+    {
+      "model": "LUS210",
+      "qty": 3
+    },
+    {
+      "model": "A325",
+      "qty": 4
+    },
+    {
+      "model": "LTP4",
+      "qty": 16,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "CS16",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "CMST14",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "CMST12",
+      "qty": 10,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MST60",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "ST6236",
+      "qty": 24,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "CMSTC16",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MSTC16",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU4",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB20",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU5",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB24",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU8",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB28",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU14",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "LSTA24",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MST48",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    }
+  ],
+  "lumber_specs": [
+    {
+      "type": "TIMBERSTRAND LSL",
+      "E (PSI)": 1550000,
+      "Fb (PSI)": 2325,
+      "Fv (PSI)": 310,
+      "Fc (perp) (PSI)": 900,
+      "Fc (paral) (PSI)": 2170
+    },
+    {
+      "type": "MICROLLAM LVL",
+      "E (PSI)": 2000000,
+      "Fb (PSI)": 2600,
+      "Fv (PSI)": 285,
+      "Fc (perp) (PSI)": 750,
+      "Fc (paral) (PSI)": 2510
+    },
+    {
+      "type": "PARALLAM PSL 2.2E",
+      "E (PSI)": 2200000,
+      "Fb (PSI)": 2900,
+      "Fv (PSI)": 290,
+      "Fc (perp) (PSI)": 750,
+      "Fc (paral) (PSI)": 2900
+    }
+  ],
+  "concrete_specs": [
+    {
+      "type": "CONC.RET.WALL&FTG",
+      "strength": "3000 PSI"
+    },
+    {
+      "type": "CONC.PILE STANDARD",
+      "strength": "4000 PSI"
+    }
+  ],
+  "nailing_schedule": [
+    {
+      "description": "8-16d Each side of end joint, top plate or other framing",
+      "nails": "common toenail end joints"
+    },
+    {
+      "description": "Ceiling joists to top plate joist, band joist",
+      "nails": "2-16d common toenail Face nail"
+    },
+    {
+      "description": "Roof rafters to ridge valley",
+      "nails": "Face nail"
+    },
+    {
+      "description": "Joist to sill, top plate, or girder",
+      "nails": "Toenail"
+    },
+    {
+      "description": "Rim joist, band joist, or braced wall panels",
+      "nails": "16d common"
+    },
+    "COMMON OR BOX NAILS MAY BE USED EXCEPT WHERE OTHERWISE STATED.",
+    "EXCEPT 6 INCHES (152 MM) AT ALL SUPPORTS WHERE SPANS ARE 48 INCHES (1219 MM) OR MORE.",
+    "COMMON OR DEFORMED SHANK.",
+    "COMMON ON PANEL EDGES, 12 INCHES (305 MM) AT INTERMEDIATE SUPPORTS.",
+    "DEFORMED SHANK. 1% MIN.",
+    "CORROSION-RESISTANT SIDING OR CASING NAILS CONFORMING TO THE REQUIREMENTS OF SECTION 2304.3.",
+    "CORROSION-RESISTANT ROOFING NAILS WITH 7/16 INCH-DIAMETER (11 MM) HEAD AND 1 1/2 INCH (38 MM) LENGTH FOR PLATE",
+    "SHEATHING AND 1 1/2 INCH (12.7 MM) SHEATHING AND 1 1/2- INCH (38 MM) LENGTH FOR 25/32 INCH (20MM) SHEATHING",
+    "NOFTHE PANEL, UNLESS OTHERWISE MARKED. CASING OR FINISH NAILS SPACED 6 INCHES (152 MM) ON PANEL EDGES, 12 INCHES (305 MM) AT INTERMEDIATE SUPPORTS.",
+    "PANEL SUPPORTS AT 24 INCHES (610 MM). CASING OR FINISH NAILS SPACED 6 INCHES (152 MM) ON PANEL EDGES, 12 INCHES (305 MM) AT INTERMEDIATE SUPPORTS.",
+    "CORROSION-RESISTANT ROOFING NAILS WITH 7/16 INCH-DIAMETER (11 MM) HEAD AND 1 1/2 INCH (38 MM) LENGTH FOR PLATE."
+  ],
+  "waste_factors": {},
+  "notes": [],
+  "_pages": [
+    {
+      "page": 8,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "2x stripping / 2x4 framing at crickets",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Plywood",
+          "thickness": "1/2\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [],
+        "notes": [
+          "Architectural Roof Plan (Sheet A2.2); structural rafter and ridge beam framing sizes are not detailed on this sheet.",
+          "Roofing: Class 'A' Redlands Clay Tile Roof - Sandstone Flash - ESR-4395.",
+          "Crickets to be framed with 2x4 @ 16\" O.C. min. with 1/2\" plywood sheathing.",
+          "Rough carpenters shall provide 2x stripping @ 16\" O.C. and plywood sheathing over roof diaphragm to provide for proper slope to drains where slope is not otherwise shown."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\""
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 13,
+      "category": "framing_details",
+      "data": {
+        "connections": [],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 14,
+      "category": "framing_details",
+      "data": {
+        "connections": [],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 15,
+      "category": "framing_details",
+      "data": {
+        "raw_response": null,
+        "parse_error": true
+      },
+      "method": "vision"
+    },
+    {
+      "page": 16,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A5.0",
+            "title": "SCHEDULES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "MINIMUM WITH SOLID CORE CONSTRUCTION. SLEEPING ROOMS SHALL BE PROVIDED WITH A 1 8^'-0\" ENTRY DOOR WITH CUSTOM TRANSOM ABOVE 24'-0\"x2'-6\"",
+          "WINDOWS ARE PROVIDED AS A MEANS OF 3 20'-0\" \u2022 4 PANEL SLIDING DOOR W/CUSTOM TRANSOM ABOVE 2O'-O\"X4'-6\" 6'-0\" D",
+          "INCH THICKNESS,PROVIDED SHAPED PORTIONS D 8'-0\" 8^'-1\" D 2 4'-0\" 8'-0\"",
+          "ABOVE THE ADJACENT FINISHED FLOOR. 6 8^'-0\"",
+          "AND 3 INCHES IN WIDT IONS SHALLBE 8 F 8'-0\" \u2022 A",
+          "3'-0\" \u2022 <varies> J 4 6'-0\" 6'-0\" 8^'-0\"",
+          "AND RAILS EXCEPT MU NOTOVER18 ELSEWHERE ON THIS SHEET.",
+          "NOT LESS THAN 3 INCHES.CARVED AREAS SHALL F 2'-8\"",
+          "REQUIREMENTS SHALL BE OPENABLE AND SHALL 10 8'-0\"",
+          "INCHES. S",
+          "APPROVED BURGLARY RESISTANT MATERIAL, OR",
+          "CONTRACTOR SHALL VERIFY EXACT ROUGH",
+          "4PANEL SLIDING DOOR",
+          "NOTEXCEED 2\"IN THEIRGREATESTDIMENSIONS. RANSOMABOVE",
+          "CONTRACTORIS RESPONSIBLEFORPROVIDING",
+          "REQUIRED FOR THE PROPER INSTALLATION OF",
+          "MFRSSPECSANDREQUIREMENTS.SHOP ALL DOORS AND WINDOWS. 8",
+          "DRAWINGSTOBESUBMITTED",
+          "ALL PIN-TYPE HINGES WHICH ARE ACCESSIBLE",
+          "DOORS SHALL BE UNITS MANUFACTURED BY (TO BE SELECTED)",
+          "FRENCH DOORS SHALL BE UNITS WINDOW",
+          "CONSTRUCTION SHALL BE SECURED TO THE TEMPEREDGLASS",
+          "LESSTHAN2-1/2\"LONG",
+          "ALLALUMINUM-CLADWOODWINDOWS",
+          "HOLDING DEVICE FOR PROTECTING DEADBOLTS PROVIDEDWITHFULLY TEMPEREDGLASS",
+          "GEORGE NUEZ",
+          "SCHEDULE. CERTAIN WINDOWS AS SPECIFIED ON WINDOW",
+          "ROLL-UP TYPE G 12",
+          "EXTERIOR,LOCKSOPENABLEWITHOUTKEY",
+          "KETDOOR TYP.",
+          "UNITSCONSTRUCTEDFROMALUMINUM-CLAD",
+          "FOR DEADBOLTSFOR SINGLE SWINGING DOOR,",
+          "PLANS.WINDOWUNITSSHALLBEDELIVERED TO NOTE:REFER TO ELEVATIONSFOR REFERTOELEVATIONSFORDICIDEDLITEINFORMATION",
+          "LEAF OF DUTCH DOOR. NOTE:REFERTOELEVATIONSFORSLIDINGDOOR#OEPANELINF DING DOOR # OF PANEL INFORMATION",
+          "DEPTARTMENTREQS.: REQS",
+          "STRAIGHT DEADBOLTS SHALL HAVE A MINIMUM ETC. FIRE DEPTARTMENT REQS.:",
+          "OWNER SHALL PROVIDE ALL NECESSARY",
+          "HAVEAMINIMUMOFONETEMPEREDPANE 1.EXTERIORDOORASSEMBLIESSHALLBESOLIDCORECLADHAY L BESOLIDCORECLAD HAVING",
+          "AHOOK-SHAPEDORANEXPANDING-LUG THAN1-3/8\" THK.W/RAISEDPANEL",
+          "THICKNESS NOT LESS THAN 1-1/4\" THK 2.VERY HIGH FIRE ZONE - ALL DOORS & WINDOWS SHALL HAVE A &WINDOWSSHALLHAVEAMINIMUM",
+          "3/4\".",
+          "OWNER AND INSTALLED BY CONTRACTOR. OF ONE TEMPERED PANE",
+          "CYLINDER GUARDS SHALL BE INSTALLED ON ALL",
+          "RESPECTIVEFRAMESSHALLBEPAINTGRADE",
+          "IS OTHERWISE ACCESSIBLE TOGRIPPING TOOLS.",
+          "DOUBLEDOORANDUPPERLEAFOFDUTCH",
+          "DOOR. APPROVED BURGLARY RESISTANT MATERIAL, OR",
+          "THE USE OF A LOCKING SYSTEM WHICH OPERATED THE PROVISIONS OF THIS SECTION SHALL NOT",
+          "INDEPENDANT 91.6713",
+          "HICH",
+          "ANYRELEASEFORMETALBARS,GRILLS",
+          "REQUIRES",
+          "RATES",
+          "MORETHAN8INCH",
+          "THATEXCEEDSTWOINCHESINANYDIMENSIONS",
+          "HEMOVING 91.6715.4",
+          "PANEL TO",
+          "MOVING PANEL IN THE",
+          "PROTECTIONOF OPENINGS,WHENREQUIREDBY",
+          "BUILDINGCODE713.",
+          "LOCKINGDEVICES ANDSHALLBESO",
+          "EXITDOORSSHALLBECAPABLEOFOPENING",
+          "SUBJECTEDTOTHETESTSSPECIFIEDINSECTION",
+          "6717.1. 1003.3.1.8",
+          "METALORWOODENOVERHEADORSLIDING NNH",
+          "EQUIVALENTDEVICEUNLESSSECURED",
+          "ELECTRICALLYOPERATED",
+          "DOORS ANDCYLINDERPADLOCKS.",
+          "ABOVE THE ADJACENT FINISHED FLOOR.",
+          "MFRSSPECSANDREQUIREMENTS.SHOP ALL DOORS AND WINDOWS.",
+          "9. AHOOK-SHAPEDORANEXPANDING-LUG THAN1-3/8\" THK.W/RAISEDPANEL",
+          "THICKNESS NOT LESS THAN 1-1/4\" THK",
+          "VERY HIGH FIRE ZONE - ALL DOORS & WINDOWS SHALL HAVE A &WINDOWSSHALLHAVEAMINIMUM"
+        ]
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 17,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Head Detail",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6",
+              "2x8"
+            ]
+          },
+          {
+            "description": "Sill Detail",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "H2.5A",
+            "description": "Hurricane Tie",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "LUS26",
+            "description": "Joist Hanger",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "Verify window profile with manufacturer",
+          "Provide flashing as per detail"
+        ],
+        "notes": [
+          "All dimensions are in inches unless noted otherwise.",
+          "Use pressure-treated lumber for all exterior applications."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 18,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Stair stringer connection to floor",
+            "hardware": "Simpson LUS26",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          },
+          {
+            "description": "Guardrail post connection",
+            "hardware": "Simpson DTT2Z",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson LUS26",
+            "description": "Joist hanger",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "Simpson DTT2Z",
+            "description": "Deck tension tie",
+            "qty_mentioned": 2
+          }
+        ],
+        "special_conditions": [
+          "Ensure all connections are weatherproofed for exterior use."
+        ],
+        "notes": [
+          "All lumber to be pressure treated.",
+          "Verify all dimensions on site before fabrication."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 21,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A10.0",
+            "title": "GENERAL NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "GENERAL NOTES: CONCRETE NOTES: INTERIORDRYWALL: RNA",
+          "GENERAL CONDITIONS:THECONTRACTOR SHALL REFER TO\"THEGENERALCONDITIONS OF THECONTRACT GENERAL:THE\"GENERALNOTES\"AREAPARTOFTHISSPE ES\"AREAPARTOFTHISSPECIFICATION THICKENED WALLS: SHALL BE CONSTRUCTED FROM MULTIPLE ROWS OF 2X4 STUDS AT 16\" O.C.USE 2X6'S AT GENERAL:THE\"GENERALNOTES\"AREAPARTOFTHISSPECIFICATIO PART OF THIS SPECIFICATION.",
+          "16\" O.C.FOR AT LEAST ONE ROW WHEN THE VERTICAL WALL HEIGHT EXCEEDS 14'-0\"",
+          "APPLIES TO ALL WORK OF THIS CONTRACT, AS IF REPEATED HERE IN FULL. MATERIALS,ANDSERVICESNECESSARYFORTHECOMPLETIONOF",
+          "DRAFTSTOPS:SHALL BEPROVIDEDAS REQUIRED BY DIVISION48OF THECITYOFLOS ANGELESBUILDING THEWORKASINDICATEDONTHEPLANS E E",
+          "WORKVERIFICATION:THECONTRACTORSHALLVERIFYALLWORK,DIMENSIONS,ORDETAILS:ANDREPORT LINESOFBUILDING:THECONTRACTORSHALLCOMMISSIOM RACTORSHALLCOMMISSIONACERTIFIEDCIVILENGINEERTOLAYOUT CODE AND CHAPTER OF THECURRENT UNIFORM BUILDING CODE.ENCLOSED SPACES IN",
+          "CONFORM TO PLANS, SPECIFICATIONS, GOVERNINGFEDERAL,STATE AND LOCAL BUILDING AT THE MID POINT IN WALLS MORE THAN 1O FEET IN HEIGHT. THE DISTANCE BETWEEN FIRESTOPS SHALL SHEET METAL:",
+          "CODESANDORDINANCES GENERAL:THE\"GENERALNOTES\"ARE APARTOETHISSPECIFICATIC PARTOFTHISSPECIFICATION A",
+          "FORMS:CHECKALLFORMSFORSHAPE,LINES,ANDDIMENS RSHAPE,LINES,ANDDIMENSIONSASSHOWNONTHEDRAWINGSBEFORE SHALLBEFIRE-STOPPEDATTHEBASEOFTHEC LIDINGDOORPOCKETSSHALLBEFIRE-STOPPED",
+          "UTILITIESINCLUDING UTILITYSERVICES:THECONTRACTORSHALLCONSULTALL APPLICABLEAGENCIESWITHREGARDS TOALL GAS, WATER,POWER,TELEVISIONANDPHONE.THE LOCATIONOF",
+          "UNLESS NOTED OTHERWISE ON PLANS. IPLANS. PLATES:DOUBLE 2XWALLWIDTH.MIN.SPLICE LAP=4-0\" ETMETALWORK,THESUBCONTRACTORSHALLFURNISHALL",
+          "JIREMENTS.THECONTRACTORSHALLPROVIDEALLCONSTRUCTION OTHERWISEONTHEPLANS.GUTTERSANDDOWNSPOUTSSHALLBE",
+          "PLACINGOFCONCRETE:CONCRETE SHALL NOT BEPLACED HEADERORBEAMBEARING:2\"MIN A",
+          "WORKINCLUDED:THECONTRAC SECURITY GENERAL NOTES:",
+          "CONCRETE SHALL NOT BE PLACED PRIOR BUILDINGDEP ESREQUIREDHAVEBEENEMBEDDEDBYTHEVARIOUSCONTRACTORS",
+          "AND SPECIFICATIONS. FICATIONSOFTHEWORKARELISTEDAS 1. SWINGING DOORS: S",
+          "NGINGDOORSSHALLBEOFONE-PIECECONSTRUCTIONWITHTHE",
+          "PLACEMENT OFCONCRE 1.ALLEMBEDDEDANCHORBOLTSANDCOLUMNBAS 12\" X1 1/2\"X 1/8\"STEEL STRAPS:WITH4-16D NAILS EACH SIDEMIN. 1. ALL BREAKS IN PLATES FOR VENTS, DUCTS, AND PLUMBING SHALL BE STRAPPED WITH JAMBORJOINEDBYRABBETTOTHEJAMB BBETTOTHEJAMB",
+          "MSANYSOONERTHAN48HOURSAFTERPLACEMENTOFCONCRETEAFTER S",
+          "SHEET METAL WROUGHT IRON AND STEEL REMOVALOFFORMS.REMOVEALLEXPOSEDFOR 3. ALL EXTERIOR AND INTERIOR BEARING WALLS TO BE BRACED AT OR NEAR CORNERS EVERY SEDSHALLHAVENON-REMOVABLEHINGEPINS.INADDITION,THEY",
+          "EXTERIORCONCRETEFLATWORK 25LINEARFEETOF WALLTYPICAL A",
+          "CARPENTRY EXPOSED 4.\"SISALKRAFT\"FLASHINGATALLEXTERIOROPENINGSOREQUAL BEJOINEDWITH1/2DIA.BOLTSAT24\"O.C.STAGGERED: REMOVED",
+          "LATCHES AND THE HOLDING DEVICE FOR PROJECTING DEADBOLTS",
+          "INSULATION SHOWER/TUB ENCLOSURES 6.FLUSHFRAMINGSHALI IN WOODCONSTRUCTIONSHALLBESECUREDTOTH",
+          "CARPET WITHALIQUIDCURINGCOMPOUNDUSING2COATS N21/2\"INLENGTH.",
+          "SLOPED AS PER PLANS. ERATESASRECOMMENDEDBYMANUFACTURER.GARAGESLABTOBE YWOODSUBFLOORTOFLOORJOISTINADDITIONTONAILING SHALLHAVEAMINIMUMTHROWOF1\"ANDANEMBEDMENTOFNOT",
+          "8.1 1/2LIGHTWEIGHTCONCRETETOPPINGOVER3O LBSASPHALTSATURATEDFELT LESS THAN 5/8\"",
+          "SECURITY DOORS AND WINDOWS SPECIALTIES PAINTING AND FINISHING MILLWORK,CABINETS",
+          "5.ALLJOB-RELATEDDEBRISSHALLBEPLACEDINAN NIMUMWITHASOLIDCOREOFWOOD",
+          "ORCONCRETEFLATWORK:SHALLINCLUDE:DRIVEWAY,MOTORCOURT, GENERAL:THE\"GENERAL NOTES\"ARE A PARTOF THIS SPECIFICATION. H.WOODPANEL-TYPEDOORSSHALLBE13/4\"THICKM OARD",
+          "OR SUB-SUBCONTRACTORS AND SHALL GUARANTEE THAT ALL WORK DONE BY SAME WILL CONFORM TO THE ANDCURBSASPER LANDSCAPEPLAN NDSCAPEPLAN. ESSTHAN3/8\"INTHICKNESSPROVIDEDALLSHAPEDPORTIONSOF",
+          "WORKASINDICATEDONDRAWINGS:INCLUDINGBUTNOTLIMITEDTO:BUILT-INMEDICINECABINETS THE BOARD",
+          "CODES ORDINANCES. SPECIFICATIONS:",
+          "MILLWORK. CYLINDER GUARDS SHALLBE INSTALLEDONALLCYLINDERLO TALLEDONALLCYLINDERLOCKSWHENEVERTHECYLINDER",
+          "INSURANCE FOR ALL PERILS AS WELL AS WORKERS COMPENSATION INSURANCE IN THE STATUTORY GRADE. 1. PROVIDE 4\" COURSE AGGREGATE BASE (GRAVEL AGGREGATEBASE(GRAVELORCRUSHEDROCK)UNDERALLSLABSON CABINETS:SHALL BE TYPEAS DETAILEDPER PLAN.ARCHITECT TO APPROVE SHOP DRAWINGS.DOOR 3.",
+          "LIMITS. DESIGN TO BE SELECTED BY OWNER THATTHEYREMAININTAC",
+          "3.FORMSSHALLBETHOROUGHLYWETTEDANDCO THETESTSPECIFIEDIN9 6732",
+          "SHOP DRAWINGS:THE ARCHITECTS APPROVAL OF MANUFACTURER'S OR FABRICATOR'S SHOP DRAWINGS LLREINFORCEMENTSANDFIXTURES.WHENFORMSAREREMOVED,SLAB INTERIORCASEWORK:ALLFINISHED TRIMWOODWORK SHALL BECAREFULLYFITTED.EXPOSED NAILSAND 4. OVIDEDWITH ADEVICEINTHE UPPERCHANNELOFTHE",
+          "CONSTRUCTIONDOCUMENTSCOMPLIANCEWITHALL SCREWS TO BE SETORCOUNTER-SUNK TO RECEIVEFILLER PRIOR TOFINISHING. EMOVINGOFTHE",
+          "APPLICABLECODES ANDFIELDCONDITIONS SEANDFINISHEDINACCORDANCEWITHLANDSCAPEPLANS. SPECIFICATIONS: 5.",
+          "5.CONSTRUCTIONJOINTSNOT INDICATEDON THE D SHALLBECONSTRU VITHTHEPROVISIC",
+          "HOFTHESTRUCT 1.ALLCABINETSSHALLBECONSTRUCTED TOMEETW.I.C.CUSTOMGRADESTANDARDS. FLOOR",
+          "ITECTMAYDIRECT.ALLREJECTEDANDCONDEMNED ATTHEEXPENSEOFTHECONTRACTOR.ANDATNO SURFACEOFTHECONCRETE 6. BE CONSTRUCTED OF APPROVED IMPACT HAZARD GLAZING. IMPACT HAZARD GLAZING. ADJOININGFULLHEIGHTFIXEDPANESWITHINTHEASSEMBLYSHALL",
+          "ADDITIONAL ADDITIONTOTHEFOREGOING,VERTICALJOINTSS NEAT CEMENT GR EGOING,VERTICALJOINTSSHALLBETHOURHLYWETBUTNOTSATURATED, 4.ALLKITCHENUPPERCABINETSTOBE13\"DEEP 3. BUTCHER BLOCK TOPS TO BE MINIMUM 2 1/2\" SOLID LUMBER THICKNESS.",
+          "CONCRETE. 5.ALLSHELVINGINCABINETSANDBOOKCASESSHALLBEADJUSTABLE,UNLESSNOTEDOTHERWISE DOOR&WINDOWNOTES:",
+          "TOBEPAIDBYTHECONTR 6.FILLPUDDLEAND TAMPUNDERALLCONCRETEPA 6. CONCEAL ALL NAILERS IN WALL CABINETS AND FLOORT CEILING CABINETS.",
+          "TDAYSMINIMUM. 2. ALLEGRESSORRESCUEWINDOWSFROMSLEEPINGROOMS SH FLOORS SHALLBE FULLY TEMPERED VSFROMSLEEPINGROOMSSHALLBEPROVIDEDWITHAMINIMUM",
+          "SPECIFICATIONS. CORRECTNESS OF WORK: TO BE IN ACCORDANCE WITH OWNER- CONTRACTOR AGREEMENT, PLANS AND C25705 *",
+          "8.ALLPIPESCONDUITSANDDUCTSTHROUGHCONG GBOLTSTORECEIVEPOST.VERIFYWITHDETAILSONPLANS ANDDUCTSTHROUGHCONCRETETOBESLEEVED.VERIFYOPENINGSWITH 9.EXPOSED ENDS AND BACKSOFCABINETSSHALL BEFINISHEDTOMATCHCABINETFRONTS.",
+          "WARRANTY: THE CONTRACTOR SHALL BE RESPONSIBLE FOR AND MAKE GOOD ANY DEFECTS DUE TO PLUMBER OR ELECTRICIAN. ROOFING: 3.",
+          "REQUIREMENTSASADOPTEDBYTHELOCALBUILDINGDEPAR THELOCALBUILDINGDEPARTMENTANDSPECIFIEDELSEWHEREON",
+          "OWNER,UNLESSNOTEDOTHERWISE MISCELLANEOUS NOTES: GENERAL: THE\"GENERAL NOTES\"ARE APARTOF THIS SPECIFICATION. A. THIS SHEET. SED AS A MEANS TO PROVIDE MINIMUM VENTILATION",
+          "SCOPE OFWORK:ALL LABOR,MATERIALS, EQUIPMENT, AND SERVICES NECESSARY TOCOMPLETETHE REQUIREMENTS SHALL BE OPENABLE AND SHALL BE PROVIDE",
+          "BE ALLOWED UPON WRITTEN APPROVAL FROM THE ARCHITECT. MAKES HEREIN MENTIONED ARE INTENDED TOPOURINGOFCONCRETE ENTIRE BUILDING ASSHOWNONDRAWINGSAND SPECIFICATIONS FICATIONS.ALLSUCHDOORSANDWINDOWSSHALLBEEQUIPPED",
+          "PERMFGRSPECS-SEEMFGR.CATALOGFORSPECIFICREQUIREMENTS",
+          "WITHTECHNICALPROOFEQUALITY PREPARATION:EXAMINEROOF CONSTRUCTIONAND VERIFY SUITABILITYOF SURFACEFOR APPLICATIONOF 5. CONTRACTOR SHALL VERIFY EXACT ROUGH OPENING HEIGHT ITHAMECHANICAL HOLDOPENDEVICE.",
+          "WITH ELECTRICAL SUB-CONTRACTOR. B-CONTRACTOR. OWMANUFACTURERPRIORTOTHESTARTOFROUGHFRAMING.",
+          "CONTRACTOR SHALL NOT COMPLY WITH SUCH ORDER WITHOUT OBTAINING WRITTEN APPROVAL FROM CARPENTRY: PLACE,BEFOREROOFCOVERING IS APPLIED ROUGHFRAMINGSUB-CONTRACTOR",
+          "FROM THE ORIGINAL CONTRACT PRICE BY COMPETITIVE BID PRICES. ES\"AREAPARTOFTHISSPECIFICATION WARRANTY:PROVIDE A WARRANTY IN WRITING, ROOFING TO BE WATER-TIGHT FOR A PERIOD OF TWO (2) WINDOWS. PANELTYPEDOORSSHALLBEUNITSMANUFACTURED BY",
+          "YEARS MINIMUM FROM THE DATE OF ACCEPTANCE 67 UNLESS NOTED OTHERWISE, ANUFACTUREDBYFRENCH",
+          "OWNINTHEDRAWINGSANDTHEREINSPECIFIED,INCLUDINGNECESSARY CLEANUP:ALL DEBRIS RESULTING FROM THE OPERATION OF THIS TRADE SHALL BECLEANED UP AND GLASS",
+          "BOLTS, HANGERS,PLATES, ETC. WHEREWORK INTERFACES REMOVED FROM THE SITE BY THE CONTRACTOR AS THE WORK PROGRESSES. 8. ALL WOOD WINDOWS, INCLUDING",
+          "DECISIONS ARE SUBJECT TO ARBITRATION IN ACCORDANCE WITH THE PREVAILING ARBITRATION PRACTICES",
+          "APPLICABLE FEDERAL, STATE,OR MUNICIPAL LAWS. MANNER. ELECTRICAL WORKS: GLASS AT CERTAIN WINDOWS CIFIEDONWINDOWSCH SSNOTEDOTHERWISEONPLANS.PROVIDEFULLYTEMPERED",
+          "GENERAL:THE\"GENERAL NOTES\"ARE APARTOF THISSPECIFICATION 9 WINDOW UNITS SHALL BE FULLY ASSEMBLED UNITS CONSTRU",
+          "DRAWINGS. ALL EXPOSED MATERIALS SHALL BE SELECTED ATEDONWINDOWSCHEDULEAND/ORPLANS.WINDOWUNITS",
+          "INSPECTIONS GOVERNING THE WORK INCLUDED IN THIS CONTRACT, AND SHALL PAY ALL LAWFUL FEES,",
+          "TAXES, ETC., THEREOF. MEMBERSSHALLBEPROTECTEDINAMANNERTOASSURETHEMAGAINST ELECTRICAL WIRING SYSTEM, INCLUDING TRENCHING AND BACKFILLING FOR THE BUILDING AS SHOWN ON ARM,LOCK,ETC",
+          "GRADING,EXCAVATION,ANDSOILS: CONTRACTORTOINSTALLALLHARDWARE RDWARE. ESSARYHARDWARENOTINCLUDEDINMANUFACTUREDUNIT.",
+          "BEAMS,ETC.FOUNDATIONWALLSANDOTHERLUMBERINC LLS TOBE2XMINIMUM AND THESAME SIZEAS STUD WALLOVER. ALLDOORHARDWARESHALLBEPROVIDEDBYOWNERANDIN",
+          "GENERAL:\"THE GENERAL NOTES\" AREA PART OF THIS SPECIFICATION. 12. D THEIR RESPECTIVE FRAMES SHALL BE STAIN GRADE/PAINT",
+          "ROUGHHARDWARE:FURNISHANDINSTALLALLROUGHHAR AND INSTALLALLROUGH HARDWARENECESSARY TO COMPLETE THEWORK GRADEVERIFYWITHOWNER",
+          "AND EARTHWORK AS CALLED FOR BY THE DRAWINGS AND SPECIFICATIONS AND SHALL IN ALL CASES SEDFORALLEXPOSEDINTERIORWOOD. EXCAVATIONS. HE SHALL ADVISE THE FRAMER OF HIS REQUIREMENTS FOR LOCATING HIS WORK AND SHALL DOOR SCHEDULE NOTES:",
+          "COMPLY WITH THE LOCAL BUILDINGORDINANCES OOD,RAFTERS,FASCIABOARDS,SHALLBEOFPATTERNANDSIZES BE RESPONSIBLE FOR THE ACCURATE PLACEMENT OF ALL INSTALLATIONS.",
+          "INDICATED, EXTERIORDOORFRAMESSHALL BECLEARVER ALL FRENCH DOOR GLAZING TO HAVE TEMPERED GLASS. AVETEMPEREDGLASS",
+          "2.",
+          "FILLING, THE CONTRACTOR SHALL BE RESPONSIBLE FOR THE HAULING OF THIS EARTH FROM THE PREMISES. ALL INTERIOR DOORS TO BE SOLID CORE.",
+          "LANS AND LOCALBUILDINGORDINANCES TO ALL LOCAL ORDINANCES AND REGULATIONS. IF NOT SHOWN ON PLANS, THE CONTRACTOR IS 5. BYOWNER",
+          "UNSUITABLE SOILS ARE ENCOUNTERED BENEATH THE FOOTINGS, THE SAME SHALL BE EXCAVATED AND 2. MANUFACTURED HARDWARE SHALL BE ICBO APPRO VARESHALLBEICBOAPPROVED.DESIGNISBASEDONSIMPSONCOMPANY RESPONSIBLE FOR VERIFICATION OF LOCATION WITH ARCHITECT. R.O.INDICATESFRAMINGROUGH OPENING SIZE.VERIFY SIZE OPENINGSIZE.VERIFYSIZEPERMANUFACTURER",
+          "ELECTRICAL PERMITS: THE CONTRACTOR SHALL OBTAIN ALL ELECTRICAL PERMITS, PAY ALL FEES, AND HAVE SEEELEVATIONSASNEEDED",
+          "AND DRESSING RULESOF THEWESTERNWOODPRO WORK INSPECTED REGULARLY BY THE ELECTRICAL INSPECTOR. GONALL EXTERIORCONDITIONS",
+          "PREVENT DAMAGE TO EXISTINGCURBS, SIDEWALKS, UTILITIES, TREES, OROTHER ITEMS ON THE PROPERTY. INSPECTION SERVICE. 10. HAVEDUALGLAZING ASSATREARELEVATION.VERIFYTYPEWITHOWNER",
+          "4. OFMETALCONFORMINGWITHASTMA-3O7AND HAVINGAMINIMUMYIELD CONDUCTORS TO BE OF SUFFICIENT CAPACITY TO SERVE INDICATED LOADS. MULTI-BREAKER PANELS: SHALL BE FLUSH TYPE \"ZINSCO MAGNATRIP\" OR EQUAL. MAKE PANELS AND VERIFYWALLCONDITIONSFORJAMBEXTENSIONS(SEEPLAN\uff09",
+          "HE SHALL AT NO ADDITIONAL COST TO THE OWNER, FILL THE EXTRA SPACE AS DIRECTED BY THE CERTIFIED BE PREBORED AS FOLLOWS: WS:",
+          "GEOLOGIST CONDUIT: IF CONDUIT IS UNDER FLOOR SLAB, IT SHALL BE STANDARD GALVANIZED THREADED CONDUIT.IF IN",
+          "FILL AND BACKFILL:AFTERCOMPLETION OFCONCRETEWORK, THE GENERAL CONTRACTOR SHALL BACKFILL MASONRYWALLS: MASONRY WALLS: IT MAY BE THIN WALL CONDUIT. WIRE MOLD CONDUIT AND FITTINGS SHALL .CONDUIT.WIREMOLDCONDUITANDFITTINGSSHALL",
+          "AROUND ALL WALLS, FOOTINGS AND FOUNDATIONS WITH CLEAN SOIL FILLS AND BACKFILLS HOFTHEUNTHREADEDSHANK BEUSEDWHERECONDUITCANNOTBECONCEALED",
+          "B.THELEADHOLEFORTHETHREADEDPORTIONSHA VENTILATION FANS: FURNISH AND INSTALL VENTILATING FANS AS INDICATED ON DRAWINGS. NNH",
+          "TAMPED BEFORE THE FOLLOWING LAYER IS PLACED WITH DENSITY AS REQUIRED BY THE SOILS ENGINEER HREADEDPORTION.THE LARGERFIGURE INEACH RANGE SHALLAPPLY TO TELEVISION AND TELEPHONE: TELEVISION AND TELEPHONE: TELEPHONE AND TELEVISION JACKS TO BE LOCATED AS INDICATED ON THE PHONEANDTELEVISIONJACKSTOBELOCATEDASINDICATEDONTHE",
+          "ANDBUILDINGDEPARTMENT ATERDIAMETER. PLANS. LOCATE TERMINAL BOX AT POINT ON BUILDING AS PER PLAN.",
+          "1. ALL GRADES SHALL BE WITHIN .10 FOOT. THE THREADEDPORTIONOFTHESCREWSHALLBEINSERTE IAHAMMER.SOAPOROTHERLUBRICANTSHALLBEUSEDONTHESCREWOR",
+          "2.FOLLOWTHERECOMMENDATIONSOFTHESOILSREPORT ELECTRICALSCHE ELECTRICAL SCHEDULE. ALL FIXTURES TO HAVE CITY APPROVED UL LABEL ADN UNION LABEL. (APPROVEDULIABELADNUNIONLABE",
+          "PENETRATION OF THE THREADED PORTION OF LAG SCREW",
+          "4.REPAIRANY DAMAGE TO THE STREETOR OTHERPRIVATEPROPERTYRESULTING FROM GRADING FLUSH LIGHTS: SHALL BE FURNISHED AND INSTALLED BY THE ELECTRICAL SUB-CONTRACTOR AND SHALL BE",
+          "OPERATIONS. BE BETWEEN THE WOOD AND THE HEAD. HEHEAD NDARDCUTWASHERORINLIEUTHEREOFAMETALPLATEORSTRAPSHALL OF THE KIND AND SIZE SHOWN ON THE DRAWINGS AND IN THE ELECTRICAL LEGEND.",
+          "PROVIDE: GROUND FAULT INTERRUPTER OUTLETS AT ALL EXTERIOR OUTLETS, OUTLETS WITHIN 6\" OF SINKS,",
+          "1.COMPLYWITHALLCONDITIONSOFTHESOILSREPORT BLOCKING: 2X WIDTH SOLID FAUCETS, ETC. BATHROOM, GARAGE, AND AS INDICATED ON ELECTRICAL PLANS. Project Number",
+          "2. THE MAXIMUM ALLOWABLE SOIL PRESSURE. (SEE STRUCTURAL CALC.) CALCULATIONS AND IN THE CONTRACTOR SHALL BE RESPONSIBLE TO: 2509",
+          "UOUSATMID-HEIGHTWITHBLOCKSEQUALTOSTUDS. SET ISSUE",
+          "CONCRETE. B) FLOOR JOISTS: BLOCK AT ENDS, ABOVE BEARING MBLOCKTOBLOCK KATENDS,ABOVEBEARINGWALLS,ANDATINTERMEDIATEPOINTSNOTTO 1. PROVIDE ALL BULBS FOR FIXTURES PROVIDED BY HIM. 2. PROVIDE MAIN SERVICE BREAKER PANEL AND CONDUCT TO ALL APPLIANCES.",
+          "4.BACKFILLSOILS:SHALL BEFREEOFROCKS,VEGETATION,AND DEBRIS,COMPACTINTO PLACE.DO 3. PROVIDE T.V. RACEWAY.",
+          "HAN16'-0\":ONEROWOF2\"BLOCKINGCONTINUOUS. 4. PROVIDE CONDUIT AND WIRE FOR 220 V. BUILDING & SAFETY - 02 10.31.25",
+          "DESIGN STRENGTH.",
+          "SHFLOORANDCEILINGWHENSUCHFINISH HEIGHT EXCEEDS1O-O\"VERTICAL. 6.PROVIDE4O0 AMP SERVICEUNLESS NOTED OTHERWISEONPLANS",
+          "INTERIOR WALL STUDS:2X4'S AT 16\" O.C.EXCEPT",
+          "WITH 2\"SANDFILLOVER.",
+          "7.SEELANDSCAPEPLANFOR LOCATIONOFDRIVEWAYS,PATIOS,WALKS,ANDPOOLAREAS LLPLUMBINGWALLSTYPICAL",
+          "No. Description Date",
+          "Date:",
+          "OCT312025",
+          "GENERALNOTES",
+          "SHEET NO.",
+          "A10.0"
+        ]
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 22,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A10.1",
+            "title": "GENERAL NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 23,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 29,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "T24-2",
+            "title": ""
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 30,
+      "category": "schedules",
+      "data": {
+        "project_name": "HUNT RESIDENCE",
+        "project_address": "571 PASEO MIRAMAR",
+        "architect": "",
+        "structural_engineer": "WAHEED MIRPOOR",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [
+          {
+            "type": "TIMBERSTRAND LSL",
+            "E (PSI)": 1550000,
+            "Fb (PSI)": 2325,
+            "Fv (PSI)": 310,
+            "Fc (perp) (PSI)": 900,
+            "Fc (paral) (PSI)": 2170
+          },
+          {
+            "type": "MICROLLAM LVL",
+            "E (PSI)": 2000000,
+            "Fb (PSI)": 2600,
+            "Fv (PSI)": 285,
+            "Fc (perp) (PSI)": 750,
+            "Fc (paral) (PSI)": 2510
+          },
+          {
+            "type": "PARALLAM PSL 2.2E",
+            "E (PSI)": 2200000,
+            "Fb (PSI)": 2900,
+            "Fv (PSI)": 290,
+            "Fc (perp) (PSI)": 750,
+            "Fc (paral) (PSI)": 2900
+          }
+        ],
+        "concrete_specs": [
+          {
+            "type": "CONC.RET.WALL&FTG",
+            "strength": "3000 PSI"
+          },
+          {
+            "type": "CONC.PILE STANDARD",
+            "strength": "4000 PSI"
+          }
+        ],
+        "nailing_schedule": [
+          {
+            "description": "8-16d Each side of end joint, top plate or other framing",
+            "nails": "common toenail end joints"
+          },
+          {
+            "description": "Ceiling joists to top plate joist, band joist",
+            "nails": "2-16d common toenail Face nail"
+          },
+          {
+            "description": "Roof rafters to ridge valley",
+            "nails": "Face nail"
+          },
+          {
+            "description": "Joist to sill, top plate, or girder",
+            "nails": "Toenail"
+          },
+          {
+            "description": "Rim joist, band joist, or braced wall panels",
+            "nails": "16d common"
+          }
+        ],
+        "notes": [
+          "ALL INFORMATION SHOWN ON THE DRAWINGS IS GIVEN AS THE BEST PRESENT KNOWLEDGE WITHIN GENERALLY ACCEPTED ENGINEERING PRACTICE BUT WITHOUT GUARANTEE OF ACCURACY.",
+          "THE CONTRACTOR SHALL VERIFY AND BE RESPONSIBLE FOR ALL CONTRACT DOCUMENTS, OMISSIONS AND/OR CONFLICTS BETWEEN THE VARIOUS ELEMENTS OF THE CONTRACT DOCUMENTS.",
+          "ALL WORK SHALL CONFORM TO THE REQUIREMENTS OF ALL REGULATING AGENCIES EXERCISING AUTHORITY OVER ANY OF THE WORK, CAL/OSHA, ETC., AND SHALL CONFORM TO THE CALIFORNIA BUILDING CODE 2022.",
+          "THE BEST PRACTICE PREVAILING IN THE VARIOUS TRADES COMPRISING THE WORK.",
+          "ALL LUMBER SHALL BE STRESS GRADE DOUGLAS FIR LARCH, U.N.O.",
+          "ALL WOOD IN DIRECT CONTACT WITH THE GROUND, MASONRY OR CONCRETE SHALL BE TREATED WITH PRESERVATIVE, OR SHALL BE DECAY RESISTANT.",
+          "ALL REINFORCING STEEL, ANCHOR BOLTS, DOWELS, AND INSERTS SHALL BE WELL SECURED IN PLACE PRIOR TO POURING OF CONCRETE OR GROUT.",
+          "WHERE ACTUAL CONDITIONS CONFLICT WITH THE DRAWINGS, THEY SHALL BE REPORTED TO THE ENGINEER SO THAT THE PROPER REVISIONS MAY BE MADE PRIOR TO INSURING COMPLIANCE WITH THE REPORT REQUIREMENTS.",
+          "THE CONTRACTOR SHALL VERIFY AND BE RESPONSIBLE FOR ALL CONTRACT DOCUMENTS, OMISSIONS AND/OR CONFLICTS BETWEEN THE VARIOUS ELEMENTS OF THE CONTRACT DOCUMENTS, ALL DIMENSIONS AND CONDITIONS AT THE SITE, ANY CONDITION WHICH IN HIS OPINION MIGHT ENDANGER THE STABILITY OF THE STRUCTURE, AND INSURING PROPER ALIGNMENT BEFORE PROCEEDING WITH THE WORK AND GET WRITTEN APPROVAL FOR ALTERNATE CONSTRUCTION.",
+          "SUPPORTS, ETC., IS THE SOLE RESPONSIBILITY OF THE CONTRACTOR AND HAS NOT BEEN CONSIDERED BY THE ENGINEER.",
+          "THE CONTRACTOR SHALL PROVIDE SAFE AND ADEQUATE BRACES AND CONNECTIONS TO SUPPORT ITSELF.",
+          "PANEL DETAILS. OPTIONS, IF PROVIDED HEREIN, ARE FOR THE CONTRACTOR'S CONVENIENCE. THE CONTRACTOR SHALL OBTAIN ALL REQUIRED APPROVALS, AND PAY ALL COSTS INCIDENT THERETO.",
+          "ALL ROOF AND PAD DRAINAGE SHALL BE CONDUCTED TO THE STREET IN AN ACCEPTABLE MANNER.",
+          "NO SUBSTITUTION SHALL BE MADE FOR ANY MATERIAL, ARTICLE, METHOD OR PROCESS HEREIN SPECIFIED OR SHOWN ON PLANS UNLESS APPROVED BY THE OWNER AND THE ARCHITECT/ENGINEER."
+        ]
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 31,
+      "category": "schedules",
+      "data": {
+        "project_name": "FIREREBUILDOF2STORYSFLIVINGAREASINGLEFAMLY RESIDENCEWATTACHED2CARGARAGENRWDECKTRELLS",
+        "project_address": "571 PASEO MIRAMAR PACIFIC PALISADES CA 90272",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "SD2.1",
+            "title": "NG DETAILS"
+          },
+          {
+            "sheet_no": "SD2.4",
+            "title": "LEVEL FRAMING PLAN"
+          },
+          {
+            "sheet_no": "SD3.1",
+            "title": "STEEL DETAILS"
+          },
+          {
+            "sheet_no": "SD1",
+            "title": "DIAPHRAGM"
+          },
+          {
+            "sheet_no": "SD1.3",
+            "title": "FOUNDATION DETAILS"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [
+          "COMMON OR BOX NAILS MAY BE USED EXCEPT WHERE OTHERWISE STATED.",
+          "EXCEPT 6 INCHES (152 MM) AT ALL SUPPORTS WHERE SPANS ARE 48 INCHES (1219 MM) OR MORE.",
+          "COMMON OR DEFORMED SHANK.",
+          "COMMON ON PANEL EDGES, 12 INCHES (305 MM) AT INTERMEDIATE SUPPORTS.",
+          "DEFORMED SHANK. 1% MIN.",
+          "CORROSION-RESISTANT SIDING OR CASING NAILS CONFORMING TO THE REQUIREMENTS OF SECTION 2304.3.",
+          "CORROSION-RESISTANT ROOFING NAILS WITH 7/16 INCH-DIAMETER (11 MM) HEAD AND 1 1/2 INCH (38 MM) LENGTH FOR PLATE",
+          "SHEATHING AND 1 1/2 INCH (12.7 MM) SHEATHING AND 1 1/2- INCH (38 MM) LENGTH FOR 25/32 INCH (20MM) SHEATHING",
+          "NOFTHE PANEL, UNLESS OTHERWISE MARKED. CASING OR FINISH NAILS SPACED 6 INCHES (152 MM) ON PANEL EDGES, 12 INCHES (305 MM) AT INTERMEDIATE SUPPORTS.",
+          "PANEL SUPPORTS AT 24 INCHES (610 MM). CASING OR FINISH NAILS SPACED 6 INCHES (152 MM) ON PANEL EDGES, 12 INCHES (305 MM) AT INTERMEDIATE SUPPORTS.",
+          "CORROSION-RESISTANT ROOFING NAILS WITH 7/16 INCH-DIAMETER (11 MM) HEAD AND 1 1/2 INCH (38 MM) LENGTH FOR PLATE."
+        ],
+        "notes": [
+          "STRUCTURAL OBSERVATION PROGRAM",
+          "VERTICAL LOADS: WIND DESIGN FACTORS:",
+          "FLOOR LIVE LOAD: PSF VELOCITY PRESSURE EXPOSURE COEFFICIENTS: 0.7",
+          "EXT. WALL DEAD LOAD:",
+          "BASIC WIND SPEED: 94",
+          "IMPORTANCE FACTOR (CATEGORY II): 1.0",
+          "SEISMIC DESIGN FACTORS:",
+          "FOUNDATION DESIGN: PANEL, UNLESS OTHERWISE MARKED.",
+          "GEOLOGICAL CONSULTING, DATED: AUGUST 1, 2025",
+          "SOIL BEARING VALUE: 3000 PSF AS PER SOIL REPORT NO. 1423-41"
+        ]
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 32,
+      "category": "schedules",
+      "data": {
+        "project_name": "HUNT RESIDENCE",
+        "project_address": "571 PASEO MIRAMAR",
+        "architect": "",
+        "structural_engineer": "WAHEED",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 33,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Typical grade beam reinforcement",
+            "hardware": "Rebar",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Rebar",
+            "description": "Used in grade beam reinforcement",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": [
+          "All rebar to be ASTM A615 Grade 60 unless noted otherwise.",
+          "Concrete to be 4000 psi at 28 days.",
+          "Lap splices to be Class B tension lap splices unless noted otherwise."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 34,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Nailing at splice",
+            "hardware": "16d nails",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "Typical blocking at framing",
+            "hardware": "16d nails",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "Outrigger detail",
+            "hardware": "16d nails",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson A35",
+            "description": "Framing angle",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "Simpson LUS26",
+            "description": "Joist hanger",
+            "qty_mentioned": 2
+          }
+        ],
+        "special_conditions": [
+          "Minimum sill bolt projection: 2 inches",
+          "Allowable holes in LSL, LVL, PSL"
+        ],
+        "notes": [
+          "All nails to be common unless noted otherwise.",
+          "Refer to structural drawings for additional information."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 35,
+      "category": "schedules",
+      "data": {
+        "project_name": "HUNT RESIDENCE",
+        "project_address": "571 PASEO MIRAMAR, CITY OF LOS ANGELES",
+        "architect": "WAHEED MIRPOR",
+        "structural_engineer": "KOBE STRUCTURAL ENGINEERING",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 37,
+      "category": "foundation",
+      "data": {
+        "footing_types": [
+          {
+            "type": "GBM1",
+            "width_in": 12,
+            "depth_in": 18,
+            "top_rf": "2-#5",
+            "bottom_rf": "2-#5",
+            "stirrups": "#4 @12\" O.C.",
+            "linear_feet": 0
+          },
+          {
+            "type": "GBM2",
+            "width_in": 12,
+            "depth_in": 18,
+            "top_rf": "2-#5",
+            "bottom_rf": "2-#5",
+            "stirrups": "#4 @12\" O.C.",
+            "linear_feet": 0
+          }
+        ],
+        "concrete_cubic_yards": 0,
+        "anchor_bolts": {
+          "size": "5/8\" DIA.",
+          "spacing_in": 0,
+          "qty": 0
+        },
+        "hold_downs": [
+          {
+            "model": "HDU11",
+            "qty": 1
+          },
+          {
+            "model": "HDU2",
+            "qty": 2
+          }
+        ],
+        "shearwall_types": [],
+        "notes": [
+          "f'c=3000 PSI",
+          "(*) DENOTES INNER LAYER OF LONG R/F.",
+          "FOR CLOSED STIRRUPS DETAIL, SEE 5/S7.",
+          "#4 @3\" O.C. STIRRUPS WITHIN 2'-0\" FROM EA. SIDE OF RIGID/BRACE FRAME BASE PLATE BOLTS."
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 38,
+      "category": "floor_framing",
+      "data": {
+        "joists": [
+          {
+            "size": "2x10 DF#2",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2-2x6 DF#2",
+            "spacing_in": 0,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x6 DF#2",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "beams": [
+          {
+            "size": "5.25x16 PSL 2.2E",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "7x24 PSL 2.2E",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5.25x14 PSL 2.2E",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "4x10",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "3.5x9.25 PSL 2.2E",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5.25x11.25 PSL 2.2E",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "6x10",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "6x8",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "6x6",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5.25x18 PSL 2.2E",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "4x6",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "4x8",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          }
+        ],
+        "posts": [
+          {
+            "size": "4x6 DF#1",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "4x4",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "6x6",
+            "height_ft": 0,
+            "qty": 0
+          }
+        ],
+        "blocking": {
+          "size": "2x",
+          "linear_feet": 0
+        },
+        "hardware": [
+          {
+            "model": "ST6236",
+            "qty": 0
+          },
+          {
+            "model": "CMST12",
+            "qty": 0
+          },
+          {
+            "model": "MST60",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 117.25
+          }
+        ],
+        "notes": [
+          "WHERE POST SIZES CARRYING MULTIPLE BEAMS CONFLICT, USE LARGER SIZE PER TABLE.",
+          "ALL BEAMS AND HEADERS TO BE DF #1, U.N.O.",
+          "FASTENERS IN PRESERVATIVE TREATED WOOD OR FIRE RETARDANT TREATED WOOD SHALL BE OF HOT DIPPED ZINC COATED GALVANIZED STEEL OR STAINLESS STEEL.",
+          "ROOF DIAPHRAGM NAILING TO BE INSPECTED BEFORE COVERING. FACE GRAIN OF PLYWOOD SHALL BE PERPENDICULAR TO SUPPORTS. FLOOR SHALL HAVE TONGUE AND GROOVE OR BLOCKED PANEL EDGES. PLYWOOD SPANS SHALL CONFORM WITH TABLE 2304.8(1)",
+          "SOLID BLOCKING SHALL BE PROVIDED AT ALL HORIZONTAL JOINTS OCCURRING IN BRACED WALL PANELS.",
+          "ROOF DIAPHRAGM: ROOFING (10 PSF MAX.) OVER 1/2\" APA RATED SHTG w/ 10d @ 6\" o.c. B.N., 10d @ 6\" o.c. E.N., 10d @ 12\" o.c. F.N. *BLOCK ALL EDGES* SEE 5/SD2"
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "joist_span_ft": 14.17,
+        "joist_spacing_in": 16,
+        "floor_width_ft": 82,
+        "beam_spans": [
+          {
+            "label": "RBM1",
+            "length_ft": 16.42
+          },
+          {
+            "label": "HDR1",
+            "length_ft": 14.17
+          },
+          {
+            "label": "RBM2",
+            "length_ft": 13.58
+          },
+          {
+            "label": "HDR13",
+            "length_ft": 12.0
+          },
+          {
+            "label": "HDR7",
+            "length_ft": 14.25
+          }
+        ],
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 39,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "TYP. CONC. GBM CONN. DETAIL",
+            "hardware": "Anchor bolts",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "TYP. HOLDOWN CONNECTION W/ (E)CRNN GBM/CONC. WALL",
+            "hardware": "Holdown strap",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "AB",
+            "description": "Anchor Bolt",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "HD",
+            "description": "Holdown Strap",
+            "qty_mentioned": 2
+          }
+        ],
+        "special_conditions": [
+          "AT NEW CONC. WALL",
+          "AT STEM WALL"
+        ],
+        "notes": [
+          "SLAB ON GRADE DETAIL",
+          "SECTION AT CONC. STEM WALL"
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 40,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "WOOD STAIR DETAIL W/ CONC. RET. WALL",
+            "hardware": "SIM. HANGER",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          },
+          {
+            "description": "WOOD POST DETAIL AT EXISTING CONC. WALL",
+            "hardware": "POST BASE",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "(N)CONC. BRACKET TO (E)GBM CONN. DETAIL",
+            "hardware": "CONC. BRACKET",
+            "lumber_sizes": []
+          },
+          {
+            "description": "(E)GBM TO (N)GBM CONN. DETAIL",
+            "hardware": "BOLTS",
+            "lumber_sizes": [
+              "6x12"
+            ]
+          },
+          {
+            "description": "(N)STEEL COLUMN AT (E)PILE",
+            "hardware": "BASE PLATE",
+            "lumber_sizes": []
+          },
+          {
+            "description": "(N)GBM CONN. W/ (E)GBM",
+            "hardware": "BOLTS",
+            "lumber_sizes": [
+              "6x12"
+            ]
+          },
+          {
+            "description": "FBM TO CONC. WALL CONN.",
+            "hardware": "ANCHOR BOLTS",
+            "lumber_sizes": []
+          },
+          {
+            "description": "(N)WOOD POST DETAIL AT (E)GBM",
+            "hardware": "POST BASE",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "SHEAR WALL AT (E) EXTERIOR GBM",
+            "hardware": "HOLDOWN",
+            "lumber_sizes": []
+          },
+          {
+            "description": "STEEL PIPE COL. BASE PLATE CONN. AT (E)GBM",
+            "hardware": "BASE PLATE",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "SIM. HANGER",
+            "description": "Hanger for wood stair",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "POST BASE",
+            "description": "Base for wood post",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "CONC. BRACKET",
+            "description": "Concrete bracket for connection",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "BOLTS",
+            "description": "Bolts for GBM connection",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "BASE PLATE",
+            "description": "Base plate for steel column",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "ANCHOR BOLTS",
+            "description": "Anchor bolts for wall connection",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HOLDOWN",
+            "description": "Holdown for shear wall",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Ensure proper alignment of wood posts",
+          "Verify bolt tightness for all connections"
+        ],
+        "notes": [
+          "All hardware to be galvanized.",
+          "Refer to structural engineer for any discrepancies."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 41,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Typical Pile Detail",
+            "hardware": "Anchor bolts",
+            "lumber_sizes": [
+              "6x6"
+            ]
+          },
+          {
+            "description": "Infloor Joist Conn. w/ (E)GBM",
+            "hardware": "Joist hangers",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          },
+          {
+            "description": "Floor Joist Conn. w/ Conc. Ret. Wall",
+            "hardware": "Anchor bolts",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          },
+          {
+            "description": "Shear Transfer Detail",
+            "hardware": "Shear plates",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Infloor Joist Conn. Detail",
+            "hardware": "Joist hangers",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          },
+          {
+            "description": "Conc. Ret. Wall (RW1) Detail",
+            "hardware": "Anchor bolts",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "AB123",
+            "description": "Anchor bolts",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "JH456",
+            "description": "Joist hangers",
+            "qty_mentioned": 8
+          },
+          {
+            "model": "SP789",
+            "description": "Shear plates",
+            "qty_mentioned": 2
+          }
+        ],
+        "special_conditions": [
+          "Ensure all connections are weatherproof.",
+          "Use treated lumber for exterior connections."
+        ],
+        "notes": [
+          "Verify all dimensions on site.",
+          "All hardware to be galvanized."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 42,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "INFJ CONN. DETAIL W/ @RET. WALL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6",
+              "2x8"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson Strong-Tie",
+            "description": "Metal connector for framing",
+            "qty_mentioned": 4
+          }
+        ],
+        "special_conditions": [
+          "Ensure proper alignment with retaining wall",
+          "Use corrosion-resistant hardware"
+        ],
+        "notes": [
+          "Verify all dimensions on site",
+          "Consult engineer for any discrepancies"
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 43,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Wood post detail at new stem wall",
+            "hardware": "Simpson ABU66",
+            "lumber_sizes": [
+              "6x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson ABU66",
+            "description": "Post base",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Ensure proper drainage away from the wall",
+          "Use pressure-treated wood for posts"
+        ],
+        "notes": [
+          "All dimensions are in inches unless otherwise noted.",
+          "Verify all dimensions on site before proceeding with construction."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 44,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "K.P./POST TO HDR/BEAM CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4",
+              "4x6"
+            ]
+          },
+          {
+            "description": "RIDGE CONN. DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          },
+          {
+            "description": "EXTERIOR SHEAR AT WINDOW",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "SHEAR AT EXTERIOR WALL DOOR OPENING",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "TYP. POST TO BEAM CONNECTION",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4",
+              "4x6"
+            ]
+          },
+          {
+            "description": "RAFTER TO WALL DETAIL/VAULTED CEILING",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "NON-BEARING STUD WALL AT NEW WOOD FLOOR",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "TYP. ROOF / FLOOR PLYWOOD SHEATHING",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "TYP. COLLECTOR DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "TYPICAL FLOOR HOLDOWN",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "JOIST/BEAM TO BEAM HANGER CONNECTION",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson Strong-Tie",
+            "description": "Metal connectors for wood framing",
+            "qty_mentioned": 10
+          },
+          {
+            "model": "Nails",
+            "description": "Fasteners for wood connections",
+            "qty_mentioned": 50
+          }
+        ],
+        "special_conditions": [
+          "For max condition, use specified hardware.",
+          "For end condition, adjust hardware as needed."
+        ],
+        "notes": [
+          "All connections to comply with local building codes.",
+          "Verify all dimensions on site before construction.",
+          "Use corrosion-resistant hardware in exterior applications."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 45,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Ridge Beam to Post Connection",
+            "hardware": "Simpson Strong-Tie HUCQ410",
+            "lumber_sizes": [
+              "4x10",
+              "4x12"
+            ]
+          },
+          {
+            "description": "Interior Shearwall Roof Transfer",
+            "hardware": "Simpson Strong-Tie LUS26",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "HDR to RR Connection",
+            "hardware": "Simpson Strong-Tie H1",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "HUCQ410",
+            "description": "Heavy Duty Joist Hanger",
+            "qty_mentioned": 3
+          },
+          {
+            "model": "LUS26",
+            "description": "Face Mount Joist Hanger",
+            "qty_mentioned": 5
+          },
+          {
+            "model": "H1",
+            "description": "Hurricane Tie",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "For wind loads exceeding 110 mph, additional bracing is required.",
+          "Use treated lumber for all exterior connections."
+        ],
+        "notes": [
+          "All hardware to be installed per manufacturer's specifications.",
+          "Verify all dimensions on site before fabrication.",
+          "All lumber to be Douglas Fir #2 or better."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 46,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "TYP. WOOD POST DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4",
+              "2x4"
+            ]
+          },
+          {
+            "description": "PERP. CJ TO STUD WALL CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "RBM/FBM TO POST CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "SKEWED BEAM TO POST CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "BENT STRAP DETAIL AT CORNER",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "SLOPED DRAG STRAP DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "ROOF JOIST TO RJ CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "SHEAR TRANSFER DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "RR AT DBM CONNECTION",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "BEAM TO POST CONN. DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "TYP. GLASS GUARDRAIL DETAIL",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "DJ TO FBM CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "DBM TO FBM CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "WOOD BEAM TO BEAM CONCEALED CONN.",
+            "hardware": "Simpson Strong-Tie",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson Strong-Tie",
+            "description": "Various connectors",
+            "qty_mentioned": 14
+          }
+        ],
+        "special_conditions": [
+          "AT RIDGE",
+          "AT ROOF PLATE TO STUD WALL INTERFACE",
+          "CONCRETE CONDITION",
+          "T-JUNCTION"
+        ],
+        "notes": [
+          "All connections to be verified by engineer.",
+          "Use specified hardware for each connection.",
+          "Ensure proper alignment and leveling."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 47,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Shear Transfer Detail at Beam",
+            "hardware": "Simpson Strong-Tie A35",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "Interior Floor Shear Transfer Detail",
+            "hardware": "Simpson Strong-Tie LUS26",
+            "lumber_sizes": [
+              "2x8"
+            ]
+          },
+          {
+            "description": "Section Thru California Framing at Vaulted Ceiling",
+            "hardware": "Simpson Strong-Tie H1",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          },
+          {
+            "description": "Shear Wall at New FBM w/ FJ",
+            "hardware": "Simpson Strong-Tie LUS28",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          },
+          {
+            "description": "Shearwall Post at FBM",
+            "hardware": "Simpson Strong-Tie A35",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "Typical Floor Strap Detail",
+            "hardware": "Simpson Strong-Tie MSTC",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Section Thru FBM w/ Parall. FJ",
+            "hardware": "Simpson Strong-Tie LUS210",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          },
+          {
+            "description": "FJ to DBM Conn.",
+            "hardware": "Simpson Strong-Tie H2.5A",
+            "lumber_sizes": [
+              "2x8"
+            ]
+          },
+          {
+            "description": "FBM to DBM Conn. Detail",
+            "hardware": "Simpson Strong-Tie LUS26",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Shear Wall at New FBM w/ FJ",
+            "hardware": "Simpson Strong-Tie LUS28",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "A35",
+            "description": "Framing Angle",
+            "qty_mentioned": 3
+          },
+          {
+            "model": "LUS26",
+            "description": "Joist Hanger",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "H1",
+            "description": "Hurricane Tie",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "LUS28",
+            "description": "Joist Hanger",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "MSTC",
+            "description": "Strap Tie",
+            "qty_mentioned": 5
+          },
+          {
+            "model": "LUS210",
+            "description": "Joist Hanger",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "H2.5A",
+            "description": "Hurricane Tie",
+            "qty_mentioned": 3
+          }
+        ],
+        "special_conditions": [
+          "Vaulted ceiling requires additional bracing",
+          "Shear wall must be continuous from foundation to roof"
+        ],
+        "notes": [
+          "All hardware to be installed per manufacturer's specifications.",
+          "Verify all dimensions on site before fabrication.",
+          "Use pressure-treated lumber where in contact with concrete."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 48,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Typical top plate splice at corner",
+            "hardware": "3-16d nails",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "Perimeter BM connection detail",
+            "hardware": "Simpson LUS26",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Shear transfer at floor depression",
+            "hardware": "Simpson A35",
+            "lumber_sizes": [
+              "2x8"
+            ]
+          },
+          {
+            "description": "Section thru FBM with parallel DJ",
+            "hardware": "Simpson H2.5A",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          },
+          {
+            "description": "Section thru floor to deck",
+            "hardware": "Simpson LUS28",
+            "lumber_sizes": [
+              "2x12"
+            ]
+          },
+          {
+            "description": "DBM to FJ connection",
+            "hardware": "Simpson H1",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson LUS26",
+            "description": "Joist hanger",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "Simpson A35",
+            "description": "Framing angle",
+            "qty_mentioned": 8
+          },
+          {
+            "model": "Simpson H2.5A",
+            "description": "Hurricane tie",
+            "qty_mentioned": 6
+          },
+          {
+            "model": "Simpson LUS28",
+            "description": "Joist hanger",
+            "qty_mentioned": 10
+          },
+          {
+            "model": "Simpson H1",
+            "description": "Hurricane tie",
+            "qty_mentioned": 12
+          }
+        ],
+        "special_conditions": [
+          "Stagger top connection to beam/wall",
+          "Stagger bottom connection to beam/wall",
+          "Lateral support to stud wall connection"
+        ],
+        "notes": [
+          "All nails to be 16d unless noted otherwise.",
+          "Refer to structural calculations for additional details.",
+          "Ensure all connections are tight and secure."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 49,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "FBM/HDR to Post Conn.",
+            "hardware": "Simpson Strong-Tie HUCQ410",
+            "lumber_sizes": [
+              "4x10"
+            ]
+          },
+          {
+            "description": "FBM to FBM Conn. Detail",
+            "hardware": "Simpson Strong-Tie LUS26",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Shear Transfer Detail",
+            "hardware": "Simpson Strong-Tie A35",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "HUCQ410",
+            "description": "Simpson Strong-Tie",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "LUS26",
+            "description": "Simpson Strong-Tie",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "A35",
+            "description": "Simpson Strong-Tie",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "All members shall be treated to D.F. #1"
+        ],
+        "notes": [
+          "Note: All dimensions are in inches unless otherwise specified."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 50,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "WF BM TO POST CONN DETAIL",
+            "hardware": "Bolts, Welds",
+            "lumber_sizes": [
+              "W10x22",
+              "W12x26"
+            ]
+          },
+          {
+            "description": "TYPICAL FLOOR HOLDDOWN AT STEEL BEAM",
+            "hardware": "Holdown",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          },
+          {
+            "description": "FJ TO STEEL BEAM CONN",
+            "hardware": "Joist Hanger",
+            "lumber_sizes": [
+              "2x8"
+            ]
+          },
+          {
+            "description": "POST ABV AT WF STEEL BEAM",
+            "hardware": "Base Plate",
+            "lumber_sizes": [
+              "W8x10"
+            ]
+          },
+          {
+            "description": "HSS HDR TO WOOD BEAM CONN",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "HSS 6x6"
+            ]
+          },
+          {
+            "description": "DRAG STRAP DETAIL W/ HDR",
+            "hardware": "Strap",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "HSS HDR TO WOOD POST DETAIL",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "HSS 4x4"
+            ]
+          },
+          {
+            "description": "SECTION THRU WF BM",
+            "hardware": "Welds",
+            "lumber_sizes": [
+              "W10x22"
+            ]
+          },
+          {
+            "description": "SHEARWALL POST AT FBM",
+            "hardware": "Anchor Bolts",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "WFBM TO WOOD BM CONN. DETAIL",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "W12x26"
+            ]
+          },
+          {
+            "description": "STEEL BEAM TO STEEL BEAM CONN. DETAIL",
+            "hardware": "Bolts, Welds",
+            "lumber_sizes": [
+              "W10x22",
+              "W12x26"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "H1",
+            "description": "Holdown",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "B1",
+            "description": "Bolt",
+            "qty_mentioned": 12
+          },
+          {
+            "model": "W1",
+            "description": "Weld",
+            "qty_mentioned": 8
+          },
+          {
+            "model": "S1",
+            "description": "Strap",
+            "qty_mentioned": 6
+          }
+        ],
+        "special_conditions": [
+          "Without Mauer",
+          "With Mauer",
+          "End Condition",
+          "MT Condition"
+        ],
+        "notes": [
+          "All connections to be verified by engineer.",
+          "Use specified hardware only.",
+          "Ensure all welds are continuous."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 51,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "WD BM-WF BM (WITH NAILER) CONN.",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "2x6",
+              "2x8"
+            ]
+          },
+          {
+            "description": "STEEL BEAM TO DJ CONN. DETAIL",
+            "hardware": "Bolts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "TYPICAL WF BM WELDED CONN. DETAIL",
+            "hardware": "Welds",
+            "lumber_sizes": []
+          },
+          {
+            "description": "WF BEAM MOMENT CONNECTION",
+            "hardware": "Bolts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "STEEL BEAM TO STEEL BEAM CONN. DETAIL",
+            "hardware": "Bolts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SECTION THRU DECK",
+            "hardware": "Bolts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "TYP. WF. CONN. TO STEEL PIPE COLUMN",
+            "hardware": "Bolts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "STEEL BEAM NOTCHING DETAIL",
+            "hardware": "Bolts",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "A325",
+            "description": "High-strength bolts",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "Weld",
+            "description": "Welds for connections",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Ensure proper alignment of beams before welding.",
+          "Verify bolt tension after installation."
+        ],
+        "notes": [
+          "All connections to be inspected by a certified inspector.",
+          "Use only specified hardware for connections."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 54,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Connection at beam to post",
+            "hardware": "2x6 for structural frame",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Connection at joist to beam",
+            "hardware": "Joist hanger",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson LUS210",
+            "description": "Joist hanger",
+            "qty_mentioned": 3
+          }
+        ],
+        "special_conditions": [
+          "Use non-combustible materials for decking"
+        ],
+        "notes": [
+          "All lumber to be pressure treated.",
+          "Contractor to verify all dimensions on site.",
+          "Refer to structural plans for additional details."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 56,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "SEDIMENTS AND OTHER MATERIALS SHALL BE TRACKED FROM THE SITE BY VEHICLE TRAFFIC.",
+          "STABILIZED CONSTRUCTION ENTRANCE SHALL BE : Sandbags/Gravel Bags",
+          "EXCESS AND WASTE CONCRETE SHALL NOT BE WASHED INTO THE STREET OR INTO A DRAIN STREET OR INTO A DRAINAGE",
+          "FOR WASHOUT OF CONCRETE AND MOTOR PRODUCTS, A DESIGNATED CONTAINMENT FACILITY OF SUFFICIENT CAPACITY TO RETAIN LIQUID AND WASTE SHALL BE PROVIDED ONSITE.",
+          "SLURRY FROM CONCRETE AND ASPHALT SAW CUTTING SHALL BE VACUUMED OR CONTAINED AND DISPOSED OF PROPERLY.",
+          "CONTRACTOR SHALL MITIGATE AND STABILIZE ALL ONSITE AREAS DISTURBED BY CONSTRUCTION OR GRADING ACTIVITIES BY EMPLOYING ESTABLISHED BEST MANAGEMENT PRACTICES (BMPs).",
+          "CONTRACTOR SHALL INSTALL INLET PROTECTION (BARRIERS) TO CONTROL SEDIMENT COUPLED WITH PARKING AREA AND ACCESS MUD CONTROL.",
+          "CONTRACTOR SHALL EMPLOY DUST-CONTROL PALLIATIVES TO THE CONSTRUCTION SITE, WHICH MAY INCLUDE WATERING AND/OR AN APPROVED PALLIATIVE TO SLOPE AREAS.",
+          "ANY INSTALLED PORTABLE BATHROOMS SHALL ADHERE TO WM-9 WASTE MANAGEMENT BMPs.",
+          "ANY STORAGE OR DISPOSAL AREAS SHALL ADHERE TO WM-1 WASTE MANAGEMENT BMPs.",
+          "ANY STORAGE OF PAINTS AND/OR CHEMICALS SHALL ADHERE TO WM-1, WM-4 AND WM-5 WASTE MANAGEMENT BMPs.",
+          "CONTRACTOR SHALL INSTALL AND MAINTAIN A CONCRETE WASHOUT AREA PER WM-8 BMP."
+        ]
+      },
+      "method": "ocr_text"
+    }
+  ],
+  "_ocr_hardware_counts": {
+    "A35": 36,
+    "LTP4": 16,
+    "CS16": 1,
+    "CMST14": 1,
+    "CMST12": 10,
+    "MST60": 1,
+    "ST6236": 24,
+    "HDU11": 1,
+    "CMSTC16": 2,
+    "MSTC16": 2,
+    "HDU2": 2,
+    "HDU4": 1,
+    "SSTB20": 1,
+    "HDU5": 1,
+    "SSTB24": 1,
+    "HDU8": 2,
+    "SSTB28": 1,
+    "HDU14": 1,
+    "LSTA24": 1,
+    "MST48": 1
+  },
+  "hardware_by_phase": {
+    "foundation": [
+      {
+        "model": "HDU11",
+        "qty": 1
+      },
+      {
+        "model": "HDU2",
+        "qty": 2
+      },
+      {
+        "model": "HDU4",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB20",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU5",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB24",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU8",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB28",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU14",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "floor_framing": [
+      {
+        "model": "LUS26",
+        "qty": 8
+      },
+      {
+        "model": "HUCQ410",
+        "qty": 3
+      },
+      {
+        "model": "LUS28",
+        "qty": 10
+      },
+      {
+        "model": "LUS210",
+        "qty": 3
+      }
+    ],
+    "wall_framing": [
+      {
+        "model": "A35",
+        "qty": 36,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "LTP4",
+        "qty": 16,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CS16",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CMST14",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CMST12",
+        "qty": 10,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "MST60",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "ST6236",
+        "qty": 24,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CMSTC16",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "MSTC16",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "LSTA24",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "MST48",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "roof_framing": [
+      {
+        "model": "H2.5A",
+        "qty": 6
+      },
+      {
+        "model": "H1",
+        "qty": 12
+      }
+    ],
+    "general": [
+      {
+        "model": "DTT2Z",
+        "qty": 2
+      },
+      {
+        "model": "HD",
+        "qty": 2
+      },
+      {
+        "model": "CONC. BRACKET",
+        "qty": 1
+      },
+      {
+        "model": "ABU66",
+        "qty": 1
+      },
+      {
+        "model": "A325",
+        "qty": 4
+      }
+    ]
+  },
+  "quantities": {
+    "total_sqft": 2000,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "2x10 DF#2",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2-2x6 DF#2",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2x6 DF#2",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 233,
+        "stud_length_ft": 10,
+        "base_qty": 385,
+        "waste_pct": 10,
+        "estimated_qty": 423,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 350,
+        "stud_length_ft": 10,
+        "base_qty": 578,
+        "waste_pct": 10,
+        "estimated_qty": 636,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 63,
+        "waste_pct": 10,
+        "estimated_qty": 69,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 53,
+        "waste_pct": 10,
+        "estimated_qty": 58,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 82,
+        "waste_pct": 10,
+        "estimated_qty": 90,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [],
+    "rafters": [],
+    "beams": []
+  }
+}

@@ -1,0 +1,43 @@
+======================================================================
+START: Paseo Miramar (/home/lap-68/Downloads/571 Paseo Miramar RTI Stamped Plans.pdf)
+======================================================================
+  PDF classification: {'total_pages': 57, 'text_pages': 0, 'ratio': 0.0, 'kind': 'scanned'}
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/google/api_core/_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.0) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+  [  5%] classifying: Analysing PDF...
+  [  8%] classifying: Classifying 57 pages via Vision...
+  [  9%] classifying: Classified 4/57 pages
+  [ 11%] classifying: Classified 8/57 pages
+  [ 13%] classifying: Classified 12/57 pages
+  [ 15%] classifying: Classified 16/57 pages
+  [ 17%] classifying: Classified 20/57 pages
+  [ 19%] classifying: Classified 24/57 pages
+  [ 21%] classifying: Classified 28/57 pages
+  [ 23%] classifying: Classified 32/57 pages
+  [ 25%] classifying: Classified 36/57 pages
+  [ 26%] classifying: Classified 40/57 pages
+  [ 28%] classifying: Classified 44/57 pages
+  [ 30%] classifying: Classified 48/57 pages
+  [ 32%] classifying: Classified 52/57 pages
+  [ 34%] classifying: Classified 56/57 pages
+  [ 35%] classifying: Classified 57/57 pages
+  [ 38%] classifying: Found 34 relevant pages out of 57 total
+  [ 53%] extracting: Extracting data from 34 pages...
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_server_det', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_det`.[0m
+[32mCreating model: ('PP-OCRv5_server_rec', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_rec`.[0m
+  [ 80%] extracting: Extracted 34 pages (1 errors)
+  [ 85%] aggregating: Aggregating results...
+  [ 90%] aggregating: Aggregation complete
+  [ 91%] ocr: Extracting footing dimensions from 1 foundation page(s)...
+  [ 93%] ocr: Footing LF: 35.2 ft
+  [ 94%] ocr: Counting hardware callouts on 24 pages...
+  [ 95%] ocr: Hardware: 19 types from callouts
+  [ 96%] callout_engine: Detecting callouts on 3 plan page(s)...
+  [ 96%] callout_engine: No text-layer callouts — trying vision detection...
+  [ 97%] callout_engine: No callouts found on plan pages
+DONE: Paseo Miramar in 77.1 min -> /home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/output/run/v1/paseo_miramar
