@@ -1,0 +1,2979 @@
+{
+  "project": {
+    "name": "FIRE REBUILT NEW SFD by me",
+    "address": "508 V\u00cdA DE LA PAZ, PACIFIC PALISADES, CA 90272",
+    "architect": "",
+    "structural_engineer": "MILAD KAZEMI C92143",
+    "total_sqft": 0,
+    "sheet_list": [
+      {
+        "sheet_no": "",
+        "title": "NAILING SCH. / NOTES"
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "CONTINUOUS CONCRETE FOOTING",
+        "width_in": 16,
+        "depth_in": 24,
+        "top_rf": "2-#5",
+        "bottom_rf": "2-#5",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "REINFORCED FOOTING (DETAIL 1)",
+        "width_in": 22,
+        "depth_in": 24,
+        "top_rf": "#5 @ 6\" E.W.",
+        "bottom_rf": "#5 @ 6\" E.W.",
+        "stirrups": "#4 STIRRUPS @ 6\" O.C.",
+        "linear_feet": 6.33
+      },
+      {
+        "type": "GRADE BEAM (SECTION X-X)",
+        "width_in": 22,
+        "depth_in": 24,
+        "top_rf": "#4 @ 6\" O.C.",
+        "bottom_rf": "#4 @ 6\" O.C.",
+        "stirrups": "10-#4",
+        "linear_feet": 0
+      },
+      {
+        "type": "CONTINUOUS FOOTING (2-#4)",
+        "width_in": 16,
+        "depth_in": 24,
+        "top_rf": "2-#4",
+        "bottom_rf": "2-#4",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "CONTINUOUS FOOTING (2-#5)",
+        "width_in": 16,
+        "depth_in": 24,
+        "top_rf": "2-#5",
+        "bottom_rf": "2-#5",
+        "stirrups": "",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 0,
+    "total_lf": 0,
+    "anchor_bolts": {
+      "size": "5/8\" \u00d8",
+      "spacing_in": 12,
+      "qty": 0
+    },
+    "hold_downs": [],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "2x10 ROOF RAFTER",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210"
+      },
+      {
+        "size": "2-2x10 CEILING JOIST",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210"
+      },
+      {
+        "size": "2x12 FLOOR JOIST",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210"
+      },
+      {
+        "size": "DBL FLOOR JOIST",
+        "spacing_in": 0,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210-2"
+      }
+    ],
+    "beams": [
+      {
+        "size": "5.25x11.25 PSL HDR.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x11.25 Parallam FLUSH CEG. BM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x11.25 Parallam FLUSH BM.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "3.5x11.25 PSL HDR.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x10 HDR",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x8 BM.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "2x12 RDG. BRD.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "2x16 PSL RDG. BM.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      }
+    ],
+    "posts": [
+      {
+        "size": "4X4",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "4X8",
+        "height_ft": 0,
+        "qty": 0
+      }
+    ],
+    "blocking": {},
+    "hardware": [
+      {
+        "model": "HFX-12x8",
+        "qty": 2
+      },
+      {
+        "model": "HFX-24x10",
+        "qty": 4
+      },
+      {
+        "model": "HFX-21x10",
+        "qty": 2
+      },
+      {
+        "model": "HFX-24x8",
+        "qty": 2
+      }
+    ],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "wall_framing": {
+    "exterior_walls": {
+      "linear_feet": 0,
+      "stud_size": "",
+      "stud_spacing_in": 0,
+      "height_ft": 0
+    },
+    "interior_walls": {},
+    "headers": [
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      }
+    ],
+    "sheathing": {},
+    "hardware": [],
+    "shearwall_types": [
+      {
+        "type": "3",
+        "total_lf": 33.5,
+        "_page": 3
+      },
+      {
+        "type": "4",
+        "total_lf": 13.0,
+        "_page": 3
+      },
+      {
+        "type": "5",
+        "total_lf": 15.75,
+        "_page": 3
+      },
+      {
+        "type": "1",
+        "total_lf": 118.25,
+        "_page": 4
+      },
+      {
+        "type": "3",
+        "total_lf": 33.5,
+        "_page": 4
+      },
+      {
+        "type": "4",
+        "total_lf": 13.0,
+        "_page": 4
+      },
+      {
+        "type": "5",
+        "total_lf": 15.75,
+        "_page": 4
+      },
+      {
+        "type": "1",
+        "total_lf": 20,
+        "_page": 4
+      },
+      {
+        "type": "2",
+        "total_lf": 15,
+        "_page": 4
+      },
+      {
+        "type": "3",
+        "total_lf": 10,
+        "_page": 4
+      },
+      {
+        "type": "1",
+        "total_lf": 57.0,
+        "_page": 5
+      },
+      {
+        "type": "3",
+        "total_lf": 10.0,
+        "_page": 5
+      },
+      {
+        "type": "4",
+        "total_lf": 6.0,
+        "_page": 5
+      }
+    ],
+    "shearwall_schedule": [
+      {
+        "type": "1",
+        "transfer_spacing_in": 16,
+        "transfer_hardware": "A35",
+        "_page": 4
+      },
+      {
+        "type": "2",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "LTP4",
+        "_page": 4
+      },
+      {
+        "type": "3",
+        "transfer_spacing_in": 0,
+        "transfer_hardware": "",
+        "_page": 4
+      }
+    ],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "roof_framing": {
+    "rafters": [
+      {
+        "size": "2x10",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x10 (Ceiling Joists)",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "ridge_beam": {
+      "size": "3.5x11.25 PSL / 2x12",
+      "linear_feet": 0
+    },
+    "hip_valley": [
+      {
+        "type": "Hip",
+        "size": "2x12",
+        "linear_feet": 0
+      }
+    ],
+    "sheathing": {},
+    "hardware": [],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "framing_details": [
+    {
+      "description": "2X LEDGER W/2 - 1/4\" \u00d8 X 5\" SCREWS NAILS @ 8\"o.c.",
+      "hardware": "1/4\" \u00d8 X 5\" SCREWS",
+      "lumber_sizes": [
+        "2X LEDGER"
+      ]
+    },
+    {
+      "description": "2 X C.J. LEDGER W/ 16d NAILS @ 6\" O.C. STAG.",
+      "hardware": "16d NAILS",
+      "lumber_sizes": [
+        "2 X C.J. LEDGER"
+      ]
+    },
+    {
+      "description": "2 X FLAT W/ 2- 16d NAILS PER RAFTER.",
+      "hardware": "16d NAILS",
+      "lumber_sizes": [
+        "2 X FLAT"
+      ]
+    },
+    {
+      "description": "4X SOLID BLK'G FLAT W/ SIMP. A35 (3 AT EACH END AS SHOWN)",
+      "hardware": "SIMP. A35",
+      "lumber_sizes": [
+        "4X SOLID BLK'G"
+      ]
+    },
+    {
+      "description": "2x BLK'G W/ 4-16d NAILS PER BLK'G",
+      "hardware": "16d NAILS",
+      "lumber_sizes": [
+        "2x BLK'G"
+      ]
+    },
+    {
+      "model": "SIMP. A-35",
+      "description": "Angle bracket",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. MST",
+      "description": "Strap tie",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. ECCQ",
+      "description": "Post cap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. HUCQ410-SDS",
+      "description": "Hanger",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. LTP4",
+      "description": "Lateral tie plate",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. U28",
+      "description": "Hanger",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "5- 16d NAILS AS SHOWN. PER OVERLAP. (TYP.)",
+      "hardware": "16d NAILS",
+      "lumber_sizes": []
+    },
+    {
+      "description": "2 X 6 STUDS @ 16\" O.C.",
+      "hardware": "",
+      "lumber_sizes": [
+        "2 X 6"
+      ]
+    },
+    {
+      "description": "SIMP. A-35 AS PER S.W.S",
+      "hardware": "SIMP. A-35",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SIMP. H3 PER RAFTER U.N.O.",
+      "hardware": "SIMP. H3",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SIMPSON ST. 2215 @ 32\" O.C",
+      "hardware": "SIMPSON ST. 2215",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SIMP. U-26 E.N. @ 32\" O.C",
+      "hardware": "SIMP. U-26",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SIMP. ECCQ 44 BM/HDR AS PER PLAN",
+      "hardware": "SIMP. ECCQ 44",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SIMP. CCQ 44",
+      "hardware": "SIMP. CCQ 44",
+      "lumber_sizes": []
+    },
+    {
+      "description": "2X4 CRIPPLE STUDS @ 32\" O.C",
+      "hardware": "",
+      "lumber_sizes": [
+        "2X4"
+      ]
+    },
+    {
+      "description": "2X4 FLAT PLATE W/ TWO 16d NAILS PER CLG. JOIST",
+      "hardware": "16d NAILS",
+      "lumber_sizes": [
+        "2X4"
+      ]
+    },
+    {
+      "description": "2-16d NAILS @ 8\"O.C. STAG. TYPICAL HIP SUPPORT DETAIL",
+      "hardware": "16d NAILS",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SIMP. ECCQ POST CAP BEAM & POST TYPICAL DETAIL",
+      "hardware": "SIMP. ECCQ",
+      "lumber_sizes": []
+    },
+    {
+      "description": "2 X 4 RAKE E.N. @ 6\" O.C.",
+      "hardware": "",
+      "lumber_sizes": [
+        "2 X 4"
+      ]
+    },
+    {
+      "description": "3 X 4 PLATE CUT TO SHAPE W/ 3/8\" DIAM. X 5\" LONG LAGS @ 8\" O.C.",
+      "hardware": "3/8\" DIAM. X 5\" LONG LAGS",
+      "lumber_sizes": [
+        "3 X 4"
+      ]
+    },
+    {
+      "description": "2x LEDGER W/ 10-d NAILS @ 6\" O.C. STAG.",
+      "hardware": "10-d NAILS",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "model": "SIMP. A-35",
+      "description": "As per S.W.S",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. H3",
+      "description": "Per rafter U.N.O.",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMPSON ST. 2215",
+      "description": "Used at 32\" O.C.",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. U-26",
+      "description": "E.N. @ 32\" O.C",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. ECCQ 44",
+      "description": "BM/HDR as per plan",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. CCQ 44",
+      "description": "",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMP. ECCQ",
+      "description": "Post cap beam & post typical detail",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "HOLDOWN DETAIL",
+      "hardware": "HOLDOWN",
+      "lumber_sizes": [
+        "AT FLOOR JOIST"
+      ]
+    },
+    {
+      "description": "TOP PLATE SPLICE",
+      "hardware": "2-3\" STRAPS",
+      "lumber_sizes": []
+    },
+    {
+      "description": "TYP. DRAG STRUT",
+      "hardware": "2-3\" STRAPS",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR WALL @ PLUMBING WALL",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "TYP. KING POST DETAIL",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR WALL INTERSECTION",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "NON-BEARING WALLS CONNECTION",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "model": "PL WASHER",
+      "description": "STEEL PLATE WASHER AT BOLTED JOINTS",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "PL WASHER",
+      "description": "STEEL PLATE WASHER AT ANCHOR BOLTS",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "STL BEAM - WOOD BEAM CON.",
+      "hardware": "SIMPSON HANGER",
+      "lumber_sizes": [
+        "2X",
+        "3X"
+      ]
+    },
+    {
+      "description": "JOIST OVER STL BM",
+      "hardware": "SIMPSON HANGER",
+      "lumber_sizes": [
+        "2X"
+      ]
+    },
+    {
+      "description": "WOOD POST ON STL. BEAM",
+      "hardware": "SIMPSON HANGER MST30",
+      "lumber_sizes": [
+        "2X"
+      ]
+    },
+    {
+      "description": "STL. BEAM CONNECTION",
+      "hardware": "SIMPSON HANGER",
+      "lumber_sizes": []
+    },
+    {
+      "model": "SIMPSON HANGER",
+      "description": "Various connections",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SIMPSON HANGER MST30",
+      "description": "Wood post on STL. beam",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Chord splices details",
+      "hardware": "16d common nails",
+      "lumber_sizes": [
+        "4' - 0\" min top plat overlap",
+        "1.1/2\" splice (typ.)"
+      ]
+    },
+    {
+      "description": "Typical pipe crossing detail in grad beam",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Typical pipe crossing details in footing /pads",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "model": "A35F",
+      "description": "SIMP. A35F dbl. studs (typ)",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "16d",
+      "description": "common nails",
+      "qty_mentioned": 16
+    },
+    {
+      "model": "16d",
+      "description": "common nails",
+      "qty_mentioned": 24
+    },
+    {
+      "description": "Anchors complying with ASTM F1554 Grade 36 with a Hardy Frame Bolt Brace (HFXBB) installed with STD or Grade 8 double nuts on the embed end.",
+      "hardware": "HFXBB, STD or Grade 8 double nuts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Anchors complying with ASTM A193 Grade B7 with a 1/2\"x3\"x3\"(MIN) HFPW plate washer installed with double nuts on the embed end (HFXBB not required).",
+      "hardware": "HFPW plate washer, double nuts",
+      "lumber_sizes": []
+    },
+    {
+      "model": "HFXBB",
+      "description": "Hardy Frame Bolt Brace",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "HFPW",
+      "description": "Plate washer",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Back to Back Installation",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": [
+        "6x"
+      ]
+    },
+    {
+      "description": "Steel Beam Above Thru-Bolt",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Top Plate Connections",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": []
+    },
+    {
+      "description": "6x Header Above-Sections",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": [
+        "6x"
+      ]
+    },
+    {
+      "description": "Raised Floor Head-Out",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Installation on Concrete",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Installation on Curb",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Installation on 2x Plate",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Installation on Nuts & Washers",
+      "hardware": "Thru-bolt",
+      "lumber_sizes": []
+    },
+    {
+      "model": "HFX Panels",
+      "description": "78 in. through nominal 13 feet",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "Halcyon Panels",
+      "description": "14 feet through 20 feet",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Raised-OS Corner",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Raised Bearing Plate",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Raised Stem Wall",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Post on N&W",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Stacked-OS Corner",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Cripple Wall",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Drop BM - FT System",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Steel BM Thru-Bolt",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Wood BM Thru-Bolt",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "IFF Posts Below",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Staggered Thru-Bolt",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "Staggered-IFF Post",
+      "hardware": "Hardy Frame Panel",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "model": "HFPI-2424",
+      "description": "Hardy Frame Panel",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HFPI-2430",
+      "description": "Hardy Frame Panel",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HFPI-2436",
+      "description": "Hardy Frame Panel",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HFPI-2442",
+      "description": "Hardy Frame Panel",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HFPI-2448",
+      "description": "Hardy Frame Panel",
+      "qty_mentioned": 1
+    }
+  ],
+  "simpson_hardware": [
+    {
+      "model": "HFX-12x8",
+      "qty": 2
+    },
+    {
+      "model": "HFX-24x10",
+      "qty": 4
+    },
+    {
+      "model": "HFX-21x10",
+      "qty": 2
+    },
+    {
+      "model": "HFX-24x8",
+      "qty": 2
+    },
+    {
+      "model": "HFPI-2424",
+      "qty": 1
+    },
+    {
+      "model": "HFPI-2430",
+      "qty": 1
+    },
+    {
+      "model": "HFPI-2436",
+      "qty": 1
+    },
+    {
+      "model": "HFPI-2442",
+      "qty": 1
+    },
+    {
+      "model": "HFPI-2448",
+      "qty": 1
+    },
+    {
+      "model": "HDU2",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU4",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU8",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "A35",
+      "qty": 9,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU11",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MST48",
+      "qty": 4,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB20",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB28",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    }
+  ],
+  "lumber_specs": [
+    "wood framing members: grade and species of all lumber to be doc ps20, douglas fir-larch: grade and species of all lumber \"must be grade marked\".",
+    "Grade and species of all lumber to be DOC PS20, Douglas Fir-Larch: grade and species of all lumber \"must be grade marked\".",
+    "framing lumber shall be douglas fir-larch #2 unless noted otherwise",
+    "structural plywood shall be douglas fir conforming to WCLB specification",
+    "lumber grade DF # 2 for members having nominal width of 2\" or 4\" maximum",
+    "lumber grade DF # 1 for members having nominal width of 6\" or more",
+    "framing lumber shall be douglas fir-larch #2 unless noted",
+    "use lumber grade DF # 2 for members having nominal width of 2\" or 4\" maximum",
+    "use lumber grade DF # 1 for members having nominal width of 6\" or more, (U. N. O)."
+  ],
+  "concrete_specs": [
+    "standard 2500 psi concrete (3000 psi min. for grade beams and piles / piers/ lateral resisting elements)",
+    "Standard 2500 psi concrete (3000 psi min. for grade beams and piles / piers/ lateral resisting elements)",
+    "Concrete F'c @ 28 days 2,500 PSI for slab and conventional footings",
+    "Concrete F'c @ 28 days 3,000 PSI for grade beams and piles",
+    "Maximum weight of lightweight concrete shall not exceed 110 PSF",
+    "Cement shall conform to ASTM C150, type II",
+    "Continuous inspection is required for all concrete in excess of 2,500 PSI. (U.N.O.)",
+    "Lightweight aggregates (conform to ASTM C330) shall be approved and their maximum size shall be 1/2",
+    "Hard rock aggregate shall conform to ASTM C33. Their maximum size shall be 1 inch for footings, caissons",
+    "A higher grade of concrete may be substituted for those shown above, but will be subject to the code",
+    "Concrete cover over reinforcing shall be as follows: (U.N.O.)",
+    "Cement shall conform to ASTM C150, type II. (U.N.O.)",
+    "Fc' = 3,000 PSI at 28 days, for grade beams and piles, with continuos",
+    "Fc' = 2,500 PSI at 28 days, for slab and conventional footings."
+  ],
+  "nailing_schedule": [
+    "This nailing schedule is for common nails. This is in addition to the minimum nailing required by CBC 2022.",
+    "Spacing of A35, 16d nails, and anchor bolts is to be reduced by 1/2, if plywood sheathing occurs on both sides of wall. Anchor bolt spacing shown on foundation plan is minimum.",
+    "Framing shall be 3\" nominal and nails shall be staggered.",
+    "Where plywood is applied on both sides of a wall and nail spacing is less than 6\" o/c either side. Panel joints shall be offset to fall on different framing members, and framing shall be 3\" nominal (3X studs edges & 3X sill plate) and nails on each side shall be staggered.",
+    "Use 4x blocking @ lag screw with Simpson LTP4.",
+    "using all thread anchors with Simpson SET epoxy XP (3 dia. edge distance).",
+    "Framing at adjoining panel edges shall be 3-inch nominal or thicker and nails shall be staggered where nails are spaced 2 inches on center.",
+    "Stucco and/or stucco with veneer over a plywood shear wall will be waterproof with a minimum (2) 15# felt under-layments.",
+    "Only common nails will be used for all plywood shear walls and nail guns using \"clipped Head\" or \"Sinker\" nails are not acceptable.",
+    "All bolt holes to be drilled 1/32\" min. to 1/16\" max. oversized. Engineer must verify.",
+    "The following applies to all shear walls with a listed design load greater than 350 PLF: Provide 3x Sill Plates for sills that rest on concrete or masonry. Provide 3x Studs and blocks between adjacent panels. Provide 1/2\" Edge Distance for the plywood boundary nailing. All panel joint and sill plate nailing shall be staggered. Plate Washers are to be used with anchor bolts. 5/8\"\u00d8 bolt -- 3\" x 3\" x 0.229\" 3/4\"\u00d8 bolt -- 3\"x 3\" x 5/16\" 7/8\"\u00d8 bolt -- 3\" x 3\" x 5/16\" 1\"\u00d8 bolt -- 3.5\" x 3.5\" x 3/8\"",
+    "Using all thread anchors with Simpson SET epoxy XP (3 dia. edge distance).",
+    "The following applies to all shear walls with a listed design load greater than 350 PLF: Provide 3x Sill Plates for sills that rest on concrete or masonry. Provide 3x Studs and blocks between adjacent panels. Provide 1/2\" Edge Distance for the plywood boundary nailing. All panel joint and sill plate nailing shall be staggered. Plate Washers are to be used with anchor bolts.",
+    {
+      "element": "Blocking between ceiling joists, rafters or trusses to top plate or other framing below",
+      "fastener": "3 - 8d common (2 1/2\" \u00d7 0.131\")",
+      "location": "Toenail each end"
+    },
+    {
+      "element": "Ceiling joists to top plate",
+      "fastener": "3-8d common",
+      "location": "Toenail each joist"
+    },
+    {
+      "element": "Stud to top or bottom plate",
+      "fastener": "4-8d common",
+      "location": "Toenail"
+    },
+    {
+      "element/connection": "Blocking between ceiling joists, rafters or trusses to top plate or other framing below",
+      "fastener": "3 - 8d common (2 1/2\" \u00d7 0.131\")",
+      "location": "Toenail each end"
+    },
+    {
+      "element/connection": "Ceiling joists to top plate",
+      "fastener": "3-8d common",
+      "location": "Toenail each joist"
+    },
+    {
+      "element/connection": "Ceiling joist not attached to parallel rafter, laps over partitions (no thrust)",
+      "fastener": "3-16d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "Collar tie to rafter",
+      "fastener": "3-10d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "Rafter or roof truss to top plate",
+      "fastener": "3-10 common",
+      "location": "Toenail (c)"
+    },
+    {
+      "element/connection": "Roof rafters to ridge valley",
+      "fastener": "2-16d common",
+      "location": "End nail"
+    },
+    {
+      "element/connection": "Stud to Stud (not at braced wall panels)",
+      "fastener": "16d common 24\u201d o.c.",
+      "location": "face nail"
+    },
+    {
+      "element/connection": "Stud to stud and abutting studs at intersecting wall corners (at braced wall panels)",
+      "fastener": "16d common 16\u201d o.c.",
+      "location": "face nail"
+    },
+    {
+      "element/connection": "Built-up header",
+      "fastener": "16d common 16\u201d o.c. each edge",
+      "location": "face nail"
+    },
+    {
+      "element/connection": "Continuous header to stud",
+      "fastener": "4-8d common",
+      "location": "Toenail"
+    },
+    {
+      "element/connection": "Top plate to top plate",
+      "fastener": "16d common 16\u201d o.c.",
+      "location": "face nail"
+    },
+    {
+      "element/connection": "Top plate to top plate, at end joints",
+      "fastener": "8-16d common",
+      "location": "Each side of end joint, face nail (min 24\u201d lap splice length each side of end joint)"
+    },
+    {
+      "element/connection": "Bottom plate to joist, rim joist, band joist or blocking (not at braced wall panels)",
+      "fastener": "16d common 16\u201d o.c.",
+      "location": "face nail"
+    },
+    {
+      "element/connection": "Bottom plate to joist, rim joist, band joist or blocking at braced wall panels",
+      "fastener": "2-16d common",
+      "location": "16\u201d o.c. face nail"
+    },
+    {
+      "element/connection": "Stud to top or bottom plate",
+      "fastener": "4-8d common",
+      "location": "Toenail"
+    },
+    {
+      "element/connection": "Top or bottom plate to stud",
+      "fastener": "2-16d common",
+      "location": "End nail"
+    },
+    {
+      "element/connection": "Top plates, laps at corners and intersections",
+      "fastener": "2-16d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "1\u201d brace to each stud and plate",
+      "fastener": "2-8d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "1\u201dx6\u201d sheathing to each bearing",
+      "fastener": "2-8d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "Joist to sill, top plate, or girder",
+      "fastener": "3-8d common",
+      "location": "Toenail"
+    },
+    {
+      "element/connection": "Rim joist, band joist, or blocking to top plate, sill or other framing below",
+      "fastener": "8d common",
+      "location": "6\u201d o.c., toenail"
+    },
+    {
+      "element/connection": "1\u201dx6\u201d subfloor or less to each joist",
+      "fastener": "2-8d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "2\u201d subfloor to joist or girder",
+      "fastener": "2-16d common",
+      "location": "Face nail"
+    },
+    {
+      "element/connection": "2\u201d plank",
+      "fastener": "2-16d common",
+      "location": "Each bearing, face nail"
+    },
+    {
+      "element/connection": "Built up girders and beams, 2\u201d lumber layers",
+      "fastener": "20d common 32\u201d o.c.",
+      "location": "face nail at top and bottom staggered on opposite sides"
+    },
+    {
+      "element/connection": "Ledger strip supporting joists or rafters",
+      "fastener": "3-16d common",
+      "location": "Each joist or rafter, face nail"
+    },
+    {
+      "element/connection": "Joist to band joist or rim joist",
+      "fastener": "3-16d common",
+      "location": "End nail"
+    },
+    {
+      "element/connection": "Bridging or blocking to joist, rafter or truss",
+      "fastener": "2-8d common",
+      "location": "Each end, toenail"
+    }
+  ],
+  "waste_factors": {},
+  "notes": [],
+  "_pages": [
+    {
+      "page": 1,
+      "category": "schedules",
+      "data": {
+        "project_name": "FIRE REBUILT NEW SFD by me",
+        "project_address": "508 V\u00cdA DE LA PAZ, PACIFIC PALISADES, CA 90272",
+        "architect": "",
+        "structural_engineer": "MILAD KAZEMI C92143",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [
+          "wood framing members: grade and species of all lumber to be doc ps20, douglas fir-larch: grade and species of all lumber \"must be grade marked\".",
+          "Grade and species of all lumber to be DOC PS20, Douglas Fir-Larch: grade and species of all lumber \"must be grade marked\"."
+        ],
+        "concrete_specs": [
+          "standard 2500 psi concrete (3000 psi min. for grade beams and piles / piers/ lateral resisting elements)",
+          "Standard 2500 psi concrete (3000 psi min. for grade beams and piles / piers/ lateral resisting elements)"
+        ],
+        "nailing_schedule": [
+          "This nailing schedule is for common nails. This is in addition to the minimum nailing required by CBC 2022.",
+          "Spacing of A35, 16d nails, and anchor bolts is to be reduced by 1/2, if plywood sheathing occurs on both sides of wall. Anchor bolt spacing shown on foundation plan is minimum.",
+          "Framing shall be 3\" nominal and nails shall be staggered.",
+          "Where plywood is applied on both sides of a wall and nail spacing is less than 6\" o/c either side. Panel joints shall be offset to fall on different framing members, and framing shall be 3\" nominal (3X studs edges & 3X sill plate) and nails on each side shall be staggered.",
+          "Use 4x blocking @ lag screw with Simpson LTP4.",
+          "using all thread anchors with Simpson SET epoxy XP (3 dia. edge distance).",
+          "Framing at adjoining panel edges shall be 3-inch nominal or thicker and nails shall be staggered where nails are spaced 2 inches on center.",
+          "Stucco and/or stucco with veneer over a plywood shear wall will be waterproof with a minimum (2) 15# felt under-layments.",
+          "Only common nails will be used for all plywood shear walls and nail guns using \"clipped Head\" or \"Sinker\" nails are not acceptable.",
+          "All bolt holes to be drilled 1/32\" min. to 1/16\" max. oversized. Engineer must verify.",
+          "The following applies to all shear walls with a listed design load greater than 350 PLF: Provide 3x Sill Plates for sills that rest on concrete or masonry. Provide 3x Studs and blocks between adjacent panels. Provide 1/2\" Edge Distance for the plywood boundary nailing. All panel joint and sill plate nailing shall be staggered. Plate Washers are to be used with anchor bolts. 5/8\"\u00d8 bolt -- 3\" x 3\" x 0.229\" 3/4\"\u00d8 bolt -- 3\"x 3\" x 5/16\" 7/8\"\u00d8 bolt -- 3\" x 3\" x 5/16\" 1\"\u00d8 bolt -- 3.5\" x 3.5\" x 3/8\"",
+          "Using all thread anchors with Simpson SET epoxy XP (3 dia. edge distance).",
+          "The following applies to all shear walls with a listed design load greater than 350 PLF: Provide 3x Sill Plates for sills that rest on concrete or masonry. Provide 3x Studs and blocks between adjacent panels. Provide 1/2\" Edge Distance for the plywood boundary nailing. All panel joint and sill plate nailing shall be staggered. Plate Washers are to be used with anchor bolts."
+        ],
+        "notes": [
+          "contractors responsible for the construction of a wind or seismic force resisting system/component listed in the \"statement of special inspection\" shall submit a written statement of responsibility to the ladbs inspectors and the owner prior to the commencement of work on such system or component per section 1706.1",
+          "continuous special inspection by a registered deputy inspector is required for field welding, post-installed adhesive anchors installed horizontally or upwardly inclined to resist sustained tension loads, shotcrete placement, concrete strength f=c > 2500 psi, sprayed-on fireproofing, engineered masonry, high-lift grouting, high load diaphragms and special moment-resisting concrete frames, and helical pile foundations.",
+          "foundation sills shall be naturally durable or preservative-treated wood.",
+          "field welding to be done by welders certified by the ladbs for (structural steel)(reinforcing steel)(light gauge steel). continuous inspection by a deputy inspector is required.",
+          "shop welds must be performed in a ladbs licensed fabricator=s shop.",
+          "l.a. city bldg. dept. licensed fabricator (glue-lam beamsm identify grade symbol and lamination species per t 5-a, 2012 nds supp.), (versa-lam), (structural steel).",
+          "glued-laminated timbers must be fabricated in a ladbs licensed shop. identify grade symbol and lamination species per 2015 nds supplement table 5a.",
+          "provide lead hole 40% - 70% of threaded shank diameter and full diameter for smooth shank portion.",
+          "periodic special inspection is required for wood shear walls, shear panels, and diaphragms, including nailing, bolting, anchoring, and other fastening to components of the seismic force resisting system. special inspection by a deputy inspector is required where the fastener spacing of the sheathing is 4 inches on center or less.",
+          "special activity inspection is required for (buildings over 5 stories or 60' in height) (buildings over 50,000 sq. ft. of ground floor area) (buildings over 200,000 sq. ft. of total floor area)",
+          "a copy of the valid los angeles research report and/or conditions of listing shall be made available at the job site.",
+          "bearing wall : studs cannot be notched more than 25% of their width. bored holes cannot have a diameter greater than 40 % of the studs width.",
+          "soil : allowable soil bearing pressure assumed to be 1500 psf per cbc 2022. table 1806.2",
+          "wood structural panels: doc ps1 or doc ps2.",
+          "steel : structural steel astm a36, structural pipe astm a53 gd b, tubing astm a 501. reinforcing bars astm a615.",
+          "continuous inspection : by a deputy inspector is required for (all epoxy work).",
+          "all diaphragm and shear wall nailing : shall utilize common nails. or galvanized box",
+          "plate washers : shall be used with all anchor bolts, and holdowns for: 5/8\" bolts use 3\" x 3\" x 0.229\" washers 3/4\" bolts use 3\" x 3\" x 5/16\" washers 7/8\" bolts use 3\" x 3\" x 5/16\" washers",
+          "hold-down connector bolts into wood framing require approved plate washers; and hold-downs shall be finger tight and 1/2 wrench turn just prior to covering the wall framing. connector bolts into wood framing require steel plate washers in accordance with table 2305.5 of the l.a. building code",
+          "\"all bolt holes shall be drilled 1/32\" to 1/16\" oversized\". (11.1.2.2, '05 nds )",
+          "\"solid blocking shall be provided at all horizontal joints occuring in braced wall panels.\"",
+          "provide double joists under all parallel bearing partitions.",
+          "if adverse soil conditions are encountered, a soils investigations report may be required.(1802.2.1)",
+          "hold-down connector bolts into wood framing require approved plate washers; and hold-downs shall be finger tight and 2 wrench turn just prior to covering the wall framing. connector bolts into wood framing require steel plate washers on the post on the opposite side of the anchorage device. plate size shall be a minimum of 0.299 inch by 3 inches by 3 inches.",
+          "roof diaphragm nailing to be inspected before covering. face grain of plywood shall be perpendicular to supports. floor shall have tongue and groove or blocked panel edges. plywood spans shall conform with table 2304.8(1).",
+          "hold-down hardware must be secured in place prior to foundation inspection. 1 \" \u00f8 x 10\" anchor bolts with 7\" embedment spaced not more than 4 feet apart",
+          "use 2 and not more than 12\" or less than 4\" from each end piece.",
+          "fasteners in direct contact with preservative-treated wood shall be hot dipped zinc-coated",
+          "Contractors responsible for the construction of a wind or seismic force resisting system/component listed in the \"statement of special inspection\" shall submit a written statement of responsibility to the LADBS inspectors and the owner prior to the commencement of work on such system or component per section 1706.1.",
+          "Continuous special inspection by a registered deputy inspector is required for field welding, post-installed adhesive anchors installed horizontally or upwardly inclined to resist sustained tension loads, shotcrete placement, concrete strength f=c > 2500 psi, sprayed-on fireproofing, engineered masonry, high-lift grouting, high load diaphragms and special moment-resisting concrete frames, and helical pile foundations.",
+          "Foundation sills shall be naturally durable or preservative-treated wood.",
+          "Field welding to be done by welders certified by the LADBS for (structural steel)(reinforcing steel)(light gauge steel). Continuous inspection by a deputy inspector is required.",
+          "Shop welds must be performed in a LADBS licensed fabricator's shop.",
+          "L.A. City Bldg. Dept. licensed fabricator (glue-lam beams identify grade symbol and lamination species per T 5-A, 2012 NDS supp.), (Versa-Lam), (structural steel).",
+          "Glued-laminated timbers must be fabricated in a LADBS licensed shop. Identify grade symbol and lamination species per 2015 NDS supplement table 5a.",
+          "Provide lead hole 40% - 70% of threaded shank diameter and full diameter for smooth shank portion.",
+          "Periodic special inspection is required for wood shear walls, shear panels, and diaphragms, including nailing, bolting, anchoring, and other fastening to components of the seismic force resisting system. Special inspection by a deputy inspector is required where the fastener spacing of the sheathing is 4 inches on center or less.",
+          "Special activity inspection is required for (buildings over 5 stories or 60' in height) (buildings over 50,000 sq. ft. of ground floor area) (buildings over 200,000 sq. ft. of total floor area).",
+          "A copy of the valid Los Angeles Research Report and/or conditions of listing shall be made available at the job site.",
+          "Bearing wall: studs cannot be notched more than 25% of their width. Bored holes cannot have a diameter greater than 40% of the studs width.",
+          "Soil: allowable soil bearing pressure assumed to be 1500 psf per CBC 2022. Table 1806.2.",
+          "Wood structural panels: DOC PS1 or DOC PS2.",
+          "Steel: structural steel ASTM A36, structural pipe ASTM A53 GD B, tubing ASTM A 501. Reinforcing bars ASTM A615.",
+          "Continuous inspection: by a deputy inspector is required for (all epoxy work).",
+          "All diaphragm and shear wall nailing: shall utilize common nails. or galvanized box.",
+          "Plate washers: shall be used with all anchor bolts, and holdowns for: 5/8\" bolts use 3\" x 3\" x 0.229\" washers 3/4\" bolts use 3\" x 3\" x 5/16\" washers 7/8\" bolts use 3\" x 3\" x 5/16\" washers.",
+          "Hold-down connector bolts into wood framing require approved plate washers; and hold-downs shall be finger tight and 1/2 wrench turn just prior to covering the wall framing. Connector bolts into wood framing require steel plate washers in accordance with table 2305.5 of the L.A. Building Code.",
+          "\"All bolt holes shall be drilled 1/32\" to 1/16\" oversized\". (11.1.2.2, '05 NDS).",
+          "\"Solid blocking shall be provided at all horizontal joints occurring in braced wall panels.\"",
+          "Provide double joists under all parallel bearing partitions.",
+          "If adverse soil conditions are encountered, a soils investigations report may be required.(1802.2.1).",
+          "Hold-down connector bolts into wood framing require approved plate washers; and hold-downs shall be finger tight and 2 wrench turn just prior to covering the wall framing. Connector bolts into wood framing require steel plate washers on the post on the opposite side of the anchorage device. Plate size shall be a minimum of 0.299 inch by 3 inches by 3 inches.",
+          "Roof diaphragm nailing to be inspected before covering. Face grain of plywood shall be perpendicular to supports. Floor shall have tongue and groove or blocked panel edges. Plywood spans shall conform with table 2304.8(1).",
+          "Hold-down hardware must be secured in place prior to foundation inspection. 1 \" \u00f8 x 10\" anchor bolts with 7\" embedment spaced not more than 4 feet apart.",
+          "Use 2 and not more than 12\" or less than 4\" from each end piece.",
+          "Fasteners in direct contact with preservative-treated wood shall be hot dipped zinc-coated."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 2,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "508 V\u00cdA DE LA PAZ, PACIFIC PALISADES, CA 90272",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "",
+            "title": "NAILING SCH. / NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [
+          "framing lumber shall be douglas fir-larch #2 unless noted otherwise",
+          "structural plywood shall be douglas fir conforming to WCLB specification",
+          "lumber grade DF # 2 for members having nominal width of 2\" or 4\" maximum",
+          "lumber grade DF # 1 for members having nominal width of 6\" or more",
+          "framing lumber shall be douglas fir-larch #2 unless noted",
+          "use lumber grade DF # 2 for members having nominal width of 2\" or 4\" maximum",
+          "use lumber grade DF # 1 for members having nominal width of 6\" or more, (U. N. O)."
+        ],
+        "concrete_specs": [
+          "Concrete F'c @ 28 days 2,500 PSI for slab and conventional footings",
+          "Concrete F'c @ 28 days 3,000 PSI for grade beams and piles",
+          "Maximum weight of lightweight concrete shall not exceed 110 PSF",
+          "Cement shall conform to ASTM C150, type II",
+          "Continuous inspection is required for all concrete in excess of 2,500 PSI. (U.N.O.)",
+          "Lightweight aggregates (conform to ASTM C330) shall be approved and their maximum size shall be 1/2",
+          "Hard rock aggregate shall conform to ASTM C33. Their maximum size shall be 1 inch for footings, caissons",
+          "A higher grade of concrete may be substituted for those shown above, but will be subject to the code",
+          "Concrete cover over reinforcing shall be as follows: (U.N.O.)",
+          "Cement shall conform to ASTM C150, type II. (U.N.O.)",
+          "Fc' = 3,000 PSI at 28 days, for grade beams and piles, with continuos",
+          "Fc' = 2,500 PSI at 28 days, for slab and conventional footings."
+        ],
+        "nailing_schedule": [
+          {
+            "element": "Blocking between ceiling joists, rafters or trusses to top plate or other framing below",
+            "fastener": "3 - 8d common (2 1/2\" \u00d7 0.131\")",
+            "location": "Toenail each end"
+          },
+          {
+            "element": "Ceiling joists to top plate",
+            "fastener": "3-8d common",
+            "location": "Toenail each joist"
+          },
+          {
+            "element": "Stud to top or bottom plate",
+            "fastener": "4-8d common",
+            "location": "Toenail"
+          },
+          {
+            "element/connection": "Blocking between ceiling joists, rafters or trusses to top plate or other framing below",
+            "fastener": "3 - 8d common (2 1/2\" \u00d7 0.131\")",
+            "location": "Toenail each end"
+          },
+          {
+            "element/connection": "Ceiling joists to top plate",
+            "fastener": "3-8d common",
+            "location": "Toenail each joist"
+          },
+          {
+            "element/connection": "Ceiling joist not attached to parallel rafter, laps over partitions (no thrust)",
+            "fastener": "3-16d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "Collar tie to rafter",
+            "fastener": "3-10d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "Rafter or roof truss to top plate",
+            "fastener": "3-10 common",
+            "location": "Toenail (c)"
+          },
+          {
+            "element/connection": "Roof rafters to ridge valley",
+            "fastener": "2-16d common",
+            "location": "End nail"
+          },
+          {
+            "element/connection": "Stud to Stud (not at braced wall panels)",
+            "fastener": "16d common 24\u201d o.c.",
+            "location": "face nail"
+          },
+          {
+            "element/connection": "Stud to stud and abutting studs at intersecting wall corners (at braced wall panels)",
+            "fastener": "16d common 16\u201d o.c.",
+            "location": "face nail"
+          },
+          {
+            "element/connection": "Built-up header",
+            "fastener": "16d common 16\u201d o.c. each edge",
+            "location": "face nail"
+          },
+          {
+            "element/connection": "Continuous header to stud",
+            "fastener": "4-8d common",
+            "location": "Toenail"
+          },
+          {
+            "element/connection": "Top plate to top plate",
+            "fastener": "16d common 16\u201d o.c.",
+            "location": "face nail"
+          },
+          {
+            "element/connection": "Top plate to top plate, at end joints",
+            "fastener": "8-16d common",
+            "location": "Each side of end joint, face nail (min 24\u201d lap splice length each side of end joint)"
+          },
+          {
+            "element/connection": "Bottom plate to joist, rim joist, band joist or blocking (not at braced wall panels)",
+            "fastener": "16d common 16\u201d o.c.",
+            "location": "face nail"
+          },
+          {
+            "element/connection": "Bottom plate to joist, rim joist, band joist or blocking at braced wall panels",
+            "fastener": "2-16d common",
+            "location": "16\u201d o.c. face nail"
+          },
+          {
+            "element/connection": "Stud to top or bottom plate",
+            "fastener": "4-8d common",
+            "location": "Toenail"
+          },
+          {
+            "element/connection": "Top or bottom plate to stud",
+            "fastener": "2-16d common",
+            "location": "End nail"
+          },
+          {
+            "element/connection": "Top plates, laps at corners and intersections",
+            "fastener": "2-16d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "1\u201d brace to each stud and plate",
+            "fastener": "2-8d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "1\u201dx6\u201d sheathing to each bearing",
+            "fastener": "2-8d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "Joist to sill, top plate, or girder",
+            "fastener": "3-8d common",
+            "location": "Toenail"
+          },
+          {
+            "element/connection": "Rim joist, band joist, or blocking to top plate, sill or other framing below",
+            "fastener": "8d common",
+            "location": "6\u201d o.c., toenail"
+          },
+          {
+            "element/connection": "1\u201dx6\u201d subfloor or less to each joist",
+            "fastener": "2-8d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "2\u201d subfloor to joist or girder",
+            "fastener": "2-16d common",
+            "location": "Face nail"
+          },
+          {
+            "element/connection": "2\u201d plank",
+            "fastener": "2-16d common",
+            "location": "Each bearing, face nail"
+          },
+          {
+            "element/connection": "Built up girders and beams, 2\u201d lumber layers",
+            "fastener": "20d common 32\u201d o.c.",
+            "location": "face nail at top and bottom staggered on opposite sides"
+          },
+          {
+            "element/connection": "Ledger strip supporting joists or rafters",
+            "fastener": "3-16d common",
+            "location": "Each joist or rafter, face nail"
+          },
+          {
+            "element/connection": "Joist to band joist or rim joist",
+            "fastener": "3-16d common",
+            "location": "End nail"
+          },
+          {
+            "element/connection": "Bridging or blocking to joist, rafter or truss",
+            "fastener": "2-8d common",
+            "location": "Each end, toenail"
+          }
+        ],
+        "notes": [
+          "All details, sections and notes shown on the drawing are intended to be typical and shall apply to similar situations elsewhere unless otherwise noted.",
+          "In no case shall working dimensions be scaled from plans, sections or details on the structural drawings.",
+          "Contractor shall verify all dimensions and conditions at the site and shall report any discrepancies to the Engineer.",
+          "All workmanship and materials shall conform to the requirements of the Governing Building Code.",
+          "Continuous (or special) inspection shall mean inspection done continuously by a Registered Deputy Inspector currently licensed by the City or Governing Agency.",
+          "Notes and details on drawings take precedence over general notes and typical details.",
+          "See Architectural drawings for doors, windows, non-bearing interior and exterior walls, elevations, slopes, stairs, curbs, drains, depressions, railings, waterproofing, finishes, etc.",
+          "The Contractor shall be responsible for coordination of all work and materials including those furnished by sub-contractors.",
+          "All omissions or conflicts between the various elements of the working drawings and/or specifications shall be brought to the attention of the Architect and/or the Structural Engineer before proceeding with any of the work involved.",
+          "All ASST. designations shall be as amended to date unless otherwise noted.",
+          "All concrete is designed by ultimate strength design.",
+          "Refer to the specifications for information not covered by these general notes or the Structural Engineer where applicable.",
+          "The contractor shall be responsible for safety and in and around the job site and/or adjacent properties.",
+          "Shop drawings shall be submitted to the Building Department Architect and Structural Engineer prior to fabrication with sufficient time for review of design intent (minimum of 10 working days).",
+          "During and after construction, builder and/or owner shall keep loads on structure within the limits of design loads.",
+          "Provide drainage at the base of retaining walls and at the base of all basement walls. See details.",
+          "The contractor shall be responsible for safety in and around the job site and/or adjacent properties.",
+          "The contractor shall be responsible for bracing and shoring all excavations, temporary and existing structures, and partially completed portions of the work to assure the safety of any person coming in contact with the work.",
+          "The contractor shall take all steps necessary to ensure the proper alignment of the structure after the installation of all structural and finish materials.",
+          "Contractor shall notify adjacent Property Owners, in writing, of his intention to start the work, and that an excavation will be made, a minimum of 10 days before the start of work so that Property Owners may protect their property."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 3,
+      "category": "foundation",
+      "data": {
+        "footing_types": [
+          {
+            "type": "CONTINUOUS CONCRETE FOOTING",
+            "width_in": 16,
+            "depth_in": 24,
+            "top_rf": "2-#5",
+            "bottom_rf": "2-#5",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "REINFORCED FOOTING (DETAIL 1)",
+            "width_in": 22,
+            "depth_in": 24,
+            "top_rf": "#5 @ 6\" E.W.",
+            "bottom_rf": "#5 @ 6\" E.W.",
+            "stirrups": "#4 STIRRUPS @ 6\" O.C.",
+            "linear_feet": 6.33
+          }
+        ],
+        "concrete_cubic_yards": 0,
+        "anchor_bolts": {
+          "size": "5/8\" X 12\"",
+          "spacing_in": 48,
+          "qty": 0
+        },
+        "hold_downs": [
+          {
+            "model": "SIMPSON HDU2",
+            "qty": 0
+          },
+          {
+            "model": "SIMPSON HDU4",
+            "qty": 0
+          },
+          {
+            "model": "SIMPSON HDU8",
+            "qty": 0
+          },
+          {
+            "model": "SIMPSON HDU11",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "3",
+            "total_lf": 33.5
+          },
+          {
+            "type": "4",
+            "total_lf": 13.0
+          },
+          {
+            "type": "5",
+            "total_lf": 15.75
+          }
+        ],
+        "notes": [
+          "DEPTH OF FOOTINGS BELOW THE NATURAL AND FINISH GRADES SHALL NOT BE LESS THAN 24 INCHES FOR EXTERIOR AND 18 INCHES FOR INTERIOR FOOTINGS.",
+          "EXTERIOR WALLS AND INTERIOR BEARING WALLS SHALL BE SUPPORTED ON CONTINUOUS FOOTING.",
+          "FOOTINGS SHALL BE REINFORCED WITH 1/2\" DIAMETER DEFORMED REINFORCING BARS. TWO BARS SHALL BE PLACED 4 INCHES OF THE BOTTOM OF THE FOOTING AND TWO BARS WITHIN 4 INCHES OF THE TOP OF THE FOOTINGS.",
+          "(N) 4\" THICK CONC. SLAB ON GRADE (TYP.) W/ #4 BARS @ 16\" O.C. E.W. - OVER 15 MIL. MOISTURE BARRIER IN DIRECT CONTACT W/ SLAB - OVER 4\" THICK LAYER OF 1/2\" OR LARGER CLEAN AGGREGATE f'c=2500 PSI (PER DETAIL 15/S-TD1)",
+          "PROVIDE 5/8\" X 12\" ANCHOR BOLTS EMBEDDED 9\" IN FOOTING WALL AND SPACED @ MAX. 4'-0\" O.C. STARTING 12\" OF SILL ENDS (U.N.O) OR PER SHEAR WALL SCHEDULE.",
+          "HOLD-DOWN HARDWARE MUST BE SECURED IN PLACE PRIOR TO FOUNDATION INSPECTION.",
+          "PLATE WASHERS ARE REQUIRED FOR ALL HOLDDOWNS."
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "footing_runs": [
+          {
+            "label": "L=13'-0\"",
+            "length_ft": 13.0
+          },
+          {
+            "label": "L=7'-2\"",
+            "length_ft": 7.17
+          },
+          {
+            "label": "L=6'-9\"",
+            "length_ft": 6.75
+          },
+          {
+            "label": "L=10'-10\"",
+            "length_ft": 10.83
+          },
+          {
+            "label": "L=15'-6\"",
+            "length_ft": 15.5
+          },
+          {
+            "label": "L=9'-0\"",
+            "length_ft": 9.0
+          }
+        ],
+        "total_linear_feet": 62.25,
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 3,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "shearwall_schedule": [],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 4,
+      "category": "floor_framing",
+      "data": {
+        "joists": [
+          {
+            "size": "2x10 ROOF RAFTER",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "SIMP U210"
+          },
+          {
+            "size": "2-2x10 CEILING JOIST",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "SIMP U210"
+          },
+          {
+            "size": "2x12 FLOOR JOIST",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "SIMP U210"
+          },
+          {
+            "size": "DBL FLOOR JOIST",
+            "spacing_in": 0,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "SIMP U210-2"
+          }
+        ],
+        "beams": [
+          {
+            "size": "5.25x11.25 PSL HDR.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5.25x11.25 Parallam FLUSH CEG. BM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5.25x11.25 Parallam FLUSH BM.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "3.5x11.25 PSL HDR.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "6x10 HDR",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "6x8 BM.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "2x12 RDG. BRD.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "2x16 PSL RDG. BM.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          }
+        ],
+        "posts": [
+          {
+            "size": "4X4",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "4X8",
+            "height_ft": 0,
+            "qty": 0
+          }
+        ],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hardware": [
+          {
+            "model": "SIMP HWU7.25",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U612",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U412",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U210-2",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U210",
+            "qty": 0
+          },
+          {
+            "model": "SIMP MST37",
+            "qty": 0
+          },
+          {
+            "model": "SIMP MST48",
+            "qty": 0
+          },
+          {
+            "model": "HFX-12x8",
+            "qty": 2
+          },
+          {
+            "model": "HFX-24x10",
+            "qty": 4
+          },
+          {
+            "model": "HFX-21x10",
+            "qty": 2
+          },
+          {
+            "model": "HFX-24x8",
+            "qty": 2
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 118.25
+          },
+          {
+            "type": "3",
+            "total_lf": 33.5
+          },
+          {
+            "type": "4",
+            "total_lf": 13.0
+          },
+          {
+            "type": "5",
+            "total_lf": 15.75
+          }
+        ],
+        "notes": [
+          "SEE SHEAR WALL SCHEDULE ON S-0",
+          "ALL THE PARALLAM BEAMS ARE PSL 2.2 E",
+          "CONTRACTOR IS RESPONSIBLE TO VERIFY ALL THE EXISTING CONDITION AND SHALL NOTIFY THE ENGINEER OF RECORD IF ANY DISCREPANCIES FOUND.",
+          "FLOOR SHEATHING: 3/4\" STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32, W/ 10d NAILS @ 4\" / 4\" / 6\" O.C. FLOOR SHALL HAVE TONGUE AND GROOVE OR BLOCKED PANEL EDGES. PLYWOOD SPANS SHALL CONFORM WITH TABLE 2304.8(3) (CBC 2022)",
+          "USE 2X6 STUDS FOR ALL PLUMBING WALLS",
+          "AT EXTERIOR AND INTERIOR WALLS, A 4X12 MIN. HEADER MAY BE USED IN LIEU OF THE HEADER NOTED IN THE TABLE. HEADER NOTED IN TABLE SHALL BE PROVIDED OVER ALL WINDOWS, DOORS, AND OTHER OPENING, UNLESS NOTED OTHERWISE."
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "joist_span_ft": 15.5,
+        "joist_spacing_in": 16,
+        "floor_width_ft": 32.75,
+        "total_joist_lf": 750,
+        "beam_spans": [
+          {
+            "label": "L=13'-0\"",
+            "length_ft": 13.0
+          },
+          {
+            "label": "L=9'-0\"",
+            "length_ft": 9.0
+          },
+          {
+            "label": "L=15'-6\"",
+            "length_ft": 15.5
+          },
+          {
+            "label": "L=10'-10\"",
+            "length_ft": 10.83
+          },
+          {
+            "label": "L=7'-2\"",
+            "length_ft": 7.17
+          },
+          {
+            "label": "L=6'-9\"",
+            "length_ft": 6.75
+          }
+        ],
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 4,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 20
+          },
+          {
+            "type": "2",
+            "total_lf": 15
+          },
+          {
+            "type": "3",
+            "total_lf": 10
+          }
+        ],
+        "shearwall_schedule": [
+          {
+            "type": "1",
+            "transfer_spacing_in": 16,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "2",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "LTP4"
+          },
+          {
+            "type": "3",
+            "transfer_spacing_in": 0,
+            "transfer_hardware": ""
+          }
+        ],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 5,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [
+          {
+            "size": "2x10",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x10 (Ceiling Joists)",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "ridge_beam": {
+          "size": "3.5x11.25 PSL / 2x12",
+          "linear_feet": 0
+        },
+        "hip_valley": [
+          {
+            "type": "Hip",
+            "size": "2x12",
+            "linear_feet": 0
+          }
+        ],
+        "blocking": {
+          "size": "2x Solid Blocking",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "CDX Plywood",
+          "thickness": "1/2\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "SIMP HWU7.25",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U612",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U412",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U212-2",
+            "qty": 0
+          },
+          {
+            "model": "SIMP U210",
+            "qty": 0
+          },
+          {
+            "model": "SIMP MST37",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 57.0
+          },
+          {
+            "type": "3",
+            "total_lf": 10.0
+          },
+          {
+            "type": "4",
+            "total_lf": 6.0
+          }
+        ],
+        "notes": [
+          "DENOTES 2 X 10 ROOF RAFTERS @ 16\" o.c. SUPPORT ON 2X4 CRIPPLE STUDS ON THE DOUBLE CEILING JOISTS @ 32\" O.C.",
+          "DENOTES 2 X 10 CEILING JOISTS @ 16\" o.c.",
+          "DENOTES NEW 4 X 4 POST U.N.O. SUPPORT ON 4X4 POST FOR 7X BEAMS",
+          "1/2\" THICK CDX. PLYWOOD, SPAN RATING 24/0, W/ 8d NAILS @ 6\" / 6\" / 12\" O.C. BLOCKING NOT REQUIRED. USE COMMON NAILS ONLY. DIAPH. TO BE INSPECTED PRIOR TO COVERING. FACE GRAIN OF PLYWOOD SHALL BE PERPENDICULAR TO SUPPORTS. PLYWOOD SPANS SHALL CONFORM WITH TABLE 2304.8(3) (CBC 2022)",
+          "ROOF MATERIAL CONSIDERED LIGHT WEIGHT WITH MAX. WEIGHT OF 2 PSF.",
+          "SEE SHEAR WALL SCHEDULE ON S-0",
+          "ALL THE INTERIOR SHEAR WALLS SHALL CONTINUE TO THE ROOF.",
+          "USE 2X6 STUDS FOR ALL PLUMBING WALLS"
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "rafter_spacing_in": 16,
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 5,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "shearwall_schedule": [],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 6,
+      "category": "foundation",
+      "data": {
+        "footing_types": [
+          {
+            "type": "GRADE BEAM (SECTION X-X)",
+            "width_in": 22,
+            "depth_in": 24,
+            "top_rf": "#4 @ 6\" O.C.",
+            "bottom_rf": "#4 @ 6\" O.C.",
+            "stirrups": "10-#4",
+            "linear_feet": 0
+          },
+          {
+            "type": "CONTINUOUS FOOTING (2-#4)",
+            "width_in": 16,
+            "depth_in": 24,
+            "top_rf": "2-#4",
+            "bottom_rf": "2-#4",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "CONTINUOUS FOOTING (2-#5)",
+            "width_in": 16,
+            "depth_in": 24,
+            "top_rf": "2-#5",
+            "bottom_rf": "2-#5",
+            "stirrups": "",
+            "linear_feet": 0
+          }
+        ],
+        "concrete_cubic_yards": 0,
+        "anchor_bolts": {
+          "size": "5/8\" \u00d8",
+          "spacing_in": 12,
+          "qty": 0
+        },
+        "hold_downs": [
+          {
+            "model": "SIMP. HDU2",
+            "qty": 0
+          },
+          {
+            "model": "SIMP. HDU5",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "notes": [
+          "(N) 4\" THICK CONC. SLAB ON GRADE f'c = 2500PSI (TYP.) W/ #4 @ 16\" O.C. E.W. OVER 10 MIL VISQUEEN VAPOR BARRIER IN DIRECT CONTACT WITH CONCRETE, OVER 4\" THICK BASE OF 1/2\" OR LARGER OF CLEAN AGGREGATE.",
+          "CHECK FOR STANDARD OR HIGH STRENGTH BOLT",
+          "HOLDOWN MODEL SIMP. HDU2 (RR# 25720): SSTB 16, FOOTING WIDTH 16\" MIN., ANCHOR DIAM. 5/8\", MIN. EDGE DIST. 1 7/8\", MIN. EMBD. DEPTH 12 5/8\", BEARING PLATE 3\"x3\"x0.229\", FASTENER (6) 1/4\" x 2-1/2\" SDS",
+          "HOLDOWN MODEL SIMP. HDU5 (RR# 25720): SSTB 24, FOOTING WIDTH 16\" MIN., ANCHOR DIAM. 5/8\", MIN. EDGE DIST. 1 7/8\", MIN. EMBD. DEPTH 20 5/8\", BEARING PLATE 3\"x3\"x5/16\", FASTENER (14) 1/4\" x 2-1/2\" SDS"
+        ],
+        "footing_runs": [
+          {
+            "label": "",
+            "length_ft": 0
+          }
+        ],
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 7,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "2X LEDGER W/2 - 1/4\" \u00d8 X 5\" SCREWS NAILS @ 8\"o.c.",
+            "hardware": "1/4\" \u00d8 X 5\" SCREWS",
+            "lumber_sizes": [
+              "2X LEDGER"
+            ]
+          },
+          {
+            "description": "2 X C.J. LEDGER W/ 16d NAILS @ 6\" O.C. STAG.",
+            "hardware": "16d NAILS",
+            "lumber_sizes": [
+              "2 X C.J. LEDGER"
+            ]
+          },
+          {
+            "description": "2 X FLAT W/ 2- 16d NAILS PER RAFTER.",
+            "hardware": "16d NAILS",
+            "lumber_sizes": [
+              "2 X FLAT"
+            ]
+          },
+          {
+            "description": "4X SOLID BLK'G FLAT W/ SIMP. A35 (3 AT EACH END AS SHOWN)",
+            "hardware": "SIMP. A35",
+            "lumber_sizes": [
+              "4X SOLID BLK'G"
+            ]
+          },
+          {
+            "description": "2x BLK'G W/ 4-16d NAILS PER BLK'G",
+            "hardware": "16d NAILS",
+            "lumber_sizes": [
+              "2x BLK'G"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "SIMP. A-35",
+            "description": "Angle bracket",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. MST",
+            "description": "Strap tie",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. ECCQ",
+            "description": "Post cap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. HUCQ410-SDS",
+            "description": "Hanger",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. LTP4",
+            "description": "Lateral tie plate",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. U28",
+            "description": "Hanger",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 8,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "5- 16d NAILS AS SHOWN. PER OVERLAP. (TYP.)",
+            "hardware": "16d NAILS",
+            "lumber_sizes": []
+          },
+          {
+            "description": "2 X 6 STUDS @ 16\" O.C.",
+            "hardware": "",
+            "lumber_sizes": [
+              "2 X 6"
+            ]
+          },
+          {
+            "description": "SIMP. A-35 AS PER S.W.S",
+            "hardware": "SIMP. A-35",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SIMP. H3 PER RAFTER U.N.O.",
+            "hardware": "SIMP. H3",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SIMPSON ST. 2215 @ 32\" O.C",
+            "hardware": "SIMPSON ST. 2215",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SIMP. U-26 E.N. @ 32\" O.C",
+            "hardware": "SIMP. U-26",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SIMP. ECCQ 44 BM/HDR AS PER PLAN",
+            "hardware": "SIMP. ECCQ 44",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SIMP. CCQ 44",
+            "hardware": "SIMP. CCQ 44",
+            "lumber_sizes": []
+          },
+          {
+            "description": "2X4 CRIPPLE STUDS @ 32\" O.C",
+            "hardware": "",
+            "lumber_sizes": [
+              "2X4"
+            ]
+          },
+          {
+            "description": "2X4 FLAT PLATE W/ TWO 16d NAILS PER CLG. JOIST",
+            "hardware": "16d NAILS",
+            "lumber_sizes": [
+              "2X4"
+            ]
+          },
+          {
+            "description": "2-16d NAILS @ 8\"O.C. STAG. TYPICAL HIP SUPPORT DETAIL",
+            "hardware": "16d NAILS",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SIMP. ECCQ POST CAP BEAM & POST TYPICAL DETAIL",
+            "hardware": "SIMP. ECCQ",
+            "lumber_sizes": []
+          },
+          {
+            "description": "2 X 4 RAKE E.N. @ 6\" O.C.",
+            "hardware": "",
+            "lumber_sizes": [
+              "2 X 4"
+            ]
+          },
+          {
+            "description": "3 X 4 PLATE CUT TO SHAPE W/ 3/8\" DIAM. X 5\" LONG LAGS @ 8\" O.C.",
+            "hardware": "3/8\" DIAM. X 5\" LONG LAGS",
+            "lumber_sizes": [
+              "3 X 4"
+            ]
+          },
+          {
+            "description": "2x LEDGER W/ 10-d NAILS @ 6\" O.C. STAG.",
+            "hardware": "10-d NAILS",
+            "lumber_sizes": [
+              "2x"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "SIMP. A-35",
+            "description": "As per S.W.S",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. H3",
+            "description": "Per rafter U.N.O.",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMPSON ST. 2215",
+            "description": "Used at 32\" O.C.",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. U-26",
+            "description": "E.N. @ 32\" O.C",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. ECCQ 44",
+            "description": "BM/HDR as per plan",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. CCQ 44",
+            "description": "",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMP. ECCQ",
+            "description": "Post cap beam & post typical detail",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 9,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "HOLDOWN DETAIL",
+            "hardware": "HOLDOWN",
+            "lumber_sizes": [
+              "AT FLOOR JOIST"
+            ]
+          },
+          {
+            "description": "TOP PLATE SPLICE",
+            "hardware": "2-3\" STRAPS",
+            "lumber_sizes": []
+          },
+          {
+            "description": "TYP. DRAG STRUT",
+            "hardware": "2-3\" STRAPS",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR WALL @ PLUMBING WALL",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "TYP. KING POST DETAIL",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR WALL INTERSECTION",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "NON-BEARING WALLS CONNECTION",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "PL WASHER",
+            "description": "STEEL PLATE WASHER AT BOLTED JOINTS",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "PL WASHER",
+            "description": "STEEL PLATE WASHER AT ANCHOR BOLTS",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "NOTCHES AND HOLES IN JOISTS",
+          "HORZ. TIE @ WINDOW"
+        ],
+        "notes": [
+          "ANCHOR BOLT NOTES",
+          "PIPE THRU FTG.",
+          "CONC. SLAB DTL."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 10,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "STL BEAM - WOOD BEAM CON.",
+            "hardware": "SIMPSON HANGER",
+            "lumber_sizes": [
+              "2X",
+              "3X"
+            ]
+          },
+          {
+            "description": "JOIST OVER STL BM",
+            "hardware": "SIMPSON HANGER",
+            "lumber_sizes": [
+              "2X"
+            ]
+          },
+          {
+            "description": "WOOD POST ON STL. BEAM",
+            "hardware": "SIMPSON HANGER MST30",
+            "lumber_sizes": [
+              "2X"
+            ]
+          },
+          {
+            "description": "STL. BEAM CONNECTION",
+            "hardware": "SIMPSON HANGER",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "SIMPSON HANGER",
+            "description": "Various connections",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SIMPSON HANGER MST30",
+            "description": "Wood post on STL. beam",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": [
+          "PER PLAN",
+          "PER SHEARING",
+          "PER PLAN FOR NAILER"
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 11,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Chord splices details",
+            "hardware": "16d common nails",
+            "lumber_sizes": [
+              "4' - 0\" min top plat overlap",
+              "1.1/2\" splice (typ.)"
+            ]
+          },
+          {
+            "description": "Typical pipe crossing detail in grad beam",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Typical pipe crossing details in footing /pads",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "A35F",
+            "description": "SIMP. A35F dbl. studs (typ)",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "16d",
+            "description": "common nails",
+            "qty_mentioned": 16
+          },
+          {
+            "model": "16d",
+            "description": "common nails",
+            "qty_mentioned": 24
+          }
+        ],
+        "special_conditions": [
+          "Gas pipe are not allowed within grade beams; unless, approval from gas company is obtained."
+        ],
+        "notes": [
+          "All splices shall be tension lap splice U.O.N",
+          "All development length with standard hooks \"LD\" shall be type 1 unless type 2 can be used as shown in illustration below.",
+          "Length shown are for grade 60 uncoated bars.",
+          "Lengths shown are for normal weight concrete (N.W.) increase lengths 30% for light weight concrete and at four bar bundles (where 2 bars lap with 2 other bars) individual bars within a bundle shall not overlap.",
+          "Top bar- horizontal bars placed with more than 12\" of fresh concrete cast below them.",
+          "Increase lengths 50% where A< DB or where B< DB for beams and columns or where B<2DB for other elements.",
+          "For #14 and #18 bars, use mechanical splice in accordance with BC requirements."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 12,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Anchors complying with ASTM F1554 Grade 36 with a Hardy Frame Bolt Brace (HFXBB) installed with STD or Grade 8 double nuts on the embed end.",
+            "hardware": "HFXBB, STD or Grade 8 double nuts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Anchors complying with ASTM A193 Grade B7 with a 1/2\"x3\"x3\"(MIN) HFPW plate washer installed with double nuts on the embed end (HFXBB not required).",
+            "hardware": "HFPW plate washer, double nuts",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "HFXBB",
+            "description": "Hardy Frame Bolt Brace",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "HFPW",
+            "description": "Plate washer",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Shear ties are grade 60 (min) rebar and required for near edge distance conditions per ACI 318-19, F'C = 2,500 PSI.",
+          "Curbs and stem walls must be 6 inch (min) width for UA and RA, 12 inch (min) width for BB-RA.",
+          "For UA applications, additional ties may be required at stem walls.",
+          "Shear ties are not required for installation away from edge, installation on wood framing, or for IRC braced wall panel applications.",
+          "Concrete edge distances must comply with ACI 318-19, Section 17.9.2.",
+          "Coated reinforcement may be specified by the EOR to limit exposure and therefore reduce minimum concrete cover.",
+          "Coated reinforcement must comply with ACI 318-19, Section 20.5.2."
+        ],
+        "notes": [
+          "Designs are to resist loading per ACI 318-19, Sec 17.10.5.3.",
+          "Stirrups are grade 60 (min) rebar. See table for size and spacing.",
+          "See 'Stirrup Layout' diagrams and 'Key' for layout patterns."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 13,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Back to Back Installation",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": [
+              "6x"
+            ]
+          },
+          {
+            "description": "Steel Beam Above Thru-Bolt",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Top Plate Connections",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": []
+          },
+          {
+            "description": "6x Header Above-Sections",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": [
+              "6x"
+            ]
+          },
+          {
+            "description": "Raised Floor Head-Out",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Installation on Concrete",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Installation on Curb",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Installation on 2x Plate",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Installation on Nuts & Washers",
+            "hardware": "Thru-bolt",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "HFX Panels",
+            "description": "78 in. through nominal 13 feet",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "Halcyon Panels",
+            "description": "14 feet through 20 feet",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Properly filling cavities with insulation",
+          "Ensuring steel beam is bolted to stud stack"
+        ],
+        "notes": [
+          "All pre-welded straps are provided on 12\" and 18\" HFX panel heights.",
+          "The top of the steel beam must be flush with the top of the panel.",
+          "Alternate values on the plans supersede these installation details."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 14,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Raised-OS Corner",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Raised Bearing Plate",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Raised Stem Wall",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Post on N&W",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Stacked-OS Corner",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Cripple Wall",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Drop BM - FT System",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Steel BM Thru-Bolt",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Wood BM Thru-Bolt",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "IFF Posts Below",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Staggered Thru-Bolt",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "Staggered-IFF Post",
+            "hardware": "Hardy Frame Panel",
+            "lumber_sizes": [
+              "2x"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "HFPI-2424",
+            "description": "Hardy Frame Panel",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HFPI-2430",
+            "description": "Hardy Frame Panel",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HFPI-2436",
+            "description": "Hardy Frame Panel",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HFPI-2442",
+            "description": "Hardy Frame Panel",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HFPI-2448",
+            "description": "Hardy Frame Panel",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Installation on floor systems with Hardy Frame Bearing Plate",
+          "Installation with specific conditions and specifications"
+        ],
+        "notes": [
+          "Shearwalls on post and beam floor systems require special attention.",
+          "All Hardy Frame panels must be installed per manufacturer's specifications."
+        ]
+      },
+      "method": "vision"
+    }
+  ],
+  "_ocr_hardware_counts": {
+    "HDU2": 2,
+    "HDU4": 1,
+    "HDU8": 1,
+    "A35": 9,
+    "HDU11": 1,
+    "MST48": 4,
+    "SSTB20": 1,
+    "SSTB28": 1
+  },
+  "hardware_by_phase": {
+    "foundation": [
+      {
+        "model": "HDU2",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU4",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU8",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU11",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB20",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB28",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "floor_framing": [
+      {
+        "model": "HFX-12x8",
+        "qty": 2
+      },
+      {
+        "model": "HFX-24x10",
+        "qty": 4
+      },
+      {
+        "model": "HFX-21x10",
+        "qty": 2
+      },
+      {
+        "model": "HFX-24x8",
+        "qty": 2
+      }
+    ],
+    "wall_framing": [
+      {
+        "model": "A35",
+        "qty": 9,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "MST48",
+        "qty": 4,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "roof_framing": [],
+    "general": [
+      {
+        "model": "HFPI-2424",
+        "qty": 1
+      },
+      {
+        "model": "HFPI-2430",
+        "qty": 1
+      },
+      {
+        "model": "HFPI-2436",
+        "qty": 1
+      },
+      {
+        "model": "HFPI-2442",
+        "qty": 1
+      },
+      {
+        "model": "HFPI-2448",
+        "qty": 1
+      }
+    ]
+  },
+  "quantities": {
+    "total_sqft": 2000,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "2x10 ROOF RAFTER",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2-2x10 CEILING JOIST",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2x12 FLOOR JOIST",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "DBL FLOOR JOIST",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 233,
+        "stud_length_ft": 10,
+        "base_qty": 385,
+        "waste_pct": 10,
+        "estimated_qty": 423,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 350,
+        "stud_length_ft": 10,
+        "base_qty": 578,
+        "waste_pct": 10,
+        "estimated_qty": 636,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 63,
+        "waste_pct": 10,
+        "estimated_qty": 69,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 53,
+        "waste_pct": 10,
+        "estimated_qty": 58,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 82,
+        "waste_pct": 10,
+        "estimated_qty": 90,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [
+      {
+        "hanger": "SIMP U210",
+        "size": "multiple",
+        "spacing_in": 0,
+        "base_qty": 254,
+        "waste_pct": 15,
+        "estimated_qty": 292,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (combines 3 size/spacing groups), 2 ends/member (floor)"
+      },
+      {
+        "hanger": "SIMP U210-2",
+        "size": "DBL FLOOR JOIST",
+        "spacing_in": 16,
+        "base_qty": 85,
+        "waste_pct": 15,
+        "estimated_qty": 98,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C., 2 ends/member (floor)"
+      },
+      {
+        "hanger": "A35",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 147,
+        "waste_pct": 15,
+        "estimated_qty": 170,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 1: 118.25 lf @ 16\" o.c.; type 1: 20 lf @ 16\" o.c.; type 1: 57 lf @ 16\" o.c.)"
+      },
+      {
+        "hanger": "LTP4",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 8,
+        "waste_pct": 15,
+        "estimated_qty": 10,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 2: 15 lf @ 24\" o.c.)"
+      }
+    ],
+    "rafters": [
+      {
+        "size": "2x10",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2x10 (Ceiling Joists)",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      }
+    ],
+    "beams": []
+  }
+}

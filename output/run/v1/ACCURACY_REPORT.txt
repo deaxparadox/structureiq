@@ -556,12 +556,98 @@ consistent with Rule 5.
 ================================================================================
 PROJECT 7/8: 508 Via De La Paz
 ================================================================================
-(pending — not yet started)
+Folder: output/run/v1/via_de_la_paz/
+PDF type: TEXT-LAYER (14/14 pages, 100%) — small structural-only set
+("FIRE REBUILT NEW SFD", Pacific Palisades).
+Run: fresh (not cached), 20.9 min, 0 extraction errors.
 
-================================================================================
-PROJECT 7/8: 508 Via De La Paz
-================================================================================
-(pending — not yet started)
+THIS IS THE ONE PROJECT IN THIS AUDIT WITH PRECISE, INDEPENDENTLY-VALIDATED
+GROUND TRUTH: project memory records this project's real hold-down counts,
+confirmed exact-match via a geometry-based DWG block-shape counter
+(2026-09-25) and again via the live combined PDF+DWG upload feature
+(2026-11-02/03): HDU2×22, HDU4×8, HDU8×2, HDU11×4 (36 hold-downs total).
+This CLI run is PDF-ONLY — no DWG file involved, exactly what the web app
+does for a plain PDF-only upload — so this is a real, confirmed accuracy
+measurement, not an estimate of one.
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL, CONFIRMED SEVERE UNDERCOUNT ON HOLD-DOWNS | Against the real, known-good ground truth above, this PDF-only run returned HDU2×2 (9% of truth), HDU4×1 (12.5%), HDU8×1 (50%), HDU11×1 (25%) — a 50-91% undercount per model. See "why" below for the exact, confirmed mechanism. |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Rate-sheet-dependent, same as every project. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same as above. |
+| 4 | Waste factors                       | PRESENT                         | 10%/15% applied throughout. |
+| 5 | Simpson hardware list                | PRESENT, BUT INTERNALLY INCONSISTENT | 17 raw hardware items. Hold-downs confirmed undercounted (req 1). Separately, A35 appears TWICE in this one output with two very different numbers that are never reconciled: `simpson_hardware`/`hardware_by_phase.wall_framing` says A35×9 (real OCR-callout text count), while `quantities.hardware` independently derives A35×147 (base) / 170 (with waste) from shear-wall-LF × schedule spacing math. Both numbers are in the same JSON; nothing cross-checks them against each other. |
+| 6 | Foundation quantities                | PARTIAL                          | 5 real footing types captured with rebar/stirrup specs (genuinely read off the drawing) — the richest footing-type capture of any project in this audit. But `concrete_cubic_yards` = 0, `total_lf` = 0 (the project-level LF rollup never fires even though one footing type individually has `linear_feet: 6.33`), and `anchor_bolts.qty` = 0 (same dead path as every project). |
+| 7 | Framing lumber quantities (LF, pcs)  | ABSENT for per-piece data        | Every joist (4), beam (8), post (2), and rafter (2) entry has span_ft=0, linear_feet=0, qty_pieces=0 — a 3rd project (after Paseo and Locke Ave) confirming the cross-project pattern documented in Locke Ave's "why" section; this is a digital, text-layer PDF, same as Locke Ave. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | 69/58/90 sheets off the 2000 sqft default (no real building area found in this title block either). |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 5.6KB. |
+| 10| Suggested construction schedule      | NOT BUILT                        | Confirmed absent, as expected. |
+
+Also notable (real positive): `wall_framing.shearwall_schedule` has 3 real
+entries this time (type 1 → A35 @ 16", type 2 → LTP4 @ 24", type 3 →
+blank) — the text-layer `_secondary_category` safety net worked correctly
+on this project, unlike Paseo (scanned, mechanism structurally disabled)
+and Locke Ave (text-layer, but no combined sheet needed rescuing).
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — 508 Via De La Paz
+--------------------------------------------------------------------------------
+
+Root mechanism #1 (the headline finding) — the hold-down undercount is
+fully explained by reading `app/backend/app/pipeline/ocr.py:163-189`,
+`count_hardware_callouts()`. Its own docstring states the method directly:
+"Each unique occurrence on the plan = 1 piece at that location." It works
+by running PaddleOCR across the structural pages, regex-matching hardware
+model strings (`_STRAP_PATTERNS`), and counting each spatially distinct
+text hit (deduplicated only by on-page pixel proximity, `_CALLOUT_DEDUP_PX`)
+as one physical piece. This is a literal count of how many times a model
+name is legibly PRINTED and spatially separated on the rendered page — not
+a count of how many hold-downs are actually installed. Real structural
+drawings commonly label a hold-down type once per detail or schedule
+reference and then rely on a schedule/"TYP" note or a floor-plan symbol for
+the remaining instances, rather than hand-labeling every single physical
+location with repeated text. That drafting convention is exactly what
+breaks this method, and it explains the undercount's shape: HDU8 (2 real,
+ground truth) came back at 50% (1 of 2) while HDU2 (22 real) came back at
+9% (2 of 22) — the rarer a model is, the more likely each instance got its
+own individual text label; the more common a model is, the more it was
+very likely labeled once and referenced, which this method cannot recover
+from a 2D rendered page. This is the same category of problem already
+documented in project memory for this exact project's DWG hardware
+blocks ("model names appear once, legend-only, never per-instance") — here
+appearing in the PDF/OCR pipeline rather than the DWG pipeline, via a
+different but structurally identical limitation.
+
+Root mechanism #2 — the one pipeline component that COULD have corrected
+this (the callout engine, which multiplies a detail's real hardware list
+by its actual occurrence count — proven working on 3611 Locke Ave,
+resolving 5 TYP details into 6 real hardware totals) found literally
+nothing on this project: `run.log` shows "No text-layer callouts — trying
+vision detection... No callouts found on plan pages." With that mechanism
+silent, the only hold-down signal available at all was the weaker, literal
+text-count OCR pass from Root mechanism #1 above — there was no second,
+stronger mechanism available to catch or correct the undercount on this
+specific project.
+
+Root mechanism #3 (the A35 double-count) — `quantities.hardware`'s A35
+entry (147/170, `app/pipeline/quantities.py`, derived from
+`wall_framing.shearwall_types` LF totals × the shear-wall schedule's
+transfer-clip spacing) and `simpson_hardware`'s A35 entry (9, from OCR
+text-callout counting) are two fully independent estimation pipelines for
+the exact same physical hardware model, computed from two different input
+signals (shear-wall linear footage vs. printed text labels), and nothing
+in `aggregate.py` reconciles or even cross-references them against each
+other. A report reader sees A35 listed at both 9 and 170 within the same
+output with no indication these are the same model counted two different
+ways — a genuine usability/trust gap distinct from either number being
+individually wrong.
+
+Root mechanism #4 (cross-project confirmation, no new mechanism) — the
+all-zero floor_framing span_ft/linear_feet/qty_pieces pattern is confirmed
+again here, on a 3rd project and a 2nd 100%-text-layer PDF, reinforcing
+Locke Ave's conclusion that this is a per-sheet drafting-convention issue
+(whether a firm draws measurable dimension lines per member), not a
+scan-quality issue.
 
 ================================================================================
 PROJECT 8/8: 2624 St George St

@@ -1,0 +1,428 @@
+{
+  "name": "508 Via De La Paz",
+  "pdf_path": "/home/lap-68/Downloads/508 Via De La Paz---STRUCT 1 Plans.pdf",
+  "pdf_classification": {
+    "total_pages": 14,
+    "text_pages": 14,
+    "ratio": 1.0,
+    "kind": "text"
+  },
+  "elapsed_min": 20.9,
+  "project": {
+    "name": "FIRE REBUILT NEW SFD by me",
+    "address": "508 V\u00cdA DE LA PAZ, PACIFIC PALISADES, CA 90272",
+    "architect": "",
+    "structural_engineer": "MILAD KAZEMI C92143",
+    "total_sqft": 0,
+    "sheet_list": [
+      {
+        "sheet_no": "",
+        "title": "NAILING SCH. / NOTES"
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "CONTINUOUS CONCRETE FOOTING",
+        "width_in": 16,
+        "depth_in": 24,
+        "top_rf": "2-#5",
+        "bottom_rf": "2-#5",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "REINFORCED FOOTING (DETAIL 1)",
+        "width_in": 22,
+        "depth_in": 24,
+        "top_rf": "#5 @ 6\" E.W.",
+        "bottom_rf": "#5 @ 6\" E.W.",
+        "stirrups": "#4 STIRRUPS @ 6\" O.C.",
+        "linear_feet": 6.33
+      },
+      {
+        "type": "GRADE BEAM (SECTION X-X)",
+        "width_in": 22,
+        "depth_in": 24,
+        "top_rf": "#4 @ 6\" O.C.",
+        "bottom_rf": "#4 @ 6\" O.C.",
+        "stirrups": "10-#4",
+        "linear_feet": 0
+      },
+      {
+        "type": "CONTINUOUS FOOTING (2-#4)",
+        "width_in": 16,
+        "depth_in": 24,
+        "top_rf": "2-#4",
+        "bottom_rf": "2-#4",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "CONTINUOUS FOOTING (2-#5)",
+        "width_in": 16,
+        "depth_in": 24,
+        "top_rf": "2-#5",
+        "bottom_rf": "2-#5",
+        "stirrups": "",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 0,
+    "total_lf": 0,
+    "anchor_bolts": {
+      "size": "5/8\" \u00d8",
+      "spacing_in": 12,
+      "qty": 0
+    },
+    "hold_downs": [],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "quantities": {
+    "total_sqft": 2000,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "2x10 ROOF RAFTER",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2-2x10 CEILING JOIST",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2x12 FLOOR JOIST",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "DBL FLOOR JOIST",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 233,
+        "stud_length_ft": 10,
+        "base_qty": 385,
+        "waste_pct": 10,
+        "estimated_qty": 423,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 350,
+        "stud_length_ft": 10,
+        "base_qty": 578,
+        "waste_pct": 10,
+        "estimated_qty": 636,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 63,
+        "waste_pct": 10,
+        "estimated_qty": 69,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 53,
+        "waste_pct": 10,
+        "estimated_qty": 58,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 82,
+        "waste_pct": 10,
+        "estimated_qty": 90,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [
+      {
+        "hanger": "SIMP U210",
+        "size": "multiple",
+        "spacing_in": 0,
+        "base_qty": 254,
+        "waste_pct": 15,
+        "estimated_qty": 292,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (combines 3 size/spacing groups), 2 ends/member (floor)"
+      },
+      {
+        "hanger": "SIMP U210-2",
+        "size": "DBL FLOOR JOIST",
+        "spacing_in": 16,
+        "base_qty": 85,
+        "waste_pct": 15,
+        "estimated_qty": 98,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C., 2 ends/member (floor)"
+      },
+      {
+        "hanger": "A35",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 147,
+        "waste_pct": 15,
+        "estimated_qty": 170,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 1: 118.25 lf @ 16\" o.c.; type 1: 20 lf @ 16\" o.c.; type 1: 57 lf @ 16\" o.c.)"
+      },
+      {
+        "hanger": "LTP4",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 8,
+        "waste_pct": 15,
+        "estimated_qty": 10,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 2: 15 lf @ 24\" o.c.)"
+      }
+    ],
+    "rafters": [
+      {
+        "size": "2x10",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2x10 (Ceiling Joists)",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      }
+    ],
+    "beams": []
+  },
+  "simpson_hardware_count": 17,
+  "framing_details_count": 86,
+  "nailing_schedule_count": 44,
+  "lumber_specs_count": 9,
+  "concrete_specs_count": 14,
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "2x10 ROOF RAFTER",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210"
+      },
+      {
+        "size": "2-2x10 CEILING JOIST",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210"
+      },
+      {
+        "size": "2x12 FLOOR JOIST",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210"
+      },
+      {
+        "size": "DBL FLOOR JOIST",
+        "spacing_in": 0,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "SIMP U210-2"
+      }
+    ],
+    "beams": [
+      {
+        "size": "5.25x11.25 PSL HDR.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x11.25 Parallam FLUSH CEG. BM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5.25x11.25 Parallam FLUSH BM.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "3.5x11.25 PSL HDR.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x10 HDR",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6x8 BM.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "2x12 RDG. BRD.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "2x16 PSL RDG. BM.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      }
+    ],
+    "posts": [
+      {
+        "size": "4X4",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "4X8",
+        "height_ft": 0,
+        "qty": 0
+      }
+    ],
+    "blocking": {},
+    "hardware": [
+      {
+        "model": "HFX-12x8",
+        "qty": 2
+      },
+      {
+        "model": "HFX-24x10",
+        "qty": 4
+      },
+      {
+        "model": "HFX-21x10",
+        "qty": 2
+      },
+      {
+        "model": "HFX-24x8",
+        "qty": 2
+      }
+    ],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "roof_framing": {
+    "rafters": [
+      {
+        "size": "2x10",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x10 (Ceiling Joists)",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "ridge_beam": {
+      "size": "3.5x11.25 PSL / 2x12",
+      "linear_feet": 0
+    },
+    "hip_valley": [
+      {
+        "type": "Hip",
+        "size": "2x12",
+        "linear_feet": 0
+      }
+    ],
+    "sheathing": {},
+    "hardware": [],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "wall_framing_keys": [
+    "exterior_walls",
+    "interior_walls",
+    "headers",
+    "sheathing",
+    "hardware",
+    "shearwall_types",
+    "shearwall_schedule",
+    "drawing_scale",
+    "estimated"
+  ]
+}
