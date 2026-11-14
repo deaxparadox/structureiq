@@ -1,7 +1,9 @@
 MELVIN REQUIREMENTS ACCURACY AUDIT — per-project results
 Generated progressively as each real project finishes its pipeline run.
 Each project's full files (raw JSON, narrative report PDF, order-list PDF,
-summary.json, run.log) live in outputs/<slug>/ next to this file.
+summary.json, run.log) live in output/run/v1/<slug>/ next to this file.
+This is a live, continuously-updated file, tracked in git as each project
+finishes — not a one-time snapshot.
 
 Melvin's original 10 requirements (verbatim), scored per project below:
   1. Complete material takeoff
@@ -283,9 +285,108 @@ Labor/equipment/nailing/anchor-bolt-qty gaps are the same as documented in
 LHERT SONG's section — by-design/unbuilt, not new findings.
 
 ================================================================================
-PAUSED HERE PER USER INSTRUCTION — projects 4-8 (Woodlane, Paseo Miramar,
-3611 Locke Ave, 508 Via De La Paz, 2624 St George St) not yet started.
+PROJECT 4/8: Woodlane Court
 ================================================================================
+Folder: output/run/v1/woodlane/
+PDF type: TEXT-LAYER (54/60 pages, 90%) — mostly digital, some scanned pages mixed in.
+Run: fresh (not cached), 33.5 min, 1 extraction error (out of 34 extracted pages).
+Project: WLV 1 DEVELOPMENT RESIDENCE, 4248 Woodlane Court, Westlake Village CA
+91362, Architect: Artistic Creations Inc., SE: JT Engineering Associates.
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL                         | Foundation (concrete CY, footing LF) are REAL and strong on this project. Framing members (joists/beams/rafters) extract real SIZES (16 beam sizes, 6 joist sizes incl. steel W-shapes) but almost all spans/piece-counts are 0 -> sqft-fallback used for quantities. |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Rate-sheet-dependent, not exercised in CLI. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same. |
+| 4 | Waste factors                       | PRESENT                         | 10% lumber, 8% concrete visible on every line. |
+| 5 | Simpson hardware list                | WEAK ON THIS PROJECT             | 15 raw schedule items (lowest of the 4 projects run so far). quantities.hardware (A35/LTP4 shear-transfer estimate) is EMPTY -- but unlike SVR/Whaleon, BOTH shearwall_types AND shearwall_schedule came back with 0 entries this run (not just the schedule). Also: roof_framing.hardware contains a non-structural item ("O'Hagin Profile 'S' Style Attic Vent", qty 33) mixed into the hardware list alongside real Simpson models -- a noise-filtering gap (matches the pre-existing B-NOISE finding from the June baseline, confirmed still present on this project). |
+| 6 | Foundation quantities                | STRONG ON THIS PROJECT           | concrete_cubic_yards=140.5 REAL, footing LF=738.4 REAL, 6 real footing/pad types with real rebar callouts. Best foundation result of the 4 projects so far. anchor_bolts: size+spacing real (5/8" dia x 12" @ 48" o.c.) but qty=0 (same confirmed-unbuilt gap as every other project). |
+| 7 | Framing lumber quantities (LF, pcs)  | PARTIAL                          | 16 real beam SIZES extracted (incl. Parallam, GLB, and steel W-shapes) but only 2 of them have a nonzero span_ft, none have qty_pieces -> no real piece-count takeoff possible for any framing member on this project. Rafters: 5 sqft-estimated entries. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY, ON THE FALLBACK SQFT | Subfloor 69, wall 58, roof 90 sheets -- sqft math using the 2000 sqft FALLBACK (total_sqft extraction returned 0 on this project, same gap as Whaleon). |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 5.7KB, 2 pages, no render errors. |
+| 10| Suggested construction schedule      | NOT BUILT                        | Confirmed absent, as expected. |
+
+Also: sheet_list came back with only 1 entry ("C5.0", no title) -- same
+thinness pattern as Whaleon. nailing_schedule_count = 0 (same gap as LHERT
+SONG/Whaleon). concrete_specs_count = 26 (highest of any project run so far
+-- this project's concrete spec tables extracted unusually well even though
+its general-notes/sheet-index page(s) did not).
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — Woodlane Court
+--------------------------------------------------------------------------------
+
+This project shows the clearest SPLIT between what extracts well and what
+doesn't -- useful because it isolates the causes better than the first 3
+projects did.
+
+Foundation (concrete CY, footing LF, footing/pad schedule) is the STRONGEST
+of any project in this audit so far -- both the direct-extraction field
+(concrete_cubic_yards) and the separate local PaddleOCR footing-LF pass
+(app/pipeline/ocr.py `extract_lf_from_pages()`) succeeded cleanly, proving
+both mechanisms work fine WHEN the source plan states a labeled CY value and
+uses dimension-string formatting the OCR regex recognizes. This is useful
+negative evidence for the Whaleon "why" write-up: it confirms concrete CY and
+footing LF failures are real per-project extraction/formatting misses, not a
+systemic defect in either mechanism.
+
+total_sqft=0 (-> 2000 fallback) and the 1-entry sheet_list are the SAME
+general-notes/project-info classification-variance family documented under
+Whaleon: project_name/address/architect/SE extracted fine (proving a
+project-info page was read), but the sheet-index and sqft-labeled area value
+did not -- most likely a different page from the one that was captured,
+dropped this run for the same classification-variance reason explained in
+full under the LHERT SONG section.
+
+The zero shear-transfer hardware here is a DIFFERENT shape of the same
+underlying problem family from SVR/Whaleon: there, shearwall_types extracted
+but shearwall_schedule didn't (a schedule-page classification miss). Here,
+BOTH came back as 0 -- meaning either (a) no page was classified
+wall_framing/schedules-with-shearwall-content at all this run (classification
+variance, same mechanism), or (b) this firm's shear-wall callout convention
+on this plan set doesn't use the numbered-type system LHERT SONG/SVR use
+(different SE firm, JT Engineering Associates vs Ashley & Vance / Michael
+Zahn) -- I can't fully distinguish these without opening the source PDF, so
+both are flagged rather than one asserted.
+
+One GENUINE, NEW root cause not seen on the first 3 projects: a real
+extraction-call failure. Page 40 (category "schedules", Vision method)
+returned `{"raw_response": None, "parse_error": true}` -- the Vision API call
+for that specific page came back with no usable content at all (not a
+classification miss, not a formatting mismatch -- an outright empty/failed
+model response on that one call). This is a different failure mode again:
+a transient API-level miss on a single page, logged internally but with no
+user-facing error or retry. Unlike the Vision-classification-variance family
+(where the SAME page sometimes gets captured and sometimes doesn't across
+runs), this looks like a one-off call failure that could plausibly succeed on
+a retry of just that page -- there is currently no such retry built.
+
+The non-structural "O'Hagin Attic Vent" item appearing inside
+`roof_framing.hardware` alongside real Simpson models confirms the June-2026
+baseline's B-NOISE finding (non-structural items leaking into the hardware
+list) is still present on real projects today -- previously documented as
+fixed only in the render-time noise filter (generator.py), not at the data
+layer, so it can still surface in raw JSON fields like this one.
+
+================================================================================
+PROJECT 5/8: Paseo Miramar
+================================================================================
+(pending — not yet started)
+
+================================================================================
+PROJECT 6/8: 3611 Locke Ave
+================================================================================
+(pending — not yet started)
+
+================================================================================
+PROJECT 7/8: 508 Via De La Paz
+================================================================================
+(pending — not yet started)
+
+================================================================================
+PROJECT 8/8: 2624 St George St
+================================================================================
+(pending — not yet started)
 
 ================================================================================
 PROJECT 4/8: Woodlane Court

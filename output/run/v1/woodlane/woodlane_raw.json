@@ -1,0 +1,2641 @@
+{
+  "project": {
+    "name": "WLV 1 DEVELOPMENT RESIDENCE",
+    "address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+    "architect": "ARTISTIC CREATIONS INC.",
+    "structural_engineer": "JT Engineering Associates, Inc.",
+    "total_sqft": 0,
+    "sheet_list": [
+      {
+        "sheet_no": "C5.0",
+        "title": ""
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "GRADE BEAM",
+        "width_in": 18,
+        "depth_in": 27,
+        "top_rf": "2-#8",
+        "bottom_rf": "2-#8",
+        "stirrups": "#4 TIES @ 6\" O.C.",
+        "linear_feet": 0
+      },
+      {
+        "type": "TIE FTG.",
+        "width_in": 12,
+        "depth_in": 24,
+        "top_rf": "2-#4",
+        "bottom_rf": "2-#4",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "PAD A",
+        "width_in": 30,
+        "depth_in": 12,
+        "top_rf": "",
+        "bottom_rf": "4-#4 E.W.",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "PAD B",
+        "width_in": 42,
+        "depth_in": 18,
+        "top_rf": "",
+        "bottom_rf": "5-#5 E.W.",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "PAD C",
+        "width_in": 54,
+        "depth_in": 18,
+        "top_rf": "",
+        "bottom_rf": "6-#5 E.W.",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "PAD D",
+        "width_in": 66,
+        "depth_in": 21,
+        "top_rf": "",
+        "bottom_rf": "8-#5 E.W.",
+        "stirrups": "",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 140.5,
+    "total_lf": 738.4,
+    "anchor_bolts": {
+      "size": "5/8\" dia. x 12\"",
+      "spacing_in": 48,
+      "qty": 0
+    },
+    "hold_downs": [],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "16\" TJI 230",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "1 3/4 x 11 7/8 ML",
+        "spacing_in": 16,
+        "span_ft": 33,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "3/4 x 14 ML",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "3x8 C.J.",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x10 RR",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x6 C.J.",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "beams": [
+      {
+        "size": "5 1/4 x 16 PARALLAM",
+        "span_ft": 11,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5 1/4 x 16 PARALLAM",
+        "span_ft": 7,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5 1/4 x 16 PARALLAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "3 1/2 x 11 7/8 PARALLAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5 1/4 x 11 7/8 PARALLAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "3 1/2 x 9 1/2 PL.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5 1/4 x 9 1/2 PL.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5 1/4 x 5 1/2 PL.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "5 1/8 x 25.5 24F-V4 GLB",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "6 3/4 x 24.0 24F-V8 GLB",
+        "span_ft": 33,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "W18x46 STEEL BEAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "W16x40 STEEL BEAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "W14x30 STEEL BEAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "W12x26 STEEL BEAM",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "W12x35 STEEL HEADER",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "W10x30 STEEL HEADER",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      }
+    ],
+    "posts": [
+      {
+        "size": "6x6",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "6x8",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "6x10",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "STEEL COL.",
+        "height_ft": 0,
+        "qty": 0
+      }
+    ],
+    "blocking": {},
+    "hardware": [],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "wall_framing": {
+    "exterior_walls": {},
+    "interior_walls": {},
+    "headers": [],
+    "sheathing": {},
+    "hardware": [],
+    "shearwall_types": [],
+    "shearwall_schedule": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "roof_framing": {
+    "rafters": [
+      {
+        "size": "2x10",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x6 CJ",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x8 CJ",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "HSS6x4x1/4",
+        "spacing_in": 36,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x R.R. PER PLAN",
+        "spacing_in": 0,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "ridge_beam": {
+      "size": "",
+      "linear_feet": 0
+    },
+    "hip_valley": [
+      {
+        "type": "Valley",
+        "size": "5 1/4 x 11 7/8 Parallam",
+        "linear_feet": 0
+      },
+      {
+        "type": "Hip / Valley",
+        "size": "Double 2x10",
+        "linear_feet": 0
+      },
+      {
+        "type": "Hip Beam",
+        "size": "PER PLAN",
+        "linear_feet": 0
+      }
+    ],
+    "sheathing": {},
+    "hardware": [
+      {
+        "model": "O'Hagin Profile 'S' Style Attic Vent (SBCCI-9650A / Models 50046-N, 50044-N, 50040-Flat)",
+        "qty": 33
+      }
+    ],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "framing_details": [
+    {
+      "description": "Concrete driveway with reinforcement",
+      "hardware": "#4 @ 16\" O.C.E.W.",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Retaining wall backfill",
+      "hardware": "Minimum 4\" \u00d8 perforated PVC pipe (SCH. 40)",
+      "lumber_sizes": []
+    },
+    {
+      "model": "9206",
+      "description": "Slim Channel Drain",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "9209",
+      "description": "Slim Channel Drain",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "1212",
+      "description": "NDS Square Polylefin With U.V. Inhibitor",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "1200",
+      "description": "NDS 12\" Square Catch Basin",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "101",
+      "description": "NDS SPEE-D Basin",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "201",
+      "description": "NDS SPEE-D Basin",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "300",
+      "description": "NDS SPEE-D Basin",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "Retaining wall with #4 @ 16\" O.C. horiz. bars and (2) #4's cont. w/ #3 ties @ 32\" O.C.",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Vert. bars bent into footing",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Roof to wall flashing",
+      "hardware": "Flashing",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "Tile roof ridge cap",
+      "hardware": "Ridge cap",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "Parapet & stucco",
+      "hardware": "Stucco",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "model": "H1",
+      "description": "Hurricane tie",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "A35",
+      "description": "Framing angle",
+      "qty_mentioned": 8
+    },
+    {
+      "description": "Door threshold connection",
+      "hardware": "Anchor bolts",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "Window head connection",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x8"
+      ]
+    },
+    {
+      "model": "AB123",
+      "description": "Anchor bolt",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "N456",
+      "description": "Nail",
+      "qty_mentioned": 20
+    },
+    {
+      "description": "CONCRETE TO STEEL CONNECTION",
+      "hardware": "ANCHOR BOLTS",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "WOOD TO CONCRETE CONNECTION",
+      "hardware": "EXPANSION BOLTS",
+      "lumber_sizes": [
+        "4x4",
+        "4x6"
+      ]
+    },
+    {
+      "model": "AB123",
+      "description": "ANCHOR BOLT",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "EB456",
+      "description": "EXPANSION BOLT",
+      "qty_mentioned": 8
+    },
+    {
+      "description": "Steel beam connection",
+      "hardware": "1/2\" \u00d8 A325 bolts",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "Concrete floor connection",
+      "hardware": "3/4\" \u00d8 anchor bolts",
+      "lumber_sizes": [
+        "2x8"
+      ]
+    },
+    {
+      "model": "A325",
+      "description": "High-strength bolt",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "Anchor Bolt",
+      "description": "Concrete anchor",
+      "qty_mentioned": 6
+    },
+    {
+      "description": "Connection of beam to column with bolts",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "6x6",
+        "8x8"
+      ]
+    },
+    {
+      "description": "Joist to beam connection",
+      "hardware": "Joist hangers",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "model": "H1",
+      "description": "Hurricane tie",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "A35",
+      "description": "Framing angle",
+      "qty_mentioned": 8
+    },
+    {
+      "description": "Backing Bar Beam Flange Column Flange AWS Prequalified CJP Groove Welded Joint Detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Sample Steel Moment Frame Web Doubler Plate Detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Weld Access Hole Detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Plug Welding of Doubler Plate to Column",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Hanger and Seismic Brace Attachment Detail",
+      "hardware": "Anchor Rod",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "Attic Mounting for Cond. Unit Installation Detail",
+      "hardware": "Wood Screws",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "model": "Anchor Rod",
+      "description": "Used for seismic brace attachment",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "Wood Screws",
+      "description": "Used for mounting",
+      "qty_mentioned": 8
+    },
+    {
+      "description": "Round duct fittings",
+      "hardware": "Screws",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Round duct take-off connections to rectangular duct",
+      "hardware": "Screws",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Round manual volume damper at accessible locations",
+      "hardware": "Damper",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Flexible duct connection detail",
+      "hardware": "Clamp",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Flexible duct support",
+      "hardware": "Strap",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Living room connections",
+      "hardware": "Screws",
+      "lumber_sizes": []
+    },
+    {
+      "model": "FDC-1",
+      "description": "Flexible duct connector",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "RDC-2",
+      "description": "Round duct connector",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "MVD-3",
+      "description": "Manual volume damper",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "Water Inlet Line",
+      "hardware": "brass shut-off valve",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Drain Line",
+      "hardware": "3/4\" Drain Line",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Steam Line",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "model": "CPC 2022 TABLE 313.3",
+      "description": "HANGERS AND SUPPORTS",
+      "qty_mentioned": 0
+    }
+  ],
+  "simpson_hardware": [
+    {
+      "model": "O'Hagin Profile 'S' Style Attic Vent (SBCCI-9650A / Models 50046-N, 50044-N, 50040-Flat)",
+      "qty": 33
+    },
+    {
+      "model": "A35",
+      "qty": 8
+    },
+    {
+      "model": "H1",
+      "qty": 4
+    },
+    {
+      "model": "N456",
+      "qty": 20
+    },
+    {
+      "model": "A325",
+      "qty": 4
+    },
+    {
+      "model": "Anchor Rod",
+      "qty": 4
+    },
+    {
+      "model": "FDC-1",
+      "qty": 4
+    },
+    {
+      "model": "RDC-2",
+      "qty": 2
+    },
+    {
+      "model": "MVD-3",
+      "qty": 1
+    },
+    {
+      "model": "HDU8",
+      "qty": 19,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MST60",
+      "qty": 4,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB2",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU2",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MST48",
+      "qty": 3,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "LTP4",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    }
+  ],
+  "lumber_specs": [
+    "All structural lumber shall be Douglas Fir graded in accordance with the rules #16 of the West Coast Lumber Inspection Bureau.",
+    "Rafters and Joists - #2 and better",
+    "Studs, Plates, All - #2 and better",
+    "Wood bearing directly on concrete shall be pressure treated DF or Redwood.",
+    "All structural lumber shall be Douglas Fir Grade #2 and better",
+    "Wood bearing directly on concrete shall be pressure treated DF or Redwood"
+  ],
+  "concrete_specs": [
+    "Concrete for footings shall have 3000psi min. ultimate compressive strength @ 28 days U.N.O. (special inspection required)",
+    "Concrete with strength greater than 2500psi requires continuous inspection during placing by a deputy inspector approved by the building department.",
+    "Reinforcing bars shall conform to ASTM A615, Grade 60 or ASTM A706, Grade 60 where specified per plan.",
+    "Cement shall be Type II, low alkali, conforming to ASTM C-150.",
+    "Concrete shall have a maximum water to cement ratio of 0.45",
+    "Aggregate for concrete shall conform to ASTM C-33. Coarse aggregate shall be 'heavy media' processed, fine aggregate shall be washed concrete sand.",
+    "Minimum concrete cover for reinforcing shall be as follows: cast against and permanently exposed to earth 3\", cast in forms and exposed to earth or weather 2\", interior walls, slabs, and joints 1\", interior beams, girders, and columns 1-1/2\"",
+    "Location of sleeves for pipes, and for pipes intended to be cast in concrete, for which no specific details are shown shall be subjected to the approval of the structural engineer. Details of such assemblies shall be as directed by the structural engineer.",
+    "If the contractor desires to make any construction joints other than those shown, he shall submit the details of such joints to the structural engineer for approval.",
+    "All anchor bolts, reinforcing steel, dowels, inserts, etc. shall be well secured in position prior to pouring concrete.",
+    "Concrete shall contain a minimum of 5.7 sacks of cement per cubic yard and shall have a slump no greater than 5\". Maximum aggregate 1\". Mix design shall be prepared by concrete supplier. Fly ash may be used in the concrete mix at 15% replacement of cement.",
+    "All concrete shall be vibrated as it is being placed with electrically operated vibration equipment.",
+    "Concrete cylinders shall be made and tested. A minimum of two (2) sets shall be taken of concrete foundation and two (2) sets of concrete in interior slabs on grade. Each set shall consist of three (3) cylinders. One shall be tested at seven (7) days, the second shall be tested at twenty-eight (28) days, and the last cylinder shall be a hold.",
+    "All concrete shall be ready-mixed, and shall be mixed and delivered in accordance with the requirements set forth in standard specification C94-81 of the ASTM.",
+    "Bar splices in concrete shall be lapped per plan and may be wired together unless otherwise noted on the plans.",
+    "Concrete for footings shall have 3000psi min. ultimate compressive strength @ 28 days U.N.O.",
+    "The minimum cement content shall be 6 sacks minimum per cubic yard.",
+    "The maximum concrete slump shall be 4 inches, plus or minus 1 inch.",
+    "Cement for concrete shall be standard brand Type II, low alkali, per ASTM C-150.",
+    "Aggregate shall conform to ASTM C-33, 1 inch maximum size.",
+    "Water reducing agents shall be used to reduce water/cement ratio.",
+    "Minimum cement content shall be 6 sacks minimum per cubic yard",
+    "Maximum concrete slump shall be 4 inches, plus or minus 1 inch",
+    "Cement for concrete shall be standard brand Type II, low alkali, per ASTM C-150",
+    "Aggregate shall conform to ASTM C-33, 1 inch maximum size",
+    "Water reducing agents shall be used to reduce water/cement ratio"
+  ],
+  "nailing_schedule": [],
+  "waste_factors": {},
+  "notes": [],
+  "_pages": [
+    {
+      "page": 2,
+      "category": "schedules",
+      "data": {
+        "project_name": "WV1, LLC RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "ALL IMPOSED CONDITIONS FOR THE APPLICABLE ENTITLEMENT PERMIT SHALL APPLY.",
+          "ALL WORK SHALL BE DONE IN ACCORDANCE WITH THE CITY OF THOUSAND OAKS GRADING ORDINANCE, TITLE 7, CHAPTER 3, REGULATING THE EXCAVATION, GRADING AND FILLING OF LAND AND ANY AMENDMENTS THERETO EXCEPT AS WAIVED OR MODIFIED AS SET FORTH IN THE CONDITIONS OF APPROVAL.",
+          "ESTIMATED EARTHWORK QUANTITIES: CUT: ________________ C.Y. EXPORT: __________________ C.Y. FILL: ________________ C.Y. IMPORT: __________________ C.Y. REMOVAL AND RECOMPACTION: ___________________ C.Y.",
+          "ALL GEOLOGIC AND SOIL RECOMMENDATIONS IMPOSED BY THE SOILS ENGINEER OR CONTAINED IN THE SOILS AND GEOLOGIC REPORT ARE TO BE COMPLIED WITH AND ARE HEREBY MADE AN INTEGRAL PART OF THE GRADING PLANS AND PERMIT.",
+          "NO CUT OR FILL SLOPES MAY BE STEEPER THAN 2:1 (H:V) MAXIMUM.",
+          "IN THE EVENT ADVERSE BEDDING PLANES ARE DISCOVERED DURING CONSTRUCTION REQUIRING SLOPE STABILIZATION TECHNIQUES, SUCH WORK SHALL BE APPROVED BY THE CITY ENGINEER UNDER A REVISED GRADING PLAN AND CHANGE ORDER.",
+          "ROUGH GRADED PAD DRAINAGE SHALL BE 2% MINIMUM. FINE GRADING AROUND STRUCTURES SHALL DRAIN AWAY FROM FOOTINGS, TO THE SATISFACTION OF THE PUBLIC WORKS INSPECTOR, TO SWALES WITH 1% MINIMUM SLOPE TO APPROVED DRAINAGE POINTS.",
+          "ANY AREA TO RECEIVE FILL SHALL BE PREPARED BY SCARIFYING TO A MINIMUM DEPTH OF 6\", MOISTENED OR DRIED TO NEAR OPTIMUM MOISTURE AND COMPACTED TO A RELATIVE DENSITY OF 90% BEFORE PLACING ADDITIONAL FILL. PRIOR TO PLACING OF ANY FILL MATERIAL, THE AREA SHALL BE APPROVED BY THE PUBLIC WORKS INSPECTOR. SHOULD ADVERSE SOIL CONDITIONS BE ENCOUNTERED, STABILIZATION TECHNIQUES SHALL BE APPROVED BY A CHANGE ORDER. THE OUTER 12 INCHES OF ALL FILL SLOPE SURFACES SHALL BE TAMPED AND GRID ROLLED TO THE SATISFACTION OF THE SOILS ENGINEER AND THE PUBLIC WORKS INSPECTOR, UNLESS OTHERWISE SPECIFIED.",
+          "THE DISPOSITION OF ANY EXISTING WELL SHALL BE IN ACCORDANCE WITH THE CITY OF THOUSAND OAKS MUNICIPAL CODE SECTION 6-4.04 TO THE SATISFACTION OF THE CITY ENGINEER AND THE VENTURA COUNTY HEALTH DEPARTMENT.",
+          "WITHIN SIX (6) MONTHS AFTER COMMENCEMENT OF GRADING, THE DEVELOPER SHALL PLANT ALL MANUFACTURED SLOPES 3 FEET AND HIGHER WITH SUITABLE GROUND COVER, SHRUBS AND TREES, AND INSTALL A PERMANENT IRRIGATION SYSTEM TO EFFECTIVELY AID IN EROSION CONTROL, ALL TO THE SATISFACTION OF THE CITY ENGINEER. A LANDSCAPING AND IRRIGATION PLAN SHALL BE SUBMITTED TO THE COMMUNITY DEVELOPMENT DEPARTMENT FOR APPROVAL PRIOR TO MAKING SUCH INSTALLATIONS.",
+          "ANY CHANGES IN THE WORK SHOWN HEREON SHALL BE SUBJECT TO THE APPROVAL OF THE CITY ENGINEER.",
+          "THE DEVELOPER'S LANDSCAPE ARCHITECT SHALL SUBMIT WRITTEN CERTIFICATION AFTER SATISFACTORY COMPLETION OF LANDSCAPING AND IRRIGATION REQUIREMENTS TO THE PUBLIC WORKS AND THE COMMUNITY DEVELOPMENT DEPARTMENTS. FIELD MEASUREMENTS MAY BE REQUIRED TO ASCERTAIN THE PRECISE HEIGHTS OF CUT AND FILL SLOPES AND/OR SLOPE SURFACE AREA.",
+          "NO STOCKPILING AND/OR IMPORT/EXPORT HAULING SHALL BE PERMITTED UNLESS APPROVED ON THE GRADING PERMIT.",
+          "THE PERMITTEE SHALL EMPLOY A REGISTERED CIVIL ENGINEER TO PROVIDE CONSTANT ON-SITE GRADING SUPERVISION TO ASSURE COMPLIANCE WITH THE APPROVED PLANS AND A SOILS ENGINEER TO PROVIDE CONSTANT SOILS INSPECTION IN ACCORDANCE WITH SECTION 7-3.17 (C & D) OF THE THOUSAND OAKS MUNICIPAL CODE. THE PERMITTEE SHALL SUBMIT RECOMMENDATIONS TO THE CITY ENGINEER WHO SHALL APPROVE THE SELECTION OF THE CIVIL ENGINEER AND SOILS ENGINEER. WEEKLY PROGRESS REPORTS SUBMITTED TO THE CITY ENGINEER BY THE CIVIL ENGINEER MAY BE REQUIRED.",
+          "UPON RECOMMENDATIONS MADE BY THE SOILS ENGINEER AND APPROVED BY THE CITY ENGINEER PRIOR TO THE GRADING OF ANY PROJECT, ROCK WITH DIMENSION FROM EIGHT (8\") INCHES TO THIRTY SIX (36\") INCHES MAY BE PLACED IN DESIGNATED ROCK DISPOSAL SITES. SUCH OVERSIZED ROCK SHALL NOT BE IN THE UPPER TEN (10') FEET OF COMPACTED FILL OR NEARER THAN (20') FEET TO THE SURFACE OF ANY FILL SLOPE. SUCH ROCK DISPOSAL SITES SHALL BE SHOWN ON THE \"RECORD DRAWINGS\" AND CERTIFIED TO BE COMPACTED BY THE SOILS ENGINEER.",
+          "ALL RETAINING WALLS SHALL BE CONSTRUCTED UNDER A SEPARATE PERMIT, TO BE OBTAINED PRIOR TO THE ISSUANCE OF THE GRADING PERMIT.",
+          "OAK TREE NOTES: A. ALL OAK TREES WITHIN THE PROJECT BOUNDARIES AND WITHIN 100 FEET OF THE PROJECT BOUNDARIES SHALL BE FENCED AT THE PROTECTED ZONE (5 FEET OUTSIDE THE DRIPLINE) UNTIL PRESERVATION MEASURES, SUBMITTED BY THE SUBDIVIDER, ARE APPROVED BY THE CITY ENGINEER AND COMMUNITY DEVELOPMENT DEPARTMENT. SAID FENCING SHALL CONSIST OF AT LEAST A 5 FOOT HIGH CHAIN LINK MATERIAL FASTENED TO STEEL STAKES 8 FEET ON CENTER. B. ALL OAK TREE WORK SHALL BE DONE IN ACCORDANCE WITH THE CITY OF THOUSAND OAKS OAK TREE ORDINANCE 937-NS AND OAK TREE PRESERVATION AND PROTECTION GUIDELINES RESOLUTION NO. 87-93. C. UNDER NO CONDITION SHALL ANY WORK BE DONE WITHIN THE PROTECTED ZONES OF ANY OAK TREE, WITHOUT OBTAINING AN OAK TREE ENCROACHMENT PERMIT AND GIVING 48 HOURS ADVANCE NOTICE TO THE CITY. NO PROTECTIVE FENCING SHALL BE RELOCATED OR MOVED WITHOUT CITY APPROVAL.",
+          "ACCESSIBILITY TO THE EXTENT THE PROVISIONS APPLY, THE DEVELOPER SHALL COMPLY WITH THE REQUIREMENTS OF TITLE 24, BUILDING STANDARDS OF THE CALIFORNIA ADMINISTRATIVE CODE IN REGARDS TO PROVIDING ACCESS TO THE PHYSICALLY DISABLED.",
+          "EROSION CONTROL MEASURES A. STOCK PILE SANDBAGS IN PARKWAY AREAS FOR RAPID PLACEMENT IN THE EVENT OF A STORM. B. EXCEPT AS OTHERWISE DIRECTED BY THE PUBLIC WORKS INSPECTOR, ALL DRAINAGE DEVICES SHOWN SHALL BE IN PLACE AT THE END OF EACH WORKING DAY WHEN THE FORECAST OF RAIN PROBABILITY IS 40% AND MAINTAINED DURING THE RAINY SEASON (NOVEMBER 1ST TO APRIL 15). C. APPROVED EROSION CONTROL DEVICES MUST BE IN PLACE DURING THE ABOVE STATED PERIOD. D. CLEAN OUT MUD AND SILT AFTER EACH RAIN OR AS DIRECTED BY THE PUBLIC WORKS INSPECTOR.",
+          "SPECIAL NOTES FOR STORMWATER POLLUTION PREVENTION A. A STORMWATER POLLUTION CONTROL PLAN (SWPCP) IS REQUIRED FOR ALL PROJECTS FOR WHICH THE DISTURBED AREA IS GREATER THAN 1 ACRE. SWPCP FORMS ARE AVAILABLE AT THE PUBLIC WORKS DEPARTMENT. A COPY OF THE SWPCP SHALL BE ON FILE WITH THE CITY PRIOR TO ISSUANCE OF A GRADING PERMIT, AND A COPY SHALL BE MAINTAINED AT THE JOB SITE AT ALL TIMES. B. CONSTRUCTION ACTIVITY INCLUDING CLEARING, GRADING, DISTURBANCES TO SOIL SUCH AS STOCKPILING, OR EXCAVATION THAT RESULTS IN DISTURBANCES OF AT LEAST ONE ACRE OF TOTAL LAND AREA ARE REQUIRED BY THE STATE TO APPLY FOR AN NPDES GENERAL PERMIT FOR STORMWATER DISCHARGES ASSOCIATED WITH CONSTRUCTION ACTIVITY. DEVELOPER SHALL FILE A NOTICE OF INTENT (NOI) WITH THE APPROPRIATE FEE TO THE STATE WATER RESOURCES CONTROL BOARD AT THE FOLLOWING ADDRESS: STATE WATER RESOURCES CONTROL BOARD DIVISION OF WATER QUALITY STORM WATER PERMIT UNIT P.O. BOX 1977, SACRAMENTO, CALIFORNIA 95812 - 1977 PROOF OF FILING THE NOI SHALL BE ON FILE WITH THE CITY PRIOR TO ISSUANCE OF A GRADING PERMIT. A COPY OF THE SWPCP SHALL BE MAINTAINED AT THE JOBSITE AT ALL TIMES. TOTAL LAND AREA TO BE DISTURBED IS: ___________________ ACRES. (INCLUDING CLEARING, GRADING, STOCKPILING, AND/OR EXCAVATION)",
+          "SPECIAL NOTE FOR ON-SITE PAVING PLANS THIS PLAN MAY HAVE BEEN REVIEWED ONLY AS A FINE GRADING, DRAINAGE AND PAVING PLAN FOR THE PURPOSE OF DOING FINE GRADING AND CONSTRUCTION OF PARKING LOT(S) WITH THE APPROPRIATE DRAINAGE DEVICES. THE REVIEW DOES NOT SUPERSEDE ANY COMMUNITY DEVELOPMENT DEPARTMENT CONDITIONS AND ALL ITEMS RELATING TO THE PLOT PLAN MUST BE FULFILLED. IT IS THE OWNER/DEVELOPER OR HIS REPRESENTATIVE'S RESPONSIBILITY TO ASCERTAIN THAT EVERYTHING SHOWN HEREON AGREES WITH THE PLOT PLAN (I.E. CONCRETE CURBS, PLANTER AREAS, LIGHTING, ETC.)",
+          "AN ON-SITE PAVING PERMIT SHALL BE OBTAINED FROM THE DEPARTMENT OF PUBLIC WORKS, AND FEES PAID PRIOR TO PAVING PARKING AND DRIVEWAY AREAS.",
+          "MAXIMUM PAVEMENT SLOPES ARE AS FOLLOWS: PARKING AREAS: 2% MAXIMUM HANDICAP PARKING 2 1/2% MAXIMUM (OTHER PARKING) DRIVEWAY AREAS: 7% MAXIMUM FOR COMMERCIAL USES 15% MAXIMUM FOR RESIDENTIAL USES",
+          "SEISMIC HAZARDS MAPPING ACT PRIOR TO APPROVAL OF THE GRADING PLANS AND THE ISSUANCE OF A GRADING PERMIT, THE DEVELOPER'S CIVIL ENGINEER OR ENGINEERING GEOLOGIST SHALL DETERMINE IF THE PROPOSED DEVELOPMENT IS LOCATED WITHIN A LIQUEFACTION OR LANDSLIDE AREA AS IDENTIFIED ON THE SEISMIC HAZARDS MAP PREPARED BY THE STATE OF CALIFORNIA. IF THE DEVELOPMENT IS WITHIN SUCH AN AREA, THE DEVELOPER'S CIVIL ENGINEER OR ENGINEERING GEOLOGIST SHALL PREPARE A REPORT WHICH EVALUATES THE POTENTIAL GEOLOGICAL HAZARD WITH RECOMMENDATIONS FOR SUITABLE MITIGATION MEASURES, PURSUANT TO THE SEISMIC HAZARDS MAPPING ACT. THE DEVELOPER SHALL SUBMIT THE REPORT TO THE STATE DEPARTMENT OF CONSERVATION, DIVISION OF MINES AND GEOLOGY, AT THE FOLLOWING ADDRESS, CONCURRENT WITH SUBMITTAL TO THE CITY: SEISMIC HAZARDS MAPPING 801 K STREET MS 12 - 78 SACRAMENTO, CA 95814 - 3531 THE DEVELOPER SHALL PROVIDE A RETURN RECEIPT OR OTHER PROOF OF SUCH SUBMITTAL TO THE CITY ENGINEER, ALONG WITH A COPY OF THE REPORT, PRIOR TO THE ISSUANCE OF THE GRADING PERMIT."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 5,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Concrete driveway with reinforcement",
+            "hardware": "#4 @ 16\" O.C.E.W.",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Retaining wall backfill",
+            "hardware": "Minimum 4\" \u00d8 perforated PVC pipe (SCH. 40)",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "9206",
+            "description": "Slim Channel Drain",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "9209",
+            "description": "Slim Channel Drain",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "1212",
+            "description": "NDS Square Polylefin With U.V. Inhibitor",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "1200",
+            "description": "NDS 12\" Square Catch Basin",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "101",
+            "description": "NDS SPEE-D Basin",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "201",
+            "description": "NDS SPEE-D Basin",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "300",
+            "description": "NDS SPEE-D Basin",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "All pool footings and foundations to be founded entirely into firm bedrock as recommended by the soils engineer",
+          "Approximate limits of over-excavation and recompaction to be field verified by project geotechnical consultants"
+        ],
+        "notes": [
+          "Notify Public Works Inspector a minimum of 48 hours prior to start of construction.",
+          "Contractor shall telephone Underground Service Alert (USA) 1(800) 422-4133 a minimum of 48 hours prior to start of construction."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 6,
+      "category": "schedules",
+      "data": {
+        "project_name": "WV1, LLC RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "",
+        "structural_engineer": "W. E. M. & ASSOCIATES, INC.",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "C5.0",
+            "title": ""
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [
+          "Concrete for footings shall have 3000psi min. ultimate compressive strength @ 28 days U.N.O. (special inspection required)",
+          "Concrete with strength greater than 2500psi requires continuous inspection during placing by a deputy inspector approved by the building department.",
+          "Reinforcing bars shall conform to ASTM A615, Grade 60 or ASTM A706, Grade 60 where specified per plan.",
+          "Cement shall be Type II, low alkali, conforming to ASTM C-150.",
+          "Concrete shall have a maximum water to cement ratio of 0.45",
+          "Aggregate for concrete shall conform to ASTM C-33. Coarse aggregate shall be 'heavy media' processed, fine aggregate shall be washed concrete sand.",
+          "Minimum concrete cover for reinforcing shall be as follows: cast against and permanently exposed to earth 3\", cast in forms and exposed to earth or weather 2\", interior walls, slabs, and joints 1\", interior beams, girders, and columns 1-1/2\"",
+          "Location of sleeves for pipes, and for pipes intended to be cast in concrete, for which no specific details are shown shall be subjected to the approval of the structural engineer. Details of such assemblies shall be as directed by the structural engineer.",
+          "If the contractor desires to make any construction joints other than those shown, he shall submit the details of such joints to the structural engineer for approval.",
+          "All anchor bolts, reinforcing steel, dowels, inserts, etc. shall be well secured in position prior to pouring concrete.",
+          "Concrete shall contain a minimum of 5.7 sacks of cement per cubic yard and shall have a slump no greater than 5\". Maximum aggregate 1\". Mix design shall be prepared by concrete supplier. Fly ash may be used in the concrete mix at 15% replacement of cement.",
+          "All concrete shall be vibrated as it is being placed with electrically operated vibration equipment.",
+          "Concrete cylinders shall be made and tested. A minimum of two (2) sets shall be taken of concrete foundation and two (2) sets of concrete in interior slabs on grade. Each set shall consist of three (3) cylinders. One shall be tested at seven (7) days, the second shall be tested at twenty-eight (28) days, and the last cylinder shall be a hold.",
+          "All concrete shall be ready-mixed, and shall be mixed and delivered in accordance with the requirements set forth in standard specification C94-81 of the ASTM.",
+          "Bar splices in concrete shall be lapped per plan and may be wired together unless otherwise noted on the plans.",
+          "Concrete for footings shall have 3000psi min. ultimate compressive strength @ 28 days U.N.O."
+        ],
+        "nailing_schedule": [],
+        "notes": [
+          "All work shall comply with the 2024 edition of the California Building Code, along with the City of Thousand Oaks code amendment & most current editions of the UMC, UPC, and the NEC codes.",
+          "The general contractor shall check and verify all dimensions and conditions at project site before executing any work. The general contractor shall notify the owner and/or the authorized agent of the owner of any and all discrepancies before proceeding.",
+          "Each contractor shall obtain and pay for all permits required by the legal authorities before proceeding with their prospective installation. He/she shall also arrange & pay for all inspectors & examinations required by those authorities (unless arrangement with the owner states otherwise).",
+          "All work and materials are to comply in every respect with the latest requirements of all applicable city, county, and state codes, local regulations, and the direction of the building inspector for such building laws, regulations and directions are to be considered as part of these specifications and plans, except where exceeded herein.",
+          "The structural plans shall be used in conjunction with architectural, grading, mechanical, plumbing, and electrical plans.",
+          "The architect shall interpret the intent of the documents in any case of conflict or discrepancy between structural and other disciplines.",
+          "Details noted as 'typical' or 'TYP' shall apply to all cases whether or not specifically referenced in the drawings.",
+          "Numerical dimensions shall take priority over scaled dimensions.",
+          "The structure is designed as a stable unit after all components are in place. Therefore, the contractor shall provide all shoring and bracing necessary to insure the stability of any and all parts of the building during construction."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 7,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Retaining wall with #4 @ 16\" O.C. horiz. bars and (2) #4's cont. w/ #3 ties @ 32\" O.C.",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Vert. bars bent into footing",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [
+          "Waterproofing by general contractor",
+          "Subdrain & backfill per soils report"
+        ],
+        "notes": [
+          "Refer to landscape/architectural plans for all finish materials.",
+          "Contractor to verify the locations of all proposed structures, elevations, and dimensions prior to construction.",
+          "Contractor to contact project engineer of any discrepancies prior to any construction.",
+          "Notify public works inspector a minimum of 24 hours prior to start of construction.",
+          "Contractor shall telephone Underground Service Alert (USA) 1(800) 422-4133 a minimum of 48 hours prior to start of construction."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 9,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "R E S I D E N T I A L DESIGN GROUP arc A R T I S T I C C R E A T I O N S INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 10,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "R E S I D E N T I A L DESIGN GROUP arc A R T I S T I C C R E A T I O N S INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 13,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "ARTISTIC CREATIONS INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 18,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Radiant barrier plywood sheathing per structural plans",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "Bilco Model S-20",
+            "qty": 1
+          },
+          {
+            "model": "O'Hagin Profile 'S' Style Attic Vent (SBCCI-9650A / Models 50046-N, 50044-N, 50040-Flat)",
+            "qty": 33
+          }
+        ],
+        "notes": [
+          "Architectural Roof Plan (Sheet A5.1); structural roof framing, rafter sizes, and ridge beam sizes are deferred to structural plans.",
+          "Provide radiant barrier plywood sheathing at roof per structural plans.",
+          "Provide roof access hatch by Bilco Model S-20.",
+          "Provide 'S' Style - Hips & Ridges, Inc. attic ventilation per CRC Section R806: O'Hagin's, Inc. vent for clay tile (SBCCI-9650A); total 33 attic vents provided."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 23,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Roof to wall flashing",
+            "hardware": "Flashing",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "Tile roof ridge cap",
+            "hardware": "Ridge cap",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "Parapet & stucco",
+            "hardware": "Stucco",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "H1",
+            "description": "Hurricane tie",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "A35",
+            "description": "Framing angle",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "Omitted section",
+          "Stucco over column"
+        ],
+        "notes": [
+          "All connections to be verified by structural engineer.",
+          "Use corrosion-resistant hardware."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 24,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Door threshold connection",
+            "hardware": "Anchor bolts",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "Window head connection",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x8"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "AB123",
+            "description": "Anchor bolt",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "N456",
+            "description": "Nail",
+            "qty_mentioned": 20
+          }
+        ],
+        "special_conditions": [
+          "Ensure waterproofing membrane is installed",
+          "Use treated lumber for exterior connections"
+        ],
+        "notes": [
+          "All dimensions are in inches unless otherwise noted.",
+          "Verify all field dimensions prior to construction."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 25,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "RESIDENTIAL DESIGN GROUP arc ARTISTIC CREATIONS INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 26,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "ARTISTIC CREATIONS INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A9.1",
+            "title": "PREFABRICATED FIREPLACE DETAILS"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 27,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "ARTISTIC CREATIONS INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A9.2",
+            "title": "PREFABRICATED FIREPLACE DETAILS"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 28,
+      "category": "schedules",
+      "data": {
+        "project_name": "WLV 1 DEVELOPMENT RESIDENCE",
+        "project_address": "4248 WOODLANE COURT, WESTLAKE VILLAGE, CA 91362",
+        "architect": "ARTISTIC CREATIONS INC.",
+        "structural_engineer": "JT Engineering Associates, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A9.2a",
+            "title": "PREFABRICATED FIREPLACE DETAILS"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 29,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "S-1",
+            "title": ""
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [
+          "All structural lumber shall be Douglas Fir graded in accordance with the rules #16 of the West Coast Lumber Inspection Bureau.",
+          "Rafters and Joists - #2 and better",
+          "Studs, Plates, All - #2 and better",
+          "Wood bearing directly on concrete shall be pressure treated DF or Redwood.",
+          "All structural lumber shall be Douglas Fir Grade #2 and better",
+          "Wood bearing directly on concrete shall be pressure treated DF or Redwood"
+        ],
+        "concrete_specs": [
+          "The minimum cement content shall be 6 sacks minimum per cubic yard.",
+          "The maximum concrete slump shall be 4 inches, plus or minus 1 inch.",
+          "Cement for concrete shall be standard brand Type II, low alkali, per ASTM C-150.",
+          "Aggregate shall conform to ASTM C-33, 1 inch maximum size.",
+          "Water reducing agents shall be used to reduce water/cement ratio.",
+          "Minimum cement content shall be 6 sacks minimum per cubic yard",
+          "Maximum concrete slump shall be 4 inches, plus or minus 1 inch",
+          "Cement for concrete shall be standard brand Type II, low alkali, per ASTM C-150",
+          "Aggregate shall conform to ASTM C-33, 1 inch maximum size",
+          "Water reducing agents shall be used to reduce water/cement ratio"
+        ],
+        "nailing_schedule": [],
+        "notes": [
+          "Each contractor shall check and verify all dimensions and any and all discrepancies before proceeding.",
+          "All work shall comply with the 2022 CBC requirements and all applicable local city/county amendments.",
+          "The contractor shall review the plans and specifications with the engineer and the architect.",
+          "Repair and replace all property damage by work under this contract.",
+          "All existing equipment removed by demolition or rehabilitation shall be disposed of as directed by the owner.",
+          "Each contractor shall check and verify all dimensions and compressive strength before proceeding.",
+          "The owner shall employ the engineer responsible for the structural design to do structural observation.",
+          "The contractor and subcontractor shall verify all conditions shown on plans at the site prior to commencement of work.",
+          "The reinforcing steel shall be intermediate grade, deformed.",
+          "Composite framing members shall be by Weyerhaeuser (ICC-ES 1.9E WS Microllam LVL Parallam).",
+          "The soils engineer shall inspect the foundation prior to placement of concrete for the foundation.",
+          "The contractor shall furnish and be responsible for inspection, adequate shoring, bracing, and protective measures to safely execute the work."
+        ]
+      },
+      "method": "ocr_text"
+    },
+    {
+      "page": 30,
+      "category": "foundation",
+      "data": {
+        "footing_types": [
+          {
+            "type": "GRADE BEAM",
+            "width_in": 18,
+            "depth_in": 27,
+            "top_rf": "2-#8",
+            "bottom_rf": "2-#8",
+            "stirrups": "#4 TIES @ 6\" O.C.",
+            "linear_feet": 0
+          },
+          {
+            "type": "TIE FTG.",
+            "width_in": 12,
+            "depth_in": 24,
+            "top_rf": "2-#4",
+            "bottom_rf": "2-#4",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "PAD A",
+            "width_in": 30,
+            "depth_in": 12,
+            "top_rf": "",
+            "bottom_rf": "4-#4 E.W.",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "PAD B",
+            "width_in": 42,
+            "depth_in": 18,
+            "top_rf": "",
+            "bottom_rf": "5-#5 E.W.",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "PAD C",
+            "width_in": 54,
+            "depth_in": 18,
+            "top_rf": "",
+            "bottom_rf": "6-#5 E.W.",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "PAD D",
+            "width_in": 66,
+            "depth_in": 21,
+            "top_rf": "",
+            "bottom_rf": "8-#5 E.W.",
+            "stirrups": "",
+            "linear_feet": 0
+          }
+        ],
+        "concrete_cubic_yards": 0,
+        "anchor_bolts": {
+          "size": "5/8\" dia. x 12\"",
+          "spacing_in": 48,
+          "qty": 0
+        },
+        "hold_downs": [
+          {
+            "model": "HDU8",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "notes": [
+          "THE MINIMUM COMPRESSIVE STRENGTH OF CONCRETE AT 28 DAYS SHALL NOT BE LESS THAN 3000 PSI IN BUILDINGS ASSIGNED TO SEISMIC DESIGN CATEGORY Do, D1 OR D2, DEPUTY INSPECTION IS REQUIRED FOR ALL CONCRETE PLACEMENT PER CITY TOMC8-1.16.",
+          "IN BUILDINGS ASSIGNED TO SEISMIC DESIGN CATEGORY Do, D1 AND D2, REINFORCING STEEL SHALL COMPLY WITH THE REQUIREMENTS OF ASTM A706 FOR LOW ALLOY STEEL WITH MINIMUM YIELD STRENGTH OF 60000 PSI (GRADE 60).",
+          "SPECIAL INSPECTION IS REQUIRED ON ALL CONCRETE WORK PER TOMC 8-1.18.",
+          "SOIL ENGINEER TO INSPECT AND APPROVE FOUNDATION AND SUBMIT APPROVAL TO CITY, PRIOR TO CITY INSPECTION.",
+          "SOIL ENGINEER TO VERIFY FOUNDATIONS HAVE BEEN LOCATED 5' MINIMUM INSIDE REMOVAL/RECOMPACTION AREA AND SUBMIT VERIFICATION IN WRITING TO CITY, PRIOR TO CITY INSPECTION.",
+          "SOIL BENEATH BOTTOM OF FOOTINGS AND SLAB SUB-BASE TO BE VERIFIED IN WRITING BY SOILS ENGINEER AS SATURATED PRIOR TO CITY INSPECTION TO 3% OVER OPTIMUM MOISTURE REQUIRED TO A DEPTH OF 18\" BELOW LOWEST ADJACENT GRADE.",
+          "ALL HOLDDOWNS SHALL BE SET IN PLACE BY TEMPLATE PRIOR TO FOUNDATION INSPECTION.",
+          "FOR SIZE AND SPACING OF ANCHOR BOLTS, SEE ANCHOR BOLT SCHEDULE THIS SHEET.",
+          "UFER GROUND REQUIRED IN FOOTING PER CALIFORNIA ELECTRIC CODE, ARTICLE 250-82(A)(2).",
+          "2-INCH MINIMUM SAND 18 TO BE PLACED OVER VAPOR BARRIER (15 MIL. MINIMUM) AND TO BE MOIST JUST PRIOR TO PLACING CONCRETE.",
+          "ANCHOR BOLTS, INCLUDING NUTS AND WASHERS, IN CONTACT WITH PRESERVATIVE-TREATED WOOD SHALL BE OF HOT-DIPPED ZINC-COATED GALVANIZED STEEL, STAINLESS STEEL, SILICON BRONZE OR COPPER. THIS IS NOT REQUIRED IF PRESERVATIVE TREATMENT IS SBX-DOT ZINC BORATE.",
+          "LOOSE FILL SHALL BE COMPACTED IN AN APPROVED MANNER AND TO THE SATISFACTION OF THE BUILDING OFFICIAL OR SHALL BE REMOVED AND REPLACED WITH COARSE SAND OR GRAVEL. TOMC 103.14.2."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "footing_runs": [
+          {
+            "label": "North overall span",
+            "length_ft": 105.23
+          },
+          {
+            "label": "South overall span",
+            "length_ft": 105.23
+          },
+          {
+            "label": "West overall span",
+            "length_ft": 73.46
+          },
+          {
+            "label": "East overall span",
+            "length_ft": 73.46
+          },
+          {
+            "label": "North perimeter run 1",
+            "length_ft": 15.17
+          },
+          {
+            "label": "North perimeter run 2",
+            "length_ft": 30.46
+          },
+          {
+            "label": "North perimeter run 3",
+            "length_ft": 13.0
+          },
+          {
+            "label": "North perimeter run 4",
+            "length_ft": 25.46
+          },
+          {
+            "label": "North perimeter run 5",
+            "length_ft": 17.58
+          },
+          {
+            "label": "Angled garage/wing wall",
+            "length_ft": 65.06
+          },
+          {
+            "label": "Angled garage/wing inner run",
+            "length_ft": 43.46
+          },
+          {
+            "label": "Angled wing north wall",
+            "length_ft": 26.58
+          },
+          {
+            "label": "South perimeter run 1",
+            "length_ft": 14.75
+          },
+          {
+            "label": "South perimeter run 2",
+            "length_ft": 13.92
+          },
+          {
+            "label": "South perimeter run 3",
+            "length_ft": 15.54
+          },
+          {
+            "label": "West wall major segment",
+            "length_ft": 24.46
+          },
+          {
+            "label": "West wall mid segment",
+            "length_ft": 15.83
+          }
+        ],
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 31,
+      "category": "floor_framing",
+      "data": {
+        "joists": [
+          {
+            "size": "16\" TJI 230",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "1 3/4 x 11 7/8 ML",
+            "spacing_in": 16,
+            "span_ft": 33,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "3/4 x 14 ML",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "3x8 C.J.",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x10 RR",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x6 C.J.",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "beams": [
+          {
+            "size": "5 1/4 x 16 PARALLAM",
+            "span_ft": 11,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5 1/4 x 16 PARALLAM",
+            "span_ft": 7,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5 1/4 x 16 PARALLAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "3 1/2 x 11 7/8 PARALLAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5 1/4 x 11 7/8 PARALLAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "3 1/2 x 9 1/2 PL.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5 1/4 x 9 1/2 PL.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5 1/4 x 5 1/2 PL.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "5 1/8 x 25.5 24F-V4 GLB",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "6 3/4 x 24.0 24F-V8 GLB",
+            "span_ft": 33,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "W18x46 STEEL BEAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "W16x40 STEEL BEAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "W14x30 STEEL BEAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "W12x26 STEEL BEAM",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "W12x35 STEEL HEADER",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "W10x30 STEEL HEADER",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          }
+        ],
+        "posts": [
+          {
+            "size": "6x6",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "6x8",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "6x10",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "STEEL COL.",
+            "height_ft": 0,
+            "qty": 0
+          }
+        ],
+        "blocking": {
+          "size": "2x",
+          "linear_feet": 0
+        },
+        "hardware": [
+          {
+            "model": "MST60",
+            "qty": 0
+          },
+          {
+            "model": "HDU8",
+            "qty": 0
+          },
+          {
+            "model": "HDU5",
+            "qty": 0
+          },
+          {
+            "model": "HDU11",
+            "qty": 0
+          },
+          {
+            "model": "HDU14",
+            "qty": 0
+          },
+          {
+            "model": "ST6224",
+            "qty": 0
+          },
+          {
+            "model": "ECCQ66",
+            "qty": 0
+          },
+          {
+            "model": "CCQ68",
+            "qty": 0
+          },
+          {
+            "model": "SSTB28",
+            "qty": 0
+          },
+          {
+            "model": "PAB8-36",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "notes": [
+          "RECTANGULAR 3\" x 3\" PLATE WASHERS .229\" THICK ARE REQUIRED BETWEEN THE NUT AND SILL PLATE ON ALL ANCHOR BOLTS.",
+          "WOOD STUD WALLS SHALL BE CAPPED WITH A DOUBLE TOP PLATE INSTALLED TO PROVIDE OVERLAPPING AT CORNERS AND INTERSECTIONS WITH BEARING PARTITIONS.",
+          "EXTEND ALL SHEARWALLS (EXTERIOR AND INTERIOR) TO ROOF SHEATHING.",
+          "HDU8 HOLDOWNS TO USE SIMPSON SSTB28 BOLTS. HDU11 AND HDU14 HOLDOWNS TO USE SIMPSON PAB8-36 BOLTS.",
+          "ALL STRUCTURAL WELDING SHALL BE DONE IN AN APPROVED FABRICATING SHOP. IN THE ABSENCE OF AN APPROVED FABRICATING SHOP, STRUCTURAL WELDING SHALL BE DONE UNDER THE SUPERVISION OF A CERTIFIED SPECIAL INSPECTOR. CBC 1704.3.1",
+          "WHERE PV PANELS OCCUR, THE CLEAR SPACE BETWEEN THE PANELS AND THE ROOF SURFACE IS TO BE LESS THAN 24\".",
+          "FASTENERS, INCLUDING NUTS AND WASHERS, FOR PRESERVATIVE-TREATED WOOD SHALL BE OF HOT-DIPPED, ZINC COATED GALVANIZED STEEL, STAINLESS STEEL, SILICON BRONZE OR COPPER.",
+          "FASTENERS, INCLUDING NUTS AND WASHERS, FOR FIRE RETARDANT TREATED WOOD USED IN EXTERIOR APPLICATIONS OR WET OR DAMP LOCATION SHALL BE OF HOT-DIPPED, ZINC COATED GALVANIZED STEEL, STAINLESS STEEL, SILICON BRONZE OR COPPER. FASTENERS OTHER THAN NAILS, STAPLES AND TIMBER RIVETS SHALL BE PERMITTED TO BE OF MECHANICALLY DEPOSITED ZINC-COATED STEEL WITH COATING WEIGHTS IN ACCORDANCE WITH ASTM B6956, CLASS 55 MINIMUM.",
+          "CUTS, NOTCHES AND HOLES IN SOLID LUMBER JOISTS, RAFTERS, BLOCKING AND BEAMS SHALL COMPLY WITH PROVISIONS OF SECTION R502.8.1 EXCEPT THAT CANTILEVERED PORTIONS OF RAFTERS SHALL BE PERMITTED IN ACCORDANCE WITH SECTION R802.7.1.1.",
+          "CUTS, NOTCHES AND HOLES BORED IN TRUSSES, STRUCTURAL COMPOSITE LUMBER, STRUCTURAL GLUE-LAMINATED MEMBERS, CROSS-LAMINATED TIMBER MEMBERS OR I-JOISTS ARE PROHIBITED EXCEPT WHERE PERMITTED BY THE MANUFACTURER'S RECOMMENDATIONS OR WHERE THE EFFECTS OF SUCH ALTERATIONS ARE SPECIFICALLY CONSIDERED IN THE DESIGN OF THE MEMBER BY A REGISTERED DESIGN PROFESSIONAL."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "joist_spacing_in": 16,
+        "beam_spans": [
+          {
+            "label": "5 1/4 x 16 PARALLAM",
+            "length_ft": 11
+          },
+          {
+            "label": "5 1/4 x 16 PARALLAM",
+            "length_ft": 7
+          },
+          {
+            "label": "6 3/4 x 24 GLB",
+            "length_ft": 33
+          }
+        ],
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 32,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [
+          {
+            "size": "2x10",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x6 CJ",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x8 CJ",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "HSS6x4x1/4",
+            "spacing_in": 36,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "ridge_beam": {
+          "size": "5 1/4 x 16 Parallam",
+          "linear_feet": 0
+        },
+        "hip_valley": [
+          {
+            "type": "Valley",
+            "size": "5 1/4 x 11 7/8 Parallam",
+            "linear_feet": 0
+          },
+          {
+            "type": "Hip / Valley",
+            "size": "Double 2x10",
+            "linear_feet": 0
+          }
+        ],
+        "blocking": {
+          "size": "2x",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Exposure 1 Wood Structural Panel w/ Radiant Barrier",
+          "thickness": "5/8\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "MST60",
+            "qty": 0
+          },
+          {
+            "model": "MST48",
+            "qty": 0
+          },
+          {
+            "model": "A35",
+            "qty": 0
+          },
+          {
+            "model": "ST6224",
+            "qty": 0
+          },
+          {
+            "model": "HUG410-SDS",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "notes": [
+          "2x10 RR @ 16\" o.c. TYP. U.N.O.",
+          "2x6 CJ @ 16\" o.c. TYP. U.N.O.",
+          "BEARING WALL w/ 2x6 STUDS @ 16\" o.c.",
+          "NON-BEARING WALL w/ 2x6 STUDS @ 16\" o.c.",
+          "SHEATH ENTIRE WALL AROUND OPENINGS",
+          "FOR TYPICAL TOP R. SPLICE, SEE 1/S-8",
+          "FOR SHEAR PANELS LESS THAN 5' IN LENGTH, SEE 2/S-8",
+          "NOTE: DOUBLE UP SLOPED C.J. AS NECESSARY FOR LINEAR DIFFUSER HEADOUTS",
+          "NOTE TO FRAMER: RIDGE AND FLUSH BEAM USED TO HEADOUT ATTIC SPACE TO ALLOW FOR HVAC UNITS AND DUCTING",
+          "5/8\" EXPOSURE 1 WOOD STRUCTURAL PANEL W/ RADIANT BARRIER FSR 40/20; NAILING: BOUNDARY 8d @ 6\" o.c., EDGE 8d @ 6\" o.c., FIELD 8d @ 12\" o.c.",
+          "Entire exterior of house to have 1/2\" Struct 1 w/ 10d @ 4\" o.c. U.N.O."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "rafter_spacing_in": 16
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 33,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "CONCRETE TO STEEL CONNECTION",
+            "hardware": "ANCHOR BOLTS",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "WOOD TO CONCRETE CONNECTION",
+            "hardware": "EXPANSION BOLTS",
+            "lumber_sizes": [
+              "4x4",
+              "4x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "AB123",
+            "description": "ANCHOR BOLT",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "EB456",
+            "description": "EXPANSION BOLT",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "USE WEATHER-RESISTANT MATERIALS",
+          "ENSURE PROPER DRAINAGE"
+        ],
+        "notes": [
+          "ALL CONNECTIONS MUST BE INSPECTED BEFORE POURING CONCRETE.",
+          "VERIFY ALL DIMENSIONS ON SITE."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 34,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Steel beam connection",
+            "hardware": "1/2\" \u00d8 A325 bolts",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "Concrete floor connection",
+            "hardware": "3/4\" \u00d8 anchor bolts",
+            "lumber_sizes": [
+              "2x8"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "A325",
+            "description": "High-strength bolt",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "Anchor Bolt",
+            "description": "Concrete anchor",
+            "qty_mentioned": 6
+          }
+        ],
+        "special_conditions": [
+          "Use of steel reinforcement in concrete",
+          "Weatherproofing required for exterior connections"
+        ],
+        "notes": [
+          "All connections to be inspected by structural engineer.",
+          "Ensure all bolts are tightened to specified torque."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 35,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [
+          {
+            "size": "2x R.R. PER PLAN",
+            "spacing_in": 0,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "ridge_beam": {
+          "size": "PER PLAN",
+          "linear_feet": 0
+        },
+        "hip_valley": [
+          {
+            "type": "Hip Beam",
+            "size": "PER PLAN",
+            "linear_feet": 0
+          }
+        ],
+        "blocking": {
+          "size": "2x / 2x4 / 2x6",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Roof Sheathing / Plywood",
+          "thickness": "PER PLAN",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "LRU",
+            "qty": 0
+          },
+          {
+            "model": "MSTA24",
+            "qty": 0
+          },
+          {
+            "model": "U Hanger",
+            "qty": 0
+          },
+          {
+            "model": "Simpson SDS 1/4x6",
+            "qty": 0
+          },
+          {
+            "model": "A35",
+            "qty": 0
+          },
+          {
+            "model": "Simpson SDS 1/4x3",
+            "qty": 0
+          },
+          {
+            "model": "MST48",
+            "qty": 0
+          },
+          {
+            "model": "TB22",
+            "qty": 0
+          },
+          {
+            "model": "MSTA36",
+            "qty": 0
+          },
+          {
+            "model": "HU",
+            "qty": 0
+          },
+          {
+            "model": "LTP4",
+            "qty": 0
+          },
+          {
+            "model": "MST/MSTI",
+            "qty": 0
+          },
+          {
+            "model": "ST6224",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "notes": [
+          "Detail sheet showing roof framing details (Details 1 through 19).",
+          "MSTA24 @ every other rafter at ridge connections.",
+          "2x flat w/ 16d @ 4\" o.c.",
+          "2x6 blkg w/ 16d @ 4\" o.c. stag.",
+          "2x10 ledger w/ 2-Simpson SDS 1/4x6 screws @ 16\" o.c.",
+          "2x4 brace if span > 10'.",
+          "Align R.R. over shear wall.",
+          "Full ht. post add MST48 to top ie where post breaks ie.",
+          "TB22 @ 4'-0\" o.c.",
+          "MSTA36 @ 4'-0\" o.c.",
+          "2x6 shaped blkg w/ 16d @ 6\" o.c. stag.",
+          "A35 @ 16\" o.c.",
+          "LTP4 @ 16\" o.c."
+        ],
+        "drawing_scale": "1\" = 1'-0\""
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 36,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Connection of beam to column with bolts",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "6x6",
+              "8x8"
+            ]
+          },
+          {
+            "description": "Joist to beam connection",
+            "hardware": "Joist hangers",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "H1",
+            "description": "Hurricane tie",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "A35",
+            "description": "Framing angle",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "Use treated lumber for exterior connections",
+          "Ensure all bolts are tightened to specification"
+        ],
+        "notes": [
+          "All connections must comply with local building codes.",
+          "Verify all dimensions on site before fabrication."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 39,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Backing Bar Beam Flange Column Flange AWS Prequalified CJP Groove Welded Joint Detail",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Sample Steel Moment Frame Web Doubler Plate Detail",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Weld Access Hole Detail",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Plug Welding of Doubler Plate to Column",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [
+          "Groove welds in corner and T-joints of cyclically loaded structures shall be reinforced with fillet welds equal to T /4, but need not exceed 3/8 inch.",
+          "A square-edge plate and square groove weld between doubler plate and column is not permitted.",
+          "Double plate Fy shall have the same as the column Fy.",
+          "Continuity plate shall have a thickness greater than or equal to the beam flange or beam flange connection plate.",
+          "Warning Sign shall be provided as required by Part IV Item 6 on Sheet 1.",
+          "It is PROHIBITED to attach and to cause penetration or damage to the plastic hinging zones of steel moment-frames."
+        ],
+        "notes": [
+          "The plate shall be chamfered to miss the radius of the column.",
+          "The fillet weld, in both throat and leg size shall be equal to or larger than the chamfer dimensions used for the plate.",
+          "Pair of plates shall be of equal thickness, t.",
+          "Plates shall be equally spaced apart from column web, but not less than .",
+          "Plug welding if required by AISC Seismic Provisions, Section 9.3, 10.3, or 11.3.",
+          "This detail is intended to illustrate doubler plate connection to column.",
+          "Top and bottom of doubler plate terminates at the continuity plates.",
+          "Weld access hole shall be ground smooth to a surface roughness value not to exceed 500 micro inch; and shall be free of notches and gouges.",
+          "For maximum fill pass thickness, see Table 5 on Sheet 2.",
+          "For moment connection at bottom beam flange to column flange, the maximum root pass thickness shall not exceed 1/4\" per Part V, Item 1.",
+          "This detail is for illustrative purpose only. Refer to the structural plans for actual frame connections and details.",
+          "The size of columns or beams, continuity or doubler plate thickness, size and length of fillet welds, beam to column moment connections, steel column frame to foundation connections, and length of plastic hinging zone shall be determined by the Engineer or Architect of Record.",
+          "The Engineer or Architect of Record shall appropriately dimension and specify the minimum detailing information illustrated on this Sheet to the structural plans.",
+          "The details illustrated herein shall not be used to substitute for actual structural details.",
+          "The details provided herein are intended to illustrate the minimum fabrication and welding details that shall be reflected on the structural plans and details."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 40,
+      "category": "schedules",
+      "data": {
+        "raw_response": null,
+        "parse_error": true
+      },
+      "method": "vision"
+    },
+    {
+      "page": 45,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 46,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Hanger and Seismic Brace Attachment Detail",
+            "hardware": "Anchor Rod",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          },
+          {
+            "description": "Attic Mounting for Cond. Unit Installation Detail",
+            "hardware": "Wood Screws",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Anchor Rod",
+            "description": "Used for seismic brace attachment",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "Wood Screws",
+            "description": "Used for mounting",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "Seismic brace required for installations in seismic zones."
+        ],
+        "notes": [
+          "Ensure equipment location is accessible for maintenance.",
+          "All hardware must be corrosion resistant."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 47,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Round duct fittings",
+            "hardware": "Screws",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Round duct take-off connections to rectangular duct",
+            "hardware": "Screws",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Round manual volume damper at accessible locations",
+            "hardware": "Damper",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Flexible duct connection detail",
+            "hardware": "Clamp",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Flexible duct support",
+            "hardware": "Strap",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Living room connections",
+            "hardware": "Screws",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "FDC-1",
+            "description": "Flexible duct connector",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "RDC-2",
+            "description": "Round duct connector",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "MVD-3",
+            "description": "Manual volume damper",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Ensure all connections are airtight.",
+          "Use appropriate sealant for duct connections."
+        ],
+        "notes": [
+          "All ducts shall be insulated.",
+          "Refer to specifications for additional details."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 50,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 51,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 52,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "4248 Woodlane Court, Westlake Village, CA 91362",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 53,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Water Inlet Line",
+            "hardware": "brass shut-off valve",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Drain Line",
+            "hardware": "3/4\" Drain Line",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Steam Line",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "CPC 2022 TABLE 313.3",
+            "description": "HANGERS AND SUPPORTS",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "DO NOT use galvanized fittings.",
+          "Use copper or brass fittings only!",
+          "DO NOT use PEX or PVC tubing.",
+          "DO NOT plumb the pressure relief valve into the steam line.",
+          "Plumbing the pressure relief valve into the steam line can be hazardous, should the steam outlet be capped off or obstructed.",
+          "Recommend installing unions on all rigid pipe lines for ease of maintenance.",
+          "All plumbing shall be performed by a qualified licensed plumber and in accordance with applicable national and local codes."
+        ],
+        "notes": [
+          "Read warnings on page 6.",
+          "For illustrative purposes only.",
+          "Consult with qualified professional for steam room construction details.",
+          "Once you select the generator location, you will need to run water to the unit.",
+          "Plumb the 3/4\" drain connection on pan to an approved drain.",
+          "Install a brass shut off valve on the water inlet line in an accessible area in front of the brass union (and recommended in-line water filter).",
+          "A stainless steel water supply flex connector may be used.",
+          "Pre-Installed water line debris screen (included) in the water inlet.",
+          "Before making the water connection, flush the water line into a five-gallon pail to remove any silt or other materials that may be in the water inlet line.",
+          "Make final connection but DO NOT turn the water or power on yet.",
+          "Connect a tee to the existing cold water line.",
+          "Install copper pipe from the tee to crate inlet line for unit.",
+          "Use 3/8\" NPT line to connect to supplied 3/8\" braided hose.",
+          "Pre-Installed drain pan under the unit.",
+          "Drain Pan must be installed on all generator installations.",
+          "Built in 3/4\" Temperature and pressure relief drains to be terminated 6\" above dry pit (at readily observable area) see note #3/P-2.0."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 54,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 56,
+      "category": "floor_framing",
+      "data": {
+        "joists": [],
+        "beams": [],
+        "posts": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hardware": [],
+        "notes": [
+          "Sheet P2.0 is a Foundation Plumbing Plan; no structural framing (joists, beams, posts, or hangers) is shown."
+        ],
+        "drawing_scale": "1/4\"=1'-0\""
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 60,
+      "category": "framing_details",
+      "data": {
+        "connections": [],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "vision"
+    }
+  ],
+  "_ocr_hardware_counts": {
+    "HDU8": 1,
+    "MST60": 4,
+    "SSTB2": 1,
+    "HDU2": 2,
+    "A35": 3,
+    "MST48": 3,
+    "LTP4": 1
+  },
+  "hardware_by_phase": {
+    "foundation": [
+      {
+        "model": "HDU8",
+        "qty": 19,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB2",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU2",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "floor_framing": [],
+    "wall_framing": [
+      {
+        "model": "A35",
+        "qty": 8
+      },
+      {
+        "model": "MST60",
+        "qty": 4,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "MST48",
+        "qty": 3,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "LTP4",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "roof_framing": [
+      {
+        "model": "O'Hagin Profile 'S' Style Attic Vent (SBCCI-9650A / Models 50046-N, 50044-N, 50040-Flat)",
+        "qty": 33
+      },
+      {
+        "model": "H1",
+        "qty": 4
+      }
+    ],
+    "general": [
+      {
+        "model": "N456",
+        "qty": 20
+      },
+      {
+        "model": "A325",
+        "qty": 4
+      },
+      {
+        "model": "Anchor Rod",
+        "qty": 4
+      },
+      {
+        "model": "FDC-1",
+        "qty": 4
+      },
+      {
+        "model": "RDC-2",
+        "qty": 2
+      },
+      {
+        "model": "MVD-3",
+        "qty": 1
+      }
+    ]
+  },
+  "quantities": {
+    "total_sqft": 2000,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "16\" TJI 230",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "1 3/4 x 11 7/8 ML",
+        "spacing_in": 16,
+        "span_ft": 33,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "3/4 x 14 ML",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "3x8 C.J.",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2x6 C.J.",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 233,
+        "stud_length_ft": 10,
+        "base_qty": 385,
+        "waste_pct": 10,
+        "estimated_qty": 423,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 350,
+        "stud_length_ft": 10,
+        "base_qty": 578,
+        "waste_pct": 10,
+        "estimated_qty": 636,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 63,
+        "waste_pct": 10,
+        "estimated_qty": 69,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 53,
+        "waste_pct": 10,
+        "estimated_qty": 58,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 82,
+        "waste_pct": 10,
+        "estimated_qty": 90,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [],
+    "rafters": [
+      {
+        "size": "2x10",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2x6 CJ",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2x8 CJ",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "HSS6x4x1/4",
+        "spacing_in": 36,
+        "span_ft": 36,
+        "base_qty": 20,
+        "waste_pct": 10,
+        "estimated_qty": 22,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 36\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2x R.R. PER PLAN",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      }
+    ],
+    "beams": []
+  }
+}

@@ -1,0 +1,43 @@
+======================================================================
+START: Woodlane Court (/home/lap-68/Downloads/4248 Woodlane Court - All Plans.pdf)
+======================================================================
+  PDF classification: {'total_pages': 60, 'text_pages': 54, 'ratio': 0.9, 'kind': 'text'}
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/google/api_core/_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.0) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+  [  5%] classifying: Analysing PDF...
+  [  8%] classifying: Classifying 60 pages via Vision...
+  [  9%] classifying: Classified 4/60 pages
+  [ 11%] classifying: Classified 8/60 pages
+  [ 13%] classifying: Classified 12/60 pages
+  [ 15%] classifying: Classified 16/60 pages
+  [ 17%] classifying: Classified 20/60 pages
+  [ 18%] classifying: Classified 24/60 pages
+  [ 20%] classifying: Classified 28/60 pages
+  [ 22%] classifying: Classified 32/60 pages
+  [ 24%] classifying: Classified 36/60 pages
+  [ 26%] classifying: Classified 40/60 pages
+  [ 27%] classifying: Classified 44/60 pages
+  [ 29%] classifying: Classified 48/60 pages
+  [ 31%] classifying: Classified 52/60 pages
+  [ 33%] classifying: Classified 56/60 pages
+  [ 35%] classifying: Classified 60/60 pages
+  [ 38%] classifying: Found 34 relevant pages out of 60 total
+  [ 53%] extracting: Extracting data from 34 pages...
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_server_det', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_det`.[0m
+[32mCreating model: ('PP-OCRv5_server_rec', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_rec`.[0m
+  [ 80%] extracting: Extracted 34 pages (1 errors)
+  [ 85%] aggregating: Aggregating results...
+  [ 90%] aggregating: Aggregation complete
+  [ 91%] ocr: Extracting footing dimensions from 1 foundation page(s)...
+  [ 93%] ocr: Footing LF: 738.4 ft
+  [ 94%] ocr: Counting hardware callouts on 18 pages...
+  [ 95%] ocr: Hardware: 7 types from callouts
+  [ 96%] callout_engine: Detecting callouts on 6 plan page(s)...
+  [ 96%] callout_engine: No text-layer callouts — trying vision detection...
+  [ 97%] callout_engine: No callouts found on plan pages
+DONE: Woodlane Court in 33.5 min -> /home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/outputs/woodlane
