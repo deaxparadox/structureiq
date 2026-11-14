@@ -31,3 +31,7 @@ Thumbs.db
 # JSON output is scratch, and may contain real client project data)
 scripts/test_pipeline/output/
 scripts/beam_counting/output/
+
+# Real-project accuracy-audit run outputs land here before being promoted to
+# a tracked output/run/vN/ snapshot (see output/run/v1/)
+outputs/

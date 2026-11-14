@@ -1,0 +1,5148 @@
+{
+  "project": {
+    "name": "Lhert-Song",
+    "address": "3333 Cabrillo Boulevard, Los Angeles, CA 90066",
+    "architect": "LETTER FOUR, INC.",
+    "structural_engineer": "Ashley & Vance Engineering Inc.",
+    "total_sqft": 3395,
+    "sheet_list": [
+      {
+        "sheet_no": "A-0",
+        "title": "COVER"
+      },
+      {
+        "sheet_no": "A-0.0",
+        "title": "PROJECT INFORMATION"
+      },
+      {
+        "sheet_no": "A-1.0",
+        "title": "GENERAL NOTES"
+      },
+      {
+        "sheet_no": "A-1.1",
+        "title": "GENERAL NOTES"
+      },
+      {
+        "sheet_no": "A-1.2",
+        "title": "GENERAL NOTES"
+      },
+      {
+        "sheet_no": "A-1.3",
+        "title": "GREEN BUILDING NOTES"
+      },
+      {
+        "sheet_no": "A-1.4",
+        "title": "TITLE 24 NOTES"
+      },
+      {
+        "sheet_no": "A-1.5",
+        "title": "TITLE 24 COMPLIANCE"
+      },
+      {
+        "sheet_no": "A-1.6",
+        "title": "TITLE 24 COMPLIANCE"
+      },
+      {
+        "sheet_no": "A-1.7",
+        "title": "SOILS REPORT APPROVAL"
+      },
+      {
+        "sheet_no": "A-1.9",
+        "title": "DPI/GPI REPORT"
+      },
+      {
+        "sheet_no": "A-2.0",
+        "title": "SURVEY"
+      },
+      {
+        "sheet_no": "A-3.0",
+        "title": "EXISTING/DEMO SITE PLAN"
+      },
+      {
+        "sheet_no": "A-3.1",
+        "title": "NEW SITE PLAN"
+      },
+      {
+        "sheet_no": "A-4.0",
+        "title": "CELLAR FLOOR PLAN"
+      },
+      {
+        "sheet_no": "A-4.00",
+        "title": "FAR DIAGRAMS"
+      },
+      {
+        "sheet_no": "A-4.1",
+        "title": "FIRST FLOOR PLAN"
+      },
+      {
+        "sheet_no": "A-4.01",
+        "title": "SCHOOL AREA DIAGRAMS"
+      },
+      {
+        "sheet_no": "A-4.1a",
+        "title": "FIRST FLOOR + CELLAR FRAMING PLAN"
+      },
+      {
+        "sheet_no": "A-4.2",
+        "title": "SECOND FLOOR PLAN"
+      },
+      {
+        "sheet_no": "A-4.2a",
+        "title": "SECOND FLOOR FRAMING PLAN"
+      },
+      {
+        "sheet_no": "A-4.3",
+        "title": "ROOF DECK PLAN"
+      },
+      {
+        "sheet_no": "A-4.3a",
+        "title": "ROOF DECK FRAMING PLAN"
+      },
+      {
+        "sheet_no": "A-4.4",
+        "title": "FIRST FLOOR + CELLAR REFLECTED CEILING PLAN"
+      },
+      {
+        "sheet_no": "A-4.5",
+        "title": "SECOND FLOOR + ROOF DECK REFLECTED CEILING PLAN"
+      },
+      {
+        "sheet_no": "A-4.6",
+        "title": "LIGHTING SCHEDULE"
+      },
+      {
+        "sheet_no": "A-4.7",
+        "title": "FIRST FLOOR + CELLAR POWER PLAN"
+      },
+      {
+        "sheet_no": "A-4.8",
+        "title": "SECOND FLOOR POWER PLAN"
+      },
+      {
+        "sheet_no": "A-4.9",
+        "title": "ROOF DECK POWER PLAN"
+      },
+      {
+        "sheet_no": "A-4.10",
+        "title": "FIRST FLOOR + CELLAR FINISH PLAN"
+      },
+      {
+        "sheet_no": "A-4.11",
+        "title": "SECOND FLOOR FINISH PLAN"
+      },
+      {
+        "sheet_no": "A-4.12",
+        "title": "ROOF DECK FINISH PLAN"
+      },
+      {
+        "sheet_no": "A-5.0",
+        "title": "ROOF PLAN"
+      },
+      {
+        "sheet_no": "A-6.0",
+        "title": "EXTERIOR ELEVATIONS"
+      },
+      {
+        "sheet_no": "A-6.1",
+        "title": "EXTERIOR ELEVATIONS"
+      },
+      {
+        "sheet_no": "A-7.0",
+        "title": "SECTIONS"
+      },
+      {
+        "sheet_no": "A-8.0",
+        "title": "DOOR SCHEDULE"
+      },
+      {
+        "sheet_no": "A-8.1",
+        "title": "WINDOW SCHEDULE"
+      },
+      {
+        "sheet_no": "A-9.0",
+        "title": "FOUNDATION DETAILS"
+      },
+      {
+        "sheet_no": "A-9.1",
+        "title": "FOUNDATION DETAILS"
+      },
+      {
+        "sheet_no": "A-9.2",
+        "title": "DOOR + WINDOW DETAILS"
+      },
+      {
+        "sheet_no": "A-9.3",
+        "title": "ROOF DETAILS"
+      },
+      {
+        "sheet_no": "A-9.4",
+        "title": "STAIR DETAILS"
+      },
+      {
+        "sheet_no": "A-9.5",
+        "title": "WALL DETAILS"
+      },
+      {
+        "sheet_no": "A-9.8",
+        "title": "INTERIOR DETAILS"
+      },
+      {
+        "sheet_no": "A-9.9",
+        "title": "INTERIOR DETAILS"
+      },
+      {
+        "sheet_no": "A-9.10",
+        "title": "INTERIOR DETAILS"
+      },
+      {
+        "sheet_no": "A-10.0",
+        "title": "INTERIOR ELEVATIONS - ENTRY + POWDER ROOM"
+      },
+      {
+        "sheet_no": "A-10.1",
+        "title": "INTERIOR ELEVATIONS - LIVING ROOM + CELLAR"
+      },
+      {
+        "sheet_no": "A-10.2",
+        "title": "INTERIOR ELEVATIONS - GUEST BATH + PANTRY"
+      },
+      {
+        "sheet_no": "A-10.3",
+        "title": "INTERIOR ELEVATIONS - KITCHEN"
+      },
+      {
+        "sheet_no": "A-10.4",
+        "title": "INTERIOR ELEVATIONS - ISLAND"
+      },
+      {
+        "sheet_no": "A-10.5",
+        "title": "INTERIOR ELEVATIONS - STAIRS"
+      },
+      {
+        "sheet_no": "A-10.6",
+        "title": "INTERIOR ELEVATIONS - BATHROOMS"
+      },
+      {
+        "sheet_no": "A-10.7",
+        "title": "INTERIOR ELEVATIONS - LAUNDRY + OFFICE"
+      },
+      {
+        "sheet_no": "A-10.8",
+        "title": "INTERIOR ELEVATIONS - MAIN BED"
+      },
+      {
+        "sheet_no": "A-10.9",
+        "title": "INTERIOR ELEVATIONS - MAIN BATH"
+      },
+      {
+        "sheet_no": "S-1.1",
+        "title": "STRUCTURAL TITLE SHEET"
+      },
+      {
+        "sheet_no": "S-1.2",
+        "title": "STRUCTURAL SPECIFICATIONS"
+      },
+      {
+        "sheet_no": "S-1.3",
+        "title": "SPECIAL INSPECTIONS"
+      },
+      {
+        "sheet_no": "S-2.1",
+        "title": "FOUNDATION AND BASEMENT PLANS"
+      },
+      {
+        "sheet_no": "S-2.2",
+        "title": "2ND FLOOR FRAMING PLAN"
+      },
+      {
+        "sheet_no": "S-2.3",
+        "title": "ROOF FRAMING PLANS"
+      },
+      {
+        "sheet_no": "S-3.1",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "S-3.2",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "S-3.3",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "S-3.4",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "M0.1",
+        "title": "NOTES"
+      },
+      {
+        "sheet_no": "M0.2",
+        "title": "NOTES"
+      },
+      {
+        "sheet_no": "M0.3",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.4",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.5",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.6",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.7",
+        "title": "2022 LOW RISE RESIDENTIAL MANDATORY MEASURES SUMMARY"
+      },
+      {
+        "sheet_no": "M0.8",
+        "title": "2022 LOW RISE RESIDENTIAL MANDATORY MEASURES SUMMARY"
+      },
+      {
+        "sheet_no": "M2.1",
+        "title": "FIRST FLOOR RADIANT HEATING & COOLING PLAN"
+      },
+      {
+        "sheet_no": "M2.2",
+        "title": "SECOND FLOOR RADIANT HEATING & COOLING PLAN"
+      },
+      {
+        "sheet_no": "M2.3",
+        "title": "FIRST FLOOR VENTILATION PLAN"
+      },
+      {
+        "sheet_no": "M2.4",
+        "title": "SECOND FLOOR VENTILATION PLAN"
+      },
+      {
+        "sheet_no": "M6.1",
+        "title": "PIPING SCHEMATIC"
+      },
+      {
+        "sheet_no": "M6.2",
+        "title": "DETAILS"
+      },
+      {
+        "sheet_no": "MM-",
+        "title": "METHANE MITIGATION"
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "Continuous Footing",
+        "width_in": 15,
+        "depth_in": 24,
+        "top_rf": "2-#4",
+        "bottom_rf": "2-#4",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "Pad Foundation",
+        "width_in": 0,
+        "depth_in": 0,
+        "top_rf": "",
+        "bottom_rf": "#5 @ 12\" oc EW",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "Slab-on-Grade",
+        "width_in": 0,
+        "depth_in": 4,
+        "top_rf": "",
+        "bottom_rf": "#4 @ 16\" oc EW",
+        "stirrups": "",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 11.25,
+    "total_lf": 76.8,
+    "anchor_bolts": {
+      "size": "5/8\"\u00d8",
+      "spacing_in": 0,
+      "qty": 0
+    },
+    "hold_downs": [],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 15,
+        "linear_feet": 1850,
+        "qty_pieces": 125,
+        "hanger": "Simpson LUS"
+      },
+      {
+        "size": "2x6 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 9,
+        "linear_feet": 120,
+        "qty_pieces": 13,
+        "hanger": "Simpson LUS"
+      },
+      {
+        "size": "11-7/8 TJI-210",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "Simpson ITS"
+      },
+      {
+        "size": "2x10 PT D.F. #2",
+        "spacing_in": 12,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "Simpson LUS"
+      }
+    ],
+    "beams": [
+      {
+        "size": "3-1/2\"x11-7/8\" LVL",
+        "span_ft": 14.5,
+        "linear_feet": 14.5,
+        "qty_pieces": 1
+      },
+      {
+        "size": "5-1/4\"x11-7/8\" LVL",
+        "span_ft": 20,
+        "linear_feet": 56,
+        "qty_pieces": 3
+      },
+      {
+        "size": "5-1/4\"x9-1/2\" LVL",
+        "span_ft": 12,
+        "linear_feet": 12,
+        "qty_pieces": 1
+      },
+      {
+        "size": "3-1/2\"x14\" LVL",
+        "span_ft": 11,
+        "linear_feet": 11,
+        "qty_pieces": 1
+      },
+      {
+        "size": "4x12",
+        "span_ft": 13,
+        "linear_feet": 78,
+        "qty_pieces": 6
+      },
+      {
+        "size": "6x12",
+        "span_ft": 16,
+        "linear_feet": 32,
+        "qty_pieces": 2
+      },
+      {
+        "size": "6x10",
+        "span_ft": 15,
+        "linear_feet": 15,
+        "qty_pieces": 1
+      },
+      {
+        "size": "6x8",
+        "span_ft": 10,
+        "linear_feet": 60,
+        "qty_pieces": 6
+      },
+      {
+        "size": "6x6",
+        "span_ft": 8,
+        "linear_feet": 24,
+        "qty_pieces": 3
+      },
+      {
+        "size": "4x10",
+        "span_ft": 14,
+        "linear_feet": 14,
+        "qty_pieces": 1
+      },
+      {
+        "size": "4x8",
+        "span_ft": 9,
+        "linear_feet": 45,
+        "qty_pieces": 5
+      },
+      {
+        "size": "4x6",
+        "span_ft": 8,
+        "linear_feet": 24,
+        "qty_pieces": 3
+      }
+    ],
+    "posts": [
+      {
+        "size": "6x6",
+        "height_ft": 10,
+        "qty": 14
+      },
+      {
+        "size": "4x6",
+        "height_ft": 10,
+        "qty": 8
+      },
+      {
+        "size": "4x4",
+        "height_ft": 10,
+        "qty": 4
+      },
+      {
+        "size": "HSS6x3x1/4",
+        "height_ft": 12,
+        "qty": 2
+      }
+    ],
+    "blocking": {},
+    "hardware": [
+      {
+        "model": "CS14",
+        "qty": 6
+      },
+      {
+        "model": "CMSTC16",
+        "qty": 6
+      },
+      {
+        "model": "CMST14",
+        "qty": 2
+      },
+      {
+        "model": "CMST12",
+        "qty": 2
+      },
+      {
+        "model": "HDU4",
+        "qty": 4
+      },
+      {
+        "model": "HDU8",
+        "qty": 2
+      },
+      {
+        "model": "HDU11",
+        "qty": 2
+      },
+      {
+        "model": "HDU14",
+        "qty": 4
+      },
+      {
+        "model": "HDU19",
+        "qty": 2
+      },
+      {
+        "model": "EPC4",
+        "qty": 4
+      },
+      {
+        "model": "EPC6",
+        "qty": 4
+      },
+      {
+        "model": "ECC",
+        "qty": 3
+      },
+      {
+        "model": "ECCQ",
+        "qty": 2
+      },
+      {
+        "model": "CC66",
+        "qty": 1
+      },
+      {
+        "model": "WSWH24x20",
+        "qty": 1
+      },
+      {
+        "model": "WSWH24x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH18x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH12x10",
+        "qty": 1
+      }
+    ],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "wall_framing": {
+    "exterior_walls": {
+      "linear_feet": 0,
+      "stud_size": "",
+      "stud_spacing_in": 0,
+      "height_ft": 0
+    },
+    "interior_walls": {},
+    "headers": [
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      }
+    ],
+    "sheathing": {},
+    "hardware": [],
+    "shearwall_types": [
+      {
+        "type": "2",
+        "total_lf": 40.5,
+        "_page": 58
+      },
+      {
+        "type": "4",
+        "total_lf": 31.0,
+        "_page": 58
+      },
+      {
+        "type": "5",
+        "total_lf": 28.0,
+        "_page": 58
+      },
+      {
+        "type": "1",
+        "total_lf": 11,
+        "_page": 58
+      },
+      {
+        "type": "2",
+        "total_lf": 11,
+        "_page": 58
+      },
+      {
+        "type": "3",
+        "total_lf": 11,
+        "_page": 58
+      },
+      {
+        "type": "4",
+        "total_lf": 11,
+        "_page": 58
+      },
+      {
+        "type": "1",
+        "total_lf": 18.0,
+        "_page": 59
+      },
+      {
+        "type": "2",
+        "total_lf": 15.5,
+        "_page": 59
+      },
+      {
+        "type": "3",
+        "total_lf": 12.0,
+        "_page": 59
+      },
+      {
+        "type": "4",
+        "total_lf": 14.0,
+        "_page": 59
+      },
+      {
+        "type": "5",
+        "total_lf": 9.5,
+        "_page": 59
+      },
+      {
+        "type": "6",
+        "total_lf": 16.0,
+        "_page": 59
+      },
+      {
+        "type": "1",
+        "total_lf": 20,
+        "_page": 59
+      },
+      {
+        "type": "2",
+        "total_lf": 15,
+        "_page": 59
+      },
+      {
+        "type": "3",
+        "total_lf": 10,
+        "_page": 59
+      },
+      {
+        "type": "1",
+        "total_lf": 28,
+        "_page": 60
+      },
+      {
+        "type": "2",
+        "total_lf": 3.5,
+        "_page": 60
+      },
+      {
+        "type": "3",
+        "total_lf": 11,
+        "_page": 60
+      }
+    ],
+    "shearwall_schedule": [
+      {
+        "type": "1",
+        "transfer_spacing_in": 12,
+        "transfer_hardware": "A35",
+        "_page": 58
+      },
+      {
+        "type": "2",
+        "transfer_spacing_in": 12,
+        "transfer_hardware": "A35",
+        "_page": 58
+      },
+      {
+        "type": "3",
+        "transfer_spacing_in": 12,
+        "transfer_hardware": "A35",
+        "_page": 58
+      },
+      {
+        "type": "4",
+        "transfer_spacing_in": 12,
+        "transfer_hardware": "A35",
+        "_page": 58
+      },
+      {
+        "type": "1",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 59
+      },
+      {
+        "type": "2",
+        "transfer_spacing_in": 16,
+        "transfer_hardware": "LTP4",
+        "_page": 59
+      },
+      {
+        "type": "3",
+        "transfer_spacing_in": 0,
+        "transfer_hardware": "",
+        "_page": 59
+      },
+      {
+        "type": "1",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 60
+      },
+      {
+        "type": "2",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 60
+      },
+      {
+        "type": "3",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 60
+      },
+      {
+        "type": "4",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 60
+      },
+      {
+        "type": "5",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 60
+      },
+      {
+        "type": "6",
+        "transfer_spacing_in": 24,
+        "transfer_hardware": "A35",
+        "_page": 60
+      }
+    ],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "roof_framing": {
+    "rafters": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 24,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "11 7/8\" TJI 230",
+        "spacing_in": 12,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "ridge_beam": {
+      "size": "",
+      "linear_feet": 0
+    },
+    "hip_valley": [],
+    "sheathing": {},
+    "hardware": [
+      {
+        "model": "WSWH24x10",
+        "qty": 2
+      },
+      {
+        "model": "WSWH18x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH12x10",
+        "qty": 1
+      }
+    ],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "framing_details": [
+    {
+      "description": "Cut out stem wall @ doors as occur",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "(N) @ RET. WALL PER STRUCT.",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "(N) FOOTING PER STRUCT.",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Typical door threshold detail",
+      "hardware": "Bronze Pemko #108 B Interlocking Weatherstrip and Hook #B61",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Typical door head detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Typical door jamb detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Typical 2 x 6 window jamb",
+      "hardware": "",
+      "lumber_sizes": [
+        "2 x 6"
+      ]
+    },
+    {
+      "description": "Typical window sill detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Full height window sill detail",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "model": "Pemko #108 B",
+      "description": "Interlocking Weatherstrip",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "Hook #B61",
+      "description": "",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Handrail to be 34\" above tread nosing & not less than 1 1/4\" nor more than 2\" cross sectional dimension having a smooth surface with no sharp corners",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Handrail to be 36\" above tread nosing & not less than 1 1/4\" nor more than 2\" cross sectional dimension having a smooth surface with no sharp corners",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Double top plate, batt insulation, 2x4 wood framing, 5/8\" GWB, wall base where occurs, sill plate, finish floor",
+      "hardware": "",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "description": "2X4 FRAMING AS REQUIRED, REVIEW WITH TUB INSTALLATION DETAILS",
+      "hardware": "",
+      "lumber_sizes": [
+        "2X4"
+      ]
+    },
+    {
+      "description": "2X BLOCKING",
+      "hardware": "",
+      "lumber_sizes": [
+        "2X"
+      ]
+    },
+    {
+      "description": "2X12 BLOCKING",
+      "hardware": "",
+      "lumber_sizes": [
+        "2X12"
+      ]
+    },
+    {
+      "description": "Shower/Tub Niche Detail",
+      "hardware": "Schluter Trim or Bullnose",
+      "lumber_sizes": [
+        "3/4\" Float",
+        "Backer Board",
+        "3/4\" Thick Slab"
+      ]
+    },
+    {
+      "description": "Tile Corner Detail",
+      "hardware": "Schluter Jolly",
+      "lumber_sizes": [
+        "5/8\" GYP Board",
+        "2x Per Plan"
+      ]
+    },
+    {
+      "description": "Low Shower Wall Detail",
+      "hardware": "",
+      "lumber_sizes": [
+        "3/4\" Float",
+        "Backer Board",
+        "3/4\" Thick Slab"
+      ]
+    },
+    {
+      "description": "Linear Drain Detail",
+      "hardware": "Schluter Jolly",
+      "lumber_sizes": [
+        "1/4\" Thinset",
+        "Structural Framing"
+      ]
+    },
+    {
+      "description": "Shower Tile Detail",
+      "hardware": "Schluter Jolly",
+      "lumber_sizes": [
+        "5/8\" GWB",
+        "2x Per Plan"
+      ]
+    },
+    {
+      "model": "Schluter Trim or Bullnose",
+      "description": "Tile edge protection",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "Schluter Jolly",
+      "description": "Tile edge protection",
+      "qty_mentioned": 3
+    },
+    {
+      "description": "STRINGER TO CONCRETE",
+      "hardware": "4x3x\u00bc\" Angle Clip, (4) 5/8\" Headed Anchor Bolts",
+      "lumber_sizes": [
+        "Stringer per Plan"
+      ]
+    },
+    {
+      "description": "FLOOR FRAMING TO RET. WALL",
+      "hardware": "#4 Nose Bar Cont., 2x10 PT Ledger w/ 3/4\" AB @ 18\" o.c., LUS Hanger to Fit",
+      "lumber_sizes": [
+        "2x10 PT Ledger"
+      ]
+    },
+    {
+      "description": "LSL STAIR CONSTRUCTION",
+      "hardware": "A35 Stringer to Plate Typ., 0.145\"\u00d8 x 3\" Shot Pins @ 16\" o.c., Simpson HU Hanger",
+      "lumber_sizes": [
+        "2x14 or 1-3/4x14 LSL Stringers"
+      ]
+    },
+    {
+      "description": "WOOD POST TO EXTERIOR PAD FOOTING",
+      "hardware": "Simpson CBSQ to Fit",
+      "lumber_sizes": [
+        "Post per Plan"
+      ]
+    },
+    {
+      "description": "HOLDOWN TO INTERIOR FOUNDATION w/ CURB",
+      "hardware": "Simpson AB, Bolt Coupler as Req'd",
+      "lumber_sizes": [
+        "HD Post per Plan"
+      ]
+    },
+    {
+      "description": "HOLDOWN AT EXTERIOR FOOTING",
+      "hardware": "Anchor Rod per Schedule, Holdown per Plan",
+      "lumber_sizes": []
+    },
+    {
+      "model": "HDU2",
+      "description": "Holdown",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HDU4",
+      "description": "Holdown",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "HDU5",
+      "description": "Holdown",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "HDU8",
+      "description": "Holdown",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "HDU11",
+      "description": "Holdown",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "HDU14",
+      "description": "Holdown",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "HD19",
+      "description": "Holdown",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "SSTB16",
+      "description": "Anchor Rod",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "SSTB20",
+      "description": "Anchor Rod",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "SSTB24",
+      "description": "Anchor Rod",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "SSTB28",
+      "description": "Anchor Rod",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "SB1x30",
+      "description": "Anchor Rod",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "SSTB28L",
+      "description": "Anchor Rod",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "1\u00bc\"\u00d8 ATR",
+      "description": "Anchor Rod",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "TYP TRANSFER AT ROOF FRAMING",
+      "hardware": "A35 (or LTP4 Other Side) per SW Schedule",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER AT GABLE END",
+      "hardware": "A35 (or LTP4 Other Side) per SW Schedule",
+      "lumber_sizes": [
+        "2x4 Flat",
+        "4x6 Flat"
+      ]
+    },
+    {
+      "description": "SHEAR TRANSFER: LOW ROOF TO WALL",
+      "hardware": "16d to 2x Blkg to Match Roof BN Spacing",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER TO RAFTERS",
+      "hardware": "SW Transfer per SW Sched. (LTP4, A35)",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER TO WSWH",
+      "hardware": "Simpson Strong Wall per Plan. Install per Mfr. Specs. & ICC-ESR-2652",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: ROOF FRAMING",
+      "hardware": "LTP4 @ 48\" o.c.",
+      "lumber_sizes": [
+        "2x6 Pony Wall"
+      ]
+    },
+    {
+      "description": "SHEAR TRANSFER AT CEILING",
+      "hardware": "Lower SW Transfer A35 per SW Sched. (48\" o.c. @ Non-Shearwall)",
+      "lumber_sizes": []
+    },
+    {
+      "description": "CEILING FRAMING TO WALL",
+      "hardware": "A35 or LTP4 on Other Side @ 48\" o.c.",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: FLOOR AT EXT. WALL",
+      "hardware": "Upper SW Transfer per Sched. (LTP5, SDS)",
+      "lumber_sizes": []
+    },
+    {
+      "description": "DECK JOISTS CANTILEVER",
+      "hardware": "Nail DJ to Solid Filler w/ Min. (3) rows of (3) 10d Backspan Per Plan",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: FLUSH BEAM AT WALL",
+      "hardware": "SW Transfer per Sched. (SDS, A35)",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER TO WSWH",
+      "hardware": "Simpson Strong Wall per Plan. Install per Mfr. Specs. & ICC-ESR-2652",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: FLOOR AT WALL BLW.",
+      "hardware": "SW Transfer per Sched. (LTP4, A35)",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: FLOOR FRAMING STEP",
+      "hardware": "LTP4 (or A35 Other Side) per Lower SW Sched.",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER AT CEILING",
+      "hardware": "16d or SDS Screws per SW Schedule",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER TO WSWH",
+      "hardware": "A35 (or LTP4 Other Side) per @ 48\" o.c.",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: DECK PARAPET",
+      "hardware": "A35 per SW Schedule (48\" o.c. @ Non-Shearwall)",
+      "lumber_sizes": [
+        "2x10 D.F. #2 @ 16\" oc."
+      ]
+    },
+    {
+      "model": "A35",
+      "description": "Framing angle",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "LTP4",
+      "description": "Framing angle",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SDS",
+      "description": "Screws",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "WSWH-TP",
+      "description": "Simpson Strong Wall",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "MSTA24",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "MSTA30",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "H8",
+      "description": "Clip",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "BEAM AT CEILING",
+      "hardware": "2x Ledger w/ (2)-SDS\u00bcx4\" @ Ea. Stud @ Ceiling Framing Where Occurs, A35 @ 48\" o.c.",
+      "lumber_sizes": [
+        "2x",
+        "2x6"
+      ]
+    },
+    {
+      "description": "DECK AT EXT. WALL",
+      "hardware": "2x Blkg. w/ 16d to Match BN, Deck BN to Blkg. (4) 10d, Min.",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "STEEL BEAM TO WOOD BEAM",
+      "hardware": "\u00bc\" x 6\" x 12\" End PL, (2) \u215d\"\u00d8 Thru Bolts",
+      "lumber_sizes": []
+    },
+    {
+      "description": "STAIR STRINGER AT LANDING BEAM",
+      "hardware": "Solid Filler Bolted Thru Beam w/ 1/2\" MB @ 48\" o.c.",
+      "lumber_sizes": []
+    },
+    {
+      "description": "UPPER STRINGER TO FRAMING",
+      "hardware": "5/8\" Thru Bolt w/ Washers Against All wood Surfaces",
+      "lumber_sizes": []
+    },
+    {
+      "description": "LOWER STRINGER TO FRAMING",
+      "hardware": "5/8\" Thru Bolt w/ Washers Against All wood Surfaces",
+      "lumber_sizes": []
+    },
+    {
+      "description": "DRAG STRAP TO WALL",
+      "hardware": "Strap 'N' 10d, CS14, CMSTC16, CMST14, CMST12",
+      "lumber_sizes": [
+        "2x",
+        "(2)2x",
+        "(2)2x / 4x"
+      ]
+    },
+    {
+      "description": "DRAG AT STEP IN ROOF",
+      "hardware": "HDU2 w/ 2x2x\u00bc\" Plate Washer",
+      "lumber_sizes": []
+    },
+    {
+      "description": "SHEAR TRANSFER: DECK PARAPET",
+      "hardware": "2x Ledger w/ (4) \u00bc\" x 3\u00bd\" SDS Screws into Each Stud @ 16\" o.c.",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "SHEAR TRANSFER: ROOF DECK",
+      "hardware": "A35 or LTP4 per SW Sched.",
+      "lumber_sizes": [
+        "2x"
+      ]
+    },
+    {
+      "description": "SHEARWALL HOLDOWN TO HDR.",
+      "hardware": "Holdown and Post per Plan, Strap per Plan",
+      "lumber_sizes": []
+    },
+    {
+      "description": "STRAP HOLDOWN TO BELOW",
+      "hardware": "Simpson Strap Holdown per Plan",
+      "lumber_sizes": []
+    },
+    {
+      "description": "HOLDOWN AT WOOD BEAM",
+      "hardware": "3/8\" Thick x 3-1/2\" Square Plate Washer",
+      "lumber_sizes": []
+    },
+    {
+      "description": "DRAG AT ROOF STEP",
+      "hardware": "Strap per Plan, Post to Top Plates",
+      "lumber_sizes": []
+    },
+    {
+      "description": "INTERMEDIATE STRAP TO SHEARWALL",
+      "hardware": "Strap 'N' 10d/16d",
+      "lumber_sizes": [
+        "4x"
+      ]
+    },
+    {
+      "description": "STEP IN TOP PLATES",
+      "hardware": "Strap 'N' 10d",
+      "lumber_sizes": [
+        "2x",
+        "(2)2x",
+        "(2)2x / 4x"
+      ]
+    },
+    {
+      "description": "DRAG STRAP TO BEAM",
+      "hardware": "Strap 'N' 10d/16d",
+      "lumber_sizes": []
+    },
+    {
+      "description": "STEEL GUARDRAIL CONNECTION",
+      "hardware": "\u215c\"\u00d8 x 6\" Lag Screws, 4\" Embed, Simpson A35 Top & Bot. ea. End",
+      "lumber_sizes": [
+        "3x",
+        "6x8"
+      ]
+    },
+    {
+      "model": "SDS\u00bcx4\"",
+      "description": "Screw for ledger connection",
+      "qty_mentioned": 2
+    },
+    {
+      "model": "A35",
+      "description": "Framing angle",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "16d",
+      "description": "Nail for blocking",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "10d",
+      "description": "Nail for deck blocking",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "HDU2",
+      "description": "Holdown unit",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "CS14",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "CMSTC16",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "CMST14",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "CMST12",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "LTP4",
+      "description": "Framing angle",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "HSS2x2x3/16",
+      "description": "Guardrail post",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "HSS2x2x3/16",
+      "description": "Top rail",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "P.T. 2x10 Ledger to Wall w/ 1/2\" x 4\" Lags @ 24\" o.c. Staggered",
+      "hardware": "1/2\" x 4\" Lags",
+      "lumber_sizes": [
+        "P.T. 2x10"
+      ]
+    },
+    {
+      "description": "Inverted Simpson \"PCZ\" to Fit King Post per Plan",
+      "hardware": "Simpson \"PCZ\"",
+      "lumber_sizes": []
+    },
+    {
+      "description": "DTT2Z @ 48\" o.c. Install in 2nd Bay Where Frmg. Parallel.",
+      "hardware": "DTT2Z",
+      "lumber_sizes": []
+    },
+    {
+      "description": "HSS2x2x3/16 Guardrail Post @ 4'-0\" o.c. Max.",
+      "hardware": "HSS2x2x3/16",
+      "lumber_sizes": []
+    },
+    {
+      "description": "HDU8 w/ \u215d\" Dia. Threaded Rod to \u215c\"x4\" Pl. Washer",
+      "hardware": "HDU8, \u215d\" Dia. Threaded Rod, \u215c\"x4\" Pl. Washer",
+      "lumber_sizes": []
+    },
+    {
+      "model": "CS14",
+      "description": "Strap",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "CMSTC16",
+      "description": "Strap",
+      "qty_mentioned": 25
+    },
+    {
+      "model": "CMST14",
+      "description": "Strap",
+      "qty_mentioned": 28
+    },
+    {
+      "model": "CMST12",
+      "description": "Strap",
+      "qty_mentioned": 37
+    },
+    {
+      "model": "A35",
+      "description": "Shear Transfer Hardware",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "LTP4",
+      "description": "Shear Transfer Hardware",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "LTP5",
+      "description": "Shear Transfer Hardware",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "SDS",
+      "description": "Shear Transfer Hardware",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "DTT2Z",
+      "description": "Guardrail Connection",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "HDU8",
+      "description": "Holdown",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "MSTA18",
+      "description": "Strap",
+      "qty_mentioned": 0
+    }
+  ],
+  "simpson_hardware": [
+    {
+      "model": "HDU4",
+      "qty": 5,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU8",
+      "qty": 7,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU11",
+      "qty": 9,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU14",
+      "qty": 5,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HD19",
+      "qty": 1
+    },
+    {
+      "model": "CS14",
+      "qty": 19,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "CMSTC16",
+      "qty": 25
+    },
+    {
+      "model": "CMST14",
+      "qty": 28
+    },
+    {
+      "model": "CMST12",
+      "qty": 37
+    },
+    {
+      "model": "HDU19",
+      "qty": 2
+    },
+    {
+      "model": "EPC4",
+      "qty": 4
+    },
+    {
+      "model": "EPC6",
+      "qty": 4
+    },
+    {
+      "model": "ECC",
+      "qty": 3
+    },
+    {
+      "model": "ECCQ",
+      "qty": 2
+    },
+    {
+      "model": "CC66",
+      "qty": 1
+    },
+    {
+      "model": "WSWH24x20",
+      "qty": 1
+    },
+    {
+      "model": "WSWH24x10",
+      "qty": 2
+    },
+    {
+      "model": "WSWH18x10",
+      "qty": 1
+    },
+    {
+      "model": "WSWH12x10",
+      "qty": 1
+    },
+    {
+      "model": "HDU2",
+      "qty": 5,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU5",
+      "qty": 1
+    },
+    {
+      "model": "SSTB16",
+      "qty": 1
+    },
+    {
+      "model": "SSTB20",
+      "qty": 1
+    },
+    {
+      "model": "SSTB24",
+      "qty": 2
+    },
+    {
+      "model": "SSTB28",
+      "qty": 2,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SB1x30",
+      "qty": 2
+    },
+    {
+      "model": "SSTB28L",
+      "qty": 1
+    },
+    {
+      "model": "A35",
+      "qty": 30,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SDS\u00bcx4\"",
+      "qty": 2
+    },
+    {
+      "model": "WSWH24",
+      "qty": 3,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "LTP4",
+      "qty": 23,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "WSWH18",
+      "qty": 3,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "WSWH12",
+      "qty": 3,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "MSTC16",
+      "qty": 24,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "CS16",
+      "qty": 6,
+      "qty_source": "ocr_callout"
+    }
+  ],
+  "lumber_specs": [
+    {
+      "type": "Glu-laminated Beams (GLB)",
+      "properties": [
+        "shall have exterior glue and weather-treatment prior to installation",
+        "shall be fabricated by an approved manufacturer & in accordance with ANSI A 190.1",
+        "shall have factory standard camber of 3,500-5,000 ft on beams UNO per Plan"
+      ]
+    },
+    {
+      "type": "Laminated Veneer Lumber (LVL)",
+      "properties": [
+        "shall be 1-3/4\" minimum thickness",
+        "E = 2000 ksi",
+        "Fb = 2600 psi",
+        "Fv = 285 psi",
+        "Fc (parallel) = 2500 psi",
+        "Fc (perp.) = 750 psi",
+        "Ft (parallel) = 1500 psi",
+        "Specific Gravity = 0.50",
+        "shall be fabricated by an approved manufacturer",
+        "shall bear a minimum of 3-1/2\" on specified supports",
+        "shall be nailed in accordance with mfg's specifications"
+      ]
+    },
+    {
+      "type": "Laminated Strand Lumber (LSL)",
+      "properties": [
+        "shall be 1-3/4\" minimum thickness",
+        "E = 1550 ksi",
+        "Fb = 2325 psi",
+        "Fv = 310 psi",
+        "Fc (parallel) = 2170 psi",
+        "Fc (perp.) = 900 psi",
+        "Ft (parallel) = 1070 psi",
+        "Specific Gravity = 0.50",
+        "shall be fabricated by an approved manufacturer",
+        "shall bear a minimum of 3-1/2\" on specified supports",
+        "shall be nailed in accordance with mfg's specifications"
+      ]
+    },
+    {
+      "type": "Parallel Strand Lumber (PSL)",
+      "properties": [
+        "shall be 2-1/2\" minimum thickness",
+        "E = 2200 ksi",
+        "Fb = 2900 psi",
+        "Fv = 290 psi",
+        "Fc (parallel) = 2900 psi",
+        "Fc (perp.) = 625 psi",
+        "Ft (parallel) = 2300 psi",
+        "Specific Gravity = 0.50",
+        "shall be fabricated by an approved manufacturer",
+        "shall bear a minimum of 3-1/2\" on specified supports",
+        "shall be nailed in accordance with manufacturer's specifications"
+      ]
+    },
+    {
+      "type": "Plywood I Joists",
+      "properties": [
+        "type and manufacturer shall be clearly noted on the plans",
+        "shall be installed in accordance with applicable code approvals and mfg's spec's",
+        "shall bear a minimum of 1-3/4\" at all end supports, and 3-1/2\" at intermediate supports"
+      ]
+    },
+    {
+      "type": "Laminated Veneer Lumber (LVL)",
+      "properties": [
+        "E = 2000 ksi",
+        "Fb = 2600 psi",
+        "Fv = 285 psi",
+        "Fc (parallel) = 2500 psi",
+        "Fc (perp.) = 750 psi",
+        "Ft (parallel) = 1500 psi",
+        "Specific Gravity = 0.50"
+      ]
+    },
+    {
+      "type": "Laminated Strand Lumber (LSL)",
+      "properties": [
+        "E = 1550 ksi",
+        "Fb = 2325 psi",
+        "Fv = 310 psi",
+        "Fc (parallel) = 2170 psi",
+        "Fc (perp.) = 900 psi",
+        "Ft (parallel) = 1070 psi",
+        "Specific Gravity = 0.50"
+      ]
+    },
+    {
+      "type": "Parallel Strand Lumber (PSL)",
+      "properties": [
+        "E = 2200 ksi",
+        "Fb = 2900 psi",
+        "Fv = 290 psi",
+        "Fc (parallel) = 2900 psi",
+        "Fc (perp.) = 625 psi",
+        "Ft (parallel) = 2300 psi",
+        "Specific Gravity = 0.50"
+      ]
+    },
+    {
+      "type": "Plywood I Joists",
+      "properties": [
+        "type and manufacturer shall be clearly noted on the plans",
+        "shall be installed in accordance with applicable code approvals and mfg's spec's"
+      ]
+    }
+  ],
+  "concrete_specs": [
+    {
+      "type": "Concrete Walls & Columns",
+      "f'c": "2500 psi"
+    },
+    {
+      "type": "Concrete Walls & Columns",
+      "f'c": "3000 psi"
+    },
+    {
+      "type": "Concrete Walls & Columns",
+      "f'c": "4000 psi"
+    },
+    {
+      "type": "Podium Deck",
+      "f'c": "5000 psi"
+    },
+    {
+      "type": "Podium Deck",
+      "f'c": "6000 psi"
+    },
+    {
+      "type": "Masonry",
+      "f'm": "2000 psi"
+    },
+    {
+      "spec": "All concrete shall have an ultimate compressive strength (f'c) of 3,000 psi at 28 days, UNO."
+    },
+    {
+      "spec": "A maximum slump of 5\" at point of placement."
+    },
+    {
+      "spec": "A W/C ratio of 0.55 or less for all slabs, walls, and columns, and 0.60 or less for all foundations, UNO."
+    },
+    {
+      "spec": "In regions with freeze/thaw cycles, 5% air entrainment shall be included in concrete exposed to weather."
+    },
+    {
+      "strength": "3,000 psi at 28 days",
+      "slump": "5\" at point of placement",
+      "W/C ratio": "0.55 or less for all slabs, walls, and columns, and 0.60 or less for all foundations"
+    }
+  ],
+  "nailing_schedule": [],
+  "waste_factors": {},
+  "notes": [],
+  "_pages": [
+    {
+      "page": 2,
+      "category": "schedules",
+      "data": {
+        "project_name": "LHERT-SONG",
+        "project_address": "3333 CABRILLO BLVD, LOS ANGELES, CA, 90066",
+        "architect": "LETTER FOUR, INC.",
+        "structural_engineer": "",
+        "total_sqft": 3395,
+        "sheet_list": [
+          {
+            "sheet_no": "A-0",
+            "title": "COVER"
+          },
+          {
+            "sheet_no": "A-0.0",
+            "title": "PROJECT INFORMATION"
+          },
+          {
+            "sheet_no": "A-1.0",
+            "title": "GENERAL NOTES"
+          },
+          {
+            "sheet_no": "A-1.1",
+            "title": "GENERAL NOTES"
+          },
+          {
+            "sheet_no": "A-1.2",
+            "title": "GENERAL NOTES"
+          },
+          {
+            "sheet_no": "A-1.3",
+            "title": "GREEN BUILDING NOTES"
+          },
+          {
+            "sheet_no": "A-1.4",
+            "title": "TITLE 24 NOTES"
+          },
+          {
+            "sheet_no": "A-1.5",
+            "title": "TITLE 24 COMPLIANCE"
+          },
+          {
+            "sheet_no": "A-1.6",
+            "title": "TITLE 24 COMPLIANCE"
+          },
+          {
+            "sheet_no": "A-1.7",
+            "title": "SOILS REPORT APPROVAL"
+          },
+          {
+            "sheet_no": "A-1.9",
+            "title": "DPI/GPI REPORT"
+          },
+          {
+            "sheet_no": "A-2.0",
+            "title": "SURVEY"
+          },
+          {
+            "sheet_no": "A-3.0",
+            "title": "EXISTING/DEMO SITE PLAN"
+          },
+          {
+            "sheet_no": "A-3.1",
+            "title": "NEW SITE PLAN"
+          },
+          {
+            "sheet_no": "A-4.0",
+            "title": "CELLAR FLOOR PLAN"
+          },
+          {
+            "sheet_no": "A-4.00",
+            "title": "FAR DIAGRAMS"
+          },
+          {
+            "sheet_no": "A-4.1",
+            "title": "FIRST FLOOR PLAN"
+          },
+          {
+            "sheet_no": "A-4.01",
+            "title": "SCHOOL AREA DIAGRAMS"
+          },
+          {
+            "sheet_no": "A-4.1a",
+            "title": "FIRST FLOOR + CELLAR FRAMING PLAN"
+          },
+          {
+            "sheet_no": "A-4.2",
+            "title": "SECOND FLOOR PLAN"
+          },
+          {
+            "sheet_no": "A-4.2a",
+            "title": "SECOND FLOOR FRAMING PLAN"
+          },
+          {
+            "sheet_no": "A-4.3",
+            "title": "ROOF DECK PLAN"
+          },
+          {
+            "sheet_no": "A-4.3a",
+            "title": "ROOF DECK FRAMING PLAN"
+          },
+          {
+            "sheet_no": "A-4.4",
+            "title": "FIRST FLOOR + CELLAR REFLECTED CEILING PLAN"
+          },
+          {
+            "sheet_no": "A-4.5",
+            "title": "SECOND FLOOR + ROOF DECK REFLECTED CEILING PLAN"
+          },
+          {
+            "sheet_no": "A-4.6",
+            "title": "LIGHTING SCHEDULE"
+          },
+          {
+            "sheet_no": "A-4.7",
+            "title": "FIRST FLOOR + CELLAR POWER PLAN"
+          },
+          {
+            "sheet_no": "A-4.8",
+            "title": "SECOND FLOOR POWER PLAN"
+          },
+          {
+            "sheet_no": "A-4.9",
+            "title": "ROOF DECK POWER PLAN"
+          },
+          {
+            "sheet_no": "A-4.10",
+            "title": "FIRST FLOOR + CELLAR FINISH PLAN"
+          },
+          {
+            "sheet_no": "A-4.11",
+            "title": "SECOND FLOOR FINISH PLAN"
+          },
+          {
+            "sheet_no": "A-4.12",
+            "title": "ROOF DECK FINISH PLAN"
+          },
+          {
+            "sheet_no": "A-5.0",
+            "title": "ROOF PLAN"
+          },
+          {
+            "sheet_no": "A-6.0",
+            "title": "EXTERIOR ELEVATIONS"
+          },
+          {
+            "sheet_no": "A-6.1",
+            "title": "EXTERIOR ELEVATIONS"
+          },
+          {
+            "sheet_no": "A-7.0",
+            "title": "SECTIONS"
+          },
+          {
+            "sheet_no": "A-8.0",
+            "title": "DOOR SCHEDULE"
+          },
+          {
+            "sheet_no": "A-8.1",
+            "title": "WINDOW SCHEDULE"
+          },
+          {
+            "sheet_no": "A-9.0",
+            "title": "FOUNDATION DETAILS"
+          },
+          {
+            "sheet_no": "A-9.1",
+            "title": "FOUNDATION DETAILS"
+          },
+          {
+            "sheet_no": "A-9.2",
+            "title": "DOOR + WINDOW DETAILS"
+          },
+          {
+            "sheet_no": "A-9.3",
+            "title": "ROOF DETAILS"
+          },
+          {
+            "sheet_no": "A-9.4",
+            "title": "STAIR DETAILS"
+          },
+          {
+            "sheet_no": "A-9.5",
+            "title": "WALL DETAILS"
+          },
+          {
+            "sheet_no": "A-9.8",
+            "title": "INTERIOR DETAILS"
+          },
+          {
+            "sheet_no": "A-9.9",
+            "title": "INTERIOR DETAILS"
+          },
+          {
+            "sheet_no": "A-9.10",
+            "title": "INTERIOR DETAILS"
+          },
+          {
+            "sheet_no": "A-10.0",
+            "title": "INTERIOR ELEVATIONS - ENTRY + POWDER ROOM"
+          },
+          {
+            "sheet_no": "A-10.1",
+            "title": "INTERIOR ELEVATIONS - LIVING ROOM + CELLAR"
+          },
+          {
+            "sheet_no": "A-10.2",
+            "title": "INTERIOR ELEVATIONS - GUEST BATH + PANTRY"
+          },
+          {
+            "sheet_no": "A-10.3",
+            "title": "INTERIOR ELEVATIONS - KITCHEN"
+          },
+          {
+            "sheet_no": "A-10.4",
+            "title": "INTERIOR ELEVATIONS - ISLAND"
+          },
+          {
+            "sheet_no": "A-10.5",
+            "title": "INTERIOR ELEVATIONS - STAIRS"
+          },
+          {
+            "sheet_no": "A-10.6",
+            "title": "INTERIOR ELEVATIONS - BATHROOMS"
+          },
+          {
+            "sheet_no": "A-10.7",
+            "title": "INTERIOR ELEVATIONS - LAUNDRY + OFFICE"
+          },
+          {
+            "sheet_no": "A-10.8",
+            "title": "INTERIOR ELEVATIONS - MAIN BED"
+          },
+          {
+            "sheet_no": "A-10.9",
+            "title": "INTERIOR ELEVATIONS - MAIN BATH"
+          },
+          {
+            "sheet_no": "S-1.1",
+            "title": "STRUCTURAL TITLE SHEET"
+          },
+          {
+            "sheet_no": "S-1.2",
+            "title": "STRUCTURAL SPECIFICATIONS"
+          },
+          {
+            "sheet_no": "S-1.3",
+            "title": "SPECIAL INSPECTIONS"
+          },
+          {
+            "sheet_no": "S-2.1",
+            "title": "FOUNDATION AND BASEMENT PLANS"
+          },
+          {
+            "sheet_no": "S-2.2",
+            "title": "2ND FLOOR FRAMING PLAN"
+          },
+          {
+            "sheet_no": "S-2.3",
+            "title": "ROOF FRAMING PLANS"
+          },
+          {
+            "sheet_no": "S-3.1",
+            "title": "STRUCTURAL DETAILS"
+          },
+          {
+            "sheet_no": "S-3.2",
+            "title": "STRUCTURAL DETAILS"
+          },
+          {
+            "sheet_no": "S-3.3",
+            "title": "STRUCTURAL DETAILS"
+          },
+          {
+            "sheet_no": "S-3.4",
+            "title": "STRUCTURAL DETAILS"
+          },
+          {
+            "sheet_no": "M0.1",
+            "title": "NOTES"
+          },
+          {
+            "sheet_no": "M0.2",
+            "title": "NOTES"
+          },
+          {
+            "sheet_no": "M0.3",
+            "title": "ENERGY COMPLIANCE"
+          },
+          {
+            "sheet_no": "M0.4",
+            "title": "ENERGY COMPLIANCE"
+          },
+          {
+            "sheet_no": "M0.5",
+            "title": "ENERGY COMPLIANCE"
+          },
+          {
+            "sheet_no": "M0.6",
+            "title": "ENERGY COMPLIANCE"
+          },
+          {
+            "sheet_no": "M0.7",
+            "title": "2022 LOW RISE RESIDENTIAL MANDATORY MEASURES SUMMARY"
+          },
+          {
+            "sheet_no": "M0.8",
+            "title": "2022 LOW RISE RESIDENTIAL MANDATORY MEASURES SUMMARY"
+          },
+          {
+            "sheet_no": "M2.1",
+            "title": "FIRST FLOOR RADIANT HEATING & COOLING PLAN"
+          },
+          {
+            "sheet_no": "M2.2",
+            "title": "SECOND FLOOR RADIANT HEATING & COOLING PLAN"
+          },
+          {
+            "sheet_no": "M2.3",
+            "title": "FIRST FLOOR VENTILATION PLAN"
+          },
+          {
+            "sheet_no": "M2.4",
+            "title": "SECOND FLOOR VENTILATION PLAN"
+          },
+          {
+            "sheet_no": "M6.1",
+            "title": "PIPING SCHEMATIC"
+          },
+          {
+            "sheet_no": "M6.2",
+            "title": "DETAILS"
+          },
+          {
+            "sheet_no": "MM-",
+            "title": "METHANE MITIGATION"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 3,
+      "category": "schedules",
+      "data": {
+        "project_name": "LHERT-SONG",
+        "project_address": "3333 CABRILLO BLVD, LOS ANGELES, CA, 90066",
+        "architect": "LETTER FOUR, INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A-1.0",
+            "title": "GENERAL NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "THE DRAWINGS AND SPECIFICATIONS CONSTITUTE ONLY A PART OF THE CONTRACT DOCUMENTS AS IDENTIFIED IN THE OWNER/CONTRACTOR AGREEMENT. G.C. IS RESPONSIBLE FOR REQUIREMENTS SET FORTH IN THE OTHER INSTRUMENTS OF THE CONTRACT DOCUMENTS. DISCREPANCIES IN THE DOCUMENTS SHALL BE REPORTED THE ARCHITECT IMMEDIATELY FOR RESOLUTION.",
+          "CONSULTANT WORK THAT IS NOT A PART OF THE CONTRACT DOCUMENTS EXECUTED BY THIS AGREEMENT HAS NOT BEEN COORDINATED BY THE ARCHITECT. G.C. SHALL NOTIFY THE ARCHITECT OF ANY DISCREPANCIES THAT PREVENT EXECUTION OF WORK COVERED BY THESE DOCUMENTS.",
+          "AT THE TIME OF BID SUBMITTAL SUBCONTRACTORS SHALL ADVISE THE ARCHITECT (IN WRITING) OF ANY SPECIFIED MATERIALS OR EQUIPMENT WHICH ARE/IS EITHER UNAVAILABLE OR WILL CAUSE A DELAY IN THE CONSTRUCTION COMPLETION SCHEDULE.",
+          "IMMEDIATELY UPON BEING AWARDED THE CONTRACT, SUBCONTRACTORS SHALL PREPARE AND SUBMIT TO G.C. A CONSTRUCTION PROGRESS SCHEDULE. THE CONSTRUCTION SCHEDULE SHALL BE CONTINUOUSLY UPDATED AND POSTED ON THE JOB SITE AT ALL TIMES.",
+          "THE G.C. SHALL IDENTIFY CRITICAL DUE DATES FOR: OWNER SELECTIONS TO BE PURCHASED AND INSTALLED BY SUBCONTRACTORS, G.C. RECEIPT OF OWNER PURCHASED ITEMS TO BE INSTALLED BY G.C.",
+          "SUBCONTRACTORS SHALL BE RESPONSIBLE FOR CORRECTION OF WORK AT THEIR OWN EXPENSE FOR WORK INSTALLED IN CONFLICT WITH THE CONTRACT DOCUMENTS OR BUILDING CODES.",
+          "SUBCONTRACTORS SHALL NOT SCALE THE DRAWINGS. DIMENSIONS ON THE FLOOR PLANS ARE SHOWN TO FACE OF STUD AND OUTSIDE OF FOUNDATION WALL UNLESS NOTED OTHERWISE. NOTIFY THE ARCHITECT OF ANY DISCREPANCIES.",
+          "G.C. AND SUBCONTRACTORS SHALL PROVIDE PROTECTION DURING CONSTRUCTION IN ACCORDANCE WITH ALL LOCAL, STATE AND OTHER REQUIRED CODES, AND REASONABLE JUDGEMENT.",
+          "SUMMARY: G.C. SHALL FURNISH ALL LABOR, MATERIALS, EQUIPMENT, FACILITIES, TRANSPORTATION AND OTHER SERVICES NECESSARY FOR, AND REASONABLY INCIDENTAL TO, THE CONSTRUCTION OF THE 'PROJECT' AS SHOWN ON THE DRAWINGS AND/OR SPECIFIED HEREIN. G.C. SHALL BE RESPONSIBLE FOR OBTAINING ALL LABOR AND MATERIAL RELEASES FROM SUBCONTRACTORS, MATERIAL SUPPLIERS AND PERSONS PROVIDING SERVICES INCIDENTAL TO THE PROJECT.",
+          "STANDARD AIA FORMS: THE GENERAL CONDITIONS OF THE CURRENT EDITION OF THE AMERICAN INSTITUTE OF ARCHITECTS A201 ARE HEREBY MADE A PART OF THIS CONTRACT TO THE SAME EXTENTS AS IF BOUND HEREIN AND SHALL APPLY TO ALL CONTRACTORS AND SUBCONTRACTORS. COPIES OF SAID CONDITIONS MAY BE EXAMINED OR OBTAINED AT THE ARCHITECT'S OFFICE.",
+          "STANDARDS: WHERE NOT SPECIFICALLY CALLED FOR, ALL MATERIALS AND PROCEDURES SHALL CONFORM TO STANDARDS PUBLISHED BY THE AMERICAN SOCIETY FOR TESTING AND MATERIALS (ASTM), USA STANDARDS INSTITUTE, AND STANDARDS PUBLISHED BY THE RESPECTIVE TECHNICAL ORGANIZATIONS. ALL WORK SHALL CONFORM TO THE MOST CURRENTLY ADOPTED: CALIFORNIA BUILDING STANDARDS CODE (CCR, TITLE 24) OR LOS ANGELES CITY CODE WHERE APPLICABLE; OSHA; AND ALL GOVERNING LOCAL, STATE, AND FEDERAL LAWS, ORDINANCES AND REGULATIONS HAVING JURISDICTION OVER THE PROJECT.",
+          "SUBMITTALS AND/OR SHOP DRAWINGS MUST BE SUBMITTED TO AND APPROVED BY THE ARCHITECT OR STRUCTURAL ENGINEER PRIOR TO FABRICATION. SUBCONTRACTOR'S FAILURE TO SUBMIT THE REQUESTED SHOP DRAWINGS, SAMPLES AND SUBSTITUTIONS TO THE ARCHITECT MAY RESULT IN REJECTION OF INSTALLED WORK BY THE ARCHITECT AND CORRECTION OR REPLACEMENT OF SAID INSTALLED WORK AT SUBCONTRACTOR'S OWN EXPENSE. THE ARCHITECT'S REVIEW OF SUBMITTED SHOP DRAWINGS IS NOT CONDUCTED FOR THE PURPOSE OF DETERMINING THE ACCURACY AND COMPLETENESS OF DETAILS SUCH AS DIMENSIONS AND QUANTITIES, OR FOR SUBSTANTIATING INSTRUCTION FOR INSTALLATION OR PERFORMANCE OF EQUIPMENT OR SYSTEMS - ALL OF WHICH REMAIN THE RESPONSIBILITY OF THE SUBCONTRACTOR.",
+          "WORKMANSHIP: WHERE NOT SPECIFICALLY DESCRIBED IN ANY OF THE SECTIONS OF THE SPECIFICATIONS, WORKMANSHIP SHALL CONFORM TO ALL OF THE METHODS AND OPERATIONS OF THE BEST STANDARDS AND ACCEPTED PRACTICES OF THE TRADES INVOLVED. SUBCONTRACTOR SHALL VERIFY ALL WORK, DIMENSIONS AND DRAWINGS, AND REPORT ANY DISCREPANCIES TO THE ARCHITECT BEFORE COMMENCING WORK.",
+          "CONSTRUCTION PROCEDURES: G.C. IS RESPONSIBLE FOR MEANS, METHODS, TECHNIQUES, SEQUENCES OR PROCEDURES AND FOR SAFETY PRECAUTIONS AND PROGRAMS IN CONNECTION WITH THE WORK.",
+          "CLEAN UP: THE ENTIRE PREMISES SHALL BE MAINTAINED REASONABLY NEAT, CLEAN AND HAZARD FREE DURING THE COURSE OF CONSTRUCTION. ALL TRADES SHALL REMOVE TOOLS, RUBBISH AND UNUSED MATERIALS AS SOON AS THEIR RESPECTIVE WORK IS COMPLETE, LEAVING ALL AREAS IN BROOM CLEAN CONDITION. TRASH SHALL BE REMOVED DAILY AND NOT BE ALLOWED TO ACCUMULATE.",
+          "MATERIALS: UNLESS OTHERWISE NOTED, ALL MATERIALS SHALL BE NEW AND DELIVERED TO THE JOB IN THE MANUFACTURER'S ORIGINAL PACKAGES, CONTAINERS OR BUNDLES, BEARING FULL IDENTIFICATION. REJECTED MATERIALS SHALL BE IMMEDIATELY REMOVED FROM THE JOB SITE. ALL FINISHED MATERIALS SHALL BE PROTECTED AGAINST SUBSEQUENT DAMAGE AT ALL TIMES UNTIL FINAL ACCEPTANCE BY THE ARCHITECT.",
+          "MATERIAL STORAGE: ALL MATERIALS, MACHINERY AND EQUIPMENT SHALL BE STORED IN A MANNER APPROVED BY THE OWNER IN A PLACE DESIGNATED BY THE OWNER AND PROTECTED AT ALL TIMES AGAINST SUBSEQUENT DAMAGE. FIRE HAZARD SHALL BE MINIMIZED BY ALL REASONABLE MEANS. STORAGE SPACES SHALL BE PROPERLY VACATED UPON REQUIRED BY OWNER AND LEFT IN BROOM CLEAN CONDITION.",
+          "GUARANTEE: UNLESS OTHERWISE NOTED, G.C. AND SUBCONTRACTORS SHALL PROVIDE THE OWNER WITH A WRITTEN GUARANTEE TO THE EFFECT THAT ALL MATERIALS, EQUIPMENT AND WORKMANSHIP ARE GUARANTEED TO BE FREE FROM DEFECTS FOR A PERIOD OF ONE (1) YEAR AFTER THE DATE OF 'APPROVAL OF NOTICE OF SUBSTANTIAL COMPLETION'. G.C. AND THEIR SUBCONTRACTORS SHALL PROMPTLY REPAIR OR REPLACE ANY DEFECTIVE OR FAULTY WORK AT NO COST TO THE OWNER DURING THIS PERIOD.",
+          "COORDINATION: G.C. AND SUBCONTRACTORS SHALL PHASE AND COORDINATE THEIR WORK, INCLUDING RECEPTION OF MATERIALS, DELIVERIES, AND USE OF CONSTRUCTION EQUIPMENT SO AS TO CAUSE THE MINIMUM INTERFERENCE WITH EXISTING OPERATIONS AND/OR SURROUNDING NEIGHBORS.",
+          "UTILITIES: G.C. SHALL PROVIDE TEMPORARY UTILITIES AND SHALL CONTACT LOCAL COMPANIES CONCERNING NEW FACILITIES BEFORE COMMENCING WORK, INCLUDING PORTABLE TOILET(S), IF REQUIRED",
+          "LOCATION OF UTILITIES: G.C. SHALL BE SOLELY RESPONSIBLE FOR DETERMINING THE EXISTENCE, PRECISE LOCATION AND PREVENTION OF DAMAGE TO UNDERGROUND FACILITIES OR STRUCTURES IN THE VICINITY OF THE PROJECT WORK OPERATION. G.C. SHALL PROMPTLY NOTIFY EACH UTILITY COMPANY MUNICIPALITY, OR OTHER AGENCY WHO OWN AND OPERATE ANY SUB-STRUCTURES, AND REQUEST THEY FURNISH ENGINEERING INFORMATION OR PLACE PHYSICAL MARKINGS OF THEIR FACILITIES IN THE FIELD PRIOR TO STARTING ANY PROJECT WORK.",
+          "INSURANCE: PRIOR TO COMMENCING CONSTRUCTION, G.C. SHALL FURNISH EVIDENCE OF INSURANCE COVERAGE, INCLUDING WORKER'S COMPENSATION, AND GENERAL LIABILITY, WITH AMOUNTS AND SPECIFIC COVERAGE FOR THE OWNERS REVIEW AND APPROVAL.",
+          "PROTECTION: G.C. SHALL PROTECT ALL ADJOINING GROUNDS AND ALL PUBLIC PROPERTY FROM ALL DAMAGE OR ENCROACHMENTS DURING CONSTRUCTION; COVER AND PROTECT ALL EXISTING SIDEWALKS, CURBS, AND PAVING WHICH ARE TO REMAIN; REPLACE AND REPAIR ANY AND ALL DAMAGE DONE THERETO IN A MANNER SATISFACTORY TO ALL PUBLIC OR PRIVATE AUTHORITIES HAVING JURISDICTION. G.C. SHALL BE HELD RESPONSIBLE FOR ANY LAWSUITS THAT MAY ARISE FROM DAMAGE OR ENCROACHMENT. WHERE LANDSCAPING AND TREES ARE EXISTING EITHER ON SITE OR ON ADJACENT PROPERTY, THEY SHALL BE PROTECTED AT ALL TIMES AGAINST SUBSEQUENT DAMAGE.",
+          "JOB SITE CONDITIONS: G.C. AGREES TO ASSUME SOLE AND COMPLETE RESPONSIBILITY FOR JOB SITE CONDITIONS DURING THE COURSE OF ALL CONSTRUCTION WORK ON THIS PROJECT, INCLUDING SAFETY OF ALL PERSONS AND PROPERTY. OPERATING OF CRANES, DERRICKS, HOISTS, AND ELEVATORS SHALL BE IN ACCORDANCE WITH MANUFACTURER'S REQUIREMENTS AND APPROPRIATE OCCUPATIONAL SAFETY AND HEALTH ACT REQUIREMENTS (OSHA). TEMPORARY CONSTRUCTION OF ALL SCAFFOLDING AND SHORING SHALL BE IN ACCORDANCE WITH THE ERECTION PROCEDURES AND SAFETY RULES RECOMMENDED BY SCAFFOLDING AND SAFETY INSTITUTE (SSI). THIS REQUIREMENT SHALL APPLY CONTINUOUSLY AND NOT BE LIMITED TO REGULAR WORKING HOURS.",
+          "WORKING DRAWING VERIFICATION: G.C. AND SUBCONTRACTORS SHALL PROMPTLY NOTIFY THE ARCHITECT OF ANY ERRORS, OMISSIONS OR DISCREPANCIES IN THE PLANS AND/OR SPECIFICATIONS. G.C. AND SUBCONTRACTORS SHALL VERIFY ALL DIMENSIONS AND JOB SITE CONDITIONS PRIOR TO COMMENCING WORK.",
+          "INSPECTIONS: G.C. SHALL BE RESPONSIBLE FOR ALL INSPECTION REQUIREMENTS WITH ALL LOCAL, STATE AND OTHER REQUIRED CODES WHERE AN ON SITE INSPECTOR IS REQUIRED. G.C. SHALL BE RESPONSIBLE FOR RETAINING THE INSPECTORS AND SECURING THEIR RESPECTIVE WRITTEN APPROVALS. THIS INCLUDES PROFESSIONALS THAT MAY NEED TO MAKE INSPECTIONS.",
+          "ENCLOSING WALLS SHALL NOT BE DONE UNTIL ELECTRICAL, PLUMBING, AND MECHANICAL WORK HAS BEEN COMPLETED AND SIGNED OFF BY THE BUILDING DEPARTMENT.",
+          "GENERAL CONSTRUCTION: ALL PLYWOOD SUB-FLOORING AND STAIR TREADS SHALL BE GLUED AND SCREWED TO FRAMING IN ADDITION TO STRUCTURAL PLAN REQUIREMENTS.",
+          "ALL FRAMING NAILING SHALL BE IN CONFORMANCE WITH ALL PERTINENT BUILDING CODES AND STRUCTURAL ENGINEER'S REQUIREMENTS.",
+          "PROTECTION OF WOOD AND WOOD BASED PRODUCTS FROM DECAY SHALL BE PROVIDED IN THE LOCATIONS SPECIFIED PER SECTION R317.1 BY THE USE OF NATURALLY DURABLE WOOD OR WOOD THAT IS PRESERVATIVE-TREATED IN ACCORDANCE WITH AWPA U1 FOR THE SPECIES, PRODUCT, PRESERVATIVE AND END USE. PRESERVATIVES SHALL BE LISTED IN SECTION 4 OF AWPA U1.",
+          "ALL WOOD IN DIRECT CONTACT WITH CONCRETE SHALL BE PRESSURE TREATED WITH AN APPROVED PRESERVATIVE.",
+          "PROVIDE FLASHING IN ACCORDANCE WITH R703.4. A CORROSION RESISTANT WEEP SCREED WHICH WILL ALLOW TRAPPED WATER TO DRAIN TO THE EXTERIOR OF THE BUILDING IS REQUIRED BELOW THE STUCCO AT THE FOUNDATION PLATE LINE. (R703)",
+          "ALL EXTERIOR PLASTERING AND VENEER APPLICATIONS SHALL CONFORM TO REQUIREMENTS OF R703.",
+          "DAMPPROOFING, WHERE REQUIRED, SHALL BE INSTALLED WITH MATERIALS AND AS REQUIRED IN SECTION R406.1",
+          "PROVIDE PLYWOOD BACKING FOR MOUNTING TELEPHONE AND OTHER ELECTRICAL EQUIPMENT AND AS REQUIRED BY CODE.",
+          "PROVIDE ALL BLOCKING, STIFFENERS, BRACING, FRAMING, HANGERS AND OTHER SUPPORTS FOR ALL FIXTURES, EQUIPMENT, CABINETRY, FURNISHING, AND ALL OTHER ITEMS REQUIRING THE SAME.",
+          "FRAMING SUBCONTRACTOR SHALL VERIFY SIZE AND LOCATION OF MECHANICAL DUCTS, PLUMBING RUNS AND LIGHTING FIXTURES BEFORE FRAMING WALLS AND CEILINGS.",
+          "DEMOLITION NOTES: G.C. AND SUBCONTRACTORS SHALL COMPLY WITH APPLICABLE LOCAL, STATE AND FEDERAL CODES AND REGULATIONS PERTAINING TO SAFETY OF PERSONS, PROPERTY AND ENVIRONMENTAL PROTECTION.",
+          "G.C. AND SUBCONTRACTORS TO PROVIDE AND MAINTAIN BARRICADES, LIGHTING, AND GUARDRAILS AS REQUIRED BY APPLICABLE CODES AND REGULATIONS TO PROTECT OCCUPANTS OF BUILDING AND WORKERS.",
+          "G.C. AND SUBCONTRACTORS TO ERECT AND MAINTAIN DUSTPROOF PARTITIONS AS REQUIRED TO PREVENT SPREAD OF DUST, FUMES, AND SMOKE, ETC. TO OTHER PARTS OF THE BUILDING. ON COMPLETION, REMOVE PARTITIONS AND REPAIR DAMAGED SURFACES TO MATCH ADJACENT SURFACES.",
+          "IF DEMOLITION IS PERFORMED IN EXCESS OF THAT REQUIRED, G.C. AND SUBCONTRACTORS SHALL RESTORE AFFECTED AREAS AT NO COST TO THE OWNER.",
+          "G.C. AND SUBCONTRACTORS TO REMOVE FROM SITE DAILY AND LEGALLY DISPOSE OF REFUSE, DEBRIS, RUBBISH, AND OTHER MATERIALS RESULTING FROM DEMOLITION OPERATIONS.",
+          "G.C. AND SUBCONTRACTORS TO REMOVE DESIGNATED PARTITIONS, COMPONENTS, BUILDING EQUIPMENT, CEILINGS, LIGHTING AND OTHER CEILING MOUNTED DEVICES, AND FIXTURES, AS REQUIRED FOR NEW WORK.",
+          "G.C. AND SUBCONTRACTORS TO REMOVE ABANDONED HVAC EQUIPMENT, INCLUDING DUCT WORK, AND ELECTRICAL, TELEPHONE AND DATA CABLING AND DEVICES, UNLESS OTHERWISE NOTED.",
+          "G.C. AND SUBCONTRACTORS TO REMOVE EXISTING FLOOR FINISHES AND PREPARE SUBFLOOR AS REQUIRED FOR NEW FLOOR FINISHES, AS REQUIRED FOR NEW WORK.",
+          "G.C. AND SUBCONTRACTORS TO REFER TO MECHANICAL, ELECTRICAL, FIRE PROTECTION, PLUMBING AND STRUCTURAL DRAWINGS FOR ADDITIONAL DEMOLITION INFORMATION FOR THOSE TRADES.",
+          "FOR ALL ITEMS SCHEDULED FOR REMOVAL AND REINSTALLATION, G.C. AND SUBCONTRACTORS TO VERIFY AND DOCUMENT, IN WRITING, THE CONDITION AND FUNCTIONALITY OF THE ITEM(S) PRIOR TO REMOVAL. ANY DAMAGE TO ITEM(S) NOT DOCUMENTED SHALL BE REPAIRED BY G.C. AND SUBCONTRACTORS AT NO ADDITIONAL COST TO THE OWNER.",
+          "GRADING: ALL EXCAVATION AND GRADING WORK SHALL COMPLY WITH ALL CITY AND STATE REQUIREMENTS AND ALL PERTINENT BUILDING CODES.",
+          "THERE SHALL BE NO TRENCHES OR EXCAVATION 5'-0\" OR MORE IN DEPTH INTO WHICH A PERSON IS REQUIRED TO DESCEND; OR OBTAIN NECESSARY PERMIT FROM THE STATE OF CALIFORNIA, DIVISION OF INDUSTRIAL SAFETY PRIOR TO THE ISSUANCE OF THE BUILDING PERMIT. (OUTSIDE CALIFORNIA, OBTAIN ALL NECESSARY PERMITS)",
+          "LOTS SHALL BE GRADED TO DRAIN SURFACE WATER AWAY FROM FOUNDATION WALLS WITH A MINIMUM FALL OF 6 INCHES WITHIN THE FIRST 10 FEET. (R401.3)",
+          "MAXIMUM DRIVEWAY SLOPE NOT TO EXCEED 20%. MAXIMUM CROSS SLOPE NOT TO EXCEED 10% MAX. SLOPE IN PARKING AREA NOT TO EXCEED 5%, OR AS REQUIRED BY APPLICABLE CODES.",
+          "NEW CURBS AND SIDEWALKS, ETC. AS SHOWN ON DRAWINGS SHALL BE CONSTRUCTED IN ACCORDANCE WITH CITY AND STATE REQUIREMENTS AND STANDARDS. SUBCONTRACTORS SHALL OBTAIN ALL REQUIRED PERMITS PRIOR TO INSTALLATION. COLOR OF NEW SIDEWALK TO MATCH EXISTING SIDEWALK.",
+          "SPECIAL HAZARDS: CHIMNEYS SHALL EXTEND NOT LESS THAN 2 FEET HIGHER THAN ANY PORTION OF A BUILDING WITHIN 10 FEET, BUT SHALL BE NOT LESS THAN 3 FEET ABOVE THE HIGHEST POINT WHERE THE CHIMNEY PASSES THROUGH THE ROOF. (R1003.9)",
+          "USE ONLY APPROVED TERMINATION CAPS SUPPLIED BY THE MANUFACTURER FOR PREFABRICATED METAL CHIMNEYS. (R1003.9.1)",
+          "ALL CHIMNEYS SHALL BE EQUIPPED WITH APPROVED SPARK ARRESTORS. (R1003.9.2)",
+          "AN APPROVED SEISMIC SHUT-OFF VALVE SHALL BE PROVIDED.",
+          "GARAGE: DOORS BETWEEN GARAGE AND THE DWELLING UNIT SHALL HAVE A MINIMUM FIRE PROTECTION RATING OF 20 MINUTES AND SELF-CLOSING AND SELF-LATCHING DEVICES, OR SOLID WOOD OR SOLID OR HONEYCOMB CORE STEEL NOT LESS THAN 1-3/8\" THICK. (R302.5.1)",
+          "THE GARAGE SHALL BE SEPARATED FROM THE DWELLING AND ITS ATTIC AREA IN ACCORDANCE WITH TABLE R302.6 (R302.6)",
+          "B. INSPECTIONS: G.C. SHALL BE RESPONSIBLE FOR ALL INSPECTION REQUIREMENTS WITH ALL LOCAL, STATE AND OTHER REQUIRED CODES WHERE AN ON SITE INSPECTOR IS REQUIRED. G.C. SHALL BE RESPONSIBLE FOR RETAINING THE INSPECTORS AND SECURING THEIR RESPECTIVE WRITTEN APPROVALS. THIS INCLUDES PROFESSIONALS THAT MAY NEED TO MAKE INSPECTIONS.",
+          "C. GENERAL CONSTRUCTION: ALL PLYWOOD SUB-FLOORING AND STAIR TREADS SHALL BE GLUED AND SCREWED TO FRAMING IN ADDITION TO STRUCTURAL PLAN REQUIREMENTS.",
+          "D. DEMOLITION NOTES: G.C. AND SUBCONTRACTORS SHALL COMPLY WITH APPLICABLE LOCAL, STATE AND FEDERAL CODES AND REGULATIONS PERTAINING TO SAFETY OF PERSONS, PROPERTY AND ENVIRONMENTAL PROTECTION.",
+          "E. GRADING: ALL EXCAVATION AND GRADING WORK SHALL COMPLY WITH ALL CITY AND STATE REQUIREMENTS AND ALL PERTINENT BUILDING CODES.",
+          "F. SPECIAL HAZARDS: CHIMNEYS SHALL EXTEND NOT LESS THAN 2 FEET HIGHER THAN ANY PORTION OF A BUILDING WITHIN 10 FEET, BUT SHALL BE NOT LESS THAN 3 FEET ABOVE THE HIGHEST POINT WHERE THE CHIMNEY PASSES THROUGH THE ROOF. (R1003.9)",
+          "G. GARAGE: DOORS BETWEEN GARAGE AND THE DWELLING UNIT SHALL HAVE A MINIMUM FIRE PROTECTION RATING OF 20 MINUTES AND SELF-CLOSING AND SELF-LATCHING DEVICES, OR SOLID WOOD OR SOLID OR HONEYCOMB CORE STEEL NOT LESS THAN 1-3/8\" THICK. (R302.5.1)"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 4,
+      "category": "schedules",
+      "data": {
+        "project_name": "LHERT-SONG",
+        "project_address": "3333 CABRILLO BLVD, LOS ANGELES, CA, 90066",
+        "architect": "LETTER FOUR, INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A-1.1",
+            "title": "8004 GONZAGA AVE"
+          },
+          {
+            "sheet_no": "A-1.1",
+            "title": "GENERAL NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "DUCTS PENETRATING THE WALLS OR CEILINGS SEPARATING THE DWELLING FROM THE GARAGE SHALL BE CONSTRUCTED OF A MINIMUM NO. 26 GAGE SHEET METAL OR OTHER APPROVED MATERIAL AND SHALL NOT HAVE OPENINGS INTO THE GARAGE. (R302.5.2)",
+          "OTHER PENETRATIONS OF GARAGE/DWELLING CEILINGS AND WALLS SHALL BE PROTECTED AS REQUIRED BY SECTION R302.11, ITEM 4. (R302.5.3)",
+          "GARAGE FLOOR SURFACES SHALL BE OF AN APPROVED NONCOMBUSTIBLE MATERIAL, AND THE AREA USED TO PARK VEHICLES SHALL BE SLOPED TO A DRAIN OR TOWARD THE MAIN VEHICLE ENTRY DOORWAY. (R309.1)",
+          "GARAGE AREAS SHALL BE EQUIPPED WITH LOUVERED OR SCREENED OPENINGS NOT LESS THAN 60 SQUARE INCHES IN AREA FOR 200 SQUARE FEET OF FLOOR AREA. SUCH OPENINGS SHALL BE LOCATED IN AN EXTERIOR WALL OR CONNECTED TO A CONTINUOUS DUCT LEADING TO THE OUTSIDE AIR.",
+          "VEHICULAR ACCESS DOORS SHALL COMPLY WITH SECTION R609.4.",
+          "PRE-WIRE GARAGE DOOR PUSH BUTTON SWITCHES AND SENSORS BEFORE INSTALLING DRYWALL. EXPOSED WIRES, AND CONDUIT ARE NOT ACCEPTABLE.",
+          "PROVIDE 1-HR FIRE-RESISTANCE EXTERIOR WALLS IF FIRE SEPARATION DISTANCE IS: LESS THAN 5' [T-R302.1(1)], OR LESS THAN 3' IF THE BUILDING IS EQUIPPED THROUGHOUT WITH AN AUTOMATIC RESIDENTIAL FIRE SPRINKLER SYSTEM INSTALLED IN ACCORDANCE WITH SECTION R313. [T-R302.1(2)]",
+          "OPENINGS ARE NOT ALLOWED WITHIN 3'/5' FIRE SEPARATION DISTANCE. [T-R302.1(1) & T-R302.1(2)]",
+          "MAXIMUM 25% OPENING AREA IS ALLOWED WHEN THE FIRE SEPARATION DISTANCE IS >3' AND > 5'. (T-302.1(1))",
+          "PROJECTIONS BEYOND THE EXTERIOR WALL SHALL COMPLY WITH TABLE R302.1 AND SHALL NOT EXTEND: TO A POINT CLOSER THAN 2 FEET FROM INTERIOR LOT LINE. MORE THAN 4 INCHES AT THE ROOF EAVE FOR DETACHED GARAGES ACCESSORY TO A DWELLING WHEN LOCATED WITHIN 2 FEET OF A LOT LINE. OVER THE LOT LINE FOR ACCESSORY STRUCTURES THAT ARE EXEMPT FROM PERMITS.",
+          "DWELLING UNITS IN TWO-FAMILY DWELLINGS SHALL BE SEPARATED FROM EACH OTHER BY WALL AND/OR FLOOR ASSEMBLIES HAVING NOT LESS THAN A 1-HR FIRE-RESISTANCE RATING WHEN TESTED IN ACCORDANCE WITH ASTME 119 OR UL 263. PROVIDE COMPLETE DETAILS (R302.3)",
+          "THROUGH PENETRATIONS OF FIRE-RESISTANCE-RATED WALL OR FLOOR ASSEMBLIES SHALL COMPLY WITH SECTION R302.4.1.1 OR R302.4.1.2. (R302.4.1)",
+          "MEMBRANE PENETRATIONS SHALL COMPLY WITH SECTION R302.4.1. WHERE WALLS ARE REQUIRED TO HAVE A FIRE-RESISTANCE RATING, RECESSED FIXTURES SHALL BE INSTALLED SO THAT THE REQUIRED FIRE-RESISTANCE RATING WILL NOT BE REDUCED. (R302.4.2)",
+          "IN COMBUSTIBLE CONSTRUCTION, FIRE BLOCKING SHALL BE PROVIDED TO CUT OFF ALL CONCEALED DRAFT OPENINGS (BOTH VERTICAL AND HORIZONTAL) AND TO FORM AN EFFECTIVE FIRE BARRIER BETWEEN STORIES, AND BETWEEN A TOP STORY AND THE ROOF SPACE. (R302.11)",
+          "IN COMBUSTIBLE CONSTRUCTION WHERE THERE IS USABLE SPACE BOTH ABOVE AND BELOW THE CONCEALED SPACE OF A FLOOR/CEILING ASSEMBLY, DRAFTSTOPS SHALL BE INSTALLED SO THAT THE AREA OF THE CONCEALED SPACE DOES NOT EXCEED 1,000 SQUARE FEET. DRAFTSTOPPING SHALL DIVIDE THE CONCEALED SPACE INTO APPROXIMATELY EQUAL AREAS. (R302.12)",
+          "AN APPROVED SMOKE ALARM SHALL BE INSTALLED IN EACH SLEEPING ROOM & HALLWAY OR AREA GIVING ACCESS TO A SLEEPING ROOM, AND ON EACH STORY AND BASEMENT FOR DWELLINGS WITH MORE THAN ONE STORY. SMOKE ALARMS SHALL BE INTERCONNECTED SO THAT ACTUATION OF ONE ALARM WILL ACTIVATE ALL THE ALARMS WITHIN THE INDIVIDUAL DWELLING UNIT. IN NEW CONSTRUCTION SMOKE ALARMS SHALL RECEIVE THEIR PRIMARY POWER SOURCE FROM THE BUILDING WIRING AND SHALL BE EQUIPPED WITH BATTERY BACK-UP AND LOW BATTERY SIGNAL. (R314)",
+          "AN APPROVED CARBON MONOXIDE ALARM SHALL BE INSTALLED IN DWELLING UNITS AND IN SLEEPING UNITS WITHIN WHICH FUEL-BURNING APPLIANCES ARE INSTALLED AND IN DWELLING UNITS THAT HAVE ATTACHED GARAGES. CARBON MONOXIDE ALARM SHALL BE PROVIDED OUTSIDE OF EACH SEPARATE DWELLING UNIT SLEEPING AREA IN THE IMMEDIATE VICINITY OF THE BEDROOM(S) AND ON EVERY LEVEL OF A DWELLING UNIT INCLUDING BASEMENTS. (R315)",
+          "ALL INTERIOR WALL AND CEILING FINISHES SHALL HAVE A FLAME SPREAD INDEX NOT GREATER THAN THAT SPECIFIED IN TABLE 803.11 FOR THE GROUP AND LOCATION DESIGNATED.",
+          "ALL INSULATION SHALL HAVE A FLAME SPREAD INDEX NOT TO EXCEED 25 WITH AN ACCOMPANYING SMOKE-DEVELOPED INDEX NOT TO EXCEED 450 WHERE TESTED IN ACCORDANCE WITH ASTM E84 OR UL 723. (R302.10.1)",
+          "FIREBLOCKING SHALL BE PROVIDED IN CONCEALED SPACES VERTICALLY AND HORIZONTALLY AT 10 FEET MAX. INTERVALS, AND CHIMNEYS AND FIREPLACES. (R302.11)",
+          "CLOTHES CHUTE SHALL BE LINED ON THE INSIDE WITH 5/8\" TYPE \"X\" GYPSUM WALL BOARD OR THE LINING SHALL BE NOT LESS THAN 26 GAUGE GALV. SHEET METAL WITH ALL JOINTS LOCKLAPPED. ALL OPENINGS INTO ANY SUCH ENCLOSURE SHALL BE PROTECTED BY NOT LESS THAN A SELF-CLOSING SOLID WOOD DOOR 1 3/8\" THICK OR EQUIVALENT.",
+          "DUCTS PENETRATING FIRE RATED WALLS SHALL HAVE FIRE DAMPERS AND SEALED IN ACCORDANCE WITH ALL RELEVANT CODES.",
+          "DRAFTSTOPS SHALL BE INSTALLED SO THAT THE AREA OF CONCEALED SPACE DOES NOT EXCEED 1,000 SF. DRAFTSTOPPING SHALL DIVIDE THE CONCEALED SPACE INTO APPROXIMATELY EQUAL AREAS. (R302.12)",
+          "FOR HABITABLE LEVELS OR BASEMENTS LOCATED MORE THAN ONE STORY ABOVE OR MORE THAN ONE STORY BELOW AN EGRESS DOOR, THE MAXIMUM TRAVEL DISTANCE FROM ANY OCCUPIED POINT TO A STAIRWAY OR RAMP THAT PROVIDES EGRESS FROM SUCH HABITABLE LEVEL OR BASEMENT, SHALL NOT EXCEED 50 FEET. (R311.4)",
+          "OCCUPIED ROOFS SHALL BE PROVIDED WITH EXITS AS REQUIRED FOR STORIES.",
+          "THE MEANS OF EGRESS SHALL PROVIDE A CONTINUOUS AND UNOBSTRUCTED PATH OF VERTICAL AND HORIZONTAL EGRESS TRAVEL FROM ALL PORTIONS OF THE DWELLING TO THE EXTERIOR OF THE DWELLING AT THE REQUIRED EGRESS DOOR WITHOUT REQUIRING TRAVEL THROUGH A GARAGE. THE REQUIRED EGRESS DOOR SHALL OPEN DIRECTLY INTO A PUBLIC WAY OR TO A YARD OR COURT THAT OPENS TO A PUBLIC WAY. (R311.1)",
+          "PROVIDE EMERGENCY EGRESS FROM SLEEPING ROOMS. MINIMUM 24\" CLEAR HEIGHT, 20\" CLEAR WIDTH, 5.7 SF MINIMUM AREA (5.0 SF AT GRADE LEVEL) & 44\" MAXIMUM TO SILL. (R310.2.1)",
+          "PROVIDE MINIMUM 9 SF WINDOW WELLS (WITH FIXED LADDER) AT ESCAPE AND RESCUE OPENING WINDOWS BELOW GRADE. (R310.2.3)",
+          "AT LEAST ONE DOOR SHALL BE 36\" WIDE BY 80\" HIGH. (R311.2)",
+          "PROVIDE 32\" DOORS TO ALL INTERIOR ACCESSIBLE ROOMS. (R311.3.1)",
+          "ENTRY/EXIT DOOR MUST OPEN OVER A LANDING NOT MORE THAN 1.5\" BELOW THE THRESHOLD. EXCEPTION: PROVIDING THE DOOR DOES NOT SWING OVER THE LANDING. LANDING SHALL NOT BE MORE THAN 7.75\" BELOW THE THRESHOLD. STORM AND SCREEN DOORS ARE PERMITTED TO SWING OVER ALL EXTERIOR STAIRS AND LANDINGS. (R311.3.1)",
+          "LANDING AT A DOOR SHALL HAVE A LENGTH MEASURED IN THE DIRECTION OF TRAVEL OF NO LESS THAN 36\". (R311.7.6)",
+          "A LANDING SHALL BE PROVIDED AT THE TOP AND BOTTOM OF STAIRWAYS. (R311.7.6)",
+          "STAIRWAYS SHALL HAVE: 7.75\" MAXIMUM RISE AND 10\" MINIMUM RUN. (R311.7.5) MINIMUM 6'-8\" HEADROOM CLEARANCE (R311.7.2) MINIMUM 36\" CLEAR WIDTH (R311.7.1) HANDRAILS 34\" TO 38\" HIGH ABOVE TREAD NOSING (R311.7.8.1) HANDGRIP PORTION OF HANDRAIL SHALL NOT BE LESS THAN 1.25\" AND NO MORE THAN 2\" CROSS-SECTIONAL DIMENSION HAVING A SMOOTH SURFACE WITH NO SHARP CORNERS (R311.7.8.3) MAXIMUM 4\" CLEAR SPACING OPENING BETWEEN RAILS (R312.1.3)",
+          "THE GREATEST RISER HEIGHT WITHIN ANY FLIGHT OF STAIRS SHALL NOT EXCEED THE SMALLEST BY MORE THAN 3/8\". (R311.7.5.1)",
+          "WINDER TREADS SHALL COMPLY WITH SECTION R311.7.5.2.1",
+          "SPIRAL STAIRS SHALL COMPLY WITH SECTION R311.7.10.1",
+          "ENCLOSED ACCESSIBLE SPACE UNDER STAIRS SHALL HAVE WALLS, UNDER-STAIR SURFACE AND ANY SOFFITS PROTECTED ON THE ENCLOSED SIDE WITH 1/2 INCH GYPSUM BOARD. (R302.7)",
+          "GUARDS SHALL BE 42\" HIGH WITH MAXIMUM 4\" CLEAR SPACING OPENING BETWEEN RAILS. (R312.1.2)",
+          "GUARDS SHALL BE ABLE TO RESIST A LINEAR LOAD OF 50 PLF AND A CONCENTRATED LOAD OF 200 LBS. (1607.8)",
+          "ALL INTERIOR AND EXTERIOR STAIRWAYS SHALL BE ILLUMINATED. (R303.7+R303.8)",
+          "UNDER-FLOOR VENTILATION SHALL BE NOT LESS THAN 1/150 OF UNDER FLOOR AREA. (R408.1)",
+          "PROVIDE UNDER FLOOR ACCESS OPENING. IT SHALL BE MINIMUM 16\" X 24\" WHEN THE OPENING IS THROUGH A PERIMETER WALL OR A MINIMUM 18\" X 24\" WHEN THE OPENING IS THROUGH A FLOOR. (R408.4)",
+          "PROVIDE AND 18\" X 24\" UNDER FLOOR ACCESS WITHIN TWENTY FEET (20') OF ALL PLUMBING CLEAN-OUTS.",
+          "CLOTHES DRYER SHALL BE EXHAUSTED TO THE OUTSIDE AIR. (CMC 908.2.2) EXHAUST DUCTS SHALL NOT EXCEED A TOTAL COMBINED HORIZONTAL AND VERTICAL LENGTH OF 14 FEET, INCLUDING TWO 90-DEGREE ELBOWS. (CMC 504.4.2.1)",
+          "PROVIDE AND LOCATE ACCESS PANELS AS REQUIRED FOR MECHANICAL, PLUMBING, ELECTRICAL AND OTHER ITEMS THAT REQUIRE ACCESS AFTER INSTALLATION. VERIFY LOCATION WITH ARCHITECT.",
+          "PROVIDE NATURAL LIGHT IN HABITABLE ROOMS BY MEANS OF EXTERIOR WALL OPENINGS WITH AN AREA NOT LESS THAN 8% OF FLOOR AREA. ARTIFICIAL LIGHTING MAY BE PERMITTED. (R303.1)",
+          "PROVIDE NATURAL VENTILATION IN HABITABLE ROOMS BY MEANS OF OPENABLE EXTERIOR WALL OPENINGS WITH AN AREA NOT LESS THAN 4% OF FLOOR AREA. MECHANICAL VENTILATING SYSTEMS MAY BE PERMITTED. (R303.1)",
+          "PROVIDE NATURAL LIGHT AND VENTILATION FOR ADJOINING SPACES. (R303.2)",
+          "BATHROOMS, WATER CLOSET COMPARTMENTS AND OTHER SIMILAR ROOMS SHALL BE PROVIDED NATURAL VENTILATION OR WITH MECHANICAL VENTILATION CAPABLE OF 50 CFM EXHAUSTED DIRECTLY TO THE OUTSIDE. (R303.3)",
+          "HEATER SHALL BE CAPABLE OF MAINTAINING A MINIMUM ROOM TEMPERATURE OF 68\u00b0 F AT A POINT 3 FEET ABOVE THE FLOOR AND 2 FEET FROM EXTERIOR WALLS IN ALL HABITABLE ROOMS AT THE DESIGN TEMPERATURE. (R303.9)",
+          "WATER HEATERS AND FURNACES SHALL BE PROVIDED WITH COMBUSTION AIR IN COMPLIANCE PER CPC 506.",
+          "WATER HEATERS AND FURNACES LOCATED IN A GARAGE SHALL BE INSTALLED NOT LESS THAN 18 INCHES ABOVE THE FLOOR AND SHALL BE GUARDED AGAINST MECHANICAL DAMAGE BY BEING INSTALLED BEHIND PROTECTIVE BARRIERS OR BY BEING ELEVATED OR LOCATED OUT OF THE NORMAL PATH OF VEHICLES. (CMC 305.1)",
+          "WATER HEATERS SHALL BE ANCHORED OR STRAPPED TO RESIST HORIZONTAL DISPLACEMENT DUE TO EARTHQUAKE MOTION. STRAPPING SHALL BE AT POINTS WITHIN THE UPPER 1/3 AND LOWER 1/3 OF ITS VERTICAL DIMENSIONS. (CPC 507.2)",
+          "ALL HOSE BIBS MUST BE EQUIPPED WITH AN APPROVED NON-REMOVABLE TYPE BACK FLOW PREVENTION DEVICE. (CPC 603)",
+          "PLUMBING ACCESS SPACE: THE WATER AND WASTE CONNECTIONS TO EVERY BATHTUB SHALL BE ACCESSIBLE AND PROVIDED WITH A MINIMUM 12\" X 12\" ACCESS DOOR. LOCATE AS DIRECTED BY ARCHITECT.",
+          "BATHTUB AND SHOWER FLOORS AND WALLS SHALL BE FINISHED WITH A NONABSORBENT SURFACE. SUCH WALL SURFACES SHALL EXTEND TO A HEIGHT OF NOT LESS THAN 6 FEET ABOVE THE FLOOR. (R307.2)",
+          "SUBCONTRACTOR SHALL PROVIDE ALL SPECIFIED FIXTURES AND APPLIANCES UNLESS NOTED OTHERWISE AND SHALL INSTALL ALL FIXTURES AND APPLIANCES INCLUDING ROUGH PLUMBING, FURRING FOR PLUMBING WALLS AND FINAL HOOK-UP.",
+          "ALL ENTRY DOORS TO DWELLING UNITS OR GUEST ROOMS SHALL BE ARRANGED SO THAT THE OCCUPANT HAS A VIEW OF THE AREA IMMEDIATELY OUTSIDE THE DOOR WITHOUT OPENING THE DOOR. SUCH VIEW MAY BE PROVIDED BY A DOOR VIEWER, THROUGH WINDOWS LOCATED IN THE VICINITY OF THE DOOR OR THROUGH VIEW PORTS IN THE DOOR OR ADJOINING WALL.",
+          "SCREENS, BARRICADES, OR FENCES MADE OF A MATERIAL WHICH WOULD PRECLUDE HUMAN CLIMBING SHALL BE PROVIDED AT EVERY PORTION OF EVERY ROOF, BALCONY, OR SIMILAR SURFACE WHICH IS WITHIN 8 FT. OF THE UTILITY POLE OR SIMILAR STRUCTURES.",
+          "WOOD FLUSH-TYPE DOORS SHALL BE 1-3/8\" THICK MINIMUM WITH SOLID CORE CONSTRUCTION. DOOR STOPS OF IN-SWINGING DOORS SHALL BE OF ONE-PIECE CONSTRUCTION WITH THE JAMB OR JOINED BY RABBET TO THE JAMB.",
+          "EVERY DOOR IN A SECURITY OPENING FOR AN APARTMENT HOUSE SHALL BE PROVIDED WITH A LIGHT BULB (60 WATT MIN.) AT A MAXIMUM HEIGHT OF 8 FEET ON THE EXTERIOR SIDE OF THE UNIT.",
+          "ALL PIN-TYPE DOOR HINGES ACCESSIBLE FROM OUTSIDE SHALL HAVE NON-REMOVABLE HINGE PINS. HINGES SHALL HAVE MIN. 1/4\" DIA. STEEL JAMB STUD WITH 1/4\" MIN. PROTECTION. THE STRIKE PLATE FOR LATCHES AND HOLDING DEVICE FOR PROJECTING DEAD BOLTS IN WOOD CONSTRUCTION SHALL BESECURED TO THE JAMB AND THE WALL FRAMING WITH SCREWS NO LESS THAN 2-1/2\" LONG. PROVIDE DEAD BOLTS WITH HARDENED INSERTS; DEADLOCKING LATCH WITH KEY-OPERATED LOCKS ON EXTERIOR. DOORS MUST BE OPERABLE FROM THE INSIDE WITHOUT A KEY, SPECIAL KNOWLEDGE, OR SPECIAL EFFORT (LATCH NOT REQUIRED IN B, F, AND S OCCUPANCIES).",
+          "STRAIGHT DEAD BOLTS SHALL HAVE A MIN. THROW OF 1\" AND AN EMBEDMENT OF NOT LESS THAN 5/8\", AND A HOOK-SHAPED OR AN EXPANDING-LUG DEADBOLT SHALL HAVE A MINIMUM THROW OF 3/4\".",
+          "WOOD PANEL TYPE DOORS MUST HAVE PANELS AT LEAST 9/16 IN. THICK WITH SHAPED PORTIONS NOT LESS THAN 1/4 IN. THICK, AND INDIVIDUAL PANELS MUST BE NO MORE THAN 300 SQ. IN. IN AREA. MULLIONS SHALL BE CONSIDERED A PART OF ADJACENT PANELS EXCEPT MULLIONS NOT OVER 18 INCHES LONG MAY HAVE AN OVERALL WIDTH OF NOT LESS THAN 2 INCHES. STILES AND RAILS SHALL BE OF SOLID LUMBER IN THICKNESS WITH OVERALL DIMENSIONS OF NOT LESS THAN 1-3/8 INCHES AND 3 INCHES IN WIDTH.",
+          "SLIDING DOORS SHALL BE PROVIDED WITH A DEVICE IN THE UPPER CHANNEL OF THE MOVING PANEL TO PROHIBIT RAISING AND REMOVING OF THE MOVING PANEL FROM THE TRACK WHILE IN THE CLOSED POSITION.",
+          "SLIDING GLASS DOORS SHALL BE EQUIPPED WITH LOCKING DEVICES AND SHALL BE SO CONSTRUCTED AND INSTALLED THAT THEY REMAIN INTACT AND ENGAGED WHEN SUBJECTED TO THE TESTS SPECIFIED IN SEC. 6717.1",
+          "METAL OR WOODEN OVERHEAD OR SLIDING DOORS SHALL BE SECURED WITH A CYLINDER LOCK, PADLOCK WITH A MIN. 9/32\" DIAMETER HARDENED STEEL SHACKLE BOLTED, HARDENED STEEL HASPS, METAL SLIDE BOARD, BOLT OR EQUIVALENT DEVICE UNLESS SECURED ELECTRICALLY OPERATED.",
+          "H. FIRE RESISTANCE RATED CONSTRUCTION: PROVIDE 1-HR FIRE-RESISTANCE EXTERIOR WALLS IF FIRE SEPARATION DISTANCE IS: LESS THAN 5' [T-R302.1(1)], OR LESS THAN 3' IF THE BUILDING IS EQUIPPED THROUGHOUT WITH AN AUTOMATIC RESIDENTIAL FIRE SPRINKLER SYSTEM INSTALLED IN ACCORDANCE WITH SECTION R313. [T-R302.1(2)] OPENINGS ARE NOT ALLOWED WITHIN 3'/5' FIRE SEPARATION DISTANCE. [T-R302.1(1) & T-R302.1(2)] MAXIMUM 25% OPENING AREA IS ALLOWED WHEN THE FIRE SEPARATION DISTANCE IS >3' AND > 5'. (T-302.1(1)) PROJECTIONS BEYOND THE EXTERIOR WALL SHALL COMPLY WITH TABLE R302.1 AND SHALL NOT EXTEND: TO A POINT CLOSER THAN 2 FEET FROM INTERIOR LOT LINE. MORE THAN 4 INCHES AT THE ROOF EAVE FOR DETACHED GARAGES ACCESSORY TO A DWELLING WHEN LOCATED WITHIN 2 FEET OF A LOT LINE. OVER THE LOT LINE FOR ACCESSORY STRUCTURES THAT ARE EXEMPT FROM PERMITS.",
+          "DWELLING UNITS IN TWO-FAMILY DWELLINGS SHALL BE SEPARATED FROM EACH OTHER BY WALL AND/OR FLOOR ASSEMBLIES HAVING NOT LESS THAN A 1-HR FIRE-RESISTANCE RATING WHEN TESTED IN ACCORDANCE WITH ASTME 119 OR UL 263. PROVIDE COMPLETE DETAILS (R302.3) THROUGH PENETRATIONS OF FIRE-RESISTANCE-RATED WALL OR FLOOR ASSEMBLIES SHALL COMPLY WITH SECTION R302.4.1.1 OR R302.4.1.2. (R302.4.1) MEMBRANE PENETRATIONS SHALL COMPLY WITH SECTION R302.4.1. WHERE WALLS ARE REQUIRED TO HAVE A FIRE-RESISTANCE RATING, RECESSED FIXTURES SHALL BE INSTALLED SO THAT THE REQUIRED FIRE-RESISTANCE RATING WILL NOT BE REDUCED. (R302.4.2) IN COMBUSTIBLE CONSTRUCTION, FIRE BLOCKING SHALL BE PROVIDED TO CUT OFF ALL CONCEALED DRAFT OPENINGS (BOTH VERTICAL AND HORIZONTAL) AND TO FORM AN EFFECTIVE FIRE BARRIER BETWEEN STORIES, AND BETWEEN A TOP STORY AND THE ROOF SPACE. (R302.11) IN COMBUSTIBLE CONSTRUCTION WHERE THERE IS USABLE SPACE BOTH ABOVE AND BELOW THE CONCEALED SPACE OF A FLOOR/CEILING ASSEMBLY, DRAFTSTOPS SHALL BE INSTALLED SO THAT THE AREA OF THE CONCEALED SPACE DOES NOT EXCEED 1,000 SQUARE FEET. DRAFTSTOPPING SHALL DIVIDE THE CONCEALED SPACE INTO APPROXIMATELY EQUAL AREAS. (R302.12)",
+          "I. FIRE PROTECTION: AN APPROVED SMOKE ALARM SHALL BE INSTALLED IN EACH SLEEPING ROOM & HALLWAY OR AREA GIVING ACCESS TO A SLEEPING ROOM, AND ON EACH STORY AND BASEMENT FOR DWELLINGS WITH MORE THAN ONE STORY. SMOKE ALARMS SHALL BE INTERCONNECTED SO THAT ACTUATION OF ONE ALARM WILL ACTIVATE ALL THE ALARMS WITHIN THE INDIVIDUAL DWELLING UNIT. IN NEW CONSTRUCTION SMOKE ALARMS SHALL RECEIVE THEIR PRIMARY POWER SOURCE FROM THE BUILDING WIRING AND SHALL BE EQUIPPED WITH BATTERY BACK-UP AND LOW BATTERY SIGNAL. (R314)",
+          "J. MEANS OF EGRESS: FOR HABITABLE LEVELS OR BASEMENTS LOCATED MORE THAN ONE STORY ABOVE OR MORE THAN ONE STORY BELOW AN EGRESS DOOR, THE MAXIMUM TRAVEL DISTANCE FROM ANY OCCUPIED POINT TO A STAIRWAY OR RAMP THAT PROVIDES EGRESS FROM SUCH HABITABLE LEVEL OR BASEMENT, SHALL NOT EXCEED 50 FEET. (R311.4) OCCUPIED ROOFS SHALL BE PROVIDED WITH EXITS AS REQUIRED FOR STORIES. THE MEANS OF EGRESS SHALL PROVIDE A CONTINUOUS AND UNOBSTRUCTED PATH OF VERTICAL AND HORIZONTAL EGRESS TRAVEL FROM ALL PORTIONS OF THE DWELLING TO THE EXTERIOR OF THE DWELLING AT THE REQUIRED EGRESS DOOR WITHOUT REQUIRING TRAVEL THROUGH A GARAGE. THE REQUIRED EGRESS DOOR SHALL OPEN DIRECTLY INTO A PUBLIC WAY OR TO A YARD OR COURT THAT OPENS TO A PUBLIC WAY. (R311.1) PROVIDE EMERGENCY EGRESS FROM SLEEPING ROOMS. MINIMUM 24\" CLEAR HEIGHT, 20\" CLEAR WIDTH, 5.7 SF MINIMUM AREA (5.0 SF AT GRADE LEVEL) & 44\" MAXIMUM TO SILL. (R310.2.1) PROVIDE MINIMUM 9 SF WINDOW WELLS (WITH FIXED LADDER) AT ESCAPE AND RESCUE OPENING WINDOWS BELOW GRADE. (R310.2.3) AT LEAST ONE DOOR SHALL BE 36\" WIDE BY 80\" HIGH. (R311.2) PROVIDE 32\" DOORS TO ALL INTERIOR ACCESSIBLE ROOMS. (R311.3.1) ENTRY/EXIT DOOR MUST OPEN OVER A LANDING NOT MORE THAN 1.5\" BELOW THE THRESHOLD. EXCEPTION: PROVIDING THE DOOR DOES NOT SWING OVER THE LANDING. LANDING SHALL NOT BE MORE THAN 7.75\" BELOW THE THRESHOLD. STORM AND SCREEN DOORS ARE PERMITTED TO SWING OVER ALL EXTERIOR STAIRS AND LANDINGS. (R311.3.1) LANDING AT A DOOR SHALL HAVE A LENGTH MEASURED IN THE DIRECTION OF TRAVEL OF NO LESS THAN 36\". (R311.7.6)",
+          "K. STAIRWAYS AND GUARDS: A LANDING SHALL BE PROVIDED AT THE TOP AND BOTTOM OF STAIRWAYS. (R311.7.6) STAIRWAYS SHALL HAVE: 7.75\" MAXIMUM RISE AND 10\" MINIMUM RUN. (R311.7.5) MINIMUM 6'-8\" HEADROOM CLEARANCE (R311.7.2) MINIMUM 36\" CLEAR WIDTH (R311.7.1) HANDRAILS 34\" TO 38\" HIGH ABOVE TREAD NOSING (R311.7.8.1) HANDGRIP PORTION OF HANDRAIL SHALL NOT BE LESS THAN 1.25\" AND NO MORE THAN 2\" CROSS-SECTIONAL DIMENSION HAVING A SMOOTH SURFACE WITH NO SHARP CORNERS (R311.7.8.3) MAXIMUM 4\" CLEAR SPACING OPENING BETWEEN RAILS (R312.1.3) THE GREATEST RISER HEIGHT WITHIN ANY FLIGHT OF STAIRS SHALL NOT EXCEED THE SMALLEST BY MORE THAN 3/8\". (R311.7.5.1) WINDER TREADS SHALL COMPLY WITH SECTION R311.7.5.2.1 SPIRAL STAIRS SHALL COMPLY WITH SECTION R311.7.10.1 ENCLOSED ACCESSIBLE SPACE UNDER STAIRS SHALL HAVE WALLS, UNDER-STAIR SURFACE AND ANY SOFFITS PROTECTED ON THE ENCLOSED SIDE WITH 1/2 INCH GYPSUM BOARD. (R302.7) GUARDS SHALL BE 42\" HIGH WITH MAXIMUM 4\" CLEAR SPACING OPENING BETWEEN RAILS. (R312.1.2) GUARDS SHALL BE ABLE TO RESIST A LINEAR LOAD OF 50 PLF AND A CONCENTRATED LOAD OF 200 LBS. (1607.8) ALL INTERIOR AND EXTERIOR STAIRWAYS SHALL BE ILLUMINATED. (R303.7+R303.8)",
+          "L. ACCESS AND VENTILATION: UNDER-FLOOR VENTILATION SHALL BE NOT LESS THAN 1/150 OF UNDER FLOOR AREA. (R408.1) PROVIDE UNDER FLOOR ACCESS OPENING. IT SHALL BE MINIMUM 16\" X 24\" WHEN THE OPENING IS THROUGH A PERIMETER WALL OR A MINIMUM 18\" X 24\" WHEN THE OPENING IS THROUGH A FLOOR. (R408.4) PROVIDE AND 18\" X 24\" UNDER FLOOR ACCESS WITHIN TWENTY FEET (20') OF ALL PLUMBING CLEAN-OUTS. CLOTHES DRYER SHALL BE EXHAUSTED TO THE OUTSIDE AIR. (CMC 908.2.2) EXHAUST DUCTS SHALL NOT EXCEED A TOTAL COMBINED HORIZONTAL AND VERTICAL LENGTH OF 14 FEET, INCLUDING TWO 90-DEGREE ELBOWS. (CMC 504.4.2.1) PROVIDE AND LOCATE ACCESS PANELS AS REQUIRED FOR MECHANICAL, PLUMBING, ELECTRICAL AND OTHER ITEMS THAT REQUIRE ACCESS AFTER INSTALLATION. VERIFY LOCATION WITH ARCHITECT.",
+          "M. ROOM LIGHT, VENTILATION AND HEATING : PROVIDE NATURAL LIGHT IN HABITABLE ROOMS BY MEANS OF EXTERIOR WALL OPENINGS WITH AN AREA NOT LESS THAN 8% OF FLOOR AREA. ARTIFICIAL LIGHTING MAY BE PERMITTED. (R303.1) PROVIDE NATURAL VENTILATION IN HABITABLE ROOMS BY MEANS OF OPENABLE EXTERIOR WALL OPENINGS WITH AN AREA NOT LESS THAN 4% OF FLOOR AREA. MECHANICAL VENTILATING SYSTEMS MAY BE PERMITTED. (R303.1) PROVIDE NATURAL LIGHT AND VENTILATION FOR ADJOINING SPACES. (R303.2) BATHROOMS, WATER CLOSET COMPARTMENTS AND OTHER SIMILAR ROOMS SHALL BE PROVIDED NATURAL VENTILATION OR WITH MECHANICAL VENTILATION CAPABLE OF 50 CFM EXHAUSTED DIRECTLY TO THE OUTSIDE. (R303.3) HEATER SHALL BE CAPABLE OF MAINTAINING A MINIMUM ROOM TEMPERATURE OF 68\u00b0 F AT A POINT 3 FEET ABOVE THE FLOOR AND 2 FEET FROM EXTERIOR WALLS IN ALL HABITABLE ROOMS AT THE DESIGN TEMPERATURE. (R303.9)",
+          "N. PLUMBING: WATER HEATERS AND FURNACES SHALL BE PROVIDED WITH COMBUSTION AIR IN COMPLIANCE PER CPC 506. WATER HEATERS AND FURNACES LOCATED IN A GARAGE SHALL BE INSTALLED NOT LESS THAN 18 INCHES ABOVE THE FLOOR AND SHALL BE GUARDED AGAINST MECHANICAL DAMAGE BY BEING INSTALLED BEHIND PROTECTIVE BARRIERS OR BY BEING ELEVATED OR LOCATED OUT OF THE NORMAL PATH OF VEHICLES. (CMC 305.1) WATER HEATERS SHALL BE ANCHORED OR STRAPPED TO RESIST HORIZONTAL DISPLACEMENT DUE TO EARTHQUAKE MOTION. STRAPPING SHALL BE AT POINTS WITHIN THE UPPER 1/3 AND LOWER 1/3 OF ITS VERTICAL DIMENSIONS. (CPC 507.2) ALL HOSE BIBS MUST BE EQUIPPED WITH AN APPROVED NON-REMOVABLE TYPE BACK FLOW PREVENTION DEVICE. (CPC 603) PLUMBING ACCESS SPACE: THE WATER AND WASTE CONNECTIONS TO EVERY BATHTUB SHALL BE ACCESSIBLE AND PROVIDED WITH A MINIMUM 12\" X 12\" ACCESS DOOR. LOCATE AS DIRECTED BY ARCHITECT. BATHTUB AND SHOWER FLOORS AND WALLS SHALL BE FINISHED WITH A NONABSORBENT SURFACE. SUCH WALL SURFACES SHALL EXTEND TO A HEIGHT OF NOT LESS THAN 6 FEET ABOVE THE FLOOR. (R307.2) SUBCONTRACTOR SHALL PROVIDE ALL SPECIFIED FIXTURES AND APPLIANCES UNLESS NOTED OTHERWISE AND SHALL INSTALL ALL FIXTURES AND APPLIANCES INCLUDING ROUGH PLUMBING, FURRING FOR PLUMBING WALLS AND FINAL HOOK-UP.",
+          "O. SECURITY: ALL ENTRY DOORS TO DWELLING UNITS OR GUEST ROOMS SHALL BE ARRANGED SO THAT THE OCCUPANT HAS A VIEW OF THE AREA IMMEDIATELY OUTSIDE THE DOOR WITHOUT OPENING THE DOOR. SUCH VIEW MAY BE PROVIDED BY A DOOR VIEWER, THROUGH WINDOWS LOCATED IN THE VICINITY OF THE DOOR OR THROUGH VIEW PORTS IN THE DOOR OR ADJOINING WALL. SCREENS, BARRICADES, OR FENCES MADE OF A MATERIAL WHICH WOULD PRECLUDE HUMAN CLIMBING SHALL BE PROVIDED AT EVERY PORTION OF EVERY ROOF, BALCONY, OR SIMILAR SURFACE WHICH IS WITHIN 8 FT. OF THE UTILITY POLE OR SIMILAR STRUCTURES. WOOD FLUSH-TYPE DOORS SHALL BE 1-3/8\" THICK MINIMUM WITH SOLID CORE CONSTRUCTION. DOOR STOPS OF IN-SWINGING DOORS SHALL BE OF ONE-PIECE CONSTRUCTION WITH THE JAMB OR JOINED BY RABBET TO THE JAMB. EVERY DOOR IN A SECURITY OPENING FOR AN APARTMENT HOUSE SHALL BE PROVIDED WITH A LIGHT BULB (60 WATT MIN.) AT A MAXIMUM HEIGHT OF 8 FEET ON THE EXTERIOR SIDE OF THE UNIT. ALL PIN-TYPE DOOR HINGES ACCESSIBLE FROM OUTSIDE SHALL HAVE NON-REMOVABLE HINGE PINS. HINGES SHALL HAVE MIN. 1/4\" DIA. STEEL JAMB STUD WITH 1/4\" MIN. PROTECTION. THE STRIKE PLATE FOR LATCHES AND HOLDING DEVICE FOR PROJECTING DEAD BOLTS IN WOOD CONSTRUCTION SHALL BESECURED TO THE JAMB AND THE WALL FRAMING WITH SCREWS NO LESS THAN 2-1/2\" LONG. PROVIDE DEAD BOLTS WITH HARDENED INSERTS; DEADLOCKING LATCH WITH KEY-OPERATED LOCKS ON EXTERIOR. DOORS MUST BE OPERABLE FROM THE INSIDE WITHOUT A KEY, SPECIAL KNOWLEDGE, OR SPECIAL EFFORT (LATCH NOT REQUIRED IN B, F, AND S OCCUPANCIES). STRAIGHT DEAD BOLTS SHALL HAVE A MIN. THROW OF 1\" AND AN EMBEDMENT OF NOT LESS THAN 5/8\", AND A HOOK-SHAPED OR AN EXPANDING-LUG DEADBOLT SHALL HAVE A MINIMUM THROW OF 3/4\". WOOD PANEL TYPE DOORS MUST HAVE PANELS AT LEAST 9/16 IN. THICK WITH SHAPED PORTIONS NOT LESS THAN 1/4 IN. THICK, AND INDIVIDUAL PANELS MUST BE NO MORE THAN 300 SQ. IN. IN AREA. MULLIONS SHALL BE CONSIDERED A PART OF ADJACENT PANELS EXCEPT MULLIONS NOT OVER 18 INCHES LONG MAY HAVE AN OVERALL WIDTH OF NOT LESS THAN 2 INCHES. STILES AND RAILS SHALL BE OF SOLID LUMBER IN THICKNESS WITH OVERALL DIMENSIONS OF NOT LESS THAN 1-3/8 INCHES AND 3 INCHES IN WIDTH. SLIDING DOORS SHALL BE PROVIDED WITH A DEVICE IN THE UPPER CHANNEL OF THE MOVING PANEL TO PROHIBIT RAISING AND REMOVING OF THE MOVING PANEL FROM THE TRACK WHILE IN THE CLOSED POSITION. SLIDING GLASS DOORS SHALL BE EQUIPPED WITH LOCKING DEVICES AND SHALL BE SO CONSTRUCTED AND INSTALLED THAT THEY REMAIN INTACT AND ENGAGED WHEN SUBJECTED TO THE TESTS SPECIFIED IN SEC. 6717.1 METAL OR WOODEN OVERHEAD OR SLIDING DOORS SHALL BE SECURED WITH A CYLINDER LOCK, PADLOCK WITH A MIN. 9/32\" DIAMETER HARDENED STEEL SHACKLE BOLTED, HARDENED STEEL HASPS, METAL SLIDE BOARD, BOLT OR EQUIVALENT DEVICE UNLESS SECURED ELECTRICALLY OPERATED."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 5,
+      "category": "schedules",
+      "data": {
+        "project_name": "LHERT-SONG",
+        "project_address": "8004 GONZAGA AVE LOS ANGELES, CA 90045",
+        "architect": "LETTER FOUR, INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A-1.2",
+            "title": "GENERAL NOTES"
+          },
+          {
+            "sheet_no": "A-1.2",
+            "title": ""
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "PROVIDE METAL GUIDES AT TOP AND BOTTOM OF METAL ACCORDION GRATE OR GRILLE-TYPE DOORS AND CYLINDER LOCKS OR PADLOCKS. CYLINDER GUARDS SHALL BE INSTALLED ON ALL CYLINDER LOCKS WHENEVER THE CYLINDER PROJECTS BEYOND THE FACE OF THE DOOR OR IS OTHERWISE ACCESSIBLE TO GRIPPING TOOLS.",
+          "IN GROUP B, F, M, AND S OCCUPANCIES, PANES OF GLAZING WITH AT LEAST ONE DIMENSION GREATER THAN 5 IN. BUT LESS THAN 48 IN, SHALL BECONSTRUCTED OF TEMPERED OR APPROVED BURGLARY-RESISTANT MATERIAL OR PROTECTED WITH METAL BARS OR GRILLES.",
+          "GLAZED OPENINGS WITHIN 40\" OF THE DOOR LOCK WHEN THE DOOR IS IN THE CLOSED AND LOCKED POSITION, SHALL BE FULLY TEMPERED GLASS OR APPROVED BURGLARY-RESISTANT MATERIAL, OR SHALL BE PROTECTED BY METAL BARS, SCREENS OR GRILLS HAVING A MAXIMUM OPENING OF 2\". THE PROVISIONS OF THIS SECTION SHALL NOT APPLY TO VIEWPORTS OR WINDOWS WHICH DO NOT EXCEED 2\" IN THEIR GREATEST DIMENSIONS.",
+          "LOUVERED WINDOWS SHALL BE PROTECTED BY METAL BARS OR GRILLES WITH OPENINGS THAT HAVE AT LEAST ONE DIMENSION OF 6\" OR LESS, WHICH ARE CONSTRUCTED TO PRECLUDE HUMAN ENTRY.",
+          "OTHER OPENABLE WINDOWS SHALL BE PROVIDED WITH SUBSTANTIAL LOCKING DEVICES. IN GROUP B, F, M AND S OCCUPANCIES, SUCH DEVICES SHALL BE GLIDE BARS, BOLTS, CROSS-BARS, AND/OR PADLOCKS WITH MINIMUM 9/32\" HARDENED STEEL SHACKLES AND BOLTED, HARDENED STEEL HASPS.",
+          "SLIDING WINDOWS SHALL BE PROVIDED WITH LOCKING DEVICE IN THE UPPER CHANNEL OF THE MOVING PANEL TO PROHIBIT RAISING AND REMOVAL OF THE MOVING PANEL IN THE CLOSED OR PARTIALLY OPEN POSITION.",
+          "SLIDING GLASS WINDOWS SHALL BE EQUIPPED WITH LOCKING DEVICES AND SHALL BE SO CONSTRUCTED AND INSTALLED THAT THEY REMAIN INTACT AND ENGAGED WHEN SUBJECTED TO THE TESTS SPECIFIED IN SEC. 6717.2",
+          "ANY RELEASE FOR METAL BARS, GRILLES, GRATES OR SIMILAR DEVICES CONSTRUCTEDTO PRECLUDE HUMAN ENTRY THAT ARE INSTALLED SHALL BE LOCATED ON THE INSIDE OF THE ADJACENT ROOM AND AT LEAST 24 INCHES FROM THE CLOSEST OPENING THROUGH SUCH METAL BARS, GRILLES, GRATES OR SIMILAR DEVICES THAT EXCEEDS TWO INCHES IN ANY DIMENSION.",
+          "ALL OTHER OPENINGS MUST BE PROTECTED BY METAL BARS OR GRILLES WITH OPENINGS OF NOT LESS THAN 6 INCHES IN ONE DIMENSION.",
+          "GLAZING IN THE FOLLOWING LOCATIONS SHALL BE SAFETY GLAZING CONFORMING TO THE HUMAN IMPACT LOADS OF SECTION R308.3 (SEE EXCEPTIONS) (R308.4):",
+          "FIXED AND OPERABLE PANELS OF SWINGING, SLIDING AND BI-FOLD DOOR ASSEMBLIES.",
+          "GLAZING IN AN INDIVIDUAL FIXED OR OPERABLE PANEL ADJACENT TO A DOOR WHERE THE NEAREST VERTICAL EDGE IS WITHIN A 24-INCH ARC OF EITHER VERTICAL EDGE OF THE DOOR IN A CLOSED POSITION AND WHOSE BOTTOM EDGE IS LESS THAN 60 INCHES ABOVE THE FLOOR OR WALKING SURFACE.",
+          "GLAZING IN AN INDIVIDUAL FIXED OR OPERABLE PANEL THAT MEETS ALL OF THE FOLLOWING CONDITIONS: EXPOSED AREA OF AN INDIVIDUAL PANE GREAT THAN 9 SF. BOTTOM EDGE LESS THAN 18 INCHES ABOVE THE FLOOR. TOP EDGE GREATER THAN 36 INCHES ABOVE THE FLOOR. ONE OR MORE WALKING SURFACES WITHIN 36 INCHES HORIZONTALLY OF THE GLAZING.",
+          "GLAZING IN GUARDS AND RAILINGS.",
+          "GLAZING IN ENCLOSURES FOR OR WALLS FACING HOT TUBS, WHIRLPOOLS, SAUNAS, STEAM ROOMS, BATHTUBS AND SHOWERS WHERE THE BOTTOM EDGE OF THE GLAZING IS LESS THAN 60 INCHES MEASURED VERTICALLY ABOVE ANY STANDING OR WALKING SURFACE.",
+          "GLAZING IN WALLS AND FENCES ADJACENT TO INDOOR AND OUTDOOR SWIMMING POOLS, HOT TUBS AND SPAS WHERE THE BOTTOM EDGE OF THE GLAZING IS LESS THAN 60 INCHES ABOVE A WALKING SURFACE AND WITHIN 60 INCHES, MEASURED HORIZONTALLY AND IN A STRAIGHT LINE, OF THE WATER'S EDGE.",
+          "GLAZING WHERE THE BOTTOM EXPOSED EDGE OF THE GLAZING IS LESS THAN 36 INCHES ABOVE THE PLANE OF AN ADJACENT WALKING SURFACE OF STAIRWAYS, LANDINGS BETWEEN FLIGHTS OF STAIRS AND RAMPS.",
+          "GLAZING ADJACENT TO THE LANDING AT THE BOTTOM OF A STAIRWAY WHERE THE GLAZING IS LESS THAN 36 INCHES ABOVE THE LANDING AND WITHIN A 60 INCH HORIZONTAL ARC LESS THAN 180 DEGREES FROM THE BOTTOM TREAD NOSING. (R304.2)",
+          "SKYLIGHTS AND SLOPED GLAZING SHALL COMPLY WITH SECTION R308.6.",
+          "PRIOR TO CORING SLAB, REVIEW LOCATIONS WITH ARCHITECT AND COORDINATE LOCATIONS WITH OWNER.",
+          "COORDINATE INSTALLATION OF TELECOMMUNICATIONS, DATA, AUDIO-VISUAL AND SECURITY SYSTEMS.",
+          "VERIFY EQUIPMENT SPECIFICATIONS, POWER AND INSTALLATION REQUIREMENTS WITH MANUFACTURER TO ENSURE PROPER FIT AND FUNCTION.",
+          "VERIFY MOUNTING REQUIREMENTS OF ELECTRICAL, TELEPHONE AND OTHER EQUIPMENT.",
+          "GANG ADJACENT LIGHT SWITCHES AND COVER WITH A SINGLE PLATE.",
+          "PROVIDE LIGHT SWITCHING IN CONFORMANCE WITH TITLE 24 REQUIREMENTS. FOR ROOMS OR AREAS GREATER THAN 100 SQUARE FEET PROVIDE DOUBLE SWITCHES WITH EACH SWITCH CONTROLLING 50% OF LAMPS PER FIXTURE.",
+          "MOUNT STANDARD WALL OUTLETS, SWITCHES, THERMOSTATS, AND OTHER DEVICES AT HEIGHTS REQUIRED BY TITLE 24 AND ADA GUIDELINES, UNLESS OTHERWISE NOTED. ALL LOCATIONS TO BE CONFIRMED BY THE ARCHITECT IN THE FIELD PRIOR TO INSTALLATION. WHEN THERMOSTATS AND LIGHT SWITCH OCCUR TOGETHER, INSTALL BOTH ALIGNED HORIZONTALLY WITH CENTER LINE AT +3'-2\" ABOVE FINISHED FLOOR.",
+          "INDICATED DIMENSIONS ARE TO THE CENTER LINE OF OUTLET OR SWITCH, OR CLUSTER OF OUTLETS OR SWITCHES, UNLESS OTHERWISE NOTED.",
+          "INSTALL OUTLETS ON OPPOSITE SIDES OF PARTITIONS IN SEPARATE STUD CAVITIES. DO NOT INSTALL BACK-TO-BACK.",
+          "PROVIDE MATCHING COVER PLATES, RECEPTACLES AND RELATED ITEMS. PROVIDE ONE-PIECE TYPE GANG COVER PLATES, UNLESS OTHERWISE NOTED.",
+          "IDENTIFY DEDICATED OR ISOLATED GROUND ELECTRICAL OUTLETS WITH A RED DOT.",
+          "ELECTRICAL CONTRACTOR SHALL BE RESPONSIBLE FOR VERIFYING ALL EXISTING CONDITIONS, FOR COMPLYING WITH ALL APPLICABLE CODES, FOR PROPER SIZING AND CIRCUITING OF WORK AND FOR PROVIDING RECORD \u201cAS-BUILT\u201d DRAWINGS.",
+          "ARCHITECTURAL DRAWINGS ONLY INDICATE DEVICE LOCATIONS FOR ELECTRICAL TELECOMMUNICATION, AUDIO-VISUAL AND SECURITY DEVICES.",
+          "OUTLETS ALONG WALL COUNTER SPACE, ISLAND AND PENINSULA COUNTER SPACE IN KITCHENS SHALL HAVE A MAXIMUM SPACING OF 48\". (210-52 NEC)",
+          "FINISH HVAC DIFFUSERS, DRAPERY POCKETS, AND SPEAKER GRILLES TO MATCH ADJACENT FINISH, UNLESS OTHERWISE NOTED.",
+          "ENSURE SURFACES TO RECEIVE FINISHES ARE CLEAN, TRUE, AND FREE OF IRREGULARITIES. DO NOT PROCEED WITH WORK UNTIL UNSATISFACTORY CONDITIONS HAVE BEEN CORRECTED.",
+          "REPAIR EXISTING SURFACES TO REMAIN AS REQUIRED FOR APPLICATION OF NEW FINISHES.",
+          "PROVIDE STRAIGHT, FLUSH RESILIENT BASE AT CARPETED AREAS, AND COVED, TOP SET RESILIENT BASE AT RESILIENT FLOORING, UNLESS OTHERWISE NOTED.",
+          "UNLESS OTHERWISE NOTED, PROVIDE MINIMUM THREE-COAT PAINT SYSTEM FOR EACH SUBSTRATE.",
+          "INTERIOR WALL AND CEILING FINISH MATERIALS SHALL BE CLASSIFIED FOR FIRE PERFORMANCE AND SMOKE DEVELOPMENT IN ACCORDANCE WITH CBC 803.",
+          "THE CONSTRUCTION SHALL NOT RESTRICT A FIVE-FOOT CLEAR AND UNOBSTRUCTED ACCESS TO ANY WATER OR POWER DISTRIBUTION FACILITIES (POWER POLES, PULL-BOXES, TRANSFORMERS, VAULTS, PUMPS, VALVES, METERS, APPURTENANCES, ETC.) OR TO THE LOCATION OF THE HOOK-UP. THE CONSTRUCTION SHALL NOT BE WITHIN TEN FEET OF ANY POWER LINES-WHETHER OR NOT THE LINES ARE LOCATED ON THE PROPERTY. FAILURE TO COMPLY MAY CAUSE CONSTRUCTION DELAYS AND/OR ADDITIONAL EXPENSES.",
+          "AN APPROVED SEISMIC GAS SHUTOFF VALVE WILL BE INSTALLED ON THE FUEL GAS LINE ON THE DOWNSTREAM SIDE OF THE UTILITY METER AND BE RIGIDLY CONNECTED TO THE EXTERIOR OF THE BUILDING OR STRUCTURE CONTAINING THE FUEL GAS PIPING. (PER ORDINANCE 170,158) (SEPARATE PLUMBING PERMIT IS REQUIRED).",
+          "PLUMBING FIXTURES ARE REQUIRED TO BE CONNECTED TO A SANITARY SEWER OR TO AN APPROVED SEWAGE DISPOSAL SYSTEM. (R306.3)",
+          "KITCHEN SINKS, LAVATORIES, BATHTUBS, SHOWERS, BIDETS, LAUNDRY TUBS AND WASHING MACHINE OUTLETS SHALL BE PROVIDED WITH HOT AND COLD WATER AND CONNECTED TO AN APPROVED WATER SUPPLY (R306.4).",
+          "BATHTUB AND SHOWER FLOORS, WALLS ABOVE BATHTUBS WITH A SHOWERHEAD, AND SHOWER COMPARTMENTS SHALL BE FINISHED WITH A NONABSORBENT SURFACE. SUCH WALL SURFACES SHALL EXTEND TO A HEIGHT OF NOT LESS THAN 6 FEET ABOVE THE FLOOR (R307.2).",
+          "PROVIDE ULTRA-LOW FLUSH WATER CLOSETS FOR ALL NEW CONSTRUCTION. EXISTING SHOWER HEADS AND TOILETS MUST BE ADAPTED FOR LOW WATER CONSUMPTION.",
+          "UNIT SKYLIGHTS SHALL BE LABELED BY A LA CITY APPROVED LABELING AGENCY. SUCH LABEL SHALL STATE THE APPROVED LABELING AGENCY NAME, PRODUCT DESIGNATION AND PERFORMANCE GRADE RATING. (RESEARCH REPORT NOT REQUIRED). (R308.6.9)",
+          "WATER HEATER MUST BE STRAPPED TO WALL. (SEC. 507.3, LAPC)",
+          "FOR EXISTING POOL ON SITE, PROVIDE AN ALARM FOR DOORS TO THE DWELLING THAT FORM A PART OF THE POOL ENCLOSURE. THE ALARM SHALL SOUND CONTINUOUSLY FOR A MIN. OF 30 SECONDS WHEN THE DOOR IS OPENED. IT SHALL AUTOMATICALLY RESET AND BE EQUIPPED WITH A MANUAL MEANS TO DEACTIVATE (FOR 15 SECS. MAX.) FOR A SINGLE OPENING. THE DEACTIVATION SWITCH SHALL BE AT LEAST 54\" ABOVE THE FLOOR. (6109 OF LABC)",
+          "FOR EXISTING POOL ON SITE, PROVIDE ANTI-ENTRAPMENT COVER MEETING THE CURRENT ASTM OR ASME FOR THE SUCTION OUTLETS OF THE SWIMMING POOL, TODDLER POOL AND SPA FOR SINGLE FAMILY DWELLINGS PER ASSEMBLY BILL (AB) NO. 2977. (3162B)",
+          "AUTOMATIC GARAGE DOOR OPENERS, IF PROVIDED, SHALL BE LISTED IN ACCORDANCE WITH UL 325. (R309.4)",
+          "SMOKE DETECTORS SHALL BE PROVIDED FOR ALL DWELLING UNITS INTENDED FOR HUMAN OCCUPANCY, WHERE A PERMIT IS REQUIRED FOR ALTERATIONS, REPAIRS, OR ADDITIONS. (R314.2)",
+          "WHERE A PERMIT IS REQUIRED FOR ALTERATIONS, REPAIRS OR ADDITIONS, EXISTING DWELLINGS OR SLEEPING UNITS THAT HAVE ATTACHED GARAGES OR FUEL-BURNING APPLIANCES SHALL BE PROVIDED WITH A CARBON MONOXIDE ALARM IN ACCORDANCE WITH SECTION R315.2. CARBON MONOXIDE ALARMS SHALL ONLY BE REQUIRED IN THE SPECIFIC DWELLING UNIT OR SLEEPING UNIT FOR WHICH THE PERMIT WAS OBTAINED. (R315.2)",
+          "EVERY SPACE INTENDED FOR HUMAN OCCUPANCY SHALL BE PROVIDED WITH NATURAL LIGHT BY MEANS OF EXTERIOR GLAZED OPENINGS IN ACCORDANCE WITH SECTION R303.1 OR SHALL BE PROVIDED WITH ARTIFICIAL LIGHT THAT IS ADEQUATE TO PROVIDE AN AVERAGE ILLUMINATION OF 6 FOOT-CANDLES OVER THE AREA OF THE ROOM AT A HEIGHT OF 30 INCHES ABOVE THE FLOOR LEVEL. (R303.1)",
+          "A COPY OF THE EVALUATION REPORT AND/OR CONDITIONS OF LISTING SHALL BE MADE AVAILABLE AT THE JOB SITE.",
+          "PROVIDE ANTI-GRAFFITI FINISH WITH THE FIRST 9 FEET, MEASURED FROM GRADE, AT EXTERIOR WALLS AND DOORS. EXCEPTION: MAINTENANCE OF BUILDING AFFIDAVIT IS RECORDED BY THE OWNER TO COVENANT AND AGREE WITH THE CITY OF LOS ANGELES TO REMOVE ANY GRAFFITI WITH IN 7-DAYS OF THE GRAFFITI BEING APPLIED. (6306)",
+          "GLAZING IN THE FOLLOWING LOCATIONS SHALL BE SAFETY GLAZING CONFORMING TO THE HUMAN IMPACT LOADS OF SECTION R308.3 (SEE EXCEPTIONS) (R308.4): FIXED AND OPERABLE PANELS OF SWINGING, SLIDING AND BI-FOLD DOOR ASSEMBLIES.",
+          "PRIOR TO CORING SLAB, REVIEW LOCATIONS WITH ARCHITECT AND COORDINATE LOCATIONS WITH OWNER. COORDINATE INSTALLATION OF TELECOMMUNICATIONS, DATA, AUDIO-VISUAL AND SECURITY SYSTEMS."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 6,
+      "category": "schedules",
+      "data": {
+        "project_name": "LHERT-SONG",
+        "project_address": "3333 CABRILLO BLVD, LOS ANGELES, CA, 90066",
+        "architect": "LETTER FOUR, INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 7,
+      "category": "schedules",
+      "data": {
+        "project_name": "LHERT-SONG",
+        "project_address": "3333 CABRILLO BLVD, LOS ANGELES, CA, 90066",
+        "architect": "LETTER FOUR, INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "A-1.4",
+            "title": "TITLE 24 NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "OPERATING INFORMATION. THE BUILDER SHALL PROVIDE THE BUILDING OWNER AT OCCUPANCY, OPERATING INFORMATION FOR ALL APPLICABLE FEATURES, MATERIALS, COMPONENTS, AND MECHANICAL DEVICES INSTALLED IN THE BUILDING. OPERATING INFORMATION SHALL INCLUDE INSTRUCTIONS ON HOW TO OPERATE THE FEATURES, MATERIALS, COMPONENTS, AND MECHANICAL DEVICES CORRECTLY AND EFFICIENTLY. THE INSTRUCTIONS SHALL BE CONSISTENT WITH SPECIFICATIONS SET FORTH BY THE EXECUTIVE DIRECTOR. FOR RESIDENTIAL BUILDINGS, SUCH INFORMATION SHALL BE CONTAINED IN A FOLDER OR MANUAL WHICH PROVIDES ALL CERTIFICATE OF COMPLIANCE, CERTIFICATE OF INSTALLATION, AND CERTIFICATE OF VERIFICATION DOCUMENTATIONS. THIS OPERATING INFORMATION SHALL BE IN PAPER OR ELECTRONIC FORMAT. [10-103(B)(2)]",
+          "MAINTENANCE INFORMATION. THE BUILDER SHALL PROVIDE TO THE BUILDING OWNER AT OCCUPANCY, MAINTENANCE INFORMATION FOR ALL FEATURES, MATERIALS, COMPONENTS, AND MANUFACTURED DEVICES THAT REQUIRE ROUTINE MAINTENANCE FOR EFFICIENT OPERATION. REQUIRED ROUTINE MAINTENANCE ACTIONS SHALL BE CLEARLY STATED AND INCORPORATED ON A READILY ACCESSIBLE LABEL. THE LABEL MAY BE LIMITED TO IDENTIFYING, BY TITLE AND/OR PUBLICATION NUMBER, THE OPERATION AND MAINTENANCE MANUAL FOR THAT PARTICULAR MODEL AND TYPE OF FEATURE, MATERIAL, COMPONENT OR MANUFACTURED DEVICE. [10-103(B)(3)]",
+          "ALL SYSTEMS, EQUIPMENT AND/OR BUILDING COMPONENTS SHALL COMPLY WITH THE APPLICABLE MANUFACTURER PROVISIONS AND INSTALLATION PROVISIONS OF SECTIONS 110.0 THROUGH 110.10.",
+          "ANY APPLIANCE REGULATED BY THE APPLIANCE EFFICIENCY REGULATIONS, TITLE 20 CALIFORNIA CODE OF REGULATIONS, SECTION 1601 ET SEQ., MAY BE INSTALLED ONLY IF THE APPLIANCE FULLY COMPLIES WITH SECTION 1608(A) OF THOSE REGULATIONS. [110.1]",
+          "SERVICE WATER-HEATING SYSTEMS SHALL BE EQUIPPED WITH AUTOMATIC TEMPERATURE CONTROLS CAPABLE OF ADJUSTMENT FROM THE LOWEST TO THE HIGHEST ACCEPTABLE TEMPERATURE SETTINGS FOR THE INTENDED USE AS LISTED IN TABLE 3, CHAPTER 50 OF THE ASHRAE HANDBOOK, HVAC APPLICATIONS VOLUME. [110.3(A)(1)]",
+          "ON SYSTEMS THAT HAVE A TOTAL CAPACITY GREATER THAN 167,000 BTU/HR, OUTLETS THAT REQUIRE HIGHER THAN SERVICE WATER TEMPERATURES AS LISTED IN THE ASHRAE HANDBOOK, APPLICATIONS VOLUME, SHALL HAVE SEPARATE REMOTE HEATERS, HEAT EXCHANGERS, OR BOOSTERS TO SUPPLY THE OUTLET WITH THE HIGHER TEMPERATURE. [110.3(C)(1)]",
+          "SERVICE HOT WATER SYSTEMS WITH CIRCULATING PUMPS OR WITH ELECTRICAL HEAT TRACE SYSTEMS SHALL BE CAPABLE OF AUTOMATICALLY TURNING OFF THE SYSTEM. [110.3(C)(2)]",
+          "CONTROLS FOR SERVICE WATER-HEATING SYSTEMS SHALL LIMIT THE OUTLET TEMPERATURE AT PUBLIC LAVATORIES TO 110\u00b0F. [110.3(C)(3)]",
+          "UNFIRED SERVICE WATER-HEATER STORAGE TANKS AND BACKUP TANKS FOR SOLAR WATER-HEATING SYSTEMS SHALL HAVE: EXTERNAL INSULATION WITH AN INSTALLED R-VALUE OF AT LEAST R-12, OR INTERNAL AND EXTERNAL INSULATION WITH A COMBINED R-VALUE OF AT LEAST R-16, OR THE HEAT LOSS OF THE TANK SURFACE, BASED ON AN 80\u00b0F WATER-AIR TEMPERATURE DIFFERENCE SHALL BE LESS THAN 6.5 BTU/HR PER SQUARE FOOT. [110.3 (C)(4)]",
+          "SPACE CONDITIONING EQUIPMENT SHALL MEET THE EFFICIENCY STANDARDS SPECIFIED SECTION 120.2.",
+          "PILOT LIGHTS SHALL BE PROHIBITED FOR: [110.5] FAN-TYPE CENTRAL FURNACES HOUSEHOLD COOKING APPLIANCES, EXCEPT FOR HOUSEHOLD COOKING APPLIANCES WITHOUT AN ELECTRICAL SUPPLY VOLTAGE CONNECTION AND IN WHICH EACH PILOT CONSUMES LESS THAN 150 BTU/HR POOL HEATERS SPA HEATERS",
+          "ANY POOL OR SPA HEATING SYSTEM OR EQUIPMENT SHALL: A THERMAL EFFICIENCY THAT COMPLIES WITH THE APPLIANCE EFFICIENCY REGULATIONS HAVE A READILY ACCESSIBLE ON-OFF SWITCH, MOUNTED ON THE OUTSIDE OF THE HEATER THAT ALLOWS SHUTTING OFF THE HEATER WITHOUT ADJUSTING THE THERMOSTAT SETTING. NOT UTILIZE ELECTRIC RESISTANCE HEATING. HAVE A THERMAL INSULATION COVER FOR OUTDOOR POOLS OR SPAS THAT HAVE A HEAT PUMP OR GAS HEATER.",
+          "MANUFACTURED FENESTRATION PRODUCTS AND EXTERIOR DOORS SHALL HAVE AIR INFILTRATION RATES NOT EXCEEDING 0.3 CFM/FT2 OF WINDOW AREA, 0.3 CFM/FT2 OF RESIDENTIAL DOOR AREA, 0.3 CFM/FT2 OF NONRESIDENTIAL SINGLE DOOR AREA, AND 1.0 CFM/FT2 OF NONRESIDENTIAL DOUBLE DOOR AREA. [110.6(A)(1)]",
+          "FENESTRATION PRODUCTS SHALL BE CERTIFIED FOR OVERALL U-VALUES AND OVERALL SHGC, AND SHALL HAVE A TEMPORARY LABEL WHICH LISTS THE CERTIFIED U-VALUE AND SHGC, AND CERTIFIES THAT APPLICABLE AIR INFILTRATION REQUIREMENTS ARE MET. [110.6(A)(2), 110.6(A)(5)]",
+          "FIELD MANUFACTURED FENESTRATION PRODUCTS AND EXTERIOR DOORS, OTHER THAN UNFRAMED GLASS DOORS AND FIRE DOORS, SHALL BE CAULKED BETWEEN THE FENESTRATION PRODUCTS OR EXTERIOR DOOR AND THE BUILDING, AND SHALL BE WEATHERSTRIPPED. ([110.6(A)(6)]",
+          "JOINTS AND OTHER OPENINGS IN THE BUILDING ENVELOPE THAT ARE POTENTIAL SOURCES OF AIR LEAKAGE SHALL BE CAULKED, GASKETED, WEATHERSTRIPPED, OR OTHERWISE SEALED TO LIMIT INFILTRATION AND EXFILTRATION. [110.7]",
+          "INSULATION SHALL BE CERTIFIED BY DEPARTMENT OF CONSUMER AFFAIRS, BUREAU OF HOME FURNISHING AND THERMAL INSULATION THAT THE INSULATION CONDUCTIVE THERMAL PERFORMANCE IS APPROVED PURSUANT TO THE CALIFORNIA CODE OF REGULATIONS. ([110.8(A)]",
+          "UREA FORMALDEHYDE FOAM INSULATION MAY ONLY BE USED IN EXTERIOR SIDE WALLS, AND REQUIRES A FOUR-MIL-THICK PLASTIC POLYETHYLENE VAPOR BARRIER BETWEEN THE UREA FORMALDEHYDE FOAM INSULATION AND THE INTERIOR SPACE. ([110.8(B)]",
+          "INSULATING MATERIAL SHALL BE INSTALLED IN COMPLIANCE WITH THE FLAME SPREAD RATING AND SMOKE DENSITY REQUIREMENTS OF THE CBC. ([110.8(C)]",
+          "INSULATION INSTALLED ON AN EXISTING SPACE CONDITIONING DUCT, IT SHALL COMPLY WITH SECTION 605 OF THE CMC. ([110.8(D)(3)]",
+          "EXTERNAL INSULATION INSTALLED ON AN EXISTING UNFIRED WATER STORAGE TANK OR ON AN EXISTING BACK-UP TANK FOR A SOLAR WATER-HEATING SYSTEM, IT SHALL HAVE AN R-VALUE OF AT LEAST R-12, OR THE HEAT LOSS OF THE TANK SURFACE BASED ON AN 80 EF WATER-AIR TEMPERATURE DIFFERENCE SHALL BE LESS THAN 6.5 BTU PER HOUR PER SQUARE FOOT. . ([110.8(D)(2)]",
+          "THE OPAQUE PORTIONS OF FRAMED DEMISING WALLS SHALL HAVE INSULATION WITH AN INSTALLED R-VALUE OF AT LEAST R-13 BETWEEN FRAMING MEMBERS. ([110.8(F)]",
+          "RESIDENTIAL NOTES: A MASONRY OR FACTORY-BUILT FIREPLACE SHALL HAVE THE FOLLOWING: CLOSEABLE METAL OR GLASS DOORS COVERING THE ENTIRE OPENING OF THE FIREBOX; A COMBUSTION AIR INTAKE TO DRAW AIR FROM THE OUTSIDE OF THE BUILDING DIRECTLY INTO THE FIREBOX, WHICH IS AT LEAST SIX SQUARE INCHES IN AREA AND IS EQUIPPED WITH A READILY ACCESSIBLE, OPERABLE, AND TIGHT-FITTING DAMPER OR COMBUSTION-AIR CONTROL DEVICE (EXCEPTION: AN OUTSIDE COMBUSTION-AIR INTAKE IS NOT REQUIRED IF THE FIREPLACE WILL BE INSTALLED OVER CONCRETE SLAB FLOORING AND THE FIREPLACE WILL NOT BE LOCATED ON AN EXTERIOR WALL.); AND A FLUE DAMPER WITH A READILY ACCESSIBLE CONTROL. [150.0 (E)]",
+          "HEATING SYSTEMS SHALL BE EQUIPPED WITH THERMOSTATS THAT MEET THE REQUIREMENTS OF SECTION 110.2(C).",
+          "GAS OR PROPANE WATER HEATERS SHALL HAVE: A 120V ELECTRICAL RECEPTACLE THAT IS WITHIN 3 FEET FROM THE WATER HEATER. A CATEGORY III OR IV VENT, OR A TYPE B VENT WITH STRAIGHT PIPE. CONDENSATE DRAIN THAT IS NO MORE THAN 2 INCHES HIGHER THAN THE BASE. A GAS SUPPLY LINE WITH A CAPACITY OF AT LEAST 200,000 BTU/HR",
+          "ALL PUMPS AND PUMP MOTORS INSTALLED SHALL BE LISTED IN THE COMMISSION\u2019S DIRECTORY OF CERTIFIED EQUIPMENT AND SHALL COMPLY WITH THE APPLIANCE EFFICIENCY REGULATIONS.",
+          "THE MINIMUM INSTALLED WEIGHT PER SQUARE FOOT OF ANY LOOSE-FILL INSULATION SHALL CONFORM WITH THE INSULATION MANUFACTURER'S LABELED R-VALUE[150.0 (B)]",
+          "MATERIAL USED FOR SLAB EDGE INSULATION SHALL MEET THE FOLLOWING MINIMUM SPECIFICATIONS: WATER ABSORPTION RATE NO GREATER THAN 0.3 PERCENT. WATER VAPOR PERMEANCE NO GREATER THAN 2.0 PERM/INCH. CONCRETE SLAB PERIMETER INSULATION MUST BE PROTECTED FROM PHYSICAL DAMAGE AND ULTRAVIOLET LIGHT DETERIORATION. INSULATION FOR A HEATED SLAB FLOOR SHALL MEET THE REQUIREMENTS OF SECTION 110.8(G). [150.0 (L)]",
+          "CONCRETE-SLAB FLOOR PERIMETER INSULATION SHALL BE PROVIDED 16 INCHES DEEP, OR THE DEPTH OF THE FOOTING OF THE BUILDING, WHICHEVER IS LESS. [150.1(C)(1)(D)]",
+          "THE CRAWL SPACE SHALL BE COVERED WITH A CLASS I OR CLASS II VAPOR RETARDER.",
+          "INSULATIONS ARE REQUIRED FOR: ALL HOT WATER PIPES FROM THE HEATING SOURCE TO THE KITCHEN FIXTURES. ALL PIPING WITH A NOMINAL DIAMETER OF 3/4 INCH OR LARGER. THE FIRST 5 FEET (1.5 METERS) OF HOT AND COLD WATER PIPES FROM THE STORAGE TANK",
+          "INSULATION SHALL BE PROVIDED FOR WATER HEATERS AS FOLLOWS: STORAGE GAS WATER HEATERS WITH AN ENERGY FACTOR EQUAL TO OR LESS THAN THE FEDERAL MINIMUM STANDARDS SHALL BE EXTERNALLY WRAPPED WITH INSULATION HAVING AN INSULATED THERMAL RESISTANCE OF R-12 OR GREATER. UNFIRED HOT WATER TANKS, SUCH AS STORAGE TANKS AND BACKUP STORAGE TANKS FOR SOLAR WATER-HEATING SYSTEMS, SHALL BE EXTERNALLY WRAPPED WITH INSULATION HAVING AN INSTALLED THERMAL RESISTANCE OF R-12 OR GREATER OR HAVE INTERNAL INSULATION OF AT LEAST R-16 AND A LABEL ON THE EXTERIOR OF THE TANK SHOWING THE INSULATION R-VALUE. [150.0 (J)]",
+          "LIGHTING [150.0(K)] INSTALLED LUMINAIRES SHALL BE CLASSIFIED AS HIGH-EFFICACY FOR COMPLIANCE WITH SECTION 150.0(K) IN ACCORDANCE WITH TABLE 150.0-A. THE NUMBER OF ELECTRICAL BOXES THAT ARE MORE THAN 5 FEET ABOVE THE FINISHED FLOOR AND DO NOT CONTAIN A LUMINAIRE OR OTHER DEVICE SHALL BE NO GREATER THAN THE NUMBER OF BEDROOMS. THESE ELECTRICAL BOXES MUST BE SERVED BY A DIMMER, VACANCY SENSOR CONTROL, OR FAN SPEED CONTROL. IN ADDITION TO COMPLYING WITH 150.0(K)1A, LUMINAIRES RECESSED INTO CEILINGS SHALL MEET ALL OF THE FOLLOWING REQUIREMENTS: BE LISTED, AS DEFINED IN SECTION 100.1, FOR ZERO CLEARANCE INSULATION CONTACT (IC) BY UNDERWRITERS LABORATORIES OR OTHER NATIONALLY RECOGNIZED TESTING/RATING LABORATORY; AND HAVE A LABEL THAT CERTIFIES THE LUMINAIRE IS AIRTIGHT WITH AIR LEAKAGE LESS THAN 2.0 CFM AT 75 PASCALS WHEN TESTED IN ACCORDANCE WITH ASTM E283. AN EXHAUST FAN HOUSING SHALL NOT BE REQUIRED TO BE CERTIFIED AIRTIGHT; AND BE SEALED WITH A GASKET OR CAULK BETWEEN THE LUMINAIRE HOUSING AND CEILING, AND HAVE ALL AIR LEAK PATHS BETWEEN CONDITIONED AND UNCONDITIONED SPACES SEALED WITH A GASKET OR CAULK; AND FOR LUMINAIRES WITH HARDWIRED BALLASTS OR DRIVERS, ALLOW BALLAST OR DRIVER MAINTENANCE AND REPLACEMENT TO BE READILY ACCESSIBLE TO BUILDING OCCUPANTS FROM BELOW THE CEILING WITHOUT REQUIRING THE CUTTING OF HOLES IN THE CEILING; AND SHALL NOT CONTAIN SCREW BASE SOCKETS.",
+          "LIGHTING INSTALLED IN ATTACHED AND DETACHED GARAGES, LAUNDRY ROOMS, AND UTILITY ROOMS SHALL BE HIGH EFFICACY LUMINAIRES AND CONTROLLED BY VACANCY SENSORS.",
+          "LIGHTING INSTALLED IN ROOMS OR AREAS OTHER THAN IN KITCHENS, BATHROOMS, GARAGES, LAUNDRY ROOMS, AND UTILITY ROOMS SHALL BE HIGH EFFICACY, OR SHALL BE CONTROLLED BY EITHER DIMMERS OR VACANCY SENSORS. EXCEPTION 1: LUMINAIRES IN CLOSETS LESS THAN 70 SQUARE FEET. EXCEPTION 2: LIGHTING IN DETACHED STORAGE BUILDINGS LESS THAN 1,000 SQUARE FEET LOCATED ON A RESIDENTIAL SITE.",
+          "IN A LOW-RISE MULTIFAMILY RESIDENTIAL BUILDING WHERE THE TOTAL INTERIOR COMMON AREA IN A SINGLE BUILDING EQUALS 20 PERCENT OR LESS OF THE FLOOR AREA, PERMANENTLY INSTALLED LIGHTING FOR THE INTERIOR COMMON AREAS IN THAT BUILDING SHALL BE HIGH EFFICACY LUMINAIRES OR CONTROLLED BY AN OCCUPANT SENSOR.",
+          "IN A LOW-RISE MULTIFAMILY RESIDENTIAL BUILDING WHERE THE TOTAL INTERIOR COMMON AREA IN A SINGLE BUILDING EQUALS MORE THAN 20 PERCENT OF THE FLOOR AREA, PERMANENTLY INSTALLED LIGHTING IN THAT BUILDING SHALL: COMPLY WITH THE APPLICABLE REQUIREMENTS IN SECTIONS 110.9, 130.0, 130.1, 140.6 AND 141.0; AND LIGHTING INSTALLED IN CORRIDORS AND STAIRWELLS SHALL BE CONTROLLED BY OCCUPANT SENSORS THAT REDUCE THE LIGHTING POWER IN EACH SPACE BY AT LEAST 50 PERCENT. THE OCCUPANT SENSORS SHALL BE CAPABLE OF TURNING THE LIGHT FULLY ON AND OFF FROM ALL DESIGNED PATHS OF INGRESS AND EGRESS.",
+          "ALL RECESSED LIGHTING MUST BE IC AT AT RATED, AND MUST BE SEALED"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 8,
+      "category": "schedules",
+      "data": {
+        "project_name": "",
+        "project_address": "",
+        "architect": "Letter Four, Inc.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 17,
+      "category": "floor_framing",
+      "data": {
+        "joists": [],
+        "beams": [],
+        "posts": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hardware": [],
+        "notes": [
+          "Plan A-4.1a is an architectural wall framing layout showing stud wall types, locations, and wall dimensions; no floor joists, structural beams, posts, or hanger schedules are specified on this sheet (refer to structural plans per note I)."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\""
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 19,
+      "category": "floor_framing",
+      "data": {
+        "joists": [],
+        "beams": [],
+        "posts": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hardware": [],
+        "notes": [
+          "ALL WALLS TO BE FRAMED WITH 2X4 STUDS U.O.N. THICKENED WALLS SHALL BE CONSTRUCTED FROM MULTIPLE ROWS OF 2X4 STUDS.",
+          "FRAME HEADER 10\" ABOVE DOOR/WINDOW HEAD HEIGHT",
+          "SEE GENERAL NOTES AND STRUCTURAL PLANS FOR ADDITIONAL FRAMING INFORMATION."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "floor_width_ft": 55.06
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 20,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "ZIP PANEL",
+          "thickness": "2.5\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [],
+        "notes": [
+          "Architectural Roof Deck Plan (Sheet A-4.3); structural framing, rafters, ridge beams, and joist/hanger schedules are not shown on this sheet.",
+          "Per Note I, see structural plans for framing information."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 21,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [],
+        "notes": [
+          "See general notes and structural plans for additional framing information.",
+          "Structural framing is not detailed on this architectural roof deck framing plan (Sheet A-4.3a)."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\""
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 30,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [],
+        "notes": [
+          "Sheet A-4.12 is an architectural Roof Deck Finish Plan; no structural framing sizes, rafters, ridge beams, or hardware schedules are depicted on this sheet."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\""
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 31,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Plywood",
+          "thickness": "5/8\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "SLRA-125",
+            "qty": 0
+          }
+        ],
+        "notes": [
+          "PROVIDE 5/8\" PLYWOOD SHEATHING OVER 2X STRIPPING @ 16\" O.C. OVER ROOF DIAPHRAGM TO PROVIDE SLOPE TO DRAINS.",
+          "MECHANICAL EQUIPMENT SHALL BE MOUNTED ON MASON SPRING ISOLATORS #SLRA-125 OR APPROVED EQUAL. PROVIDE 1 1/2\" LIGHTWEIGHT CONC. OVER EQUIP. PLATFORM."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "roof_width_ft": 58.77,
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 37,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Cut out stem wall @ doors as occur",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 38,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "(N) @ RET. WALL PER STRUCT.",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "(N) FOOTING PER STRUCT.",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": [
+          "1/2\" PLYWOOD SHEATHING (TYP)",
+          "STUCCO FIN. OVER WRB, LATH, OVER 2-LAYERS OF PAPER, STUCCO WRAP",
+          "INTERIOR FINISH",
+          "GRAVEL",
+          "4\" PVC DRAIN PIPE",
+          "FINISH FLOOR PER SCHEDULE",
+          "FINISH/SLAB PER PLANS",
+          "VAPOR BARRIER",
+          "4\" CONC. SLAB",
+          "6 MIL VISQUEEN VAPOR BARRIER",
+          "2\" MOISTENED SAND",
+          "4\" THICK BASE COURSE, 3/4\" AGGREGATE, CLEAN AGGREGATE"
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 39,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Typical door threshold detail",
+            "hardware": "Bronze Pemko #108 B Interlocking Weatherstrip and Hook #B61",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Typical door head detail",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Typical door jamb detail",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Typical 2 x 6 window jamb",
+            "hardware": "",
+            "lumber_sizes": [
+              "2 x 6"
+            ]
+          },
+          {
+            "description": "Typical window sill detail",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Full height window sill detail",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Pemko #108 B",
+            "description": "Interlocking Weatherstrip",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "Hook #B61",
+            "description": "",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": [
+          "Numbers shown note installation order",
+          "Framing + sheathing per structural",
+          "Stucco finish over wire lath over ZIP panel",
+          "Sealant @ door frame",
+          "Interior finish (align with existing as required)",
+          "1.5\" R-6 ZIP sheathing taped. Continuous air and water barrier",
+          "Primary air barrier: Intello Plus/Intello X/DB+ airtight membrane & smart vapor retarder",
+          "Caulk joint and backer rod at door frame",
+          "Sealant @ window frame",
+          "Blocking as required"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 40,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Handrail to be 34\" above tread nosing & not less than 1 1/4\" nor more than 2\" cross sectional dimension having a smooth surface with no sharp corners",
+            "hardware": "",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Handrail to be 36\" above tread nosing & not less than 1 1/4\" nor more than 2\" cross sectional dimension having a smooth surface with no sharp corners",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": [
+          "Refer to floor plan sheet A-4.1 for riser height and tread length",
+          "All construction details and dimensions to be in accordance with city bldg. code",
+          "Min. 6'-8\" vertical headroom required at tread nosing for spiral stair",
+          "Coordinate with architect for railing spec.",
+          "Refer to structural dwgs. for attachment details",
+          "Railing design by others",
+          "Detail shown for code-required dimensions",
+          "Stair railing fabricator to coordinate with architect for railing spec. and produce shop drawings prior to fabrication"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 41,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Double top plate, batt insulation, 2x4 wood framing, 5/8\" GWB, wall base where occurs, sill plate, finish floor",
+            "hardware": "",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 42,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "2X4 FRAMING AS REQUIRED, REVIEW WITH TUB INSTALLATION DETAILS",
+            "hardware": "",
+            "lumber_sizes": [
+              "2X4"
+            ]
+          },
+          {
+            "description": "2X BLOCKING",
+            "hardware": "",
+            "lumber_sizes": [
+              "2X"
+            ]
+          },
+          {
+            "description": "2X12 BLOCKING",
+            "hardware": "",
+            "lumber_sizes": [
+              "2X12"
+            ]
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [
+          "RIP FLOOR JOISTS A MAX. 1\" WHERE TILE IS SHOWN FOR FLUSH TRANSITIONS",
+          "BUILD UP SUBFLOOR FOR 1\" DIFFERENCE IN AREAS WITH WOOD FLOOR VS. TILED"
+        ],
+        "notes": [
+          "VAPOR BARRIER DOOR WHERE OCCURS",
+          "ALIGN SCHLUTER JOLLY",
+          "SEALANT @ WINDOW FRAME"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 43,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Shower/Tub Niche Detail",
+            "hardware": "Schluter Trim or Bullnose",
+            "lumber_sizes": [
+              "3/4\" Float",
+              "Backer Board",
+              "3/4\" Thick Slab"
+            ]
+          },
+          {
+            "description": "Tile Corner Detail",
+            "hardware": "Schluter Jolly",
+            "lumber_sizes": [
+              "5/8\" GYP Board",
+              "2x Per Plan"
+            ]
+          },
+          {
+            "description": "Low Shower Wall Detail",
+            "hardware": "",
+            "lumber_sizes": [
+              "3/4\" Float",
+              "Backer Board",
+              "3/4\" Thick Slab"
+            ]
+          },
+          {
+            "description": "Linear Drain Detail",
+            "hardware": "Schluter Jolly",
+            "lumber_sizes": [
+              "1/4\" Thinset",
+              "Structural Framing"
+            ]
+          },
+          {
+            "description": "Shower Tile Detail",
+            "hardware": "Schluter Jolly",
+            "lumber_sizes": [
+              "5/8\" GWB",
+              "2x Per Plan"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Schluter Trim or Bullnose",
+            "description": "Tile edge protection",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "Schluter Jolly",
+            "description": "Tile edge protection",
+            "qty_mentioned": 3
+          }
+        ],
+        "special_conditions": [],
+        "notes": [
+          "Tile per schedule",
+          "Finish per schedule",
+          "Waterproofing required"
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 44,
+      "category": "framing_details",
+      "data": {
+        "connections": [],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 55,
+      "category": "schedules",
+      "data": {
+        "project_name": "Lhert-Song",
+        "project_address": "3333 Cabrillo Boulevard, Los Angeles, CA 90066",
+        "architect": "Letter Four, Inc.",
+        "structural_engineer": "Ashley & Vance Engineering Inc.",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "S-1.1",
+            "title": "Structural Title Sheet"
+          },
+          {
+            "sheet_no": "S-1.2",
+            "title": "Structural Specifications"
+          },
+          {
+            "sheet_no": "S-1.3",
+            "title": "Structural Specifications & Special Inspections"
+          },
+          {
+            "sheet_no": "S-2.1",
+            "title": "Foundation and Basement Plans"
+          },
+          {
+            "sheet_no": "S-2.2",
+            "title": "2nd Floor Framing Plan"
+          },
+          {
+            "sheet_no": "S-2.3",
+            "title": "Roof Framing Plans"
+          },
+          {
+            "sheet_no": "S-3.1",
+            "title": "Structural Details"
+          },
+          {
+            "sheet_no": "S-3.2",
+            "title": "Structural Details"
+          },
+          {
+            "sheet_no": "S-3.3",
+            "title": "Structural Details"
+          },
+          {
+            "sheet_no": "S-3.4",
+            "title": "Structural Details"
+          },
+          {
+            "sheet_no": "WSWH1",
+            "title": "Anchorage Details"
+          },
+          {
+            "sheet_no": "WSWH2",
+            "title": "Framing Details"
+          },
+          {
+            "sheet_no": "WSWH4",
+            "title": "Portal System Framing Details"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [
+          {
+            "type": "Concrete Walls & Columns",
+            "f'c": "2500 psi"
+          },
+          {
+            "type": "Concrete Walls & Columns",
+            "f'c": "3000 psi"
+          },
+          {
+            "type": "Concrete Walls & Columns",
+            "f'c": "4000 psi"
+          },
+          {
+            "type": "Podium Deck",
+            "f'c": "5000 psi"
+          },
+          {
+            "type": "Podium Deck",
+            "f'c": "6000 psi"
+          },
+          {
+            "type": "Masonry",
+            "f'm": "2000 psi"
+          }
+        ],
+        "nailing_schedule": [],
+        "notes": [
+          "Do not scale these drawings. Refer to architectural plans for all dimensions.",
+          "The 2023 Los Angeles Building Code (LABC) based on the 2021 International Building Code (IBC), is the governing code in the City of Los Angeles."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 56,
+      "category": "schedules",
+      "data": {
+        "project_name": "Lhert-Song",
+        "project_address": "3333 Cabrillo Boulevard, Los Angeles, CA 90066",
+        "architect": "",
+        "structural_engineer": "Ashley & Vance Engineering Inc.",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "S-1.2",
+            "title": "STRUCTURAL SPECIFICATIONS"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [
+          {
+            "type": "Glu-laminated Beams (GLB)",
+            "properties": [
+              "shall have exterior glue and weather-treatment prior to installation",
+              "shall be fabricated by an approved manufacturer & in accordance with ANSI A 190.1",
+              "shall have factory standard camber of 3,500-5,000 ft on beams UNO per Plan"
+            ]
+          },
+          {
+            "type": "Laminated Veneer Lumber (LVL)",
+            "properties": [
+              "shall be 1-3/4\" minimum thickness",
+              "E = 2000 ksi",
+              "Fb = 2600 psi",
+              "Fv = 285 psi",
+              "Fc (parallel) = 2500 psi",
+              "Fc (perp.) = 750 psi",
+              "Ft (parallel) = 1500 psi",
+              "Specific Gravity = 0.50",
+              "shall be fabricated by an approved manufacturer",
+              "shall bear a minimum of 3-1/2\" on specified supports",
+              "shall be nailed in accordance with mfg's specifications"
+            ]
+          },
+          {
+            "type": "Laminated Strand Lumber (LSL)",
+            "properties": [
+              "shall be 1-3/4\" minimum thickness",
+              "E = 1550 ksi",
+              "Fb = 2325 psi",
+              "Fv = 310 psi",
+              "Fc (parallel) = 2170 psi",
+              "Fc (perp.) = 900 psi",
+              "Ft (parallel) = 1070 psi",
+              "Specific Gravity = 0.50",
+              "shall be fabricated by an approved manufacturer",
+              "shall bear a minimum of 3-1/2\" on specified supports",
+              "shall be nailed in accordance with mfg's specifications"
+            ]
+          },
+          {
+            "type": "Parallel Strand Lumber (PSL)",
+            "properties": [
+              "shall be 2-1/2\" minimum thickness",
+              "E = 2200 ksi",
+              "Fb = 2900 psi",
+              "Fv = 290 psi",
+              "Fc (parallel) = 2900 psi",
+              "Fc (perp.) = 625 psi",
+              "Ft (parallel) = 2300 psi",
+              "Specific Gravity = 0.50",
+              "shall be fabricated by an approved manufacturer",
+              "shall bear a minimum of 3-1/2\" on specified supports",
+              "shall be nailed in accordance with manufacturer's specifications"
+            ]
+          },
+          {
+            "type": "Plywood I Joists",
+            "properties": [
+              "type and manufacturer shall be clearly noted on the plans",
+              "shall be installed in accordance with applicable code approvals and mfg's spec's",
+              "shall bear a minimum of 1-3/4\" at all end supports, and 3-1/2\" at intermediate supports"
+            ]
+          },
+          {
+            "type": "Laminated Veneer Lumber (LVL)",
+            "properties": [
+              "E = 2000 ksi",
+              "Fb = 2600 psi",
+              "Fv = 285 psi",
+              "Fc (parallel) = 2500 psi",
+              "Fc (perp.) = 750 psi",
+              "Ft (parallel) = 1500 psi",
+              "Specific Gravity = 0.50"
+            ]
+          },
+          {
+            "type": "Laminated Strand Lumber (LSL)",
+            "properties": [
+              "E = 1550 ksi",
+              "Fb = 2325 psi",
+              "Fv = 310 psi",
+              "Fc (parallel) = 2170 psi",
+              "Fc (perp.) = 900 psi",
+              "Ft (parallel) = 1070 psi",
+              "Specific Gravity = 0.50"
+            ]
+          },
+          {
+            "type": "Parallel Strand Lumber (PSL)",
+            "properties": [
+              "E = 2200 ksi",
+              "Fb = 2900 psi",
+              "Fv = 290 psi",
+              "Fc (parallel) = 2900 psi",
+              "Fc (perp.) = 625 psi",
+              "Ft (parallel) = 2300 psi",
+              "Specific Gravity = 0.50"
+            ]
+          },
+          {
+            "type": "Plywood I Joists",
+            "properties": [
+              "type and manufacturer shall be clearly noted on the plans",
+              "shall be installed in accordance with applicable code approvals and mfg's spec's"
+            ]
+          }
+        ],
+        "concrete_specs": [
+          {
+            "spec": "All concrete shall have an ultimate compressive strength (f'c) of 3,000 psi at 28 days, UNO."
+          },
+          {
+            "spec": "A maximum slump of 5\" at point of placement."
+          },
+          {
+            "spec": "A W/C ratio of 0.55 or less for all slabs, walls, and columns, and 0.60 or less for all foundations, UNO."
+          },
+          {
+            "spec": "In regions with freeze/thaw cycles, 5% air entrainment shall be included in concrete exposed to weather."
+          },
+          {
+            "strength": "3,000 psi at 28 days",
+            "slump": "5\" at point of placement",
+            "W/C ratio": "0.55 or less for all slabs, walls, and columns, and 0.60 or less for all foundations"
+          }
+        ],
+        "nailing_schedule": [],
+        "notes": [
+          "The following notes, details, schedules & specifications shall apply to all phases of this project unless specifically noted otherwise.",
+          "All drawings are considered to be part of the contract documents.",
+          "All information on existing conditions shown on the structural plans are based on best present knowledge available, but without guarantee of accuracy.",
+          "Refer to the Architectural plans for dimensions, size and location of all interior and exterior wall locations.",
+          "Refer to the mechanical, electrical and plumbing plans for size and location of all equipment.",
+          "DO NOT scale structural plans.",
+          "Construction materials shall be uniformly spread out if placed on floor or roof so as to not overload the framing.",
+          "Specifications and detailing of all waterproofing and drainage items are solely the design responsibility of others.",
+          "The Engineer will not be responsible for and will not have control or charge of construction means, methods, techniques, sequences or procedures.",
+          "Modifications of the plans, notes, details and specifications shall not be permitted without prior approval from the Engineer.",
+          "All workmanship shall conform to the best practice prevailing in the various trades performing the work.",
+          "It is the Contractor's responsibility to ensure that only approved structural plans are used during the course of construction.",
+          "These plans and specifications represent the structural design only."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 56,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "shearwall_schedule": [],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 57,
+      "category": "schedules",
+      "data": {
+        "project_name": "New Single Family Residence",
+        "project_address": "3333 Cabrillo Boulevard, Los Angeles, CA 90066",
+        "architect": "",
+        "structural_engineer": "Ashley & Vance Engineering",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 58,
+      "category": "foundation",
+      "data": {
+        "footing_types": [
+          {
+            "type": "Continuous Footing",
+            "width_in": 15,
+            "depth_in": 24,
+            "top_rf": "2-#4",
+            "bottom_rf": "2-#4",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "Pad Foundation",
+            "width_in": 0,
+            "depth_in": 0,
+            "top_rf": "",
+            "bottom_rf": "#5 @ 12\" oc EW",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "Slab-on-Grade",
+            "width_in": 0,
+            "depth_in": 4,
+            "top_rf": "",
+            "bottom_rf": "#4 @ 16\" oc EW",
+            "stirrups": "",
+            "linear_feet": 0
+          }
+        ],
+        "concrete_cubic_yards": 11.25,
+        "anchor_bolts": {
+          "size": "5/8\"\u00d8",
+          "spacing_in": 0,
+          "qty": 0
+        },
+        "hold_downs": [
+          {
+            "model": "HDU4",
+            "qty": 0
+          },
+          {
+            "model": "HDU8",
+            "qty": 0
+          },
+          {
+            "model": "HDU11",
+            "qty": 0
+          },
+          {
+            "model": "HDU14",
+            "qty": 0
+          },
+          {
+            "model": "HD19",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "2",
+            "total_lf": 40.5
+          },
+          {
+            "type": "4",
+            "total_lf": 31.0
+          },
+          {
+            "type": "5",
+            "total_lf": 28.0
+          }
+        ],
+        "notes": [
+          "Please see Soils Report for additional specifications and recommendations. It is the contractor's responsibility to obtain a copy of the soils report from the owner or owners representative.",
+          "Prior to the contractor requesting a Building Department foundation inspection, the Soils Engineer shall advise the building inspector in writing that: a) Building pad was prepared in accordance with soils report, b) Utility trenches have been properly backfilled and compacted, and c) Foundation excavations, the soil's expansive characteristics and bearing capacity conform to the soils report.",
+          "Foundation per Details: 15\" Wide x 24\" Embedment w/ (2) #4 Top & Bot. (UNO)",
+          "4\" Slab-on-Grade w/ #4 @ 16\" oc EW, per Details",
+          "Pad Foundation, Size per Plan w/ #5 @ 12\" oc EW, (3) Min.",
+          "All shear walls to have 5/8\" anchor bolts, embeded 7\" into concrete foundations, with 3\"x3\"x0.229\" thick plate washers, minimum."
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "footing_runs": [
+          {
+            "label": "North Wall - Living Room West Jog",
+            "length_ft": 4.5
+          },
+          {
+            "label": "North Wall - Living Room",
+            "length_ft": 17.5
+          },
+          {
+            "label": "North Wall - Interior Jog",
+            "length_ft": 1.0
+          },
+          {
+            "label": "North Wall - Living Room East Jog",
+            "length_ft": 4.5
+          },
+          {
+            "label": "North Wall - Garage",
+            "length_ft": 11.0
+          },
+          {
+            "label": "North Wall - Garage Jog",
+            "length_ft": 3.5
+          },
+          {
+            "label": "North Wall - Garage Entry",
+            "length_ft": 2.75
+          },
+          {
+            "label": "Garage East Wall",
+            "length_ft": 19.0
+          },
+          {
+            "label": "East Wall - Entry Offset",
+            "length_ft": 4.5
+          },
+          {
+            "label": "East Wall - Entry Jog 1",
+            "length_ft": 1.5
+          },
+          {
+            "label": "East Wall - Bedroom Jog 1",
+            "length_ft": 3.0
+          },
+          {
+            "label": "East Wall - Bedroom Jog 2",
+            "length_ft": 1.5
+          },
+          {
+            "label": "East Wall - Bedroom East Face",
+            "length_ft": 2.75
+          },
+          {
+            "label": "Southeast Corner Jog",
+            "length_ft": 4.0
+          },
+          {
+            "label": "South Wall - Bedroom/Bath",
+            "length_ft": 12.0
+          },
+          {
+            "label": "South Wall - Kitchen/Dining",
+            "length_ft": 17.5
+          },
+          {
+            "label": "West Wall - Dining Jog",
+            "length_ft": 11.0
+          },
+          {
+            "label": "West Wall - Living Room Jog",
+            "length_ft": 6.0
+          }
+        ],
+        "total_linear_feet": 121.5,
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 58,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 11
+          },
+          {
+            "type": "2",
+            "total_lf": 11
+          },
+          {
+            "type": "3",
+            "total_lf": 11
+          },
+          {
+            "type": "4",
+            "total_lf": 11
+          }
+        ],
+        "shearwall_schedule": [
+          {
+            "type": "1",
+            "transfer_spacing_in": 12,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "2",
+            "transfer_spacing_in": 12,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "3",
+            "transfer_spacing_in": 12,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "4",
+            "transfer_spacing_in": 12,
+            "transfer_hardware": "A35"
+          }
+        ],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 59,
+      "category": "floor_framing",
+      "data": {
+        "joists": [
+          {
+            "size": "2x10 D.F. #2",
+            "spacing_in": 16,
+            "span_ft": 15,
+            "linear_feet": 1850,
+            "qty_pieces": 125,
+            "hanger": "Simpson LUS"
+          },
+          {
+            "size": "2x6 D.F. #2",
+            "spacing_in": 16,
+            "span_ft": 9,
+            "linear_feet": 120,
+            "qty_pieces": 13,
+            "hanger": "Simpson LUS"
+          },
+          {
+            "size": "11-7/8 TJI-210",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "Simpson ITS"
+          },
+          {
+            "size": "2x10 PT D.F. #2",
+            "spacing_in": 12,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "Simpson LUS"
+          }
+        ],
+        "beams": [
+          {
+            "size": "3-1/2\"x11-7/8\" LVL",
+            "span_ft": 14.5,
+            "linear_feet": 14.5,
+            "qty_pieces": 1
+          },
+          {
+            "size": "5-1/4\"x11-7/8\" LVL",
+            "span_ft": 20,
+            "linear_feet": 56,
+            "qty_pieces": 3
+          },
+          {
+            "size": "5-1/4\"x9-1/2\" LVL",
+            "span_ft": 12,
+            "linear_feet": 12,
+            "qty_pieces": 1
+          },
+          {
+            "size": "3-1/2\"x14\" LVL",
+            "span_ft": 11,
+            "linear_feet": 11,
+            "qty_pieces": 1
+          },
+          {
+            "size": "4x12",
+            "span_ft": 13,
+            "linear_feet": 78,
+            "qty_pieces": 6
+          },
+          {
+            "size": "6x12",
+            "span_ft": 16,
+            "linear_feet": 32,
+            "qty_pieces": 2
+          },
+          {
+            "size": "6x10",
+            "span_ft": 15,
+            "linear_feet": 15,
+            "qty_pieces": 1
+          },
+          {
+            "size": "6x8",
+            "span_ft": 10,
+            "linear_feet": 60,
+            "qty_pieces": 6
+          },
+          {
+            "size": "6x6",
+            "span_ft": 8,
+            "linear_feet": 24,
+            "qty_pieces": 3
+          },
+          {
+            "size": "4x10",
+            "span_ft": 14,
+            "linear_feet": 14,
+            "qty_pieces": 1
+          },
+          {
+            "size": "4x8",
+            "span_ft": 9,
+            "linear_feet": 45,
+            "qty_pieces": 5
+          },
+          {
+            "size": "4x6",
+            "span_ft": 8,
+            "linear_feet": 24,
+            "qty_pieces": 3
+          }
+        ],
+        "posts": [
+          {
+            "size": "6x6",
+            "height_ft": 10,
+            "qty": 14
+          },
+          {
+            "size": "4x6",
+            "height_ft": 10,
+            "qty": 8
+          },
+          {
+            "size": "4x4",
+            "height_ft": 10,
+            "qty": 4
+          },
+          {
+            "size": "HSS6x3x1/4",
+            "height_ft": 12,
+            "qty": 2
+          }
+        ],
+        "blocking": {
+          "size": "2x solid blocking",
+          "linear_feet": 240
+        },
+        "hardware": [
+          {
+            "model": "CS14",
+            "qty": 6
+          },
+          {
+            "model": "CMSTC16",
+            "qty": 6
+          },
+          {
+            "model": "CMST14",
+            "qty": 2
+          },
+          {
+            "model": "CMST12",
+            "qty": 2
+          },
+          {
+            "model": "HDU4",
+            "qty": 4
+          },
+          {
+            "model": "HDU8",
+            "qty": 2
+          },
+          {
+            "model": "HDU11",
+            "qty": 2
+          },
+          {
+            "model": "HDU14",
+            "qty": 4
+          },
+          {
+            "model": "HDU19",
+            "qty": 2
+          },
+          {
+            "model": "EPC4",
+            "qty": 4
+          },
+          {
+            "model": "EPC6",
+            "qty": 4
+          },
+          {
+            "model": "ECC",
+            "qty": 3
+          },
+          {
+            "model": "ECCQ",
+            "qty": 2
+          },
+          {
+            "model": "CC66",
+            "qty": 1
+          },
+          {
+            "model": "HUS",
+            "qty": 18
+          },
+          {
+            "model": "LUS",
+            "qty": 24
+          },
+          {
+            "model": "WSWH24x20",
+            "qty": 1
+          },
+          {
+            "model": "WSWH24x10",
+            "qty": 1
+          },
+          {
+            "model": "WSWH18x10",
+            "qty": 1
+          },
+          {
+            "model": "WSWH12x10",
+            "qty": 1
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 18.0
+          },
+          {
+            "type": "2",
+            "total_lf": 15.5
+          },
+          {
+            "type": "3",
+            "total_lf": 12.0
+          },
+          {
+            "type": "4",
+            "total_lf": 14.0
+          },
+          {
+            "type": "5",
+            "total_lf": 9.5
+          },
+          {
+            "type": "6",
+            "total_lf": 16.0
+          }
+        ],
+        "notes": [
+          "All Lumber 4x6, 6x6 and Smaller to be DF #2 UNO. All Lumber 4x8, 6x8 and Larger to be DF #1 UNO.",
+          "All Beams to Bear on Plates w/ Indicated Post or Doubler Below UNO.",
+          "All Hangers Shall be Installed w/ Max. Nailing per Mfr. & Sized for Full Width & Depth of Supported Members, UNO.",
+          "Floor sheeting to be 3/4\" plywood or OSB, T & G, PI 40/20, glued and nailed w/ 10d commons at 6\", 6\", 12\".",
+          "Roof sheeting to be 5/8\" plywood or OSB, PI 40/20, nailed w/ 10d commons at 6\", 6\", 12\".",
+          "Provide wall length continuous full depth solid blocking (where floor joists perpendicular) or double floor joist (where joists parallel) for all walls above.",
+          "All Walls to have Continuous Double Top Plates, All Splices to be per Detail 7/S-1.1."
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "joist_span_ft": 15,
+        "joist_spacing_in": 16,
+        "beam_spans": [
+          {
+            "label": "4x10",
+            "length_ft": 15
+          }
+        ],
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 59,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 20
+          },
+          {
+            "type": "2",
+            "total_lf": 15
+          },
+          {
+            "type": "3",
+            "total_lf": 10
+          }
+        ],
+        "shearwall_schedule": [
+          {
+            "type": "1",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "2",
+            "transfer_spacing_in": 16,
+            "transfer_hardware": "LTP4"
+          },
+          {
+            "type": "3",
+            "transfer_spacing_in": 0,
+            "transfer_hardware": ""
+          }
+        ],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 60,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [
+          {
+            "size": "2x10 D.F. #2",
+            "spacing_in": 24,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "11 7/8\" TJI 230",
+            "spacing_in": 12,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "ridge_beam": {
+          "size": "6x10",
+          "linear_feet": 24
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "Full depth solid blocking",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Plywood or OSB, PI 40/20",
+          "thickness": "5/8\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "CS14",
+            "qty": 0
+          },
+          {
+            "model": "CMSTC16",
+            "qty": 0
+          },
+          {
+            "model": "CMST14",
+            "qty": 0
+          },
+          {
+            "model": "CMST12",
+            "qty": 0
+          },
+          {
+            "model": "HDU4",
+            "qty": 0
+          },
+          {
+            "model": "HDU8",
+            "qty": 0
+          },
+          {
+            "model": "HDU11",
+            "qty": 0
+          },
+          {
+            "model": "HDU14",
+            "qty": 0
+          },
+          {
+            "model": "HD19",
+            "qty": 0
+          },
+          {
+            "model": "WSWH24x10",
+            "qty": 2
+          },
+          {
+            "model": "WSWH18x10",
+            "qty": 1
+          },
+          {
+            "model": "WSWH12x10",
+            "qty": 1
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 28
+          },
+          {
+            "type": "2",
+            "total_lf": 3.5
+          },
+          {
+            "type": "3",
+            "total_lf": 11
+          }
+        ],
+        "notes": [
+          "All Lumber 4x6, 6x6 and Smaller to be DF #2 UNO",
+          "All Lumber 4x8, 6x8 and Larger to be DF #1 UNO",
+          "All Beams to Bear on Plates w/ Indicated Post or Doubler Below UNO",
+          "All Hangers Shall be Installed w/ Max. Nailing per Mfr. & Sized for Full Width & Depth of Supported Members, UNO",
+          "Roof sheathing to be 5/8\" plywood or OSB, PI 40/20, nailed w/ 10d commons at 6\", 6\", 12\"",
+          "Floor sheathing to be 3/4\" plywood or OSB, T & G, PI 40/20, glued and nailed w/ 10d commons at 6\", 6\", 12\"",
+          "Provide wall length continuous full depth solid blocking (where floor joists perpendicular) or double floor joist (where joists parallel) for all walls above",
+          "(N) Floor Joists - 11 7/8\" TJI 230 @ 16\" oc in Simpson ITS Hangers, Typ. (UNO)",
+          "(N) Deck Joists - 2x6 D.F. #2 @ 16\" oc in Simpson LUS Hangers, Typ. (UNO)",
+          "Roof Rafters - 2x10 D.F. #2 @ 24\" oc in Simpson LUS Hangers, Typ. (UNO)",
+          "Ceiling Joists - 2x6 D.F. #2 @ 16\" oc in Simpson LUS Hangers, (UNO)"
+        ],
+        "drawing_scale": "1/4\"=1'-0\"",
+        "rafter_span_ft": 9.5,
+        "rafter_spacing_in": 24,
+        "roof_width_ft": 19,
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 60,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "shearwall_schedule": [
+          {
+            "type": "1",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "2",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "3",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "4",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "5",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          },
+          {
+            "type": "6",
+            "transfer_spacing_in": 24,
+            "transfer_hardware": "A35"
+          }
+        ],
+        "notes": []
+      },
+      "method": "vision"
+    },
+    {
+      "page": 61,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "STRINGER TO CONCRETE",
+            "hardware": "4x3x\u00bc\" Angle Clip, (4) 5/8\" Headed Anchor Bolts",
+            "lumber_sizes": [
+              "Stringer per Plan"
+            ]
+          },
+          {
+            "description": "FLOOR FRAMING TO RET. WALL",
+            "hardware": "#4 Nose Bar Cont., 2x10 PT Ledger w/ 3/4\" AB @ 18\" o.c., LUS Hanger to Fit",
+            "lumber_sizes": [
+              "2x10 PT Ledger"
+            ]
+          },
+          {
+            "description": "LSL STAIR CONSTRUCTION",
+            "hardware": "A35 Stringer to Plate Typ., 0.145\"\u00d8 x 3\" Shot Pins @ 16\" o.c., Simpson HU Hanger",
+            "lumber_sizes": [
+              "2x14 or 1-3/4x14 LSL Stringers"
+            ]
+          },
+          {
+            "description": "WOOD POST TO EXTERIOR PAD FOOTING",
+            "hardware": "Simpson CBSQ to Fit",
+            "lumber_sizes": [
+              "Post per Plan"
+            ]
+          },
+          {
+            "description": "HOLDOWN TO INTERIOR FOUNDATION w/ CURB",
+            "hardware": "Simpson AB, Bolt Coupler as Req'd",
+            "lumber_sizes": [
+              "HD Post per Plan"
+            ]
+          },
+          {
+            "description": "HOLDOWN AT EXTERIOR FOOTING",
+            "hardware": "Anchor Rod per Schedule, Holdown per Plan",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "HDU2",
+            "description": "Holdown",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HDU4",
+            "description": "Holdown",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "HDU5",
+            "description": "Holdown",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "HDU8",
+            "description": "Holdown",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "HDU11",
+            "description": "Holdown",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "HDU14",
+            "description": "Holdown",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "HD19",
+            "description": "Holdown",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "SSTB16",
+            "description": "Anchor Rod",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "SSTB20",
+            "description": "Anchor Rod",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "SSTB24",
+            "description": "Anchor Rod",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "SSTB28",
+            "description": "Anchor Rod",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "SB1x30",
+            "description": "Anchor Rod",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "SSTB28L",
+            "description": "Anchor Rod",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "1\u00bc\"\u00d8 ATR",
+            "description": "Anchor Rod",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Slab Must be in Place 7 days prior to Backfill",
+          "Where Slab / Foundation Construction is to be Two-Pour. Anchors Rods Below are For Monolithic Pour.",
+          "HD19 Requires 30\" Rod Embedment from Top of Slab w/ 3x3x\u215c\" Plate Washer and Dbl. Nut"
+        ],
+        "notes": [
+          "Refer to S-1.2 for Required Materials Specifications",
+          "Contact EOR if retained heights exceed those on this schedule.",
+          "Reinforcing Shown is In Addition to That Required By Foundation Details."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 62,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "TYP TRANSFER AT ROOF FRAMING",
+            "hardware": "A35 (or LTP4 Other Side) per SW Schedule",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER AT GABLE END",
+            "hardware": "A35 (or LTP4 Other Side) per SW Schedule",
+            "lumber_sizes": [
+              "2x4 Flat",
+              "4x6 Flat"
+            ]
+          },
+          {
+            "description": "SHEAR TRANSFER: LOW ROOF TO WALL",
+            "hardware": "16d to 2x Blkg to Match Roof BN Spacing",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER TO RAFTERS",
+            "hardware": "SW Transfer per SW Sched. (LTP4, A35)",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER TO WSWH",
+            "hardware": "Simpson Strong Wall per Plan. Install per Mfr. Specs. & ICC-ESR-2652",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: ROOF FRAMING",
+            "hardware": "LTP4 @ 48\" o.c.",
+            "lumber_sizes": [
+              "2x6 Pony Wall"
+            ]
+          },
+          {
+            "description": "SHEAR TRANSFER AT CEILING",
+            "hardware": "Lower SW Transfer A35 per SW Sched. (48\" o.c. @ Non-Shearwall)",
+            "lumber_sizes": []
+          },
+          {
+            "description": "CEILING FRAMING TO WALL",
+            "hardware": "A35 or LTP4 on Other Side @ 48\" o.c.",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: FLOOR AT EXT. WALL",
+            "hardware": "Upper SW Transfer per Sched. (LTP5, SDS)",
+            "lumber_sizes": []
+          },
+          {
+            "description": "DECK JOISTS CANTILEVER",
+            "hardware": "Nail DJ to Solid Filler w/ Min. (3) rows of (3) 10d Backspan Per Plan",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: FLUSH BEAM AT WALL",
+            "hardware": "SW Transfer per Sched. (SDS, A35)",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER TO WSWH",
+            "hardware": "Simpson Strong Wall per Plan. Install per Mfr. Specs. & ICC-ESR-2652",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: FLOOR AT WALL BLW.",
+            "hardware": "SW Transfer per Sched. (LTP4, A35)",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: FLOOR FRAMING STEP",
+            "hardware": "LTP4 (or A35 Other Side) per Lower SW Sched.",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER AT CEILING",
+            "hardware": "16d or SDS Screws per SW Schedule",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER TO WSWH",
+            "hardware": "A35 (or LTP4 Other Side) per @ 48\" o.c.",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: DECK PARAPET",
+            "hardware": "A35 per SW Schedule (48\" o.c. @ Non-Shearwall)",
+            "lumber_sizes": [
+              "2x10 D.F. #2 @ 16\" oc."
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "A35",
+            "description": "Framing angle",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "LTP4",
+            "description": "Framing angle",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SDS",
+            "description": "Screws",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "WSWH-TP",
+            "description": "Simpson Strong Wall",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "MSTA24",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "MSTA30",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "H8",
+            "description": "Clip",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 63,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "BEAM AT CEILING",
+            "hardware": "2x Ledger w/ (2)-SDS\u00bcx4\" @ Ea. Stud @ Ceiling Framing Where Occurs, A35 @ 48\" o.c.",
+            "lumber_sizes": [
+              "2x",
+              "2x6"
+            ]
+          },
+          {
+            "description": "DECK AT EXT. WALL",
+            "hardware": "2x Blkg. w/ 16d to Match BN, Deck BN to Blkg. (4) 10d, Min.",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "STEEL BEAM TO WOOD BEAM",
+            "hardware": "\u00bc\" x 6\" x 12\" End PL, (2) \u215d\"\u00d8 Thru Bolts",
+            "lumber_sizes": []
+          },
+          {
+            "description": "STAIR STRINGER AT LANDING BEAM",
+            "hardware": "Solid Filler Bolted Thru Beam w/ 1/2\" MB @ 48\" o.c.",
+            "lumber_sizes": []
+          },
+          {
+            "description": "UPPER STRINGER TO FRAMING",
+            "hardware": "5/8\" Thru Bolt w/ Washers Against All wood Surfaces",
+            "lumber_sizes": []
+          },
+          {
+            "description": "LOWER STRINGER TO FRAMING",
+            "hardware": "5/8\" Thru Bolt w/ Washers Against All wood Surfaces",
+            "lumber_sizes": []
+          },
+          {
+            "description": "DRAG STRAP TO WALL",
+            "hardware": "Strap 'N' 10d, CS14, CMSTC16, CMST14, CMST12",
+            "lumber_sizes": [
+              "2x",
+              "(2)2x",
+              "(2)2x / 4x"
+            ]
+          },
+          {
+            "description": "DRAG AT STEP IN ROOF",
+            "hardware": "HDU2 w/ 2x2x\u00bc\" Plate Washer",
+            "lumber_sizes": []
+          },
+          {
+            "description": "SHEAR TRANSFER: DECK PARAPET",
+            "hardware": "2x Ledger w/ (4) \u00bc\" x 3\u00bd\" SDS Screws into Each Stud @ 16\" o.c.",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "SHEAR TRANSFER: ROOF DECK",
+            "hardware": "A35 or LTP4 per SW Sched.",
+            "lumber_sizes": [
+              "2x"
+            ]
+          },
+          {
+            "description": "SHEARWALL HOLDOWN TO HDR.",
+            "hardware": "Holdown and Post per Plan, Strap per Plan",
+            "lumber_sizes": []
+          },
+          {
+            "description": "STRAP HOLDOWN TO BELOW",
+            "hardware": "Simpson Strap Holdown per Plan",
+            "lumber_sizes": []
+          },
+          {
+            "description": "HOLDOWN AT WOOD BEAM",
+            "hardware": "3/8\" Thick x 3-1/2\" Square Plate Washer",
+            "lumber_sizes": []
+          },
+          {
+            "description": "DRAG AT ROOF STEP",
+            "hardware": "Strap per Plan, Post to Top Plates",
+            "lumber_sizes": []
+          },
+          {
+            "description": "INTERMEDIATE STRAP TO SHEARWALL",
+            "hardware": "Strap 'N' 10d/16d",
+            "lumber_sizes": [
+              "4x"
+            ]
+          },
+          {
+            "description": "STEP IN TOP PLATES",
+            "hardware": "Strap 'N' 10d",
+            "lumber_sizes": [
+              "2x",
+              "(2)2x",
+              "(2)2x / 4x"
+            ]
+          },
+          {
+            "description": "DRAG STRAP TO BEAM",
+            "hardware": "Strap 'N' 10d/16d",
+            "lumber_sizes": []
+          },
+          {
+            "description": "STEEL GUARDRAIL CONNECTION",
+            "hardware": "\u215c\"\u00d8 x 6\" Lag Screws, 4\" Embed, Simpson A35 Top & Bot. ea. End",
+            "lumber_sizes": [
+              "3x",
+              "6x8"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "SDS\u00bcx4\"",
+            "description": "Screw for ledger connection",
+            "qty_mentioned": 2
+          },
+          {
+            "model": "A35",
+            "description": "Framing angle",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "16d",
+            "description": "Nail for blocking",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "10d",
+            "description": "Nail for deck blocking",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "HDU2",
+            "description": "Holdown unit",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "CS14",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "CMSTC16",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "CMST14",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "CMST12",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "LTP4",
+            "description": "Framing angle",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "HSS2x2x3/16",
+            "description": "Guardrail post",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "HSS2x2x3/16",
+            "description": "Top rail",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Contractor Option to Place Strap Above Sheathing If Desired",
+          "All Exposed Welds to be Ground Smooth"
+        ],
+        "notes": [
+          "All Straps by Simpson, See Catalogue for Additional Detail.",
+          "Use Minimum End Length Per Table Below UNO per Plan.",
+          "All Straps Fully Nailed into Post."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 64,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "P.T. 2x10 Ledger to Wall w/ 1/2\" x 4\" Lags @ 24\" o.c. Staggered",
+            "hardware": "1/2\" x 4\" Lags",
+            "lumber_sizes": [
+              "P.T. 2x10"
+            ]
+          },
+          {
+            "description": "Inverted Simpson \"PCZ\" to Fit King Post per Plan",
+            "hardware": "Simpson \"PCZ\"",
+            "lumber_sizes": []
+          },
+          {
+            "description": "DTT2Z @ 48\" o.c. Install in 2nd Bay Where Frmg. Parallel.",
+            "hardware": "DTT2Z",
+            "lumber_sizes": []
+          },
+          {
+            "description": "HSS2x2x3/16 Guardrail Post @ 4'-0\" o.c. Max.",
+            "hardware": "HSS2x2x3/16",
+            "lumber_sizes": []
+          },
+          {
+            "description": "HDU8 w/ \u215d\" Dia. Threaded Rod to \u215c\"x4\" Pl. Washer",
+            "hardware": "HDU8, \u215d\" Dia. Threaded Rod, \u215c\"x4\" Pl. Washer",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "CS14",
+            "description": "Strap",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "CMSTC16",
+            "description": "Strap",
+            "qty_mentioned": 25
+          },
+          {
+            "model": "CMST14",
+            "description": "Strap",
+            "qty_mentioned": 28
+          },
+          {
+            "model": "CMST12",
+            "description": "Strap",
+            "qty_mentioned": 37
+          },
+          {
+            "model": "A35",
+            "description": "Shear Transfer Hardware",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "LTP4",
+            "description": "Shear Transfer Hardware",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "LTP5",
+            "description": "Shear Transfer Hardware",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "SDS",
+            "description": "Shear Transfer Hardware",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "DTT2Z",
+            "description": "Guardrail Connection",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "HDU8",
+            "description": "Holdown",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "MSTA18",
+            "description": "Strap",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Condition Sim. @ Walls w/ Sloping TP",
+          "Window & Shear Wall Pier Quantity & Configuration May Vary from that Shown",
+          "Notify EOR of any Revision to Opening Size and/or Location"
+        ],
+        "notes": [
+          "Do not scale these drawings. Refer to architectural plans for all dimensions.",
+          "All Steps, Waterproofing, Flashing, and Finishes Per Architecturals"
+        ]
+      },
+      "method": "text"
+    }
+  ],
+  "_ocr_hardware_counts": {
+    "WSWH24": 3,
+    "A35": 30,
+    "LTP4": 23,
+    "WSWH18": 3,
+    "WSWH12": 3,
+    "HDU4": 5,
+    "HDU11": 9,
+    "HDU14": 5,
+    "CMSTC16": 24,
+    "MSTC16": 24,
+    "HDU8": 7,
+    "CMST14": 14,
+    "CMST12": 16,
+    "CS14": 19,
+    "HDU2": 5,
+    "SSTB16": 1,
+    "SSTB20": 1,
+    "SSTB24": 2,
+    "SSTB28": 2,
+    "CS16": 6,
+    "HDU5": 1
+  },
+  "hardware_by_phase": {
+    "foundation": [
+      {
+        "model": "HDU4",
+        "qty": 5,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU8",
+        "qty": 7,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU11",
+        "qty": 9,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU14",
+        "qty": 5,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU2",
+        "qty": 5,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU5",
+        "qty": 1
+      },
+      {
+        "model": "SSTB16",
+        "qty": 1
+      },
+      {
+        "model": "SSTB20",
+        "qty": 1
+      },
+      {
+        "model": "SSTB24",
+        "qty": 2
+      },
+      {
+        "model": "SSTB28",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SB1x30",
+        "qty": 2
+      },
+      {
+        "model": "SSTB28L",
+        "qty": 1
+      }
+    ],
+    "floor_framing": [
+      {
+        "model": "CS14",
+        "qty": 6
+      },
+      {
+        "model": "CMSTC16",
+        "qty": 6
+      },
+      {
+        "model": "CMST14",
+        "qty": 2
+      },
+      {
+        "model": "CMST12",
+        "qty": 2
+      },
+      {
+        "model": "HDU4",
+        "qty": 4
+      },
+      {
+        "model": "HDU8",
+        "qty": 2
+      },
+      {
+        "model": "HDU11",
+        "qty": 2
+      },
+      {
+        "model": "HDU14",
+        "qty": 4
+      },
+      {
+        "model": "HDU19",
+        "qty": 2
+      },
+      {
+        "model": "EPC4",
+        "qty": 4
+      },
+      {
+        "model": "EPC6",
+        "qty": 4
+      },
+      {
+        "model": "ECC",
+        "qty": 3
+      },
+      {
+        "model": "ECCQ",
+        "qty": 2
+      },
+      {
+        "model": "CC66",
+        "qty": 1
+      },
+      {
+        "model": "WSWH24x20",
+        "qty": 1
+      },
+      {
+        "model": "WSWH24x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH18x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH12x10",
+        "qty": 1
+      }
+    ],
+    "wall_framing": [
+      {
+        "model": "A35",
+        "qty": 30,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CMSTC16",
+        "qty": 25
+      },
+      {
+        "model": "CMST14",
+        "qty": 28
+      },
+      {
+        "model": "CMST12",
+        "qty": 37
+      },
+      {
+        "model": "LTP4",
+        "qty": 23,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "MSTC16",
+        "qty": 24,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CS14",
+        "qty": 19,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "CS16",
+        "qty": 6,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "roof_framing": [
+      {
+        "model": "WSWH24x10",
+        "qty": 2
+      },
+      {
+        "model": "WSWH18x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH12x10",
+        "qty": 1
+      }
+    ],
+    "general": [
+      {
+        "model": "HD19",
+        "qty": 1
+      },
+      {
+        "model": "SDS\u00bcx4\"",
+        "qty": 2
+      },
+      {
+        "model": "WSWH24",
+        "qty": 3,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "WSWH18",
+        "qty": 3,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "WSWH12",
+        "qty": 3,
+        "qty_source": "ocr_callout"
+      }
+    ]
+  },
+  "quantities": {
+    "total_sqft": 3395,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 15,
+        "base_qty": 125,
+        "waste_pct": 10,
+        "estimated_qty": 138,
+        "estimated": false,
+        "note": "from plan extraction"
+      },
+      {
+        "size": "2x6 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 9,
+        "base_qty": 13,
+        "waste_pct": 10,
+        "estimated_qty": 15,
+        "estimated": false,
+        "note": "from plan extraction"
+      },
+      {
+        "size": "11-7/8 TJI-210",
+        "spacing_in": 16,
+        "span_ft": 47,
+        "base_qty": 55,
+        "waste_pct": 10,
+        "estimated_qty": 60,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2x10 PT D.F. #2",
+        "spacing_in": 12,
+        "span_ft": 47,
+        "base_qty": 72,
+        "waste_pct": 10,
+        "estimated_qty": 80,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 12\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 303,
+        "stud_length_ft": 10,
+        "base_qty": 500,
+        "waste_pct": 10,
+        "estimated_qty": 550,
+        "estimated": true,
+        "note": "estimated from 3395 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 454,
+        "stud_length_ft": 10,
+        "base_qty": 750,
+        "waste_pct": 10,
+        "estimated_qty": 825,
+        "estimated": true,
+        "note": "estimated from 3395 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 107,
+        "waste_pct": 10,
+        "estimated_qty": 117,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 69,
+        "waste_pct": 10,
+        "estimated_qty": 75,
+        "estimated": true,
+        "note": "estimated from 3395 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 138,
+        "waste_pct": 10,
+        "estimated_qty": 152,
+        "estimated": true,
+        "note": "estimated from 3395 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [
+      {
+        "hanger": "ITS",
+        "size": "11-7/8 TJI-210",
+        "spacing_in": 16.0,
+        "base_qty": 109,
+        "waste_pct": 15,
+        "estimated_qty": 126,
+        "estimated": true,
+        "note": "estimated from 3395 sqft @ 16.0\" O.C., 2 ends/member (floor)"
+      },
+      {
+        "hanger": "A35",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 157,
+        "waste_pct": 15,
+        "estimated_qty": 181,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 2: 40.5 lf @ 12\" o.c.; type 4: 31 lf @ 12\" o.c.; type 1: 11 lf @ 12\" o.c.; type 2: 11 lf @ 12\" o.c.; type 3: 11 lf @ 12\" o.c.; type 4: 11 lf @ 12\" o.c.; type 1: 18 lf @ 24\" o.c.; type 1: 20 lf @ 24\" o.c.; type 1: 28 lf @ 24\" o.c.; type 2: 3.5 lf @ 24\" o.c.; type 3: 11 lf @ 24\" o.c.)"
+      },
+      {
+        "hanger": "LTP4",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 24,
+        "waste_pct": 15,
+        "estimated_qty": 28,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 2: 15.5 lf @ 16\" o.c.; type 2: 15 lf @ 16\" o.c.)"
+      }
+    ],
+    "rafters": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 24,
+        "span_ft": 47,
+        "base_qty": 37,
+        "waste_pct": 10,
+        "estimated_qty": 41,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 24\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "11 7/8\" TJI 230",
+        "spacing_in": 12,
+        "span_ft": 47,
+        "base_qty": 72,
+        "waste_pct": 10,
+        "estimated_qty": 80,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 12\" O.C.",
+        "member_label": "Rafters"
+      }
+    ],
+    "beams": [
+      {
+        "size": "3-1/2\"x11-7/8\" LVL",
+        "span_ft": 14.5,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "5-1/4\"x11-7/8\" LVL",
+        "span_ft": 20,
+        "base_qty": 3,
+        "waste_pct": 10,
+        "estimated_qty": 4,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "5-1/4\"x9-1/2\" LVL",
+        "span_ft": 12,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "3-1/2\"x14\" LVL",
+        "span_ft": 11,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x12",
+        "span_ft": 13,
+        "base_qty": 6,
+        "waste_pct": 10,
+        "estimated_qty": 7,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x12",
+        "span_ft": 16,
+        "base_qty": 2,
+        "waste_pct": 10,
+        "estimated_qty": 3,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x10",
+        "span_ft": 15,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x8",
+        "span_ft": 10,
+        "base_qty": 6,
+        "waste_pct": 10,
+        "estimated_qty": 7,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x6",
+        "span_ft": 8,
+        "base_qty": 3,
+        "waste_pct": 10,
+        "estimated_qty": 4,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x10",
+        "span_ft": 14,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x8",
+        "span_ft": 9,
+        "base_qty": 5,
+        "waste_pct": 10,
+        "estimated_qty": 6,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x6",
+        "span_ft": 8,
+        "base_qty": 3,
+        "waste_pct": 10,
+        "estimated_qty": 4,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      }
+    ],
+    "concrete": {
+      "base_qty": 12,
+      "waste_pct": 8,
+      "estimated_qty": 13,
+      "estimated": true,
+      "note": "11.25 CY extracted from plans + 8% waste allowance"
+    }
+  }
+}

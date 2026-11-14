@@ -1,0 +1,1969 @@
+{
+  "project": {
+    "name": "WHALEON RESIDENCE",
+    "address": "364 E. PENTAGON ST. ALTADENA, CA 91001",
+    "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+    "structural_engineer": "Aram Arakelyan",
+    "total_sqft": 0,
+    "sheet_list": [
+      {
+        "sheet_no": "S-1.0",
+        "title": "STRUCTURAL NOTES"
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "P1",
+        "width_in": 18,
+        "depth_in": 18,
+        "top_rf": "",
+        "bottom_rf": "3-#4 EACH WAY",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "P2",
+        "width_in": 24,
+        "depth_in": 24,
+        "top_rf": "",
+        "bottom_rf": "3-#4 EACH WAY",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "P3",
+        "width_in": 30,
+        "depth_in": 24,
+        "top_rf": "",
+        "bottom_rf": "4-#4 EACH WAY",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "P4",
+        "width_in": 54,
+        "depth_in": 24,
+        "top_rf": "5-#4 T&B",
+        "bottom_rf": "5-#4 T&B",
+        "stirrups": "",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 10.5,
+    "total_lf": 0,
+    "anchor_bolts": {
+      "size": "5/8\"\u00d8",
+      "spacing_in": 48,
+      "qty": 0
+    },
+    "hold_downs": [],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "floor_framing": {
+    "joists": [],
+    "beams": [],
+    "posts": [],
+    "blocking": {},
+    "hardware": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "wall_framing": {
+    "exterior_walls": {
+      "linear_feet": 0,
+      "stud_size": "",
+      "stud_spacing_in": 0,
+      "height_ft": 0
+    },
+    "interior_walls": {},
+    "headers": [
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "",
+        "span_ft": 0,
+        "qty": 0
+      }
+    ],
+    "sheathing": {},
+    "hardware": [],
+    "shearwall_types": [
+      {
+        "type": "A",
+        "total_lf": 125.25,
+        "_page": 68
+      },
+      {
+        "type": "B",
+        "total_lf": 29.75,
+        "_page": 68
+      },
+      {
+        "type": "C",
+        "total_lf": 10.25,
+        "_page": 68
+      },
+      {
+        "type": "D",
+        "total_lf": 5.75,
+        "_page": 68
+      },
+      {
+        "type": "A",
+        "total_lf": 73.75,
+        "_page": 69
+      },
+      {
+        "type": "B",
+        "total_lf": 51.0,
+        "_page": 69
+      },
+      {
+        "type": "D",
+        "total_lf": 12.75,
+        "_page": 69
+      }
+    ],
+    "shearwall_schedule": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "roof_framing": {
+    "rafters": [
+      {
+        "size": "2x12",
+        "spacing_in": 24,
+        "span_ft": 15.5,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2-2x10",
+        "spacing_in": 0,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x12",
+        "spacing_in": 24,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "ridge_beam": {
+      "size": "",
+      "linear_feet": 0
+    },
+    "hip_valley": [],
+    "sheathing": {},
+    "hardware": [
+      {
+        "model": "HDU2",
+        "qty": 4
+      },
+      {
+        "model": "HDU4",
+        "qty": 8
+      },
+      {
+        "model": "ECCQ",
+        "qty": 6
+      },
+      {
+        "model": "CCQ",
+        "qty": 4
+      },
+      {
+        "model": "MST48",
+        "qty": 4
+      }
+    ],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": false
+  },
+  "framing_details": [
+    {
+      "description": "Sump pump connection detail",
+      "hardware": "PVC Schedule 40",
+      "lumber_sizes": []
+    },
+    {
+      "model": "NDS 5 Inch Pro Series",
+      "description": "Drain Kit With Metal Grate",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "Zoeller",
+      "description": "Sewage Waste Series Submersible Sewage Pumps",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "Metal 'L' flashing at top of stucco wall",
+      "hardware": "Stainless steel flashing",
+      "lumber_sizes": [
+        "2x12",
+        "2x10",
+        "2x6"
+      ]
+    },
+    {
+      "model": "ASTM NO. 8 OR NO. 9",
+      "description": "Chip stone bedding layer",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "ASTM NO. 57",
+      "description": "Clear stone",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Metal 'L' flashing at top of stucco wall - 1/2\" reveal to soffit",
+      "hardware": "Exposed fasteners with an EPDM seal",
+      "lumber_sizes": [
+        "2x6 wall framing",
+        "2x8 floor framing",
+        "2x4 wall framing",
+        "2x pressure treated sill"
+      ]
+    },
+    {
+      "model": "EPDM seal",
+      "description": "Exposed fasteners with an EPDM seal on a regular spacing",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Painted metal fascia panel attach with VHB tape",
+      "hardware": "VHB tape",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Galvalume fascia panel attached with countersunk screws",
+      "hardware": "Countersunk screws",
+      "lumber_sizes": []
+    },
+    {
+      "model": "Grace Ultra",
+      "description": "Self-sealing roof underlayment",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "Tyvek Stucco Wrap",
+      "description": "Vapor barrier behind wall finish",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Aluminum angle painted to match window frame with continuous sealant at frame",
+      "hardware": "#6-32 316\" pan head screw installed per window manufacturer",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Wood blocking aluminum window frame insulated glazing unit plywood infill panel roof rafter sealant blocking sister to rafter as required for window head attachment",
+      "hardware": "",
+      "lumber_sizes": [
+        "5/8\" wood blocking"
+      ]
+    },
+    {
+      "model": "#6-32 316\" pan head screw",
+      "description": "Installed per window manufacturer",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Aluminum clad wood door with insulated glazing unit and sealant",
+      "hardware": "Jeld Wen Siteline",
+      "lumber_sizes": [
+        "4X HEADER"
+      ]
+    },
+    {
+      "description": "Aluminum sliding patio door with sill pan blocking",
+      "hardware": "Western 7900",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Wood clad aluminum pocket door with interlock profile",
+      "hardware": "Panda WTS.31",
+      "lumber_sizes": []
+    },
+    {
+      "model": "Allweather 8100",
+      "description": "Aluminum clad wood door",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "Jeld Wen Siteline",
+      "description": "Site mulled sidelite window",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "Panda WTS.31",
+      "description": "Wood clad aluminum pocket door",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "Western 7900",
+      "description": "Aluminum sliding patio door",
+      "qty_mentioned": 0
+    },
+    {
+      "model": "E8005",
+      "description": "Aluminum door",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Sister to rafter as required for window head attachment",
+      "hardware": "",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Stainless steel glazing clip fastener",
+      "hardware": "Stainless steel glazing clip",
+      "lumber_sizes": [
+        "2X",
+        "4X"
+      ]
+    },
+    {
+      "model": "",
+      "description": "Stainless steel glazing clip",
+      "qty_mentioned": 0
+    },
+    {
+      "description": "Typical Light Beam to Post Connector",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "4x4",
+        "6x6"
+      ]
+    },
+    {
+      "description": "Typical Wall Header Connection",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "description": "Typical Hanger Framing",
+      "hardware": "Hangers",
+      "lumber_sizes": [
+        "2x10",
+        "2x12"
+      ]
+    },
+    {
+      "model": "H1",
+      "description": "Hurricane Tie",
+      "qty_mentioned": 10
+    },
+    {
+      "model": "A35",
+      "description": "Framing Angle",
+      "qty_mentioned": 20
+    },
+    {
+      "description": "Roof beam to ceiling beam support",
+      "hardware": "Simpson HUCQ410",
+      "lumber_sizes": [
+        "4x10",
+        "4x12"
+      ]
+    },
+    {
+      "description": "Shear wall to roof joists",
+      "hardware": "Simpson LUS26",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Drag strap @ top plate to beam",
+      "hardware": "Simpson MSTC",
+      "lumber_sizes": [
+        "2x4",
+        "2x6"
+      ]
+    },
+    {
+      "model": "Simpson HUCQ410",
+      "description": "Heavy duty hanger",
+      "qty_mentioned": 3
+    },
+    {
+      "model": "Simpson LUS26",
+      "description": "Joist hanger",
+      "qty_mentioned": 5
+    },
+    {
+      "model": "Simpson MSTC",
+      "description": "Strap tie",
+      "qty_mentioned": 2
+    },
+    {
+      "description": "Heavy beam hanger to concrete/CMU wall",
+      "hardware": "Heavy beam hanger",
+      "lumber_sizes": [
+        "4x12"
+      ]
+    },
+    {
+      "description": "Steel post base connection over pad footing",
+      "hardware": "Steel post base",
+      "lumber_sizes": []
+    },
+    {
+      "description": "Offset floor joist to girder",
+      "hardware": "Joist hanger",
+      "lumber_sizes": [
+        "2x10"
+      ]
+    },
+    {
+      "model": "Simpson HUCQ410",
+      "description": "Heavy beam hanger",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "Simpson ABU44",
+      "description": "Steel post base",
+      "qty_mentioned": 1
+    },
+    {
+      "model": "Simpson LUS210",
+      "description": "Joist hanger",
+      "qty_mentioned": 1
+    },
+    {
+      "description": "Hold down into CMU wall",
+      "hardware": "Simpson HDU8",
+      "lumber_sizes": [
+        "4x4"
+      ]
+    },
+    {
+      "description": "Floor over CMU retaining wall",
+      "hardware": "Simpson LUS26",
+      "lumber_sizes": [
+        "2x6"
+      ]
+    },
+    {
+      "description": "Shear wall to offset floor over CMU",
+      "hardware": "Simpson A35",
+      "lumber_sizes": [
+        "2x4"
+      ]
+    },
+    {
+      "model": "Simpson HDU8",
+      "description": "Hold down",
+      "qty_mentioned": 3
+    },
+    {
+      "model": "Simpson LUS26",
+      "description": "Joist hanger",
+      "qty_mentioned": 5
+    },
+    {
+      "model": "Simpson A35",
+      "description": "Framing angle",
+      "qty_mentioned": 8
+    }
+  ],
+  "simpson_hardware": [
+    {
+      "model": "HDU2",
+      "qty": 4
+    },
+    {
+      "model": "HDU4",
+      "qty": 8
+    },
+    {
+      "model": "HDU8",
+      "qty": 3
+    },
+    {
+      "model": "ECCQ",
+      "qty": 6
+    },
+    {
+      "model": "CCQ",
+      "qty": 4
+    },
+    {
+      "model": "MST48",
+      "qty": 4
+    },
+    {
+      "model": "H1",
+      "qty": 10
+    },
+    {
+      "model": "A35",
+      "qty": 20
+    },
+    {
+      "model": "HUCQ410",
+      "qty": 3
+    },
+    {
+      "model": "LUS26",
+      "qty": 5
+    },
+    {
+      "model": "ABU44",
+      "qty": 1
+    },
+    {
+      "model": "LUS210",
+      "qty": 1
+    },
+    {
+      "model": "HDU11",
+      "qty": 3,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU14",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "HDU5",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "LTP4",
+      "qty": 5,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "LSTA24",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "LSTA36",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "SSTB24",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    }
+  ],
+  "lumber_specs": [],
+  "concrete_specs": [],
+  "nailing_schedule": [],
+  "waste_factors": {},
+  "notes": [],
+  "_pages": [
+    {
+      "page": 3,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 8,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Sump pump connection detail",
+            "hardware": "PVC Schedule 40",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "NDS 5 Inch Pro Series",
+            "description": "Drain Kit With Metal Grate",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "Zoeller",
+            "description": "Sewage Waste Series Submersible Sewage Pumps",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Install with 2\" min. splash block",
+          "Ensure proper venting for sump pump"
+        ],
+        "notes": [
+          "Ensure compliance with ADA standards for drain installation",
+          "Refer to technical specifications for detailed installation instructions"
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 9,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 10,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 11,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 12,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 13,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 18,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 19,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 20,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 22,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 23,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 24,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 26,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 31,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E PENTAGON STREET ALTADENA, CA 91001",
+        "architect": "ANAND DEVARAJAN ARCHITECTURE INC.",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "CRAWL SPACE AND GROUND FLOOR FOUNDATIONS SHOWN ON CELLAR PLAN FOR ILLUSTRATIVE PURPOSES.",
+          "CRAWLS SPACE GRADE AREAS COVER WITH CLASS 1 VAPOR RETARDER",
+          "THE PANEL OR SUBPANEL SHALL PROVIDE CAPACITY TO INSTALL A 40-AMPERE MINIMUM DEDICATED BRANCH CIRCUIT AND SPACE(S) RESERVED TO PERMIT INSTALLATION OF A BRANCH CIRCUIT OVERCURRENT PROTECTIVE DEVICE",
+          "THE SERVICE PANEL OR SUBPANEL CIRCUIT DIRECTORY SHALL IDENTIFY THE OVERCURRENT PROTECTIVE DEVICE SPACE(S) RESERVED FOR FUTURE EV CHARGING AS \"EV CAPABLE\". THE RACEWAY TERMINATION SHALL BE BE PERMANENT AND VISIBLE MARKED \"EV CAPABLE\"",
+          "A MINIMUM OF FOUR BRANCH CIRCUITS SHALL BE IDENTIFIED AND HAVE THEIR SOURCE OF SUPPLY COLLOCATED AT A SINGLE PANELBOARD SUITABLE TO BE SUPPLIED BY THE ESS. AT LEAST ONE CIRCUIT SHALL SUPPLY THE REFRIGERATOR, ONE LIGHTING CIRCUIT SHALL BE LOCATED NEAR THE PRIMARY EGRESS AND AT LEAST ONE CIRCUIT SHALL SUPPLY A SLEEPING ROOM RECEPTACLE OUTLET.",
+          "CIVIL WORK, INCLUDING ANY UTILITY TRENCH INCOMING & OUTGOING SERVICES & RAINWATER CATCHMENT SYSTEMS TO BE DESIGN BUILD BY CONTRACTOR",
+          "SOIL CUT FROM NEW FOUNDATIONS TO BE USED IN FILL FOR ELEVATED SLABS AND COURTYARD (ALL SOIL TO BE COMPACTED PER STRUCTURAL DESIGN REQUIREMENTS)",
+          "FOUNDATION DESIGN FOR REFERENCE ONLY - SEE STRUCTURAL",
+          "CONTRACTOR TO COORDINATE PENETRATIONS THROUGH NEW AND EXISTING FOUNDATION WALLS FOR GAS, SEWER, & SUPPLY WATER DISTRIBUTION, AND HVAC ROUTING. REFER TO AS-1, AS-2, AS-3 & AS-4 FOR CONCEPTUAL COORDINATION DIAGRAM.",
+          "FOOTING FOR PLANTERS, FENCES & SITE WALLS ARE FOR REFERENCE ONLY AND SHOULD BE DESIGN-BUILD BY CONTRACTOR",
+          "SMOKE ALARM SHALL BE INTERCONNECTED HARD-WIRED WITH BATTERY BACKUP AND SHALL BE INSTALLED IN ACCORDANCE WITH NFPA 72.",
+          "CARBON MONOXIDE ALARM SHALL BE INTERCONNECTED HARD-WIRED WITH BATTERY BACKUP.",
+          "THE SERVICE PANEL OR SUBPANEL CIRCUIT DIRECTORY SHALL IDENTIFY THE OVERCURRENT PROTECTIVE DEVICE SPACE(S) RESERVED FOR FUTURE EV CHARGING AS 'EV CAPABLE'. THE RACEWAY TERMINATION SHALL BE BE PERMANENT AND VISIBLE MARKED 'EV CAPABLE'"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 33,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [],
+        "ridge_beam": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [],
+        "notes": [
+          "Architectural Roof Plan (Sheet A2-3); structural roof framing sizes, rafter schedules, ridge beam dimensions, and hardware/hanger specifications are not shown on this drawing."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "roof_width_ft": 25.85
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 43,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "shearwall_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 44,
+      "category": "wall_framing",
+      "data": {
+        "exterior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "interior_walls": {
+          "linear_feet": 0,
+          "stud_size": "",
+          "stud_spacing_in": 0,
+          "height_ft": 0
+        },
+        "headers": [
+          {
+            "size": "",
+            "span_ft": 0,
+            "qty": 0
+          }
+        ],
+        "sheathing": {
+          "type": "",
+          "thickness": "",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [],
+        "shearwall_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 45,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Metal 'L' flashing at top of stucco wall",
+            "hardware": "Stainless steel flashing",
+            "lumber_sizes": [
+              "2x12",
+              "2x10",
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "ASTM NO. 8 OR NO. 9",
+            "description": "Chip stone bedding layer",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "ASTM NO. 57",
+            "description": "Clear stone",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Unvented attic & unvented enclosed rafter assemblies provided per R806.5.1.2",
+          "1\" rigid R-5 insulation board (air impermeable) required per Table R806.5 in CA Climate Zone 9"
+        ],
+        "notes": [
+          "Footing and cellar wall design per structural",
+          "See A4-2.1 for details",
+          "See A4-3.1 for details",
+          "See A4-3.2 for details",
+          "Wall finish per plans"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 46,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Metal 'L' flashing at top of stucco wall - 1/2\" reveal to soffit",
+            "hardware": "Exposed fasteners with an EPDM seal",
+            "lumber_sizes": [
+              "2x6 wall framing",
+              "2x8 floor framing",
+              "2x4 wall framing",
+              "2x pressure treated sill"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "EPDM seal",
+            "description": "Exposed fasteners with an EPDM seal on a regular spacing",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [
+          "Unvented attic & unvented enclosed rafter assemblies provided per R806.5.1.2",
+          "1\" rigid R-5 insulation board (air impermeable) required per Table R806.5 in CA Climate Zone 9"
+        ],
+        "notes": [
+          "R-35 roof assembly + exterior R-6 required for Title 24 compliance",
+          "Footing and foundation wall design per structural",
+          "Finish grade varies sloped 2% away from foundation"
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 47,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Painted metal fascia panel attach with VHB tape",
+            "hardware": "VHB tape",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Galvalume fascia panel attached with countersunk screws",
+            "hardware": "Countersunk screws",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Grace Ultra",
+            "description": "Self-sealing roof underlayment",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "Tyvek Stucco Wrap",
+            "description": "Vapor barrier behind wall finish",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 48,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Aluminum angle painted to match window frame with continuous sealant at frame",
+            "hardware": "#6-32 316\" pan head screw installed per window manufacturer",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Wood blocking aluminum window frame insulated glazing unit plywood infill panel roof rafter sealant blocking sister to rafter as required for window head attachment",
+            "hardware": "",
+            "lumber_sizes": [
+              "5/8\" wood blocking"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "#6-32 316\" pan head screw",
+            "description": "Installed per window manufacturer",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 49,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Aluminum clad wood door with insulated glazing unit and sealant",
+            "hardware": "Jeld Wen Siteline",
+            "lumber_sizes": [
+              "4X HEADER"
+            ]
+          },
+          {
+            "description": "Aluminum sliding patio door with sill pan blocking",
+            "hardware": "Western 7900",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Wood clad aluminum pocket door with interlock profile",
+            "hardware": "Panda WTS.31",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Allweather 8100",
+            "description": "Aluminum clad wood door",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "Jeld Wen Siteline",
+            "description": "Site mulled sidelite window",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "Panda WTS.31",
+            "description": "Wood clad aluminum pocket door",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "Western 7900",
+            "description": "Aluminum sliding patio door",
+            "qty_mentioned": 0
+          },
+          {
+            "model": "E8005",
+            "description": "Aluminum door",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 57,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Sister to rafter as required for window head attachment",
+            "hardware": "",
+            "lumber_sizes": []
+          }
+        ],
+        "hardware": [],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 58,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Stainless steel glazing clip fastener",
+            "hardware": "Stainless steel glazing clip",
+            "lumber_sizes": [
+              "2X",
+              "4X"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "",
+            "description": "Stainless steel glazing clip",
+            "qty_mentioned": 0
+          }
+        ],
+        "special_conditions": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 67,
+      "category": "schedules",
+      "data": {
+        "project_name": "WHALEON RESIDENCE",
+        "project_address": "364 E. PENTAGON ST. ALTADENA, CA 91001",
+        "architect": "",
+        "structural_engineer": "Aram Arakelyan",
+        "total_sqft": 0,
+        "sheet_list": [
+          {
+            "sheet_no": "S-1.0",
+            "title": "STRUCTURAL NOTES"
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 68,
+      "category": "foundation",
+      "data": {
+        "footing_types": [
+          {
+            "type": "P1",
+            "width_in": 18,
+            "depth_in": 18,
+            "top_rf": "",
+            "bottom_rf": "3-#4 EACH WAY",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "P2",
+            "width_in": 24,
+            "depth_in": 24,
+            "top_rf": "",
+            "bottom_rf": "3-#4 EACH WAY",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "P3",
+            "width_in": 30,
+            "depth_in": 24,
+            "top_rf": "",
+            "bottom_rf": "4-#4 EACH WAY",
+            "stirrups": "",
+            "linear_feet": 0
+          },
+          {
+            "type": "P4",
+            "width_in": 54,
+            "depth_in": 24,
+            "top_rf": "5-#4 T&B",
+            "bottom_rf": "5-#4 T&B",
+            "stirrups": "",
+            "linear_feet": 0
+          }
+        ],
+        "concrete_cubic_yards": 10.5,
+        "anchor_bolts": {
+          "size": "5/8\"\u00d8",
+          "spacing_in": 48,
+          "qty": 0
+        },
+        "hold_downs": [
+          {
+            "model": "HDU2",
+            "qty": 0
+          },
+          {
+            "model": "HDU4",
+            "qty": 0
+          },
+          {
+            "model": "HDU5",
+            "qty": 0
+          },
+          {
+            "model": "HDU8",
+            "qty": 0
+          },
+          {
+            "model": "HDU11",
+            "qty": 0
+          },
+          {
+            "model": "HDU14",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "A",
+            "total_lf": 125.25
+          },
+          {
+            "type": "B",
+            "total_lf": 29.75
+          },
+          {
+            "type": "C",
+            "total_lf": 10.25
+          },
+          {
+            "type": "D",
+            "total_lf": 5.75
+          }
+        ],
+        "notes": [
+          "ALL FOOTINGS SHALL BE FOUNDED INTO UNDISTURBED OR 90% COMPACTED SOIL. ALL FOOTINGS SHALL BE DESIGNED FOR EXPANSIVE SOIL CONDITION UNLESS NOTED OTHERWISE BY A SOIL REPORT APPROVED BY A GRADING DIVISION.",
+          "NEW CONTINUOUS FOOTING w/STEM 2500 PSI CONCRETE.",
+          "NEW CONTINUOUS FOOTING 2500 PSI CONCRETE.",
+          "NEW PAD/UNDERPIN FOOTING 2500 PSI CONCRETE.",
+          "ALL ANCHOR BOLTS TO UTILIZE 3\"x3\"x1/4\" SQ. PLATE WASHERS.",
+          "MINIMUM 2 ANCHOR BOLTS PER SECTION OF SILL PLATE.",
+          "USE 3x SILL PLATE FOR ALL SHEAR WALLS & EXTERIOR WALLS."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "footing_runs": [
+          {
+            "label": "TYPE A (Northwest)",
+            "length_ft": 13.75
+          },
+          {
+            "label": "TYPE A (West)",
+            "length_ft": 9.5
+          },
+          {
+            "label": "TYPE B (Southwest)",
+            "length_ft": 8.0
+          },
+          {
+            "label": "TYPE A (West Interior)",
+            "length_ft": 9.0
+          },
+          {
+            "label": "TYPE B (West-Center Interior)",
+            "length_ft": 13.0
+          },
+          {
+            "label": "TYPE A (South-Center)",
+            "length_ft": 15.0
+          },
+          {
+            "label": "TYPE A (North Main)",
+            "length_ft": 51.0
+          },
+          {
+            "label": "TYPE B (Northeast)",
+            "length_ft": 9.0
+          },
+          {
+            "label": "TYPE B (East Interior)",
+            "length_ft": 8.75
+          },
+          {
+            "label": "TYPE C (Center Interior)",
+            "length_ft": 4.25
+          },
+          {
+            "label": "TYPE D (Center-South Interior)",
+            "length_ft": 5.75
+          },
+          {
+            "label": "TYPE A (South)",
+            "length_ft": 36.0
+          },
+          {
+            "label": "TYPE C (East)",
+            "length_ft": 6.0
+          }
+        ],
+        "total_linear_feet": 189.0,
+        "estimated": true
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 69,
+      "category": "roof_framing",
+      "data": {
+        "rafters": [
+          {
+            "size": "2x12",
+            "spacing_in": 24,
+            "span_ft": 15.5,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2-2x10",
+            "spacing_in": 0,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x12",
+            "spacing_in": 24,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          },
+          {
+            "size": "2x6",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": ""
+          }
+        ],
+        "ridge_beam": {
+          "size": "6x12",
+          "linear_feet": 0
+        },
+        "hip_valley": [],
+        "blocking": {
+          "size": "4x10",
+          "linear_feet": 0
+        },
+        "sheathing": {
+          "type": "Structural 1 / Rated Sheathing",
+          "thickness": "19/32\"",
+          "sheets_4x8": 0
+        },
+        "hardware": [
+          {
+            "model": "HDU2",
+            "qty": 4
+          },
+          {
+            "model": "HDU4",
+            "qty": 8
+          },
+          {
+            "model": "ECCQ",
+            "qty": 6
+          },
+          {
+            "model": "CCQ",
+            "qty": 4
+          },
+          {
+            "model": "MST48",
+            "qty": 4
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "A",
+            "total_lf": 73.75
+          },
+          {
+            "type": "B",
+            "total_lf": 51.0
+          },
+          {
+            "type": "D",
+            "total_lf": 12.75
+          }
+        ],
+        "notes": [
+          "HOLD-DOWN CONNECTOR BOLTS INTO WOOD FRAMING REQUIRE APPROVED PLATE WASHERS.",
+          "PLATE WASHERS: NOT LESS THAN 3\" BY 3\" BY 1/4\" SHALL BE PROVIDED BETWEEN THE FOUNDATION SILL PLATE AND THE ANCHOR BOLT NUT.",
+          "ROOF DIAPHRAGM NAILING TO BE INSPECTED BEFORE COVERING.",
+          "ALL DIAPHRAGM AND SHEAR WALL NAILING SHALL UTILIZE COMMON NAILS.",
+          "ALL BOLT HOLES TO BE DRILLED 1/32\" TO 1/16\" OVERSIZED.",
+          "PARALLAM 3100 2.2E MIN. GRADE LUMBER PER ICC-ESR#1387.",
+          "VERSA-LAM 2800 2.0E MIN. GRADE LUMBER PER ICC-ESR#1040.",
+          "MICROLAM 2600 1.9E MIN. GRADE LUMBER PER ICC-ESR#1387.",
+          "GLU-LAM 24F-4V 2400 PSI - 1.8E MIN. GRADE LUMBER PER ICC-ESR#1940.",
+          "ALL JOISTS, RAFTERS & STUDS TO UTILIZE D.F. GRADE #2 TIMBER. ALL BEAMS & POSTS TO UTILIZE D.F. #1 OR BETTER TIMBER.",
+          "ALL BUILT-UP ROOF FRAMING TO UTILIZE MINIMUM 2x4 FRAMING & 1/2\" SHEATHING."
+        ],
+        "drawing_scale": "1/4\" = 1'-0\"",
+        "rafter_span_ft": 15.5,
+        "rafter_spacing_in": 24
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 70,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Typical Light Beam to Post Connector",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "4x4",
+              "6x6"
+            ]
+          },
+          {
+            "description": "Typical Wall Header Connection",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          },
+          {
+            "description": "Typical Hanger Framing",
+            "hardware": "Hangers",
+            "lumber_sizes": [
+              "2x10",
+              "2x12"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "H1",
+            "description": "Hurricane Tie",
+            "qty_mentioned": 10
+          },
+          {
+            "model": "A35",
+            "description": "Framing Angle",
+            "qty_mentioned": 20
+          }
+        ],
+        "special_conditions": [
+          "Mechanical Penetrations of Wood Shear Wall Panels",
+          "Typical Anchor Bolt Installation Over Continuous Concrete Footing/Slab/Wall"
+        ],
+        "notes": [
+          "All connections to be verified by structural engineer.",
+          "Use corrosion-resistant hardware in exterior applications."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 71,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Roof beam to ceiling beam support",
+            "hardware": "Simpson HUCQ410",
+            "lumber_sizes": [
+              "4x10",
+              "4x12"
+            ]
+          },
+          {
+            "description": "Shear wall to roof joists",
+            "hardware": "Simpson LUS26",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Drag strap @ top plate to beam",
+            "hardware": "Simpson MSTC",
+            "lumber_sizes": [
+              "2x4",
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson HUCQ410",
+            "description": "Heavy duty hanger",
+            "qty_mentioned": 3
+          },
+          {
+            "model": "Simpson LUS26",
+            "description": "Joist hanger",
+            "qty_mentioned": 5
+          },
+          {
+            "model": "Simpson MSTC",
+            "description": "Strap tie",
+            "qty_mentioned": 2
+          }
+        ],
+        "special_conditions": [
+          "Balloon framing at gable end",
+          "Perpendicular to joists"
+        ],
+        "notes": [
+          "All connections to be verified by structural engineer.",
+          "Use specified hardware or approved equivalent."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 72,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Heavy beam hanger to concrete/CMU wall",
+            "hardware": "Heavy beam hanger",
+            "lumber_sizes": [
+              "4x12"
+            ]
+          },
+          {
+            "description": "Steel post base connection over pad footing",
+            "hardware": "Steel post base",
+            "lumber_sizes": []
+          },
+          {
+            "description": "Offset floor joist to girder",
+            "hardware": "Joist hanger",
+            "lumber_sizes": [
+              "2x10"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson HUCQ410",
+            "description": "Heavy beam hanger",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "Simpson ABU44",
+            "description": "Steel post base",
+            "qty_mentioned": 1
+          },
+          {
+            "model": "Simpson LUS210",
+            "description": "Joist hanger",
+            "qty_mentioned": 1
+          }
+        ],
+        "special_conditions": [
+          "Cantilever post screen",
+          "Interior footing to shear wall raised floor parallel to framing"
+        ],
+        "notes": [
+          "All hardware to be galvanized.",
+          "Verify all dimensions on site before fabrication."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 73,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Hold down into CMU wall",
+            "hardware": "Simpson HDU8",
+            "lumber_sizes": [
+              "4x4"
+            ]
+          },
+          {
+            "description": "Floor over CMU retaining wall",
+            "hardware": "Simpson LUS26",
+            "lumber_sizes": [
+              "2x6"
+            ]
+          },
+          {
+            "description": "Shear wall to offset floor over CMU",
+            "hardware": "Simpson A35",
+            "lumber_sizes": [
+              "2x4"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "Simpson HDU8",
+            "description": "Hold down",
+            "qty_mentioned": 3
+          },
+          {
+            "model": "Simpson LUS26",
+            "description": "Joist hanger",
+            "qty_mentioned": 5
+          },
+          {
+            "model": "Simpson A35",
+            "description": "Framing angle",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "New pad in line with continuous footing",
+          "Spiral staircase base footing"
+        ],
+        "notes": [
+          "All hardware to be galvanized.",
+          "Verify all dimensions on site.",
+          "Refer to structural engineer for any discrepancies."
+        ]
+      },
+      "method": "vision"
+    }
+  ],
+  "_ocr_hardware_counts": {
+    "HDU2": 2,
+    "HDU11": 3,
+    "HDU8": 1,
+    "HDU14": 1,
+    "HDU4": 2,
+    "HDU5": 1,
+    "A35": 17,
+    "LTP4": 5,
+    "LSTA24": 1,
+    "LSTA36": 1,
+    "SSTB24": 1
+  },
+  "hardware_by_phase": {
+    "foundation": [
+      {
+        "model": "HDU8",
+        "qty": 3
+      },
+      {
+        "model": "HDU2",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU11",
+        "qty": 3,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU14",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU4",
+        "qty": 2,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "HDU5",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "SSTB24",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "floor_framing": [
+      {
+        "model": "HUCQ410",
+        "qty": 3
+      },
+      {
+        "model": "LUS26",
+        "qty": 5
+      },
+      {
+        "model": "LUS210",
+        "qty": 1
+      }
+    ],
+    "wall_framing": [
+      {
+        "model": "A35",
+        "qty": 20
+      },
+      {
+        "model": "LTP4",
+        "qty": 5,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "LSTA24",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "LSTA36",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "roof_framing": [
+      {
+        "model": "HDU2",
+        "qty": 4
+      },
+      {
+        "model": "HDU4",
+        "qty": 8
+      },
+      {
+        "model": "ECCQ",
+        "qty": 6
+      },
+      {
+        "model": "CCQ",
+        "qty": 4
+      },
+      {
+        "model": "MST48",
+        "qty": 4
+      },
+      {
+        "model": "H1",
+        "qty": 10
+      }
+    ],
+    "general": [
+      {
+        "model": "ABU44",
+        "qty": 1
+      }
+    ]
+  },
+  "quantities": {
+    "total_sqft": 2000,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 233,
+        "stud_length_ft": 10,
+        "base_qty": 385,
+        "waste_pct": 10,
+        "estimated_qty": 423,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 350,
+        "stud_length_ft": 10,
+        "base_qty": 578,
+        "waste_pct": 10,
+        "estimated_qty": 636,
+        "estimated": true,
+        "note": "estimated from 2000 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 63,
+        "waste_pct": 10,
+        "estimated_qty": 69,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 53,
+        "waste_pct": 10,
+        "estimated_qty": 58,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 82,
+        "waste_pct": 10,
+        "estimated_qty": 90,
+        "estimated": true,
+        "note": "estimated from 2000 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [],
+    "rafters": [
+      {
+        "size": "2x12",
+        "spacing_in": 24,
+        "span_ft": 15.5,
+        "base_qty": 29,
+        "waste_pct": 10,
+        "estimated_qty": 32,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 24\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2-2x10",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "span_ft": 36,
+        "base_qty": 43,
+        "waste_pct": 10,
+        "estimated_qty": 47,
+        "estimated": true,
+        "note": "estimated from 2000 sqft floor area @ 16\" O.C.",
+        "member_label": "Rafters"
+      }
+    ],
+    "beams": [],
+    "concrete": {
+      "base_qty": 11,
+      "waste_pct": 8,
+      "estimated_qty": 12,
+      "estimated": true,
+      "note": "10.5 CY extracted from plans + 8% waste allowance"
+    }
+  }
+}

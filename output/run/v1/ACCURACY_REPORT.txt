@@ -1,0 +1,313 @@
+MELVIN REQUIREMENTS ACCURACY AUDIT — per-project results
+Generated progressively as each real project finishes its pipeline run.
+Each project's full files (raw JSON, narrative report PDF, order-list PDF,
+summary.json, run.log) live in outputs/<slug>/ next to this file.
+
+Melvin's original 10 requirements (verbatim), scored per project below:
+  1. Complete material takeoff
+  2. Labor estimate
+  3. Equipment costs
+  4. Waste factors
+  5. Simpson hardware list
+  6. Foundation quantities
+  7. Framing lumber quantities
+  8. Sheathing quantities
+  9. Procurement-ready material list
+  10. Suggested construction schedule
+
+================================================================================
+PROJECT 1/8: LHERT SONG
+================================================================================
+Folder: outputs/lhert_song/
+PDF type: TEXT-LAYER (63/64 pages, 98.4%) — clean digital CD set, not scanned.
+Run: fresh (not cached), 32.8 min, 0 extraction errors.
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL                         | Joists, beams (12 sizes), concrete (11.25 CY) are real extracted counts. Wall studs, sheathing, rafters, TJI joists fall back to sqft-area estimates — not counted from the drawing. |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Needs a saved rate sheet (per-user web app setting). This CLI run has none, so no $ labor line generated. Code path exists and works elsewhere. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same as above — rate-sheet-dependent, not exercised in this run. |
+| 4 | Waste factors                       | PRESENT                         | 10% lumber, 15% hardware, 8% concrete — all applied and visible on every quantity line. |
+| 5 | Simpson hardware list                | PRESENT, BUT INCONSISTENT        | 35 raw schedule items + computed hanger/shear hardware. FLAG: this fresh run produced A35=157/181, LTP4=24/28, NO LTP5 line at all — materially different from the same PDF's live-deploy run earlier this session (A35=78/90, LTP4=42/49, LTP5=25/29). Same file, same deployed code, different numbers run-to-run. Known cross-sheet schedule-reading non-determinism (pipeline-findings.md §35), now confirmed to affect LHERT SONG too, not just SVR. |
+| 6 | Foundation quantities                | PARTIAL                          | Footing LF 76.8 (real), concrete 11.25 CY (real, not the old sqft-fallback bug). But anchor_bolts.qty = 0 (dead path — size extracts, count never does) and hold_downs: [] (real foundation hardware instead flows through the framing-details/schedule path — not literally missing, just not in this field). |
+| 7 | Framing lumber quantities (LF, pcs)  | PARTIAL                          | Floor joists/beams: real LF + piece counts. Rafters: raw extraction returned 0 LF/0 pieces (sqft fallback used instead). Wall studs: sqft-estimated, not geometrically counted. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | Subfloor 117, wall 75, roof 152 sheets — all flagged estimated:true, purely sqft-area math, not a drawing-derived count on this project. |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly (Ganahl-style format), 8KB, no render errors. |
+| 10| Suggested construction schedule      | NOT BUILT                        | No schedule data anywhere in the output. Confirmed absent, as expected. |
+
+Also confirmed still-missing: nailing_schedule_count = 0 (nailing tables still
+not captured on this project — pre-existing, documented gap).
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — LHERT SONG
+--------------------------------------------------------------------------------
+
+Root mechanism #1 — page classification is a Vision (GPT-4o) call, and Vision
+calls on combined/dense sheets are not perfectly reproducible even at
+temperature=0 (confirmed in code: app/pipeline/classify.py:130,
+`temperature=0` on the classification call; app/pipeline/extract.py:50,117,141
+same for every extraction call). Temperature=0 reduces randomness but does not
+eliminate it for large multimodal models — provider-side batching, expert
+routing (for MoE-style models), and floating-point reduction order on GPU
+inference are not bit-identical run to run, especially for borderline/ambiguous
+inputs. This is a known, external, well-documented limitation of hosted LLM
+APIs, not a bug in this codebase.
+
+Why that matters here specifically: app/pipeline/classify.py renders each page
+as a LOW-DETAIL (`detail: "low"`) JPEG thumbnail before sending it to Vision —
+a deliberate cost tradeoff (~$0.01/page, per project memory) that discards most
+visual detail. A sheet that is PRIMARILY one thing (e.g. a 2nd-floor framing
+plan) but ALSO carries a Shearwall Schedule table in one corner is a genuinely
+borderline case at low detail. Vision's category call for that page can flip
+between runs: sometimes "floor_framing", sometimes "roof_framing", sometimes
+"skip"/"unknown".
+
+Root mechanism #2 — the "skip" cliff. In app/pipeline/runner.py:36,
+`extract_all_pages()` does: `relevant = [p for p in pages if p["category"] not
+in ("skip", "unknown")]`. A page's `secondary_category` (the deterministic,
+text-layer-based check added in §34 that looks for "SHEARWALL SCHEDULE" /
+"SHEAR WALL SCHEDULE" in the page's own PDF text — see
+classify.py:258-264, `_secondary_category()`) is computed for EVERY page
+regardless of its primary category — but it is only ever ACTED ON if that page
+survives the `relevant` filter above. If Vision's primary-category call
+assigns "skip"/"unknown" to that exact page on a given run, the page — and its
+already-computed, already-correct secondary category — is dropped before
+extraction ever runs, silently. The text-match itself is 100% deterministic;
+whether it gets the chance to fire is not.
+
+Net effect for LHERT SONG: this run's classifier found 31 primary-relevant
+pages, extraction expanded that to 35 via secondary-category hits (matching
+the exact page counts documented when this mechanism was built, §34) — so the
+schedule page WAS captured this run. But WHICH 4 extra pages got
+secondary-category-promoted, and what Vision itself read off each one's
+Shearwall Schedule table, can differ run to run — which is why this run's A35
+count (157/181) and LTP4 (24/28) differ from both the live-deploy run earlier
+today (78/90, 42/49) and the originally-documented §34 numbers (54/63, 12/14),
+and why this run produced no LTP5 line at all while the live-deploy run did.
+None of these numbers is "the bug" — they're three different, each internally
+self-consistent, outputs of the same probabilistic pipeline on the same file.
+
+Separately (NOT the non-determinism family, genuine code/scope gaps):
+- `anchor_bolts.qty` is always 0 because no code anywhere computes it — the
+  extraction prompt's own JSON schema (prompts.py:44,99) asks for `qty` as a
+  literal field, but real plans state anchor-bolt requirements as a SPACING
+  callout ("5/8" DIA. A.B. @ 48" O.C."), never a pre-computed count. Unlike
+  shear-transfer hardware (which has `estimate_shear_transfer_hardware()`
+  deriving qty from LF ÷ spacing), there is no equivalent
+  `estimate_anchor_bolts()` anywhere in quantities.py. This is a real,
+  confirmed, unbuilt feature — not a bug, not non-determinism.
+- Sheathing/wall-stud/rafter-TJI quantities are sqft-area math by design,
+  exactly as Rule 5 requires (flagged `estimated: true`) when no real
+  geometric count was extracted for that member type on this project.
+- `nailing_schedule_count: 0` — nailing data on this firm's plans lives in
+  detail diagrams (not a text table), and no extraction path reads nailing
+  callouts from detail drawings. Documented, unbuilt gap (B-NAIL).
+- Labor/equipment costs need a saved rate sheet (a per-user web-app setting);
+  this CLI run has none configured, so those code paths correctly produced
+  nothing — this is expected, not a defect.
+
+================================================================================
+PROJECT 2/8: SVR
+================================================================================
+Folder: outputs/svr/
+PDF type: TEXT-LAYER (159/167 pages, 95.2%) — clean digital CD set, not scanned.
+Run: fresh (not cached), 36.0 min, 0 extraction errors.
+Project: SAN VICENTE RESIDENCE, 12957 San Vicente Blvd, Los Angeles CA 90049,
+SE: Michael Zahn Structural Engineering, 12,770.97 sqft (real, not the 2000
+sqft fallback).
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL                         | Beams (11 sizes, real counts) and hold-downs (real) extract. Joists, studs, rafters, sheathing all sqft-area estimates, not geometrically counted. |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Same as LHERT SONG — needs a saved rate sheet, not exercised in this CLI run. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same as above. |
+| 4 | Waste factors                       | PRESENT                         | 10% lumber/hardware waste visible on every quantity line. |
+| 5 | Simpson hardware list                | PRESENT, BUT A MAJOR GAP SURFACED | 53 raw schedule items extract fine. BUT: computed A35/LTP4 shear-transfer hardware (quantities.hardware) came back COMPLETELY EMPTY this run — zero entries. Root cause confirmed by reading the raw extraction: wall_framing.shearwall_types has real data (11 entries, including the "2D"/"4D" double-sided types fixed earlier today), but wall_framing.shearwall_schedule came back with ZERO rows — the page carrying the actual Shearwall Schedule table wasn't classified/extracted this run. This is the exact file used to build and validate the A35/LTP4 feature and its double-sided-type fix earlier today (which produced base_qty 232) — a completely fresh run of the SAME file, SAME code, now produces ZERO shear hardware. This is the pre-existing, known, documented "schedule/plan split across sheets" non-determinism (pipeline-findings.md §35) — confirmed here as a real, reproducing, high-impact gap, not a one-off. |
+| 5b| (internal consistency, same data) | CONFLICTING COUNTS              | foundation.hold_downs reports HDU2=2, HDU4=8, HDU8=28, HDU11=6, HDU14=20, HDUE17=2. floor_framing.hardware reports DIFFERENT counts for the SAME models from the SAME run: HDU2=4, HDU4=6, HDU8=8, HDU11=9, HDU14=8. Two different tallies for the same hardware, same project, same run — a real internal-consistency gap a client comparing numbers would immediately notice. |
+| 6 | Foundation quantities                | PARTIAL/WORSE THAN LHERT SONG    | Footing LF 77.7 (real). concrete_cubic_yards = 0 (confirmed dead path, consistent with prior finding). anchor_bolts: both size AND qty came back empty/0 this run (LHERT SONG at least got the size). |
+| 7 | Framing lumber quantities (LF, pcs)  | PARTIAL                          | Beams: real LF + piece counts (11 sizes). Joists: 0 LF/0 pieces on every entry (sqft fallback used for the estimate instead). Rafters: quantities.rafters came back completely EMPTY (not even an sqft-fallback entry, unlike LHERT SONG) — roof framing produced no rafter line at all. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | Subfloor 440, wall 146, roof 571 sheets — all sqft-area math, flagged estimated:true. |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 9KB, 4 pages, no render errors. |
+| 10| Suggested construction schedule      | NOT BUILT                        | Confirmed absent, as expected. |
+
+Also: nailing_schedule_count = 9 (nonzero — better than LHERT SONG's 0 on this
+specific project).
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — SVR
+--------------------------------------------------------------------------------
+
+The zero-shear-hardware result is the SAME root mechanism documented in full
+under LHERT SONG above (Vision classification non-determinism on low-detail
+thumbnails + the "skip cliff" in runner.py:36 that drops a page's
+already-computed secondary_category if Vision's own primary call says
+"skip"/"unknown" that run) — not repeated in full here. The evidence for SVR:
+`shearwall_types` extracted cleanly (11 entries, correctly including the "2D"/
+"4D" double-sided types fixed earlier today), but `shearwall_schedule` came
+back with exactly 0 rows — meaning on THIS run, whichever page carries SVR's
+Shearwall Schedule table was classified "skip"/"unknown" by Vision and never
+reached the secondary-category text check at all. `estimate_shear_transfer_
+hardware()` is correctly refusing to fabricate a count with no schedule row to
+match against (Rule 5) — the empty output is the SAFE failure mode of a real,
+known classification-variance gap, not a new defect in the double-sided-type
+fix itself (that fix's own logic was re-confirmed correct against the
+previously captured real data earlier today, base_qty 170->232).
+
+The `foundation.hold_downs` vs `floor_framing.hardware` count mismatch (HDU8:
+28 vs 8, etc.) is REAL as an internal-JSON inconsistency, but — checked
+directly in code just now — it is NOT client-visible: `grep` across
+app/report/*.py and app/pipeline/order_list.py shows `foundation.hold_downs`
+is never read by anything that generates a PDF. It is written by
+aggregate.py's foundation-category merge but otherwise fully dead (confirmed
+consistent with the earlier §21 finding "looks vestigial in practice"). The
+real, client-facing hold-down numbers come from `simpson_hardware`/
+`floor_framing.hardware` via `redistribute_hw_phases()`, which IS what
+Melvin's narrative report and order-list PDF both render. I overstated this
+in the first pass of this table — correcting it here: it's wasted/dead code
+worth cleaning up, not a number Melvin will ever see disagree.
+
+`concrete_cubic_yards: 0` and `anchor_bolts: {size:"", qty:0}` — the
+extraction prompt (prompts.py:44) asks the model to read a literal
+`concrete_cubic_yards` value straight off the foundation page, same as
+`total_sqft`'s "only if explicitly labeled" rule. If SVR's foundation sheet(s)
+state footing dimensions/rebar but never print a pre-computed total CY value
+(common — CY is usually something an estimator computes, not something a
+structural engineer prints), the model correctly returns 0 rather than
+inventing one. Same logic for anchor_bolts here returning fully empty (even
+size, unlike LHERT SONG) — likely the specific foundation page(s) captured
+this run for SVR simply don't carry an anchor-bolt callout in the classified
+page(s), consistent with classification variance again.
+
+Rafters: `quantities.rafters` is completely empty for SVR — traced to
+`estimate_rafters()` in quantities.py:141-183: this function iterates over
+`roof_framing["rafters"]` and ONLY produces a line per entry that already
+exists in that list (falling back to sqft math per-entry when an entry lacks
+`qty_pieces`). If the raw extraction returns ZERO rafter entries at all (as
+happened here), the loop never runs and there is NO project-wide sqft
+fallback — unlike `estimate_plywood()`, which always fires off `effective_sqft`
+regardless. Whether SVR's roof_framing page genuinely produced zero rafter
+entries because this building's roof is framed with steel/glulam beams rather
+than traditional sloped rafters (plausible — SVR's floor_framing.beams list
+includes W12x30 steel and multiple GLU sizes, consistent with a flat/low-slope
+beam-framed roof), or because the roof-framing page's extraction simply missed
+a rafter note this run, I can't say with certainty without opening the PDF
+directly — flagging both possibilities rather than asserting one.
+
+================================================================================
+PROJECT 3/8: Whaleon Residence
+================================================================================
+Folder: outputs/whaleon/
+PDF type: TEXT-LAYER (73/73 pages, 100%) — clean digital CD set, not scanned.
+Run: fresh (not cached), 21.2 min, 0 extraction errors.
+Project: WHALEON RESIDENCE, 364 E. Pentagon St, Altadena CA 91001,
+SE: Aram Arakelyan.
+
+NOTE: this project came back with meaningfully WEAKER overall extraction
+completeness than LHERT SONG or SVR — several fields that worked on both
+other projects came back completely empty here. Flagged throughout below
+rather than smoothed over.
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | WEAK                             | floor_framing is entirely empty (joists:[], beams:[], posts:[], hardware:[] — all []). lumber_specs_count=0, concrete_specs_count=0 (both nonzero on the other 2 projects). Only footing types, concrete CY, and rafter/wall-stud sqft estimates came through. |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Rate-sheet-dependent, not exercised in CLI. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same. |
+| 4 | Waste factors                       | PRESENT                         | 10% lumber, 8% concrete visible. |
+| 5 | Simpson hardware list                | PARTIAL, SAME GAP AS SVR         | 19 raw schedule items extract. Computed A35/LTP4 shear hardware (quantities.hardware) is EMPTY again — shearwall_types extracted (7 entries) but shearwall_schedule came back with 0 rows, same root cause as SVR. Now confirmed on a 3rd project: the shear-hardware feature produces zero output whenever the schedule-table page isn't classified, which appears to happen often. |
+| 5b| (raw-JSON field location, corrected)| COSMETIC, NOT CLIENT-VISIBLE     | This project's hold-down data (HDU2 x4, HDU4 x8, ECCQ x6, CCQ x4, MST48 x4) sits under the RAW `roof_framing.hardware` field (reflecting which page it was extracted from) rather than `foundation.hold_downs` (empty []). CORRECTED after checking code: the final report/order-list PDFs don't read either of these raw fields directly — they use `simpson_hardware` + `redistribute_hw_phases()` (app/pipeline/hardware.py), which correctly re-buckets every HDU/PHD/SSTB model to the "foundation" phase by MODEL PREFIX regardless of which page it came from. Confirmed: `simpson_hardware` has all 9 of this project's HDU-family entries present. So this is a quirk of the raw per-category JSON I was reading for this audit, not something Melvin would ever see misplaced in his actual report. |
+| 6 | Foundation quantities                | PARTIAL                          | footing_types real (P1-P4 with real width/depth/rebar). concrete_cubic_yards=10.5 REAL (good). total_lf = 0 — footing linear feet NOT extracted at all on this project (both other projects got a real number here: 76.8 / 77.7). anchor_bolts: size+spacing real (5/8" @ 48" o.c.) but qty=0 (same dead path as other projects). |
+| 7 | Framing lumber quantities (LF, pcs)  | WEAK                             | No real joist, beam, or post LF/piece-count data anywhere (floor_framing entirely empty). Rafters: 3 sqft-estimated entries (not geometric counts). |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | Subfloor 69, wall 58, roof 90 sheets — pure sqft math, and the sqft itself is the 2000 sqft FALLBACK (total_sqft extraction returned 0 on this project — the old B-SQFT bug, confirmed still live here even though it's fixed/better on LHERT SONG and SVR). |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 5KB, 2 pages, no render errors. |
+| 10| Suggested construction schedule      | NOT BUILT                        | Confirmed absent, as expected. |
+
+Also: sheet_list came back with only 1 entry ("S-1.0 STRUCTURAL NOTES") vs 78
+sheets (LHERT SONG) / 14 sheets (SVR) — sheet-list extraction was far weaker
+on this project. nailing_schedule_count = 0 (same gap as LHERT SONG).
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — Whaleon Residence
+--------------------------------------------------------------------------------
+
+Whaleon's project_name/address/architect/SE all extracted correctly, which
+proves at least one "general project info" page WAS classified and read
+successfully this run. But total_sqft, the full sheet_list, lumber_specs, and
+concrete_specs all came back empty/minimal — and per the prompt schema
+(prompts.py:59), these fields are populated TOGETHER from the same
+category's extraction output. The most likely explanation is the SAME
+classification-variance mechanism documented under LHERT SONG/SVR above:
+a multi-page plan set typically splits "project info" (name/address/cover),
+"sheet index," and "structural specifications" (lumber/concrete/nailing
+tables) across SEPARATE sheets — LHERT SONG, for comparison, has these as
+distinct sheets (A-0.0 "PROJECT INFORMATION", S-1.2 "STRUCTURAL
+SPECIFICATIONS", etc.), and its run captured ALL of them (78-sheet list, 9
+lumber specs, 11 concrete specs). For Whaleon, only the name/address-bearing
+page(s) appear to have survived classification this run — the sheet-index and
+spec-table page(s) most likely fell on the "skip"/"unknown" side of a
+borderline Vision call. I have not visually opened Whaleon's PDF to confirm
+this sheet-by-sheet, so I'm stating this as the most likely mechanism given
+the pattern, not a certainty.
+
+`floor_framing` being COMPLETELY empty (joists:[], beams:[], posts:[],
+hardware:[]) is the single biggest gap on this project, and has two honestly
+distinct possible explanations I can't fully separate without opening the
+source PDF:
+  (a) Classification variance (same family as above) — the floor-framing
+      plan page(s) were classified "skip"/"unknown" this run.
+  (b) Whaleon genuinely has no elevated floor framing to report — e.g. a
+      slab-on-grade single-story structure — in which case an empty
+      floor_framing is the CORRECT output, not a miss. Nothing else in the
+      data rules this out.
+I'm flagging both rather than asserting the more dramatic one.
+
+`total_lf: 0` (footing linear feet) — unlike LHERT SONG (76.8) and SVR (77.7),
+Whaleon's footing LF came back 0 despite `concrete_cubic_yards: 10.5` being a
+real, nonzero, directly-extracted value — proving the foundation plan page
+WAS found and read by the main Vision/GPT extraction. Footing LF, however,
+comes from a COMPLETELY SEPARATE mechanism: a local PaddleOCR pass
+(app/pipeline/ocr.py, `extract_lf_from_pages()`) that renders the foundation
+page as image tiles, OCRs every text string on it, and regex-matches dimension
+strings (e.g. "24'-6"") via `_parse_ft()`/`DIM_PATTERN`, summing the ones that
+pass an exclusion-keyword filter (`_is_footing_dim()`). The run log confirms
+this pass DID execute ("Extracting footing dimensions from 1 foundation
+page(s)...") but produced no usable total (no "Footing LF: X ft" success line,
+unlike the other two projects). This is a pattern-matching fragility specific
+to this mechanism: if this firm's dimension-string formatting, drawing scale,
+or callout style differs enough from what `DIM_PATTERN` expects — or if a
+tile boundary happens to cut a dimension string in half — the regex simply
+finds nothing, silently, with no error. This is a real, narrower limitation
+(firm-specific OCR pattern coverage) distinct from the Vision-classification
+non-determinism affecting the other fields on this project.
+
+Labor/equipment/nailing/anchor-bolt-qty gaps are the same as documented in
+LHERT SONG's section — by-design/unbuilt, not new findings.
+
+================================================================================
+PAUSED HERE PER USER INSTRUCTION — projects 4-8 (Woodlane, Paseo Miramar,
+3611 Locke Ave, 508 Via De La Paz, 2624 St George St) not yet started.
+================================================================================
+
+================================================================================
+PROJECT 4/8: Woodlane Court
+================================================================================
+(pending)
+
+================================================================================
+PROJECT 5/8: Paseo Miramar
+================================================================================
+(pending)
+
+================================================================================
+PROJECT 6/8: 3611 Locke Ave
+================================================================================
+(pending)
+
+================================================================================
+PROJECT 7/8: 508 Via De La Paz
+================================================================================
+(pending)
+
+================================================================================
+PROJECT 8/8: 2624 St George St
+================================================================================
+(pending)

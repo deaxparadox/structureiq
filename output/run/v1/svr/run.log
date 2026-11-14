@@ -1,0 +1,70 @@
+======================================================================
+START: SVR (/home/lap-68/Downloads/2026-03-31_SVR_80% CD Set.pdf)
+======================================================================
+  PDF classification: {'total_pages': 167, 'text_pages': 159, 'ratio': 0.952, 'kind': 'text'}
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/google/api_core/_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.0) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+  [  5%] classifying: Analysing PDF...
+  [  8%] classifying: Classifying 167 pages via Vision...
+  [  8%] classifying: Classified 4/167 pages
+  [  9%] classifying: Classified 8/167 pages
+  [  9%] classifying: Classified 12/167 pages
+  [ 10%] classifying: Classified 16/167 pages
+  [ 11%] classifying: Classified 20/167 pages
+  [ 11%] classifying: Classified 24/167 pages
+  [ 12%] classifying: Classified 28/167 pages
+  [ 13%] classifying: Classified 32/167 pages
+  [ 13%] classifying: Classified 36/167 pages
+  [ 14%] classifying: Classified 40/167 pages
+  [ 15%] classifying: Classified 44/167 pages
+  [ 15%] classifying: Classified 48/167 pages
+  [ 16%] classifying: Classified 52/167 pages
+  [ 17%] classifying: Classified 56/167 pages
+  [ 17%] classifying: Classified 60/167 pages
+  [ 18%] classifying: Classified 64/167 pages
+  [ 18%] classifying: Classified 68/167 pages
+  [ 19%] classifying: Classified 72/167 pages
+  [ 20%] classifying: Classified 76/167 pages
+  [ 20%] classifying: Classified 80/167 pages
+  [ 21%] classifying: Classified 84/167 pages
+  [ 22%] classifying: Classified 88/167 pages
+  [ 22%] classifying: Classified 92/167 pages
+  [ 23%] classifying: Classified 96/167 pages
+  [ 24%] classifying: Classified 100/167 pages
+  [ 24%] classifying: Classified 104/167 pages
+  [ 25%] classifying: Classified 108/167 pages
+  [ 26%] classifying: Classified 112/167 pages
+  [ 26%] classifying: Classified 116/167 pages
+  [ 27%] classifying: Classified 120/167 pages
+  [ 28%] classifying: Classified 124/167 pages
+  [ 28%] classifying: Classified 128/167 pages
+  [ 29%] classifying: Classified 132/167 pages
+  [ 29%] classifying: Classified 136/167 pages
+  [ 30%] classifying: Classified 140/167 pages
+  [ 31%] classifying: Classified 144/167 pages
+  [ 31%] classifying: Classified 148/167 pages
+  [ 32%] classifying: Classified 152/167 pages
+  [ 33%] classifying: Classified 156/167 pages
+  [ 33%] classifying: Classified 160/167 pages
+  [ 34%] classifying: Classified 164/167 pages
+  [ 35%] classifying: Classified 167/167 pages
+  [ 38%] classifying: Found 47 relevant pages out of 167 total
+  [ 53%] extracting: Extracting data from 47 pages...
+  [ 80%] extracting: Extracted 48 pages (0 errors)
+  [ 85%] aggregating: Aggregating results...
+  [ 90%] aggregating: Aggregation complete
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+  [ 91%] ocr: Extracting footing dimensions from 2 foundation page(s)...
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_server_det', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_det`.[0m
+[32mCreating model: ('PP-OCRv5_server_rec', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_rec`.[0m
+  [ 93%] ocr: Footing LF: 77.7 ft
+  [ 94%] ocr: Counting hardware callouts on 25 pages...
+  [ 95%] ocr: Hardware: 18 types from callouts
+  [ 96%] callout_engine: Detecting callouts on 8 plan page(s)...
+  [ 96%] callout_engine: No text-layer callouts — trying vision detection...
+  [ 97%] callout_engine: No callouts found on plan pages
+DONE: SVR in 36.0 min -> /tmp/claude-1000/-home-lap-68-Documents-gt-atul-atul-melvin-architecture-analysis-and-analysis/17965d3d-d695-4ad7-b415-00feeca46d67/scratchpad/accuracy_run/svr

@@ -1,0 +1,949 @@
+{
+  "name": "LHERT SONG",
+  "pdf_path": "/home/lap-68/Downloads/2025_09-30 LHERT SONG CD Bid Set.pdf",
+  "pdf_classification": {
+    "total_pages": 64,
+    "text_pages": 63,
+    "ratio": 0.984,
+    "kind": "text"
+  },
+  "elapsed_min": 32.8,
+  "project": {
+    "name": "Lhert-Song",
+    "address": "3333 Cabrillo Boulevard, Los Angeles, CA 90066",
+    "architect": "LETTER FOUR, INC.",
+    "structural_engineer": "Ashley & Vance Engineering Inc.",
+    "total_sqft": 3395,
+    "sheet_list": [
+      {
+        "sheet_no": "A-0",
+        "title": "COVER"
+      },
+      {
+        "sheet_no": "A-0.0",
+        "title": "PROJECT INFORMATION"
+      },
+      {
+        "sheet_no": "A-1.0",
+        "title": "GENERAL NOTES"
+      },
+      {
+        "sheet_no": "A-1.1",
+        "title": "GENERAL NOTES"
+      },
+      {
+        "sheet_no": "A-1.2",
+        "title": "GENERAL NOTES"
+      },
+      {
+        "sheet_no": "A-1.3",
+        "title": "GREEN BUILDING NOTES"
+      },
+      {
+        "sheet_no": "A-1.4",
+        "title": "TITLE 24 NOTES"
+      },
+      {
+        "sheet_no": "A-1.5",
+        "title": "TITLE 24 COMPLIANCE"
+      },
+      {
+        "sheet_no": "A-1.6",
+        "title": "TITLE 24 COMPLIANCE"
+      },
+      {
+        "sheet_no": "A-1.7",
+        "title": "SOILS REPORT APPROVAL"
+      },
+      {
+        "sheet_no": "A-1.9",
+        "title": "DPI/GPI REPORT"
+      },
+      {
+        "sheet_no": "A-2.0",
+        "title": "SURVEY"
+      },
+      {
+        "sheet_no": "A-3.0",
+        "title": "EXISTING/DEMO SITE PLAN"
+      },
+      {
+        "sheet_no": "A-3.1",
+        "title": "NEW SITE PLAN"
+      },
+      {
+        "sheet_no": "A-4.0",
+        "title": "CELLAR FLOOR PLAN"
+      },
+      {
+        "sheet_no": "A-4.00",
+        "title": "FAR DIAGRAMS"
+      },
+      {
+        "sheet_no": "A-4.1",
+        "title": "FIRST FLOOR PLAN"
+      },
+      {
+        "sheet_no": "A-4.01",
+        "title": "SCHOOL AREA DIAGRAMS"
+      },
+      {
+        "sheet_no": "A-4.1a",
+        "title": "FIRST FLOOR + CELLAR FRAMING PLAN"
+      },
+      {
+        "sheet_no": "A-4.2",
+        "title": "SECOND FLOOR PLAN"
+      },
+      {
+        "sheet_no": "A-4.2a",
+        "title": "SECOND FLOOR FRAMING PLAN"
+      },
+      {
+        "sheet_no": "A-4.3",
+        "title": "ROOF DECK PLAN"
+      },
+      {
+        "sheet_no": "A-4.3a",
+        "title": "ROOF DECK FRAMING PLAN"
+      },
+      {
+        "sheet_no": "A-4.4",
+        "title": "FIRST FLOOR + CELLAR REFLECTED CEILING PLAN"
+      },
+      {
+        "sheet_no": "A-4.5",
+        "title": "SECOND FLOOR + ROOF DECK REFLECTED CEILING PLAN"
+      },
+      {
+        "sheet_no": "A-4.6",
+        "title": "LIGHTING SCHEDULE"
+      },
+      {
+        "sheet_no": "A-4.7",
+        "title": "FIRST FLOOR + CELLAR POWER PLAN"
+      },
+      {
+        "sheet_no": "A-4.8",
+        "title": "SECOND FLOOR POWER PLAN"
+      },
+      {
+        "sheet_no": "A-4.9",
+        "title": "ROOF DECK POWER PLAN"
+      },
+      {
+        "sheet_no": "A-4.10",
+        "title": "FIRST FLOOR + CELLAR FINISH PLAN"
+      },
+      {
+        "sheet_no": "A-4.11",
+        "title": "SECOND FLOOR FINISH PLAN"
+      },
+      {
+        "sheet_no": "A-4.12",
+        "title": "ROOF DECK FINISH PLAN"
+      },
+      {
+        "sheet_no": "A-5.0",
+        "title": "ROOF PLAN"
+      },
+      {
+        "sheet_no": "A-6.0",
+        "title": "EXTERIOR ELEVATIONS"
+      },
+      {
+        "sheet_no": "A-6.1",
+        "title": "EXTERIOR ELEVATIONS"
+      },
+      {
+        "sheet_no": "A-7.0",
+        "title": "SECTIONS"
+      },
+      {
+        "sheet_no": "A-8.0",
+        "title": "DOOR SCHEDULE"
+      },
+      {
+        "sheet_no": "A-8.1",
+        "title": "WINDOW SCHEDULE"
+      },
+      {
+        "sheet_no": "A-9.0",
+        "title": "FOUNDATION DETAILS"
+      },
+      {
+        "sheet_no": "A-9.1",
+        "title": "FOUNDATION DETAILS"
+      },
+      {
+        "sheet_no": "A-9.2",
+        "title": "DOOR + WINDOW DETAILS"
+      },
+      {
+        "sheet_no": "A-9.3",
+        "title": "ROOF DETAILS"
+      },
+      {
+        "sheet_no": "A-9.4",
+        "title": "STAIR DETAILS"
+      },
+      {
+        "sheet_no": "A-9.5",
+        "title": "WALL DETAILS"
+      },
+      {
+        "sheet_no": "A-9.8",
+        "title": "INTERIOR DETAILS"
+      },
+      {
+        "sheet_no": "A-9.9",
+        "title": "INTERIOR DETAILS"
+      },
+      {
+        "sheet_no": "A-9.10",
+        "title": "INTERIOR DETAILS"
+      },
+      {
+        "sheet_no": "A-10.0",
+        "title": "INTERIOR ELEVATIONS - ENTRY + POWDER ROOM"
+      },
+      {
+        "sheet_no": "A-10.1",
+        "title": "INTERIOR ELEVATIONS - LIVING ROOM + CELLAR"
+      },
+      {
+        "sheet_no": "A-10.2",
+        "title": "INTERIOR ELEVATIONS - GUEST BATH + PANTRY"
+      },
+      {
+        "sheet_no": "A-10.3",
+        "title": "INTERIOR ELEVATIONS - KITCHEN"
+      },
+      {
+        "sheet_no": "A-10.4",
+        "title": "INTERIOR ELEVATIONS - ISLAND"
+      },
+      {
+        "sheet_no": "A-10.5",
+        "title": "INTERIOR ELEVATIONS - STAIRS"
+      },
+      {
+        "sheet_no": "A-10.6",
+        "title": "INTERIOR ELEVATIONS - BATHROOMS"
+      },
+      {
+        "sheet_no": "A-10.7",
+        "title": "INTERIOR ELEVATIONS - LAUNDRY + OFFICE"
+      },
+      {
+        "sheet_no": "A-10.8",
+        "title": "INTERIOR ELEVATIONS - MAIN BED"
+      },
+      {
+        "sheet_no": "A-10.9",
+        "title": "INTERIOR ELEVATIONS - MAIN BATH"
+      },
+      {
+        "sheet_no": "S-1.1",
+        "title": "STRUCTURAL TITLE SHEET"
+      },
+      {
+        "sheet_no": "S-1.2",
+        "title": "STRUCTURAL SPECIFICATIONS"
+      },
+      {
+        "sheet_no": "S-1.3",
+        "title": "SPECIAL INSPECTIONS"
+      },
+      {
+        "sheet_no": "S-2.1",
+        "title": "FOUNDATION AND BASEMENT PLANS"
+      },
+      {
+        "sheet_no": "S-2.2",
+        "title": "2ND FLOOR FRAMING PLAN"
+      },
+      {
+        "sheet_no": "S-2.3",
+        "title": "ROOF FRAMING PLANS"
+      },
+      {
+        "sheet_no": "S-3.1",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "S-3.2",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "S-3.3",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "S-3.4",
+        "title": "STRUCTURAL DETAILS"
+      },
+      {
+        "sheet_no": "M0.1",
+        "title": "NOTES"
+      },
+      {
+        "sheet_no": "M0.2",
+        "title": "NOTES"
+      },
+      {
+        "sheet_no": "M0.3",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.4",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.5",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.6",
+        "title": "ENERGY COMPLIANCE"
+      },
+      {
+        "sheet_no": "M0.7",
+        "title": "2022 LOW RISE RESIDENTIAL MANDATORY MEASURES SUMMARY"
+      },
+      {
+        "sheet_no": "M0.8",
+        "title": "2022 LOW RISE RESIDENTIAL MANDATORY MEASURES SUMMARY"
+      },
+      {
+        "sheet_no": "M2.1",
+        "title": "FIRST FLOOR RADIANT HEATING & COOLING PLAN"
+      },
+      {
+        "sheet_no": "M2.2",
+        "title": "SECOND FLOOR RADIANT HEATING & COOLING PLAN"
+      },
+      {
+        "sheet_no": "M2.3",
+        "title": "FIRST FLOOR VENTILATION PLAN"
+      },
+      {
+        "sheet_no": "M2.4",
+        "title": "SECOND FLOOR VENTILATION PLAN"
+      },
+      {
+        "sheet_no": "M6.1",
+        "title": "PIPING SCHEMATIC"
+      },
+      {
+        "sheet_no": "M6.2",
+        "title": "DETAILS"
+      },
+      {
+        "sheet_no": "MM-",
+        "title": "METHANE MITIGATION"
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [
+      {
+        "type": "Continuous Footing",
+        "width_in": 15,
+        "depth_in": 24,
+        "top_rf": "2-#4",
+        "bottom_rf": "2-#4",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "Pad Foundation",
+        "width_in": 0,
+        "depth_in": 0,
+        "top_rf": "",
+        "bottom_rf": "#5 @ 12\" oc EW",
+        "stirrups": "",
+        "linear_feet": 0
+      },
+      {
+        "type": "Slab-on-Grade",
+        "width_in": 0,
+        "depth_in": 4,
+        "top_rf": "",
+        "bottom_rf": "#4 @ 16\" oc EW",
+        "stirrups": "",
+        "linear_feet": 0
+      }
+    ],
+    "concrete_cubic_yards": 11.25,
+    "total_lf": 76.8,
+    "anchor_bolts": {
+      "size": "5/8\"\u00d8",
+      "spacing_in": 0,
+      "qty": 0
+    },
+    "hold_downs": [],
+    "drawing_scale": "1/4\"=1'-0\"",
+    "estimated": true
+  },
+  "quantities": {
+    "total_sqft": 3395,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 15,
+        "base_qty": 125,
+        "waste_pct": 10,
+        "estimated_qty": 138,
+        "estimated": false,
+        "note": "from plan extraction"
+      },
+      {
+        "size": "2x6 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 9,
+        "base_qty": 13,
+        "waste_pct": 10,
+        "estimated_qty": 15,
+        "estimated": false,
+        "note": "from plan extraction"
+      },
+      {
+        "size": "11-7/8 TJI-210",
+        "spacing_in": 16,
+        "span_ft": 47,
+        "base_qty": 55,
+        "waste_pct": 10,
+        "estimated_qty": 60,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2x10 PT D.F. #2",
+        "spacing_in": 12,
+        "span_ft": 47,
+        "base_qty": 72,
+        "waste_pct": 10,
+        "estimated_qty": 80,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 12\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 303,
+        "stud_length_ft": 10,
+        "base_qty": 500,
+        "waste_pct": 10,
+        "estimated_qty": 550,
+        "estimated": true,
+        "note": "estimated from 3395 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 454,
+        "stud_length_ft": 10,
+        "base_qty": 750,
+        "waste_pct": 10,
+        "estimated_qty": 825,
+        "estimated": true,
+        "note": "estimated from 3395 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 107,
+        "waste_pct": 10,
+        "estimated_qty": 117,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 69,
+        "waste_pct": 10,
+        "estimated_qty": 75,
+        "estimated": true,
+        "note": "estimated from 3395 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 138,
+        "waste_pct": 10,
+        "estimated_qty": 152,
+        "estimated": true,
+        "note": "estimated from 3395 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [
+      {
+        "hanger": "ITS",
+        "size": "11-7/8 TJI-210",
+        "spacing_in": 16.0,
+        "base_qty": 109,
+        "waste_pct": 15,
+        "estimated_qty": 126,
+        "estimated": true,
+        "note": "estimated from 3395 sqft @ 16.0\" O.C., 2 ends/member (floor)"
+      },
+      {
+        "hanger": "A35",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 157,
+        "waste_pct": 15,
+        "estimated_qty": 181,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 2: 40.5 lf @ 12\" o.c.; type 4: 31 lf @ 12\" o.c.; type 1: 11 lf @ 12\" o.c.; type 2: 11 lf @ 12\" o.c.; type 3: 11 lf @ 12\" o.c.; type 4: 11 lf @ 12\" o.c.; type 1: 18 lf @ 24\" o.c.; type 1: 20 lf @ 24\" o.c.; type 1: 28 lf @ 24\" o.c.; type 2: 3.5 lf @ 24\" o.c.; type 3: 11 lf @ 24\" o.c.)"
+      },
+      {
+        "hanger": "LTP4",
+        "size": "",
+        "spacing_in": 0,
+        "base_qty": 24,
+        "waste_pct": 15,
+        "estimated_qty": 28,
+        "estimated": true,
+        "note": "derived from shear wall LF x schedule spacing (type 2: 15.5 lf @ 16\" o.c.; type 2: 15 lf @ 16\" o.c.)"
+      }
+    ],
+    "rafters": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 24,
+        "span_ft": 47,
+        "base_qty": 37,
+        "waste_pct": 10,
+        "estimated_qty": 41,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 24\" O.C.",
+        "member_label": "Rafters"
+      },
+      {
+        "size": "11 7/8\" TJI 230",
+        "spacing_in": 12,
+        "span_ft": 47,
+        "base_qty": 72,
+        "waste_pct": 10,
+        "estimated_qty": 80,
+        "estimated": true,
+        "note": "estimated from 3395 sqft floor area @ 12\" O.C.",
+        "member_label": "Rafters"
+      }
+    ],
+    "beams": [
+      {
+        "size": "3-1/2\"x11-7/8\" LVL",
+        "span_ft": 14.5,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "5-1/4\"x11-7/8\" LVL",
+        "span_ft": 20,
+        "base_qty": 3,
+        "waste_pct": 10,
+        "estimated_qty": 4,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "5-1/4\"x9-1/2\" LVL",
+        "span_ft": 12,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "3-1/2\"x14\" LVL",
+        "span_ft": 11,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x12",
+        "span_ft": 13,
+        "base_qty": 6,
+        "waste_pct": 10,
+        "estimated_qty": 7,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x12",
+        "span_ft": 16,
+        "base_qty": 2,
+        "waste_pct": 10,
+        "estimated_qty": 3,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x10",
+        "span_ft": 15,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x8",
+        "span_ft": 10,
+        "base_qty": 6,
+        "waste_pct": 10,
+        "estimated_qty": 7,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "6x6",
+        "span_ft": 8,
+        "base_qty": 3,
+        "waste_pct": 10,
+        "estimated_qty": 4,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x10",
+        "span_ft": 14,
+        "base_qty": 1,
+        "waste_pct": 10,
+        "estimated_qty": 2,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x8",
+        "span_ft": 9,
+        "base_qty": 5,
+        "waste_pct": 10,
+        "estimated_qty": 6,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      },
+      {
+        "size": "4x6",
+        "span_ft": 8,
+        "base_qty": 3,
+        "waste_pct": 10,
+        "estimated_qty": 4,
+        "estimated": false,
+        "note": "from plan extraction",
+        "member_label": "Beams"
+      }
+    ],
+    "concrete": {
+      "base_qty": 12,
+      "waste_pct": 8,
+      "estimated_qty": 13,
+      "estimated": true,
+      "note": "11.25 CY extracted from plans + 8% waste allowance"
+    }
+  },
+  "simpson_hardware_count": 35,
+  "framing_details_count": 114,
+  "nailing_schedule_count": 0,
+  "lumber_specs_count": 9,
+  "concrete_specs_count": 11,
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 15,
+        "linear_feet": 1850,
+        "qty_pieces": 125,
+        "hanger": "Simpson LUS"
+      },
+      {
+        "size": "2x6 D.F. #2",
+        "spacing_in": 16,
+        "span_ft": 9,
+        "linear_feet": 120,
+        "qty_pieces": 13,
+        "hanger": "Simpson LUS"
+      },
+      {
+        "size": "11-7/8 TJI-210",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "Simpson ITS"
+      },
+      {
+        "size": "2x10 PT D.F. #2",
+        "spacing_in": 12,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "Simpson LUS"
+      }
+    ],
+    "beams": [
+      {
+        "size": "3-1/2\"x11-7/8\" LVL",
+        "span_ft": 14.5,
+        "linear_feet": 14.5,
+        "qty_pieces": 1
+      },
+      {
+        "size": "5-1/4\"x11-7/8\" LVL",
+        "span_ft": 20,
+        "linear_feet": 56,
+        "qty_pieces": 3
+      },
+      {
+        "size": "5-1/4\"x9-1/2\" LVL",
+        "span_ft": 12,
+        "linear_feet": 12,
+        "qty_pieces": 1
+      },
+      {
+        "size": "3-1/2\"x14\" LVL",
+        "span_ft": 11,
+        "linear_feet": 11,
+        "qty_pieces": 1
+      },
+      {
+        "size": "4x12",
+        "span_ft": 13,
+        "linear_feet": 78,
+        "qty_pieces": 6
+      },
+      {
+        "size": "6x12",
+        "span_ft": 16,
+        "linear_feet": 32,
+        "qty_pieces": 2
+      },
+      {
+        "size": "6x10",
+        "span_ft": 15,
+        "linear_feet": 15,
+        "qty_pieces": 1
+      },
+      {
+        "size": "6x8",
+        "span_ft": 10,
+        "linear_feet": 60,
+        "qty_pieces": 6
+      },
+      {
+        "size": "6x6",
+        "span_ft": 8,
+        "linear_feet": 24,
+        "qty_pieces": 3
+      },
+      {
+        "size": "4x10",
+        "span_ft": 14,
+        "linear_feet": 14,
+        "qty_pieces": 1
+      },
+      {
+        "size": "4x8",
+        "span_ft": 9,
+        "linear_feet": 45,
+        "qty_pieces": 5
+      },
+      {
+        "size": "4x6",
+        "span_ft": 8,
+        "linear_feet": 24,
+        "qty_pieces": 3
+      }
+    ],
+    "posts": [
+      {
+        "size": "6x6",
+        "height_ft": 10,
+        "qty": 14
+      },
+      {
+        "size": "4x6",
+        "height_ft": 10,
+        "qty": 8
+      },
+      {
+        "size": "4x4",
+        "height_ft": 10,
+        "qty": 4
+      },
+      {
+        "size": "HSS6x3x1/4",
+        "height_ft": 12,
+        "qty": 2
+      }
+    ],
+    "blocking": {},
+    "hardware": [
+      {
+        "model": "CS14",
+        "qty": 6
+      },
+      {
+        "model": "CMSTC16",
+        "qty": 6
+      },
+      {
+        "model": "CMST14",
+        "qty": 2
+      },
+      {
+        "model": "CMST12",
+        "qty": 2
+      },
+      {
+        "model": "HDU4",
+        "qty": 4
+      },
+      {
+        "model": "HDU8",
+        "qty": 2
+      },
+      {
+        "model": "HDU11",
+        "qty": 2
+      },
+      {
+        "model": "HDU14",
+        "qty": 4
+      },
+      {
+        "model": "HDU19",
+        "qty": 2
+      },
+      {
+        "model": "EPC4",
+        "qty": 4
+      },
+      {
+        "model": "EPC6",
+        "qty": 4
+      },
+      {
+        "model": "ECC",
+        "qty": 3
+      },
+      {
+        "model": "ECCQ",
+        "qty": 2
+      },
+      {
+        "model": "CC66",
+        "qty": 1
+      },
+      {
+        "model": "WSWH24x20",
+        "qty": 1
+      },
+      {
+        "model": "WSWH24x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH18x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH12x10",
+        "qty": 1
+      }
+    ],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "roof_framing": {
+    "rafters": [
+      {
+        "size": "2x10 D.F. #2",
+        "spacing_in": 24,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      },
+      {
+        "size": "11 7/8\" TJI 230",
+        "spacing_in": 12,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": ""
+      }
+    ],
+    "ridge_beam": {
+      "size": "",
+      "linear_feet": 0
+    },
+    "hip_valley": [],
+    "sheathing": {},
+    "hardware": [
+      {
+        "model": "WSWH24x10",
+        "qty": 2
+      },
+      {
+        "model": "WSWH18x10",
+        "qty": 1
+      },
+      {
+        "model": "WSWH12x10",
+        "qty": 1
+      }
+    ],
+    "drawing_scale": "1/4\" = 1'-0\"",
+    "estimated": true
+  },
+  "wall_framing_keys": [
+    "exterior_walls",
+    "interior_walls",
+    "headers",
+    "sheathing",
+    "hardware",
+    "shearwall_types",
+    "shearwall_schedule",
+    "drawing_scale",
+    "estimated"
+  ]
+}
