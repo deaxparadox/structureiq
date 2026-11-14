@@ -1,0 +1,861 @@
+{
+  "project": {
+    "name": "NEW ACCESSORY DWELLING UNIT",
+    "address": "3611 LOCKE AVE Los Angeles, CA 90032",
+    "architect": "Jasmine Fang, Big Bear Design, LLC",
+    "structural_engineer": "JEFF ZHANG ASSOCIATES, Inc.",
+    "total_sqft": 2200,
+    "sheet_list": [
+      {
+        "sheet_no": "A1",
+        "title": "SITE PLAN"
+      },
+      {
+        "sheet_no": "A2",
+        "title": "FLOOR PLAN AND ELEVATION"
+      },
+      {
+        "sheet_no": "A3",
+        "title": "ELEVATION"
+      },
+      {
+        "sheet_no": "S1",
+        "title": "STRUCTURE NOTES"
+      },
+      {
+        "sheet_no": "S2",
+        "title": "STRUCTURE NOTES"
+      },
+      {
+        "sheet_no": "S3",
+        "title": "STRUCTURE PLAN"
+      },
+      {
+        "sheet_no": "S4",
+        "title": "STRUCTURE DETAILS"
+      },
+      {
+        "sheet_no": "ENERGY T-24 SHEET 1",
+        "title": ""
+      },
+      {
+        "sheet_no": "ENERGY T-24 SHEET 2",
+        "title": ""
+      },
+      {
+        "sheet_no": "ENERGY T-24 SHEET 3",
+        "title": ""
+      }
+    ]
+  },
+  "foundation": {
+    "footing_types": [],
+    "concrete_cubic_yards": 0,
+    "total_lf": 0,
+    "anchor_bolts": {},
+    "hold_downs": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "floor_framing": {
+    "joists": [
+      {
+        "size": "2X6",
+        "spacing_in": 16,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "LUS"
+      },
+      {
+        "size": "2X8 OR 2X10",
+        "spacing_in": 24,
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0,
+        "hanger": "LUS, LRU, SUL"
+      }
+    ],
+    "beams": [
+      {
+        "size": "6X6 S.S.",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "RIGIDLAM/ LVL 2.0E 3.5X11.25",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      },
+      {
+        "size": "RIGIDLAM/ LVL 2.0E 5.25X9.25",
+        "span_ft": 0,
+        "linear_feet": 0,
+        "qty_pieces": 0
+      }
+    ],
+    "posts": [
+      {
+        "size": "4x4",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "4x6",
+        "height_ft": 0,
+        "qty": 0
+      },
+      {
+        "size": "6x6",
+        "height_ft": 0,
+        "qty": 0
+      }
+    ],
+    "blocking": {},
+    "hardware": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "wall_framing": {
+    "exterior_walls": {},
+    "interior_walls": {},
+    "headers": [],
+    "sheathing": {},
+    "hardware": [],
+    "shearwall_types": [
+      {
+        "type": "1",
+        "total_lf": 53.25,
+        "_page": 6
+      }
+    ],
+    "shearwall_schedule": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "roof_framing": {
+    "rafters": [],
+    "ridge_beam": {},
+    "hip_valley": [],
+    "sheathing": {},
+    "hardware": [],
+    "drawing_scale": "",
+    "estimated": false
+  },
+  "framing_details": [
+    {
+      "description": "Connection Detail",
+      "hardware": "Bolts, Nails",
+      "lumber_sizes": [
+        "2x6",
+        "4x4"
+      ]
+    },
+    {
+      "description": "Column to Beam",
+      "hardware": "Bolts",
+      "lumber_sizes": [
+        "6x6",
+        "2x10"
+      ]
+    },
+    {
+      "description": "Roof Connection",
+      "hardware": "Nails",
+      "lumber_sizes": [
+        "2x8",
+        "2x6"
+      ]
+    },
+    {
+      "model": "A35",
+      "description": "Angle Bracket",
+      "qty_mentioned": 4
+    },
+    {
+      "model": "H2.5",
+      "description": "Hurricane Tie",
+      "qty_mentioned": 8
+    }
+  ],
+  "simpson_hardware": [
+    {
+      "model": "A35",
+      "qty": 7,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "H2.5",
+      "qty": 8
+    },
+    {
+      "model": "LTP4",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "ECC",
+      "qty": 4,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "PBS",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    },
+    {
+      "model": "ST22",
+      "qty": 1,
+      "qty_source": "ocr_callout"
+    }
+  ],
+  "lumber_specs": [],
+  "concrete_specs": [],
+  "nailing_schedule": [],
+  "waste_factors": {},
+  "notes": [],
+  "_pages": [
+    {
+      "page": 1,
+      "category": "schedules",
+      "data": {
+        "project_name": "NEW ACCESSORY DWELLING UNIT",
+        "project_address": "3611 N LOCKE AVE, LOS ANGELES, CA 90032",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 2200,
+        "sheet_list": [
+          {
+            "sheet_no": "A1",
+            "title": "SITE PLAN"
+          },
+          {
+            "sheet_no": "A2",
+            "title": "FLOOR PLAN AND ELEVATION"
+          },
+          {
+            "sheet_no": "A3",
+            "title": "ELEVATION"
+          },
+          {
+            "sheet_no": "S1",
+            "title": "STRUCTURE NOTES"
+          },
+          {
+            "sheet_no": "S2",
+            "title": "STRUCTURE NOTES"
+          },
+          {
+            "sheet_no": "S3",
+            "title": "STRUCTURE PLAN"
+          },
+          {
+            "sheet_no": "S4",
+            "title": "STRUCTURE DETAILS"
+          },
+          {
+            "sheet_no": "ENERGY T-24 SHEET 1",
+            "title": ""
+          },
+          {
+            "sheet_no": "ENERGY T-24 SHEET 2",
+            "title": ""
+          },
+          {
+            "sheet_no": "ENERGY T-24 SHEET 3",
+            "title": ""
+          }
+        ],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": [
+          "STORM WATER POLLUTION CONTROL REQUIREMENTS: THE FOLLOWING REPRESENT THE MINIMUM STANDARDS OR GOOD HOUSEKEEPING THAT MUST BE IMPLEMENTED ON ALL CONSTRUCTION SITES.",
+          "a. ERODED SEDIMENTS AND OTHER POLLUTANTS MUST BE RETAINED ON SITE AND MAY NOT BE TRANSPORTED FROM THE SITE VIA SHEET FLOW, SWATES,AREA DRAINS, NATURAL DRAINAGE COURSES OR WIND.",
+          "b. STOCKPILES OF EARTH AND OTHER CONSTRUCTION RELATED MATERIALS MUST BE PROTECTED FROM BEING TRANSPORTED FROM THE SITE BY THE FORCES OF WIND OR WATER.",
+          "c. FUELS,OILS,SOLVENTS AND OTHER TOXIC MATERIALS MUST BE STORED IN ACCORDANCE WITH THEIR LISTING AND NOT TO CONTAMINATE THE SOIL AND SURFACE WATERS.ALL APPROVED STORAGE CONTAINERS ARE TO BE PROTECTED FROM THE WEATHER.SPILLS MUST BE CLEANED UP IMMEDIATELY AND DISPOSED OF IN A PROPER MANNER.SPILLS MAY NOT BE WASHED INTO THE DRAINAGE SYSTEM.",
+          "d. NON-STORMWATER RUNOFF FROM EQUIPMENT AND VEHICLE WASHING AND ANY OTHER ACTIVITY SHALL BE CONTAINED AT THE PROJECT SITE.",
+          "e. EXCESS OR WASTE CONCRETE MAY NOT BE WASHED INTO THE PUBLIC WAY OR ANY OTHER DRAINAGE SYSTEM.PROVISIONS SHALL BE MADE TO RETAIN CONCRETE WASTES ON SITE UNTIL THEY CAN BE DISPOSED OF AS SOLID WASTE.",
+          "f. TRASH AND CONSTRUCTION RELATED SOLID WASTES MUST BE DEPOSITED INTO A COVERED RECEPTACLE TO PREVENT CONTAMINATION OF RAINWATER AND DISPERSAL BY WIND.",
+          "g. SEDIMENTS AND OTHER MATERIALS MAY NOT BE TRACKED FROM THE SITE BY VEHICLE TRAFFIC.THE CONSTRUCTION ENTRANCE ROADWAYS MUST BE STABILIZED SO AS TO INHIBIT SEDIMENTS FROM BEING DEPOSITED INTO THE PUBLIC WAY.ACCIDENTAL DEPOSITIONS MUST BE SWEPT UP IMMEDIATELY AND MAY NOT BE WASHED DOWN BY RAIN OR OTHER MEANS.",
+          "h. ANY SLOPES WITH DISTURBED SOILS OR DENUDED OF VEGETATION MUST BE STABILIZED SO AS TO INHIBIT EROSION BY WIND AND WATER.",
+          "a. ERODED SEDIMENTS AND OTHER POLLUTANTS MUST BE RETAINED ON SITE AND MAY NOT BE TRANSPORTED FROM THE SITE VIA SHEET FLOW, SWATES, AREA DRAINS, NATURAL DRAINAGE COURSES OR WIND.",
+          "c. FUELS, OILS, SOLVENTS AND OTHER TOXIC MATERIALS MUST BE STORED IN ACCORDANCE WITH THEIR LISTING AND NOT TO CONTAMINATE THE SOIL AND SURFACE WATERS. ALL APPROVED STORAGE CONTAINERS ARE TO BE PROTECTED FROM THE WEATHER. SPILLS MUST BE CLEANED UP IMMEDIATELY AND DISPOSED OF IN A PROPER MANNER. SPILLS MAY NOT BE WASHED INTO THE DRAINAGE SYSTEM.",
+          "e. EXCESS OR WASTE CONCRETE MAY NOT BE WASHED INTO THE PUBLIC WAY OR ANY OTHER DRAINAGE SYSTEM. PROVISIONS SHALL BE MADE TO RETAIN CONCRETE WASTES ON SITE UNTIL THEY CAN BE DISPOSED OF AS SOLID WASTE.",
+          "g. SEDIMENTS AND OTHER MATERIALS MAY NOT BE TRACKED FROM THE SITE BY VEHICLE TRAFFIC. THE CONSTRUCTION ENTRANCE ROADWAYS MUST BE STABILIZED SO AS TO INHIBIT SEDIMENTS FROM BEING DEPOSITED INTO THE PUBLIC WAY. ACCIDENTAL DEPOSITIONS MUST BE SWEPT UP IMMEDIATELY AND MAY NOT BE WASHED DOWN BY RAIN OR OTHER MEANS."
+        ]
+      },
+      "method": "text"
+    },
+    {
+      "page": 4,
+      "category": "schedules",
+      "data": {
+        "project_name": "NEW ACCESSORY DWELLING UNIT",
+        "project_address": "3611 LOCKE AVE Los Angeles, CA 90032",
+        "architect": "Jasmine Fang, Big Bear Design, LLC",
+        "structural_engineer": "JEFF ZHANG ASSOCIATES, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 5,
+      "category": "schedules",
+      "data": {
+        "project_name": "NEW ACCESSORY DWELLING UNIT",
+        "project_address": "3611 LOCKE AVE, Los Angeles, CA 90032",
+        "architect": "Jasmine Fang, Big Bear Design, LLC",
+        "structural_engineer": "JEFF ZHANG ASSOCIATES, Inc.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 6,
+      "category": "floor_framing",
+      "data": {
+        "joists": [
+          {
+            "size": "2X6",
+            "spacing_in": 16,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "LUS"
+          },
+          {
+            "size": "2X8 OR 2X10",
+            "spacing_in": 24,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "LUS, LRU, SUL"
+          },
+          {
+            "size": "2X8 OR 2X10",
+            "spacing_in": 24,
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0,
+            "hanger": "LUS"
+          }
+        ],
+        "beams": [
+          {
+            "size": "6X6 S.S.",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "RIGIDLAM/ LVL 2.0E 3.5X11.25",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          },
+          {
+            "size": "RIGIDLAM/ LVL 2.0E 5.25X9.25",
+            "span_ft": 0,
+            "linear_feet": 0,
+            "qty_pieces": 0
+          }
+        ],
+        "posts": [
+          {
+            "size": "4x4",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "4x6",
+            "height_ft": 0,
+            "qty": 0
+          },
+          {
+            "size": "6x6",
+            "height_ft": 0,
+            "qty": 0
+          }
+        ],
+        "blocking": {
+          "size": "2x",
+          "linear_feet": 0
+        },
+        "hardware": [
+          {
+            "model": "HDU5",
+            "qty": 0
+          },
+          {
+            "model": "LUS",
+            "qty": 0
+          },
+          {
+            "model": "LRU",
+            "qty": 0
+          },
+          {
+            "model": "SUL",
+            "qty": 0
+          },
+          {
+            "model": "A35/LTP4",
+            "qty": 0
+          }
+        ],
+        "shearwall_types": [
+          {
+            "type": "1",
+            "total_lf": 53.25
+          }
+        ],
+        "notes": [
+          "REFER TO GENERAL STRUCTURAL NOTES & DETAILS FOR GENERAL REQUIREMENTS OF CONSTRUCTION, MATERIALS, SHOP DRAWINGS AND REQUIREMENTS OF CONSTRUCTION OBSERVATIONS.",
+          "S.A.D. FOR ALL DIMENSIONS AND FINISH ELEVATIONS NOT NOTED.",
+          "S.A.D. FOR ALL FINISHES, FIRE PROTECTION, THERMAL AND MOISTURE PROTECTION, WATERPROOFING, AND ACOUSTICAL REQUIREMENTS FOR ALL CEILINGS, WALLS, FLOORS, ROOF DECKS AND TERRACES.",
+          "ALL CONTINUOUS FOOTINGS, GRADE BEAMS AND TIE BEAMS TO SIT ON NATURAL SOIL.",
+          "BLOCKING: PROVIDE 2X FLAT BLOCKING BETWEEN JOISTS, RAFTERS, AND AT PANEL EDGES AT 4'-0\" MAX. O.C.",
+          "SEE GENERAL NOTES ON S1 FOR CONCRETE STRENGTH AND INSPECTION REQUIREMENTS.",
+          "ALL WOOD JOISTS, BEAMS, SHALL BE DOUGLAS FIR LARCH NO 2, U.N.O. ALL STUDS, AND COLUMNS, SHALL BE DOUGLAS FIR LARCH NO 2, U.N.O. PRESSURE-TREATED LUMBER SHALL BE USED WHEN IN CONTACT WITH CONCRETE AND/OR EXPOSED TO WEATHER.",
+          "SEE GENERAL STRUCTURAL NOTES ON S1 AND S2 FOR INFORMATION REGARDING CONTRACTOR'S RESPONSIBILITIES, SPECIFICATIONS OF MATERIALS, SUBMITTALS, SPECIAL INSPECTIONS, AND CONSTRUCTION OBSERVATIONS.",
+          "CONTRACTOR IS TO VERIFY IN FIELD FRAMING CONDITIONS. ANY DIFFERENCE BETWEEN PLAN AND FRAMING SHALL BE BROUGHT TO THE ATTENTION OF ENGINEER.",
+          "PROVIDE 1/2\" OSB SHEATHING TO OUTSIDE OF ALL EXTERIOR WALLS. PROVIDE PLYWOOD AT ALL OTHER LOCATIONS AS NOTED ON THE PLANS. PLYWOOD SHEAR WALL CAN BE LOCATED EITHER SIDE OF WALL.",
+          "PROVIDE EDGE NAILING TO POST WITH HOLD-DOWNS, TYP.",
+          "1/8\" GAP AT ALL PLYWOOD PANEL EDGES REQUIRED.",
+          "FASTENERS FOR PRESERVATIVE-TREATED OR FIRE-RETARDANT-TREATED WOOD SHALL BE OF HOT DIPPED ZINC-COATED GALVANIZED STEEL IN ACCORDANCE WITH ASTM A153 PER CRC R317.3.",
+          "FULL DEPTH 2X BLOCKING AT 4'-0\" O.C. FOR CEILING JOIST'S, TYP. U.N.O.",
+          "PROVIDE DOUBLE JOISTS FOR PARTITION WALLS."
+        ]
+      },
+      "method": "vision_gemini"
+    },
+    {
+      "page": 7,
+      "category": "framing_details",
+      "data": {
+        "connections": [
+          {
+            "description": "Connection Detail",
+            "hardware": "Bolts, Nails",
+            "lumber_sizes": [
+              "2x6",
+              "4x4"
+            ]
+          },
+          {
+            "description": "Column to Beam",
+            "hardware": "Bolts",
+            "lumber_sizes": [
+              "6x6",
+              "2x10"
+            ]
+          },
+          {
+            "description": "Roof Connection",
+            "hardware": "Nails",
+            "lumber_sizes": [
+              "2x8",
+              "2x6"
+            ]
+          }
+        ],
+        "hardware": [
+          {
+            "model": "A35",
+            "description": "Angle Bracket",
+            "qty_mentioned": 4
+          },
+          {
+            "model": "H2.5",
+            "description": "Hurricane Tie",
+            "qty_mentioned": 8
+          }
+        ],
+        "special_conditions": [
+          "Ensure all bolts are tightened to specification.",
+          "Use treated lumber for exterior connections."
+        ],
+        "notes": [
+          "All connections to be inspected before covering.",
+          "Follow manufacturer's instructions for hardware installation."
+        ]
+      },
+      "method": "vision"
+    },
+    {
+      "page": 9,
+      "category": "schedules",
+      "data": {
+        "project_name": "NEW ACCESSORY DWELLING UNIT",
+        "project_address": "3611 N. LOCKE AVE., LOS ANGELES, CA. 90032",
+        "architect": "",
+        "structural_engineer": "",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    },
+    {
+      "page": 10,
+      "category": "schedules",
+      "data": {
+        "project_name": "NEW ACCESSORY DWELLING UNIT",
+        "project_address": "3611 N. LOCKE AVE., LOS ANGELES, CA. 90032",
+        "architect": "",
+        "structural_engineer": "JS ENGINEERING, INC.",
+        "total_sqft": 0,
+        "sheet_list": [],
+        "waste_factors": {},
+        "lumber_specs": [],
+        "concrete_specs": [],
+        "nailing_schedule": [],
+        "notes": []
+      },
+      "method": "text"
+    }
+  ],
+  "_ocr_hardware_counts": {
+    "A35": 7,
+    "LTP4": 1,
+    "ECC": 4,
+    "PBS": 1,
+    "ST22": 1
+  },
+  "hardware_by_phase": {
+    "foundation": [],
+    "floor_framing": [],
+    "wall_framing": [
+      {
+        "model": "A35",
+        "qty": 7,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "LTP4",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ],
+    "roof_framing": [
+      {
+        "model": "H2.5",
+        "qty": 8
+      }
+    ],
+    "general": [
+      {
+        "model": "ECC",
+        "qty": 4,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "PBS",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      },
+      {
+        "model": "ST22",
+        "qty": 1,
+        "qty_source": "ocr_callout"
+      }
+    ]
+  },
+  "quantities": {
+    "total_sqft": 2200,
+    "estimated": true,
+    "note": "Preliminary estimates \u2014 verify quantities before ordering",
+    "floor_framing": [
+      {
+        "size": "2X6",
+        "spacing_in": 16,
+        "span_ft": 38,
+        "base_qty": 45,
+        "waste_pct": 10,
+        "estimated_qty": 49,
+        "estimated": true,
+        "note": "estimated from 2200 sqft floor area @ 16\" O.C."
+      },
+      {
+        "size": "2X8 OR 2X10",
+        "spacing_in": 24,
+        "span_ft": 38,
+        "base_qty": 31,
+        "waste_pct": 10,
+        "estimated_qty": 34,
+        "estimated": true,
+        "note": "estimated from 2200 sqft floor area @ 24\" O.C."
+      }
+    ],
+    "wall_framing": [
+      {
+        "size": "2x6",
+        "spacing_in": 16,
+        "wall_type": "Exterior",
+        "wall_lf": 244,
+        "stud_length_ft": 10,
+        "base_qty": 403,
+        "waste_pct": 10,
+        "estimated_qty": 443,
+        "estimated": true,
+        "note": "estimated from 2200 sqft @ 16\" O.C."
+      },
+      {
+        "size": "2x4",
+        "spacing_in": 16,
+        "wall_type": "Interior",
+        "wall_lf": 366,
+        "stud_length_ft": 10,
+        "base_qty": 604,
+        "waste_pct": 10,
+        "estimated_qty": 665,
+        "estimated": true,
+        "note": "estimated from 2200 sqft @ 16\" O.C."
+      }
+    ],
+    "plywood": [
+      {
+        "description": "Subfloor (23/32 CD T&G PLY)",
+        "size": "4x8",
+        "thickness": "23/32",
+        "grade": "CD T&G PLY 48/24",
+        "base_qty": 69,
+        "waste_pct": 10,
+        "estimated_qty": 76,
+        "estimated": true,
+        "note": "estimated from 2200 sqft floor area"
+      },
+      {
+        "description": "Wall sheathing (15/32 CD STR 1)",
+        "size": "4x10",
+        "thickness": "15/32",
+        "grade": "CD STR 1 4-PLY 32/16",
+        "base_qty": 55,
+        "waste_pct": 10,
+        "estimated_qty": 61,
+        "estimated": true,
+        "note": "estimated from 2200 sqft (perimeter \u00d7 height)"
+      },
+      {
+        "description": "Roof sheathing (19/32 PLY 40/20)",
+        "size": "4x8",
+        "thickness": "19/32",
+        "grade": "PLY SHEATHING 40/20",
+        "base_qty": 90,
+        "waste_pct": 10,
+        "estimated_qty": 99,
+        "estimated": true,
+        "note": "estimated from 2200 sqft (floor \u00d7 1.3 roof factor)"
+      }
+    ],
+    "hardware": [
+      {
+        "hanger": "LRU",
+        "size": "2X8 OR 2X10",
+        "spacing_in": 24.0,
+        "base_qty": 61,
+        "waste_pct": 15,
+        "estimated_qty": 70,
+        "estimated": true,
+        "note": "estimated from 2200 sqft @ 24.0\" O.C., 2 ends/member (floor) (schedule also lists alternate models: SUL \u2014 verify which applies before ordering)"
+      }
+    ],
+    "rafters": [],
+    "beams": []
+  },
+  "_callout_engine": [
+    {
+      "detail_num": "1",
+      "sheet_id": "S4",
+      "callout_count": 1,
+      "typical": true,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [
+        {
+          "model": "ST22",
+          "qty_per_detail": 0
+        },
+        {
+          "model": "PBS",
+          "qty_per_detail": 0
+        },
+        {
+          "model": "A35",
+          "qty_per_detail": 0
+        }
+      ],
+      "total_hardware": [
+        {
+          "model": "ST22",
+          "total_qty": 1,
+          "provenance": "callout(1/S4 \u00d71)"
+        },
+        {
+          "model": "PBS",
+          "total_qty": 1,
+          "provenance": "callout(1/S4 \u00d71)"
+        },
+        {
+          "model": "A35",
+          "total_qty": 1,
+          "provenance": "callout(1/S4 \u00d71)"
+        }
+      ],
+      "modality": "vision"
+    },
+    {
+      "detail_num": "2",
+      "sheet_id": "S4",
+      "callout_count": 3,
+      "typical": true,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [
+        {
+          "model": "A35",
+          "qty_per_detail": 0
+        },
+        {
+          "model": "ECC",
+          "qty_per_detail": 0
+        }
+      ],
+      "total_hardware": [
+        {
+          "model": "A35",
+          "total_qty": 3,
+          "provenance": "callout(2/S4 \u00d73)"
+        },
+        {
+          "model": "ECC",
+          "total_qty": 3,
+          "provenance": "callout(2/S4 \u00d73)"
+        }
+      ],
+      "modality": "vision"
+    },
+    {
+      "detail_num": "3",
+      "sheet_id": "S4",
+      "callout_count": 1,
+      "typical": true,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [
+        {
+          "model": "ECC",
+          "qty_per_detail": 0
+        }
+      ],
+      "total_hardware": [
+        {
+          "model": "ECC",
+          "total_qty": 1,
+          "provenance": "callout(3/S4 \u00d71)"
+        }
+      ],
+      "modality": "vision"
+    },
+    {
+      "detail_num": "4",
+      "sheet_id": "S4",
+      "callout_count": 2,
+      "typical": true,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [],
+      "total_hardware": [],
+      "modality": "text_layer"
+    },
+    {
+      "detail_num": "5",
+      "sheet_id": "S4",
+      "callout_count": 2,
+      "typical": true,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [
+        {
+          "model": "A35",
+          "qty_per_detail": 0
+        }
+      ],
+      "total_hardware": [
+        {
+          "model": "A35",
+          "total_qty": 2,
+          "provenance": "callout(5/S4 \u00d72)"
+        }
+      ],
+      "modality": "vision"
+    },
+    {
+      "detail_num": "6",
+      "sheet_id": "S4",
+      "callout_count": 1,
+      "typical": true,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [
+        {
+          "model": "A35",
+          "qty_per_detail": 0
+        }
+      ],
+      "total_hardware": [
+        {
+          "model": "A35",
+          "total_qty": 1,
+          "provenance": "callout(6/S4 \u00d71)"
+        }
+      ],
+      "modality": "vision"
+    },
+    {
+      "detail_num": "7",
+      "sheet_id": "S4",
+      "callout_count": 1,
+      "typical": false,
+      "callout_pages": [
+        6
+      ],
+      "resolved": true,
+      "per_detail_hardware": [],
+      "total_hardware": [],
+      "modality": "vision"
+    }
+  ]
+}

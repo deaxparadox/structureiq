@@ -457,6 +457,13 @@ plausible explanation grounded in how the extraction prompt and image
 pipeline work, not a confirmed root cause traced step-by-step through a
 debugger — flagged as a hypothesis for that reason.
 
+CORRECTION (added after Project 6/8, 3611 Locke Ave): Locke Ave is a 100%
+text-layer digital PDF and shows the exact same complete-zero pattern for
+every floor_framing joist/beam/post entry. That directly weakens "scan
+quality" as the primary driver above — a clean vector PDF fails the same
+way a scanned one does. See Locke Ave's own "why" section for the
+corrected, cross-project view of this gap.
+
 Root mechanism #3 — the single parse_error (page 15, "framing_details",
 `{"raw_response": None, "parse_error": true}`) is the same failure shape
 already found on Woodlane (page 40): an outright empty Vision API response
@@ -475,6 +482,79 @@ ground-truth TYP-callout count for this project to compare against, so a
 
 ================================================================================
 PROJECT 6/8: 3611 Locke Ave
+================================================================================
+Folder: output/run/v1/locke_ave/
+PDF type: TEXT-LAYER (10/10 pages, 100%) — small, clean digital ADU set
+(site plan, floor plan, elevations, 4 structural sheets, energy sheets).
+Project: "NEW ACCESSORY DWELLING UNIT", 3611 Locke Ave, Los Angeles.
+Run: fresh (not cached), 5.2 min — by far the fastest and smallest project
+in this audit (only 10 total pages, 7 relevant), 0 extraction errors.
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL                         | Real, resolved Simpson hardware counts via the callout engine (A35×7, H2.5×8, ECC×4, LTP4×1, PBS×1, ST22×1). Zero foundation data of any kind. Wall studs/sheathing are sqft-estimated off a REAL extracted building area (2200 sqft, from the title block — unlike Paseo, where no area was found). Floor joist/beam/post LF and piece counts are all 0 — see "why" below, this is now a confirmed cross-project pattern, not scan-quality-specific. |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Rate-sheet-dependent, same as every project. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same as above. |
+| 4 | Waste factors                       | PRESENT                         | 10% lumber/sheathing, 15% hardware — applied and visible throughout. |
+| 5 | Simpson hardware list                | PRESENT, CALLOUT ENGINE WORKING WELL | 6 real hardware models, all genuinely resolved by cross-referencing 5 "TYP" details on sheet S4 against their actual per-detail occurrence counts on the structure plan (page 6) — reproducing, on this re-run, the exact capability project memory records as validated on 2026-09-02 for this same project. |
+| 6 | Foundation quantities                | ABSENT                           | `foundation` is entirely empty/zero and `estimated:false`. Confirmed in `_pages`: not one of this file's 7 classified pages was ever tagged category "foundation" — the pipeline never ran the foundation prompt on anything. Could be a genuine absence (this small ADU may fold foundation info into sheet S3/S4 with no distinct foundation-plan view) or a classification miss; not checked against a ground-truth order for this project, so reported as open, not as a confirmed defect. |
+| 7 | Framing lumber quantities (LF, pcs)  | ABSENT for per-piece data        | Every joist (2), beam (3), and post (3) entry has span_ft=0, linear_feet=0, qty_pieces=0 despite real sizes and hanger models being captured for each. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | Subfloor 76, wall 61, roof 99 sheets, 10% waste — off the real 2200 sqft figure (same math as every project, but with a real area input this time). |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 3.8KB. |
+| 10| Suggested construction schedule      | NOT BUILT                        | Confirmed absent, as expected. |
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — 3611 Locke Ave
+--------------------------------------------------------------------------------
+
+Root mechanism #1 — the callout engine is a genuine strength on this project,
+confirmed working end-to-end again. `_callout_engine` in the raw JSON shows
+5 "TYP" details on sheet S4 (detail 1-5), each one resolved against its real
+occurrence count read off the structure plan (page 6): detail 2 (A35 + ECC)
+occurs 3 times, detail 5 (A35) occurs 2 times, etc. The engine multiplies
+each detail's per-occurrence hardware list by its real callout count and
+sums across details — e.g. A35 appears in details 1, 2, and 5 at ×1, ×3,
+×2 respectively, summing toward the 7 reported in `simpson_hardware`. This
+is real, defensible geometry-driven counting, not an estimate, and it is
+the single strongest showing of this mechanism anywhere in this audit so
+far (projects 1-5 either didn't have TYP-style callouts to resolve, or the
+callout engine came up empty on them).
+
+Root mechanism #2 (cross-project correction) — this project's floor_framing
+joists/beams/posts all have span_ft=0, linear_feet=0, qty_pieces=0 for
+every single entry, identical to Paseo Miramar's pattern. But Locke Ave is
+a 100% text-layer digital PDF, while Paseo is 100% scanned — so the "scan
+quality" hypothesis offered in Paseo's write-up cannot be the whole story.
+Looking at this field across all 6 projects audited so far: LHERT SONG and
+SVR got SOME real non-zero per-item LF/piece values (not all — TJI joists
+and several GLU beams were still 0 on those two), while Whaleon, Woodlane,
+Paseo, and now Locke Ave got none or almost none. The pattern that actually
+fits all 6 data points is per-sheet drafting convention, not file quality:
+on sheets where a firm draws explicit dimension lines or tick marks giving
+a measurable span for each framing member, Vision can read a real span/LF;
+on sheets that only label sizes and spacing without a measurable per-member
+length (common on smaller or simpler structural sheets, like this ADU's
+S3/S4), there is nothing for Vision to compute a span, LF, or piece count
+from, regardless of whether the source PDF is a scan or a vector file. This
+is the more defensible explanation and supersedes the scan-quality-specific
+hypothesis recorded in Paseo Miramar's section.
+
+Root mechanism #3 — no page in this file was ever classified "foundation."
+This is a different failure shape than the "skip cliff" documented on
+earlier projects (where a page WAS classified foundation-adjacent but a
+secondary category failed to fire) — here, across all 7 relevant pages,
+Vision simply never assigned the "foundation" primary category to any of
+them (confirmed by reading every page's category directly from `_pages`).
+For a small ADU set this could genuinely reflect the plans themselves (no
+separate foundation-plan sheet, structural notes/plan combined onto S3/S4),
+which is plausible given the sheet list has no sheet titled anything like
+"foundation plan" or "footing plan" — but this run cannot distinguish that
+from Vision simply missing a real foundation view folded onto a denser
+combined sheet. Reported as an open question, not a confirmed defect,
+consistent with Rule 5.
+
+================================================================================
+PROJECT 7/8: 508 Via De La Paz
 ================================================================================
 (pending — not yet started)
 

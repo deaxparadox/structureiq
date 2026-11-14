@@ -1,0 +1,31 @@
+======================================================================
+START: 3611 Locke Ave (/home/lap-68/Downloads/3611 Locke Ave -Plans.pdf)
+======================================================================
+  PDF classification: {'total_pages': 10, 'text_pages': 10, 'ratio': 1.0, 'kind': 'text'}
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/google/api_core/_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.0) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+  [  5%] classifying: Analysing PDF...
+  [  8%] classifying: Classifying 10 pages via Vision...
+  [ 18%] classifying: Classified 4/10 pages
+  [ 29%] classifying: Classified 8/10 pages
+  [ 35%] classifying: Classified 10/10 pages
+  [ 38%] classifying: Found 7 relevant pages out of 10 total
+  [ 53%] extracting: Extracting data from 7 pages...
+  [ 80%] extracting: Extracted 7 pages (0 errors)
+  [ 85%] aggregating: Aggregating results...
+  [ 90%] aggregating: Aggregation complete
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+  [ 94%] ocr: Counting hardware callouts on 2 pages...
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_server_det', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_det`.[0m
+[32mCreating model: ('PP-OCRv5_server_rec', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_rec`.[0m
+  [ 95%] ocr: Hardware: 2 types from callouts
+  [ 96%] callout_engine: Detecting callouts on 1 plan page(s)...
+  [ 96%] callout_engine: No text-layer callouts — trying vision detection...
+  [ 97%] callout_engine: Found 7 callout types — resolving to 1 detail page(s)...
+  [ 98%] callout_engine: Extracting hardware from 7 resolved detail(s)...
+  [ 99%] callout_engine: Callout engine: 4 hardware type(s) from 7 detail(s)
+DONE: 3611 Locke Ave in 5.2 min -> /home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/output/run/v1/locke_ave
