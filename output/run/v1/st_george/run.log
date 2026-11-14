@@ -1,0 +1,37 @@
+======================================================================
+START: 2624 St George St (/home/lap-68/Downloads/St_George - Plans.pdf)
+======================================================================
+  PDF classification: {'total_pages': 38, 'text_pages': 38, 'ratio': 1.0, 'kind': 'text'}
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/google/api_core/_python_version_support.py:255: FutureWarning: You are using a Python version (3.11.0) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+  [  5%] classifying: Analysing PDF...
+  [  8%] classifying: Classifying 38 pages via Vision...
+  [ 10%] classifying: Classified 4/38 pages
+  [ 13%] classifying: Classified 8/38 pages
+  [ 16%] classifying: Classified 12/38 pages
+  [ 19%] classifying: Classified 16/38 pages
+  [ 22%] classifying: Classified 20/38 pages
+  [ 25%] classifying: Classified 24/38 pages
+  [ 27%] classifying: Classified 28/38 pages
+  [ 30%] classifying: Classified 32/38 pages
+  [ 33%] classifying: Classified 36/38 pages
+  [ 35%] classifying: Classified 38/38 pages
+  [ 38%] classifying: Found 25 relevant pages out of 38 total
+  [ 53%] extracting: Extracting data from 25 pages...
+  [ 80%] extracting: Extracted 27 pages (0 errors)
+  [ 85%] aggregating: Aggregating results...
+  [ 90%] aggregating: Aggregation complete
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+  [ 91%] ocr: Extracting footing dimensions from 1 foundation page(s)...
+/home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/venv/melvin311/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv5_server_det', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_det`.[0m
+[32mCreating model: ('PP-OCRv5_server_rec', None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/home/lap-68/.paddlex/official_models/PP-OCRv5_server_rec`.[0m
+  [ 94%] ocr: Counting hardware callouts on 16 pages...
+  [ 95%] ocr: Hardware: 9 types from callouts
+  [ 96%] callout_engine: Detecting callouts on 4 plan page(s)...
+  [ 96%] callout_engine: No text-layer callouts — trying vision detection...
+  [ 97%] callout_engine: No callouts found on plan pages
+DONE: 2624 St George St in 23.4 min -> /home/lap-68/Documents/gt-atul/atul-melvin-architecture-analysis-and-analysis/output/run/v1/st_george

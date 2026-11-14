@@ -652,4 +652,71 @@ scan-quality issue.
 ================================================================================
 PROJECT 8/8: 2624 St George St
 ================================================================================
-(pending — not yet started)
+Folder: output/run/v1/st_george/
+PDF type: TEXT-LAYER (38/38 pages, 100%) — "MAJOR ADDITION REMODELING TO
+EXISTING S.F.D.", same structural engineer (Milad Kazemi) as Project 7/8.
+Run: fresh (not cached), 23.4 min, 0 extraction errors.
+
+Ground-truth caveat: project memory confirms the real material order
+Melvin sent for this project (2026-09-30) is lumber-only, with no HDU
+hardware section — so, unlike Via De La Paz, there is no independent
+ground truth here to check this run's hold-down counts against. The
+finding below is a confirmed code-level defect, not an accuracy-vs-truth
+measurement.
+
+| # | Requirement                        | Status                          | Evidence |
+|---|-------------------------------------|----------------------------------|----------|
+| 1 | Complete material takeoff           | PARTIAL                         | Real total_sqft (2714, from title block), real concrete CY (7.02, extracted from the plan, with an 8% waste allowance correctly applied in `quantities.concrete` — the cleanest concrete-quantity result in this audit). Hardware detected via 2 paths but with a confirmed dedup bug (see "why"). Floor framing entirely absent (no page classified `floor_framing` at all — plausibly a genuine scope gap for this addition, not a miss; see "why"). Roof rafters: sizes present, LF/piece counts all 0 (4th project confirming this pattern). |
+| 2 | Labor estimate                      | CAPABILITY PRESENT, NOT RUN      | Rate-sheet-dependent, same as every project. |
+| 3 | Equipment costs                     | CAPABILITY PRESENT, NOT RUN      | Same as above. |
+| 4 | Waste factors                       | PRESENT                         | 10% lumber/sheathing, 15% hardware, 8% concrete — all three rates visible and applied on this one project (the only project in this audit where all three fire on real, non-zero base quantities at once). |
+| 5 | Simpson hardware list                | PRESENT, CONFIRMED DEDUP BUG     | `simpson_hardware_count` = 20, but at least 5 of those are the SAME physical model double-listed under two different spellings: "SIMP. HDU2" (qty 1) vs "HDU2" (qty 3), "SIMP. HDU5" vs "HDU5", "SIMP. HDU8" vs "HDU8", "SIMP. HDU11" vs "HDU11", and "SIMP. A-35" vs "A35". See "why" for the exact, confirmed code-level cause. A client manually totaling this list would overcount every one of these 5 models and see two conflicting quantities for each with no indication they're the same part. |
+| 6 | Foundation quantities                | PARTIAL                          | 3 real footing types with rebar specs, real concrete CY. `total_lf` = 0 and `anchor_bolts.qty` = 0 (same dead path confirmed on every project). `foundation.hold_downs` = [] — the real hold-down models only surface via `simpson_hardware`/`hardware_by_phase`, same pattern flagged (and downgraded to cosmetic, not client-visible) on SVR/Whaleon/Paseo. |
+| 7 | Framing lumber quantities (LF, pcs)  | ABSENT                           | No floor framing page/data of any kind; roof rafters have real sizes but 0 LF/0 pieces for all 3 entries. |
+| 8 | Sheathing quantities (sheet counts)  | ESTIMATED ONLY                  | 94/68/122 sheets, off the real 2714 sqft figure. |
+| 9 | Procurement-ready material list      | BUILT                            | Order-list PDF generated cleanly, 5.4KB. |
+| 10| Suggested construction schedule      | NOT BUILT                        | Confirmed absent, as expected. |
+
+--------------------------------------------------------------------------------
+WHY THIS IS HAPPENING — 2624 St George St
+--------------------------------------------------------------------------------
+
+Root mechanism #1 (the headline finding, NEW to this audit) — a real,
+confirmed hardware-model normalization bug. `aggregate.py:210-214`,
+`_normalise_model()`, only strips 4 known prefixes: "Simpson Strong-Tie ",
+"Simpson Strong Tie ", "Simpson ", "SIMPSON ". This project's own raw
+Vision extraction wrote model names using the abbreviation "SIMP. " (e.g.
+"SIMP. HDU2", "SIMP. A-35") — a 5th real-world spelling this allowlist
+does not cover. Because it's missing, `_normalise_model("SIMP. HDU2")`
+falls through to `return m.strip()` and comes back unchanged, so when
+`_merge_hardware()` (aggregate.py:218-234) later tries to fold in the
+OCR-callout pass's bare "HDU2" key, the two never collide — they are
+different dict keys to Python, so both survive as separate `simpson_hardware`
+entries instead of being combined into one. This repeats for HDU5, HDU8,
+and HDU11. A second, independent gap compounds it on the A35 model: even
+after any prefix is stripped, "A-35" (with a hyphen, as this project's
+Vision extraction wrote it) and "A35" (as the OCR-callout pass and every
+other project write it) are still two different strings — `_normalise_model`
+never strips or normalizes the hyphen either. Both gaps are demonstrated
+concretely, side by side, in this one project's real output.
+
+Root mechanism #2 — `wall_framing.shearwall_schedule` is empty again, but
+on this specific project that is NOT a new or uncertain finding: project
+memory already confirms this through direct back-and-forth with Melvin.
+He was asked twice (2026-09-22, 2026-09-28) for the sheet carrying the
+real wall-type → hardware cross-reference table; what he sent (sheet S-O,
+"STRUCTURAL OBSERVATION") was diffed word-for-word against what was
+already on hand and found to be an identical, later-rev duplicate, not
+the table itself. This run's empty schedule is consistent with a
+genuinely-missing input that has already been identified and discussed
+with the client, not a pipeline defect to chase further here.
+
+Root mechanism #3 (cross-project reconfirmation) — roof rafters again show
+0 linear_feet/0 qty_pieces for all 3 entries despite real sizes being
+captured, the same per-sheet-drafting-convention pattern documented on
+Locke Ave and Via De La Paz, now confirmed a 4th time. Floor framing is
+completely empty (not just zeroed — `_pages` shows no page anywhere
+classified "floor_framing") — plausibly a genuine scope absence for this
+addition/remodel rather than a classification miss, since the sheet list
+has a clearly-titled "FOUNDATION PLAN" (S-1) and "ROOF FRAMING PLAN" (S-2)
+but nothing titled anything like a floor framing plan.
