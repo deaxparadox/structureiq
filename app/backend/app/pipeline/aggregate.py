@@ -41,7 +41,7 @@ def aggregate_results(extractions: list[dict]) -> dict:
             "anchor_bolts": {}, "hold_downs": [],
             "drawing_scale": "", "estimated": False,
         },
-        "floor_framing":   {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": [], "total_joist_lf": 0, "drawing_scale": "", "estimated": False},
+        "floor_framing":   {"joists": [], "beams": [], "posts": [], "blocking": {}, "sheathing": {}, "hardware": [], "total_joist_lf": 0, "drawing_scale": "", "estimated": False},
         "wall_framing":    {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": [], "shearwall_types": [], "shearwall_schedule": [], "drawing_scale": "", "estimated": False},
         "roof_framing":    {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": [], "total_rafter_lf": 0, "drawing_scale": "", "estimated": False},
         "framing_details": [],
@@ -137,6 +137,14 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["floor_framing"]["total_joist_lf"] += _tjlf
                 if _tjlf:
                     result["floor_framing"]["estimated"] = True
+            # Real sheathing type/thickness note (e.g. "FLOOR SHEATHING 3/4"
+            # STRUCT. I PLYWOOD/OSB" -- confirmed real case, 508 Via De La
+            # Paz p.4) was asked for but never had anywhere to go: the
+            # template had no slot for it at all. docs/pipeline-findings.md
+            # §46. First real one found wins; sheet count is never
+            # distributed, quantities.py's estimate_plywood() uses it as-is.
+            if data.get("sheathing") and not result["floor_framing"]["sheathing"]:
+                result["floor_framing"]["sheathing"] = data["sheathing"]
 
         elif cat == "wall_framing":
             if not result["wall_framing"]["exterior_walls"] and data.get("exterior_walls"):
@@ -149,6 +157,11 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["wall_framing"]["estimated"] = True
             if data.get("drawing_scale") and not result["wall_framing"]["drawing_scale"]:
                 result["wall_framing"]["drawing_scale"] = data["drawing_scale"]
+            # Same real-sheathing-note fix as floor_framing above -- the
+            # template already reserved this slot, but nothing ever filled
+            # it. docs/pipeline-findings.md §46.
+            if data.get("sheathing") and not result["wall_framing"]["sheathing"]:
+                result["wall_framing"]["sheathing"] = data["sheathing"]
 
         elif cat == "roof_framing":
             result["roof_framing"]["rafters"].extend(data.get("rafters") or [])
@@ -156,6 +169,10 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["roof_framing"]["ridge_beam"] = data["ridge_beam"]
             result["roof_framing"]["hip_valley"].extend(data.get("hip_valley") or [])
             result["roof_framing"]["hardware"].extend(data.get("hardware") or [])
+            # Same real-sheathing-note fix as floor_framing/wall_framing
+            # above. docs/pipeline-findings.md §46.
+            if data.get("sheathing") and not result["roof_framing"]["sheathing"]:
+                result["roof_framing"]["sheathing"] = data["sheathing"]
             result["wall_framing"]["shearwall_types"].extend(_tag_page(data.get("shearwall_types"), page))
             if data.get("estimated"):
                 result["roof_framing"]["estimated"] = True

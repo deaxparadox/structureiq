@@ -2683,3 +2683,70 @@ run additionally confirmed the fix doesn't break the normal case (13
 hardware types recovered cleanly, 0 errors).
 
 1 new test, full backend suite green (307 passed). Not yet deployed.
+
+## 46. Sheathing quantities used a generic default always, never the real type/thickness the plan actually states — fixed (same "template slot, never filled" bug class, 4th time this session)
+
+Picked this up after the user asked about the remaining open items from
+the original audit's 10-point scorecard: sheathing was flagged
+"ESTIMATED ONLY — purely sqft-area math, not a drawing-derived count on
+this project" on every project checked. Investigated live, the same way
+as the LF gap (§42), rather than assuming it needed a redesign.
+
+**Confirmed via real text on 508 Via De La Paz page 4:** the drawing
+literally states `"FLOOR SHEATHING 3/4" STRUCT. I PLYWOOD/OSB, SPAN
+RATING 16/32..."` — a real, specific spec, different from whatever
+generic default the report was showing. That real spec was being thrown
+away for two separate reasons:
+- `aggregate.py`'s templates reserve a `sheathing` slot for
+  `wall_framing` and `roof_framing`, but the merge code never copied the
+  extracted value into it — the exact same bug class found 3 times
+  already this session (the `posts` field, 2026-11-11; the LF-totals
+  bug, §39/§42).
+- `floor_framing` didn't even have a `sheathing` schema slot anywhere —
+  not in `EXTRACTION_PROMPTS`/`RETRY_PROMPTS`, not in the aggregate
+  template — despite the real floor sheathing note sitting right there
+  on the page.
+- `quantities.py`'s `estimate_plywood()` never looked at any extracted
+  sheathing data at all, in any category — it unconditionally generated
+  a fixed generic description regardless of what the plan actually
+  specifies.
+
+**Scoped the fix carefully — not everything about sheathing is a bug.**
+Sheet *count* is left as sqft-area math by design, not by oversight: no
+real plan states a literal sheet count (that's always contractor-
+computed from area), so there was nothing being discarded there.
+Confirmed on every one of the 8 audited projects: `wall_framing.
+sheathing` is `{}` across all 8, every time — but that's the extraction
+pass genuinely not finding it when the page's framing categorization
+doesn't align with where the note happens to sit, not evidence the
+sqft-formula itself is wrong for count. Only type/thickness — which a
+real plan always does state as a design spec, right there in a note —
+was being silently discarded.
+
+**Fix:**
+1. `prompts.py` — added a `sheathing` field to `floor_framing`'s
+   `EXTRACTION_PROMPTS`/`RETRY_PROMPTS` (roof/wall already had one).
+2. `aggregate.py` — added the `floor_framing.sheathing` template slot,
+   and the missing merge line for all 3 categories (first real one found
+   wins, same pattern as `ridge_beam`/`exterior_walls`).
+3. `quantities.py`'s `estimate_plywood()` — now accepts each category's
+   real `sheathing` dict and uses its real `type`/`thickness` in the
+   description/grade whenever present, falling back to the previous
+   generic default only when nothing was extracted. Sheet count still
+   comes from area math unless a real `sheets_4x8` count is genuinely
+   stated (rare, but then wins over the formula — same extraction-over-
+   formula precedent as hardware). The fixed `"Subfloor"`/`"Wall
+   sheathing"`/`"Roof sheathing"` prefix words are never changed —
+   `order_list.py` routes these line items by matching that exact
+   prefix, confirmed unaffected (full suite still green).
+
+**Validated against the real 508 Via De La Paz PDF, end to end:**
+`extract_vision_gemini()` on the real page 4 now returns `{"type":
+"STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32", "thickness": "3/4\""}` —
+exactly the real note. Fed through `aggregate_results()` →
+`estimate_quantities()`, the final line item reads `"Subfloor (3/4\"
+STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32)"` instead of the old generic
+`"Subfloor (23/32 CD T&G PLY)"`.
+
+9 new tests (4 in `test_aggregate.py`, 5 in `test_quantities.py`), full
+backend suite green (316 passed). Not yet deployed.

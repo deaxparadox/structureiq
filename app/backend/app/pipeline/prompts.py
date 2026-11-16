@@ -44,7 +44,7 @@ RETRY_PROMPTS: dict[str, str] = {
 {"footing_types": [{"type": "", "width_in": 0, "depth_in": 0, "top_rf": "", "bottom_rf": "", "stirrups": "", "linear_feet": 0}], "hold_downs": [{"model": "", "qty": 0}], "anchor_bolts": {"size": "", "spacing_in": 0, "qty": 0}, "concrete_cubic_yards": 0, "notes": []}""",
 
     "floor_framing": """Structural drawing. List any joist sizes, beam sizes, hardware model numbers visible as annotations, and any hanger model shown in a joist/hanger schedule table. Return JSON:
-{"joists": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0, "hanger": ""}], "beams": [{"size": "", "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}], "posts": [{"size": "", "height_ft": 0, "qty": 0}], "blocking": {"size": "", "linear_feet": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
+{"joists": [{"size": "", "spacing_in": 0, "span_ft": 0, "linear_feet": 0, "qty_pieces": 0, "hanger": ""}], "beams": [{"size": "", "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}], "posts": [{"size": "", "height_ft": 0, "qty": 0}], "blocking": {"size": "", "linear_feet": 0}, "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
 
     "wall_framing": """Structural drawing. List any stud sizes, sheathing specs, hardware model numbers visible as annotations. Return JSON:
 {"exterior_walls": {"linear_feet": 0, "stud_size": "", "stud_spacing_in": 0, "height_ft": 0}, "interior_walls": {"linear_feet": 0, "stud_size": "", "stud_spacing_in": 0, "height_ft": 0}, "headers": [{"size": "", "span_ft": 0, "qty": 0}], "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0}, "hardware": [{"model": "", "qty": 0}], "notes": []}""",
@@ -121,10 +121,19 @@ Extract ALL of the following as JSON:
   "beams": [{"size": "", "span_ft": 0, "linear_feet": 0, "qty_pieces": 0}],
   "posts": [{"size": "", "height_ft": 0, "qty": 0}],
   "blocking": {"size": "", "linear_feet": 0},
+  "sheathing": {"type": "", "thickness": "", "sheets_4x8": 0},
   "hardware": [{"model": "", "qty": 0}],
   "shearwall_types": [{"type": "", "total_lf": 0}],
   "notes": []
 }
+
+For sheathing: read the subfloor sheathing spec if a note states it (e.g.
+"FLOOR SHEATHING 3/4\" STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32") --
+`type` is the plywood/OSB grade/span-rating text, `thickness` the nominal
+thickness (e.g. "3/4\""). `sheets_4x8` is a literal sheet count ONLY if
+one is explicitly stated on this sheet (rare) -- leave it 0 otherwise, do
+not calculate it yourself. Leave the whole field empty if no sheathing
+note is visible.
 
 IMPORTANT: For TJI or engineered I-joists (e.g. 11-7/8" TJI-210 @ 16" O.C., 9-1/2" TJI-230), include them in the joists array with the exact model number as the size field (e.g. size: "11-7/8 TJI-210"). Capture spacing_in and span_ft from callouts or the framing plan.
 

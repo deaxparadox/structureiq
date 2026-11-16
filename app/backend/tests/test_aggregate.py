@@ -105,3 +105,49 @@ def test_aggregate_results_sums_foundation_total_linear_feet_across_pages():
     ]
     result = aggregate_results(extractions)
     assert result["foundation"]["total_lf"] == 62.25
+
+
+def test_aggregate_results_includes_floor_sheathing_note():
+    # Regression: real case (508 Via De La Paz p.4) -- the real drawing
+    # states 'FLOOR SHEATHING 3/4" STRUCT. I PLYWOOD/OSB, SPAN RATING
+    # 16/32', but floor_framing's aggregate template had no "sheathing"
+    # slot at all, so this was silently discarded every time.
+    extractions = [{
+        "category": "floor_framing",
+        "data": {"joists": [], "beams": [], "posts": [], "hardware": [],
+                  "sheathing": {"type": "STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32", "thickness": '3/4"', "sheets_4x8": 0}},
+    }]
+    result = aggregate_results(extractions)
+    assert result["floor_framing"]["sheathing"]["thickness"] == '3/4"'
+
+
+def test_aggregate_results_includes_wall_sheathing_note():
+    # The template already reserved this slot; nothing ever filled it.
+    extractions = [{
+        "category": "wall_framing",
+        "data": {"headers": [], "hardware": [],
+                  "sheathing": {"type": "CD STR 1", "thickness": "15/32", "sheets_4x8": 0}},
+    }]
+    result = aggregate_results(extractions)
+    assert result["wall_framing"]["sheathing"]["type"] == "CD STR 1"
+
+
+def test_aggregate_results_includes_roof_sheathing_note():
+    extractions = [{
+        "category": "roof_framing",
+        "data": {"rafters": [], "hip_valley": [], "hardware": [],
+                  "sheathing": {"type": "PLY 40/20", "thickness": "19/32", "sheets_4x8": 0}},
+    }]
+    result = aggregate_results(extractions)
+    assert result["roof_framing"]["sheathing"]["type"] == "PLY 40/20"
+
+
+def test_aggregate_results_first_real_sheathing_note_wins():
+    extractions = [
+        {"category": "floor_framing", "data": {"joists": [], "beams": [], "posts": [], "hardware": [],
+         "sheathing": {"type": "FIRST", "thickness": "3/4\"", "sheets_4x8": 0}}},
+        {"category": "floor_framing", "data": {"joists": [], "beams": [], "posts": [], "hardware": [],
+         "sheathing": {"type": "SECOND", "thickness": "1/2\"", "sheets_4x8": 0}}},
+    ]
+    result = aggregate_results(extractions)
+    assert result["floor_framing"]["sheathing"]["type"] == "FIRST"

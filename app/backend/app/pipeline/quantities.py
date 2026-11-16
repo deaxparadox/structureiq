@@ -282,44 +282,86 @@ def estimate_wall_framing(wall_framing: dict, total_sqft: int) -> list[dict]:
 
 
 def estimate_plywood(total_sqft: int, has_floor: bool = True,
-                     has_roof: bool = True, has_walls: bool = True) -> list[dict]:
+                     has_roof: bool = True, has_walls: bool = True,
+                     floor_sheathing: dict | None = None,
+                     wall_sheathing: dict | None = None,
+                     roof_sheathing: dict | None = None) -> list[dict]:
     """
     Estimate plywood sheet counts from floor area.
     Standard 4×8 sheet = 32 sqft. Add 10% waste.
     Falls back to typical residential sqft when not extracted from plans.
+
+    Sheet COUNT always comes from area math -- no real plan states a
+    literal sheet count (that's always contractor-computed), except on the
+    rare sheet that does, which then wins over the formula (same
+    extraction-over-formula pattern as hardware). But the real TYPE/
+    THICKNESS the plan actually calls out (e.g. 508 Via De La Paz's floor
+    sheathing note: "3/4\" STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32") is
+    used in the description/grade whenever present, instead of always
+    showing a generic default that may not match what's really specified
+    -- docs/pipeline-findings.md §46. The fixed "Subfloor"/"Wall sheathing"/
+    "Roof sheathing" prefix words are never changed -- order_list.py routes
+    these line items by matching that exact prefix.
     """
     if not total_sqft:
         total_sqft = _TYPICAL_RESIDENTIAL_SQFT
+    floor_sheathing = floor_sheathing or {}
+    wall_sheathing = wall_sheathing or {}
+    roof_sheathing = roof_sheathing or {}
 
     results = []
     if has_floor:
-        w = _with_waste(total_sqft / 32, "plywood")
+        real_count = _as_number(floor_sheathing.get("sheets_4x8", 0))
+        thickness = floor_sheathing.get("thickness") or "23/32"
+        grade = floor_sheathing.get("type") or "CD T&G PLY 48/24"
+        if real_count:
+            w = _with_waste(real_count, "plywood")
+            note = "from plan extraction"
+        else:
+            w = _with_waste(total_sqft / 32, "plywood")
+            note = f"estimated from {total_sqft} sqft floor area"
         results.append({
-            "description": "Subfloor (23/32 CD T&G PLY)", "size": "4x8",
-            "thickness": "23/32", "grade": "CD T&G PLY 48/24",
-            **w, "estimated": True,
-            "note": f"estimated from {total_sqft} sqft floor area"
+            "description": f"Subfloor ({thickness} {grade})", "size": "4x8",
+            "thickness": thickness, "grade": grade,
+            **w, "estimated": not bool(real_count),
+            "note": note,
         })
     if has_walls:
-        # Wall sheathing ≈ perimeter × avg height × 0.8 (openings)
-        perimeter_ft = 4 * math.sqrt(total_sqft) * 1.3
-        wall_area = perimeter_ft * 9 * 0.8
-        w = _with_waste(wall_area / 32, "plywood")
+        real_count = _as_number(wall_sheathing.get("sheets_4x8", 0))
+        thickness = wall_sheathing.get("thickness") or "15/32"
+        grade = wall_sheathing.get("type") or "CD STR 1 4-PLY 32/16"
+        if real_count:
+            w = _with_waste(real_count, "plywood")
+            note = "from plan extraction"
+        else:
+            # Wall sheathing ≈ perimeter × avg height × 0.8 (openings)
+            perimeter_ft = 4 * math.sqrt(total_sqft) * 1.3
+            wall_area = perimeter_ft * 9 * 0.8
+            w = _with_waste(wall_area / 32, "plywood")
+            note = f"estimated from {total_sqft} sqft (perimeter × height)"
         results.append({
-            "description": "Wall sheathing (15/32 CD STR 1)", "size": "4x10",
-            "thickness": "15/32", "grade": "CD STR 1 4-PLY 32/16",
-            **w, "estimated": True,
-            "note": f"estimated from {total_sqft} sqft (perimeter × height)"
+            "description": f"Wall sheathing ({thickness} {grade})", "size": "4x10",
+            "thickness": thickness, "grade": grade,
+            **w, "estimated": not bool(real_count),
+            "note": note,
         })
     if has_roof:
-        # Roof area ≈ floor area × 1.3 (hip/gable factor)
-        roof_area = total_sqft * 1.3
-        w = _with_waste(roof_area / 32, "plywood")
+        real_count = _as_number(roof_sheathing.get("sheets_4x8", 0))
+        thickness = roof_sheathing.get("thickness") or "19/32"
+        grade = roof_sheathing.get("type") or "PLY SHEATHING 40/20"
+        if real_count:
+            w = _with_waste(real_count, "plywood")
+            note = "from plan extraction"
+        else:
+            # Roof area ≈ floor area × 1.3 (hip/gable factor)
+            roof_area = total_sqft * 1.3
+            w = _with_waste(roof_area / 32, "plywood")
+            note = f"estimated from {total_sqft} sqft (floor × 1.3 roof factor)"
         results.append({
-            "description": "Roof sheathing (19/32 PLY 40/20)", "size": "4x8",
-            "thickness": "19/32", "grade": "PLY SHEATHING 40/20",
-            **w, "estimated": True,
-            "note": f"estimated from {total_sqft} sqft (floor × 1.3 roof factor)"
+            "description": f"Roof sheathing ({thickness} {grade})", "size": "4x8",
+            "thickness": thickness, "grade": grade,
+            **w, "estimated": not bool(real_count),
+            "note": note,
         })
 
     return results
@@ -597,7 +639,12 @@ def estimate_quantities(result: dict) -> dict:
         "note": "Preliminary estimates — verify quantities before ordering",
         "floor_framing": estimate_floor_framing(floor_framing, total_sqft),
         "wall_framing":  estimate_wall_framing(wall_framing, total_sqft),
-        "plywood":       estimate_plywood(total_sqft, has_floor, has_roof, has_walls),
+        "plywood":       estimate_plywood(
+            total_sqft, has_floor, has_roof, has_walls,
+            floor_sheathing=floor_framing.get("sheathing"),
+            wall_sheathing=wall_framing.get("sheathing"),
+            roof_sheathing=roof_framing.get("sheathing"),
+        ),
         "hardware":      hardware_estimate,
         "rafters":       rafters_estimate,
         "beams":         beams_estimate,

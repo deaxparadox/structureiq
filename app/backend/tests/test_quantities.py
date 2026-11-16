@@ -1,7 +1,7 @@
 import pytest
 
 from app.pipeline.quantities import (
-    estimate_beams, estimate_hanger_hardware, estimate_rafters,
+    estimate_beams, estimate_hanger_hardware, estimate_plywood, estimate_rafters,
     estimate_shear_transfer_hardware,
 )
 
@@ -648,3 +648,53 @@ def test_estimate_quantities_merges_shear_transfer_into_hardware_key():
 
     models = [item["hanger"] for item in quantities["hardware"]]
     assert "A35" in models
+
+
+# --- estimate_plywood --------------------------------------------------------
+
+def test_plywood_uses_generic_defaults_without_real_sheathing_data():
+    results = estimate_plywood(2000)
+    by_desc = {r["description"]: r for r in results}
+    assert by_desc["Subfloor (23/32 CD T&G PLY 48/24)"]["estimated"] is True
+    assert by_desc["Wall sheathing (15/32 CD STR 1 4-PLY 32/16)"]["estimated"] is True
+    assert by_desc["Roof sheathing (19/32 PLY SHEATHING 40/20)"]["estimated"] is True
+
+
+def test_plywood_uses_real_floor_sheathing_type_and_thickness():
+    # Regression: real case (508 Via De La Paz p.4) -- the real drawing
+    # states 'FLOOR SHEATHING 3/4" STRUCT. I PLYWOOD/OSB, SPAN RATING
+    # 16/32', but the report always showed the generic "23/32 CD T&G PLY"
+    # default regardless, since estimate_plywood() never looked at any
+    # extracted sheathing data at all.
+    results = estimate_plywood(2000, floor_sheathing={
+        "type": "STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32", "thickness": '3/4"', "sheets_4x8": 0,
+    })
+    floor = next(r for r in results if r["description"].startswith("Subfloor"))
+    assert floor["thickness"] == '3/4"'
+    assert "STRUCT. I PLYWOOD/OSB" in floor["grade"]
+    # Sheet count still comes from area math -- no real count was stated.
+    assert floor["estimated"] is True
+    assert "sqft" in floor["note"]
+
+
+def test_plywood_prefix_stays_fixed_for_order_list_routing():
+    """order_list.py routes these lines by description.startswith(prefix) --
+    the fixed prefix word must never change even when real type/thickness
+    data is substituted in."""
+    results = estimate_plywood(2000, floor_sheathing={"type": "X", "thickness": "Y", "sheets_4x8": 0})
+    floor = next(r for r in results if "Subfloor" in r["description"])
+    assert floor["description"].startswith("Subfloor")
+
+
+def test_plywood_uses_real_sheet_count_when_explicitly_stated():
+    results = estimate_plywood(2000, roof_sheathing={"type": "PLY 40/20", "thickness": "19/32", "sheets_4x8": 50})
+    roof = next(r for r in results if r["description"].startswith("Roof sheathing"))
+    assert roof["base_qty"] == 50
+    assert roof["estimated"] is False
+    assert roof["note"] == "from plan extraction"
+
+
+def test_plywood_none_sheathing_dicts_use_generic_defaults():
+    results = estimate_plywood(2000, floor_sheathing=None, wall_sheathing=None, roof_sheathing=None)
+    assert len(results) == 3
+    assert all(r["estimated"] for r in results)
