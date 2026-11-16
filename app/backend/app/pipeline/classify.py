@@ -178,6 +178,47 @@ _FOUNDATION_PLAN_PHRASES = [
     "SLAB PLAN",
 ]
 
+# Title phrase confirming a page is the ARCHITECTURAL roof plan (vent
+# calculations, roofing material specs, tile layout), not the structural
+# roof framing plan -- "ROOF PLAN" never appears as a contiguous substring
+# of "ROOF FRAMING PLAN" or "UPPER ROOF FRAMING PLAN", so no exclusion list
+# is needed. Confirmed real case: Woodlane Court sheet A5.1 (zero structural
+# content, correctly found nothing to extract -- the page itself was wrong,
+# not the extraction), docs/pipeline-findings.md §42.
+_ARCHITECTURAL_ROOF_PLAN_PHRASES = ["ROOF PLAN"]
+
+
+def _is_architectural_sheet_no(sheet_no: str) -> bool:
+    """True for an AIA/CSI-style architectural sheet number: "A-9.0",
+    "A.9.1", or the no-separator form actually seen on a real plan set,
+    "A5.1" -- the pre-existing check here only matched the first two forms
+    and silently missed the third until a real case (Woodlane Court,
+    sheet A5.1) exposed it."""
+    sn = sheet_no.upper().strip()
+    if not sn or not sn.startswith("A"):
+        return False
+    if sn.startswith(("A-", "A.")):
+        return True
+    return len(sn) > 1 and sn[1].isdigit()
+
+
+def _apply_architectural_roof_override(cat: str, sheet_no: str, text: str) -> str:
+    """Correct Vision classifying the architectural roof plan (vent
+    calculations, roofing material specs, tile layout) as "roof_framing"
+    because both show an overhead roof shape from above. Unlike the
+    foundation/framing_details case, there is no structural content at all
+    to extract from a page like this -- routes to "skip", matching how
+    Vision's own "architectural" label already maps internally
+    (CATEGORY_MAP). Confirmed real case: Woodlane Court sheet A5.1,
+    docs/pipeline-findings.md §42."""
+    if cat != "roof_framing":
+        return cat
+    if _is_architectural_sheet_no(sheet_no) or any(
+        p in text.upper() for p in _ARCHITECTURAL_ROOF_PLAN_PHRASES
+    ):
+        return "skip"
+    return cat
+
 # Phrases that ONLY appear in structural spec/schedule pages — never in
 # graphical framing plans, foundation plans, or architectural drawings.
 # Used to correct Vision misclassifications on text-dense pages.
@@ -381,13 +422,12 @@ def classify_pages(
                     # architect detail sheets (A-9.0 slab detail, A-9.1 basement
                     # detail) as "foundation" because they contain foundation-related
                     # drawings. These are cross-section details from the architectural
-                    # set, not structural plan views. Sheet numbers starting with A-
-                    # or A. identify them. Override to framing_details so they are
-                    # extracted for connections but excluded from LF OCR.
-                    if cat == "foundation":
-                        sn = (result.get("sheet_no") or "").upper().strip()
-                        if sn and (sn.startswith("A-") or sn.startswith("A.")):
-                            cat = "framing_details"
+                    # set, not structural plan views. Override to framing_details so
+                    # they are extracted for connections but excluded from LF OCR.
+                    if cat == "foundation" and _is_architectural_sheet_no(result.get("sheet_no") or ""):
+                        cat = "framing_details"
+
+                    cat = _apply_architectural_roof_override(cat, result.get("sheet_no") or "", text)
 
                     pages.append({
                         "page":     result["page_num"],

@@ -2529,3 +2529,40 @@ but causes #2 and #3 are real, separate limitations that fix #1 cannot
 touch — the floor/roof LF gap is not fully closed, and the remaining
 pieces are a classification accuracy problem and a prompt-schema design
 limitation respectively, not further instances of the same bug.
+
+## 43. Cause #2 fixed: Vision was classifying the architectural roof plan as structural "roof_framing", and the pre-existing architectural-sheet-number check had a format gap that let it through
+
+`classify.py` had an existing override for the mirror-image bug on
+foundation pages (an architectural detail sheet like A-9.0 misclassified
+"foundation"), but nothing equivalent for roof_framing — and separately,
+that existing check (`sn.startswith("A-") or sn.startswith("A.")`) never
+matched Woodlane Court's real sheet-number format, `"A5.1"` (no separator
+after the letter at all). Both gaps are fixed together, sharing one
+corrected helper rather than two divergent copies:
+
+- `_is_architectural_sheet_no()`: now matches all three real forms seen —
+  `"A-9.0"`, `"A.9.1"`, and the previously-missed `"A5.1"`.
+- `_apply_architectural_roof_override()`: new, mirrors
+  `_apply_schedule_override()`'s shape. Fires on `roof_framing` when either
+  the sheet number is architectural, or the page's own text says
+  `"ROOF PLAN"` — which is never a contiguous substring of `"ROOF FRAMING
+  PLAN"` or `"UPPER ROOF FRAMING PLAN"`, so no exclusion list is needed to
+  keep it from misfiring on a real structural sheet. Routes to `"skip"`
+  (not `"framing_details"` like the foundation case) because a vent-
+  calculation/roofing-material sheet has zero structural content at all —
+  nothing worth extracting, unlike an architectural foundation detail
+  which can still carry real connection info.
+
+**Validated against the real Woodlane Court PDF, both directions, in one
+run** (`classify_pages()`, real OpenAI client, a 2-page PDF built from the
+real pages 18 and 32): page 18 (sheet A5.1, confirmed architectural —
+§42) now correctly comes back `"skip"` (previously `"roof_framing"`);
+page 32 (sheet "S-4", the real "UPPER ROOF FRAMING PLAN" — confirmed
+structural, §42) correctly stays `"roof_framing"`, proving the fix doesn't
+over-fire on a real structural sheet just because both happen to be
+overhead roof views.
+
+10 new tests in `test_classify.py` (6 for `_is_architectural_sheet_no`, 4
+for `_apply_architectural_roof_override`), full suite green (294 passed).
+Doesn't close causes #1 (already fixed, §42) or #3 (still open, §42) —
+this is specifically cause #2. Not yet deployed.

@@ -1,7 +1,13 @@
 from concurrent.futures import Future
 
 import app.pipeline.classify as classify
-from app.pipeline.classify import _apply_schedule_override, _resolve_texts, _secondary_category
+from app.pipeline.classify import (
+    _apply_architectural_roof_override,
+    _apply_schedule_override,
+    _is_architectural_sheet_no,
+    _resolve_texts,
+    _secondary_category,
+)
 
 
 class _SyncPool:
@@ -164,3 +170,62 @@ def test_resolve_texts_handles_a_mixed_batch_independently(monkeypatch):
         _SyncPool(),
     )
     assert result == ["NATIVE TEXT", "OCR page 1", "OCR page 2", "MORE NATIVE TEXT"]
+
+
+# --- _is_architectural_sheet_no ----------------------------------------------
+
+def test_architectural_sheet_no_hyphen_form():
+    assert _is_architectural_sheet_no("A-9.0")
+
+
+def test_architectural_sheet_no_dot_form():
+    assert _is_architectural_sheet_no("A.9.1")
+
+
+def test_architectural_sheet_no_no_separator_form():
+    # Regression: the real case that exposed this gap -- Woodlane Court's
+    # sheet number is "A5.1", no hyphen or dot after the letter, which the
+    # original startswith("A-")/startswith("A.") check silently missed.
+    assert _is_architectural_sheet_no("A5.1")
+
+
+def test_architectural_sheet_no_structural_sheet_not_matched():
+    assert not _is_architectural_sheet_no("S-4")
+
+
+def test_architectural_sheet_no_bare_letter_not_matched():
+    # "A" alone (or "ARCH", any non-digit after it) isn't a sheet number.
+    assert not _is_architectural_sheet_no("A")
+    assert not _is_architectural_sheet_no("ARCH")
+
+
+def test_architectural_sheet_no_empty_string():
+    assert not _is_architectural_sheet_no("")
+
+
+# --- _apply_architectural_roof_override --------------------------------------
+
+def test_architectural_roof_override_by_sheet_number():
+    # Regression: Woodlane Court sheet A5.1 -- an architectural roof plan
+    # (vent calcs, roofing material, tile layout, zero structural content)
+    # classified "roof_framing" by Vision because both show an overhead
+    # roof shape from above.
+    assert _apply_architectural_roof_override("roof_framing", "A5.1", "") == "skip"
+
+
+def test_architectural_roof_override_by_title_phrase():
+    text = "ROOF PLAN 1/4\" = 1'-0\" A5.1"
+    assert _apply_architectural_roof_override("roof_framing", "", text) == "skip"
+
+
+def test_architectural_roof_override_does_not_fire_on_real_roof_framing_plan():
+    # The real structural sheet (Woodlane Court S-4, "UPPER ROOF FRAMING
+    # PLAN") must be left alone -- "ROOF PLAN" is not a contiguous substring
+    # of "ROOF FRAMING PLAN", so the title-phrase check alone can't misfire,
+    # and the sheet number doesn't start with A either.
+    text = "UPPER ROOF FRAMING PLAN SCALE: 1/4\"=1'-0\" S-4"
+    assert _apply_architectural_roof_override("roof_framing", "S-4", text) == "roof_framing"
+
+
+def test_architectural_roof_override_only_applies_to_roof_framing_category():
+    assert _apply_architectural_roof_override("foundation", "A5.1", "ROOF PLAN") == "foundation"
