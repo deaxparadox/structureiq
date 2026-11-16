@@ -2639,3 +2639,47 @@ traceable partial data instead of nothing.
 dedup/skip-incomplete/category-routing behavior, all with mocked Gemini
 calls — no real API cost in the test suite). Full backend suite green
 (306 passed). Not yet deployed.
+
+## 45. Found via a fresh real-pipeline validation run (not the audit): one bad detail crop was silently discarding ALL resolved details' hardware, not just the one bad one
+
+Running fresh, real, end-to-end `run_pipeline_sync` → `run_ocr_passes` →
+`run_callout_engine` against 4248 Woodlane Court (to confirm all of
+today's §37-44 fixes together, not deploying blind) surfaced a real,
+previously-unseen failure: `callout_engine: Callout hardware extraction
+failed: Crop exceeds page dimensions` at 98%, after resolving 28 detail
+pages. Likely only surfaced now because fix #2 (§38) made the callout
+engine resolve dramatically more real details than before — this
+exact combination of a malformed `crop_bbox` was rarely, if ever,
+exercised prior to today.
+
+**Root cause:** `runner.py`'s `run_callout_engine()` wraps the entire
+`extract_detail_hardware()` call in one `try/except` and discards the
+*whole* batch's results on any exception (`return result` — see line
+~320). `callout_extract.py`'s `extract_detail_hardware()` itself had no
+per-detail exception isolation: one detail's `render_crop()` raising
+(a pdfium error for an out-of-bounds crop) propagated straight out of
+the function, taking every other, perfectly good detail's hardware down
+with it. Same class of bug `quantities.py`'s `_as_number()` already
+guards against elsewhere in this codebase ("a single malformed member
+must never be allowed to crash the whole batch") — just not yet applied
+here.
+
+**Fix:** wrapped each detail's processing body in its own `try/except`
+inside `extract_detail_hardware()`'s loop. A failing detail now
+contributes `modality: "error"`, `total_hardware: []` and the loop
+continues — every other detail's real hardware survives.
+
+Reproduced deterministically in a new unit test (two records, one with
+an out-of-bounds `crop_bbox`, mocked `render_crop` raising on it) —
+confirmed RED (the good record's result was lost entirely) before the
+fix, GREEN after (both records' results present, the bad one tagged
+`"error"`, the good one's hardware intact). A follow-up live re-run
+against the real Woodlane data didn't hit the same bad crop again
+(Gemini's own detection/resolution is itself non-deterministic call to
+call — 33 callout types/17 resolved this time vs. 44/28 before, so
+which specific crops get generated differs run to run) — expected, not
+a gap in validation: the unit test is the deterministic proof, and this
+run additionally confirmed the fix doesn't break the normal case (13
+hardware types recovered cleanly, 0 errors).
+
+1 new test, full backend suite green (307 passed). Not yet deployed.

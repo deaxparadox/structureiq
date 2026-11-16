@@ -246,44 +246,58 @@ def extract_detail_hardware(
             crop_bbox  = rec["crop_bbox"]
             callout_n  = rec["callout_count"]
 
-            # --- Determine modality: check text layer first ---
-            page     = doc[page_idx]
-            textpage = page.get_textpage()
-            x0, y0, x1, y1 = crop_bbox
-            crop_text = textpage.get_text_bounded(left=x0, bottom=y0, right=x1, top=y1)
-            crop_text = crop_text.strip()
+            # One bad detail (e.g. a crop_bbox that ends up outside the real
+            # page, confirmed real case: 4248 Woodlane Court, 28 resolved
+            # details) must never cost every OTHER detail's hardware too --
+            # uncaught here, the exception previously propagated out of this
+            # whole function, and runner.py's outer try/except discarded the
+            # entire batch's results, not just the one bad crop.
+            try:
+                # --- Determine modality: check text layer first ---
+                page     = doc[page_idx]
+                textpage = page.get_textpage()
+                x0, y0, x1, y1 = crop_bbox
+                crop_text = textpage.get_text_bounded(left=x0, bottom=y0, right=x1, top=y1)
+                crop_text = crop_text.strip()
 
-            if len(crop_text) >= MIN_TEXT_CHARS:
-                modality = "text_layer"
-                raw_hw = _call_gemini_text(google_api_key, crop_text)
-            else:
-                modality = "vision"
-                pil_img = render_crop(pdf_path, page_idx, crop_bbox)
-                raw_hw = _call_gemini_vision(google_api_key, pil_img)
+                if len(crop_text) >= MIN_TEXT_CHARS:
+                    modality = "text_layer"
+                    raw_hw = _call_gemini_text(google_api_key, crop_text)
+                else:
+                    modality = "vision"
+                    pil_img = render_crop(pdf_path, page_idx, crop_bbox)
+                    raw_hw = _call_gemini_vision(google_api_key, pil_img)
 
-            per_detail = _validate_hw(raw_hw)
+                per_detail = _validate_hw(raw_hw)
 
-            # Roll up: total_qty = qty_per_detail (or 1) × callout_count
-            total_hw = []
-            for item in per_detail:
-                qdp   = item["qty_per_detail"] if item["qty_per_detail"] > 0 else 1
-                total = qdp * callout_n
-                prov  = (
-                    f"callout({rec['detail_num']}/{rec['sheet_id']} "
-                    f"×{callout_n})"
-                )
-                total_hw.append({
-                    "model":      item["model"],
-                    "total_qty":  total,
-                    "provenance": prov,
+                # Roll up: total_qty = qty_per_detail (or 1) × callout_count
+                total_hw = []
+                for item in per_detail:
+                    qdp   = item["qty_per_detail"] if item["qty_per_detail"] > 0 else 1
+                    total = qdp * callout_n
+                    prov  = (
+                        f"callout({rec['detail_num']}/{rec['sheet_id']} "
+                        f"×{callout_n})"
+                    )
+                    total_hw.append({
+                        "model":      item["model"],
+                        "total_qty":  total,
+                        "provenance": prov,
+                    })
+
+                results.append({
+                    **base,
+                    "per_detail_hardware": per_detail,
+                    "total_hardware": total_hw,
+                    "modality": modality,
                 })
-
-            results.append({
-                **base,
-                "per_detail_hardware": per_detail,
-                "total_hardware": total_hw,
-                "modality": modality,
-            })
+            except Exception:
+                results.append({
+                    **base,
+                    "per_detail_hardware": [],
+                    "total_hardware": [],
+                    "modality": "error",
+                })
     finally:
         doc.close()
 

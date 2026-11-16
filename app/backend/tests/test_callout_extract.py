@@ -227,6 +227,54 @@ def test_extract_vision_path_used_when_no_text(tmp_path):
     assert by["LUS28"]["total_qty"] == 2    # qty_per_detail=0 → defaults to 1 × 2 callouts
 
 
+def test_extract_one_bad_crop_does_not_lose_other_details(tmp_path):
+    """Regression: a real run (4248 Woodlane Court, 28 resolved details)
+    hit "Crop exceeds page dimensions" from render_crop() on ONE detail --
+    uncaught, it propagated out of extract_detail_hardware() entirely, and
+    runner.py's outer try/except then discarded ALL 28 details' hardware,
+    not just the one bad crop (same class of bug quantities.py's
+    _as_number() guards against: one malformed item must never be allowed
+    to crash the whole batch)."""
+    fake_pdf = tmp_path / "dummy.pdf"
+    fake_pdf.write_bytes(b"%PDF")
+
+    bad_rec = _make_record(resolved=True, count=1)
+    bad_rec["crop_bbox"] = (100.0, 200.0, 50000.0, 600.0)  # way past the real page width
+    good_rec = _make_record(resolved=True, count=2)
+
+    mock_textpage = MagicMock()
+    mock_textpage.get_text_bounded.return_value = ""  # forces vision path for both
+    mock_page = MagicMock()
+    mock_page.get_textpage.return_value = mock_textpage
+    mock_page.get_size.return_value = (2592.0, 1728.0)
+    mock_doc = MagicMock()
+    mock_doc.__len__ = MagicMock(return_value=10)
+    mock_doc.__getitem__ = MagicMock(return_value=mock_page)
+
+    def render_crop_side_effect(pdf_path, page_idx, crop_bbox, dpi=400):
+        if crop_bbox == bad_rec["crop_bbox"]:
+            raise ValueError("Crop exceeds page dimensions")
+        return MagicMock()
+
+    with patch("app.pipeline.callout_extract.pdfium.PdfDocument", return_value=mock_doc), \
+         patch("app.pipeline.callout_extract._call_gemini_text") as mock_text, \
+         patch("app.pipeline.callout_extract._call_gemini_vision",
+               return_value=[{"model": "LUS28", "qty_mentioned": 0}]), \
+         patch("app.pipeline.callout_extract.render_crop", side_effect=render_crop_side_effect):
+
+        from app.pipeline.callout_extract import extract_detail_hardware
+        results = extract_detail_hardware("FAKE_KEY", str(fake_pdf), [bad_rec, good_rec])
+
+    assert not mock_text.called
+    assert len(results) == 2, "the good record's result must survive the bad one's failure"
+    bad_result, good_result = results
+    assert bad_result["modality"] == "error"
+    assert bad_result["total_hardware"] == []
+    assert good_result["modality"] == "vision"
+    by = {h["model"]: h for h in good_result["total_hardware"]}
+    assert by["LUS28"]["total_qty"] == 2
+
+
 # ── integration (skip if no PDF or key) ──────────────────────────────────────────
 
 RUGBY_PDF = "/home/lap-68/Downloads/(DRAFT)_8603 Rugby Dr, West Hollywood - Str Plans_5-28-26.pdf"
