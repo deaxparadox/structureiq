@@ -1,4 +1,17 @@
-from app.pipeline.classify import _apply_schedule_override, _secondary_category
+from concurrent.futures import Future
+
+import app.pipeline.classify as classify
+from app.pipeline.classify import _apply_schedule_override, _resolve_texts, _secondary_category
+
+
+class _SyncPool:
+    """Test double for ProcessPoolExecutor -- runs .submit()'s call
+    synchronously in-process instead of in a worker process, so tests can
+    monkeypatch classify.extract_text_from_scanned_page directly."""
+    def submit(self, fn, *args):
+        future = Future()
+        future.set_result(fn(*args))
+        return future
 
 
 def _long(text: str) -> str:
@@ -101,3 +114,53 @@ def test_shearwall_schedule_phrase_on_wall_framing_primary_has_no_secondary():
 
 def test_no_matching_phrase_returns_none():
     assert _secondary_category("foundation", "GENERAL NOTES ONLY") is None
+
+
+def test_resolve_texts_returns_native_text_without_calling_ocr(monkeypatch):
+    def _boom(pdf_path, page_index):
+        raise AssertionError("OCR must not run when a native text layer exists")
+    monkeypatch.setattr(classify, "extract_text_from_scanned_page", _boom)
+    result = _resolve_texts("plan.pdf", [0], ["NAILING SCHEDULE"], _SyncPool())
+    assert result == ["NAILING SCHEDULE"]
+
+
+def test_resolve_texts_falls_back_to_ocr_when_native_text_is_empty(monkeypatch):
+    # Regression: a fully scanned PDF (confirmed real case -- Paseo Miramar,
+    # 57/57 pages with zero native text layer) left every page's "text" ""
+    # forever, unconditionally blacking out _apply_schedule_override, the
+    # foundation-title override, and _secondary_category.
+    monkeypatch.setattr(classify, "extract_text_from_scanned_page",
+                         lambda pdf_path, page_index: "FOUNDATION PLAN")
+    result = _resolve_texts("plan.pdf", [4], [""], _SyncPool())
+    assert result == ["FOUNDATION PLAN"]
+
+
+def test_resolve_texts_falls_back_to_ocr_when_native_text_is_whitespace_only(monkeypatch):
+    monkeypatch.setattr(classify, "extract_text_from_scanned_page",
+                         lambda pdf_path, page_index: "NAILING SCHEDULE")
+    result = _resolve_texts("plan.pdf", [4], ["   \n  "], _SyncPool())
+    assert result == ["NAILING SCHEDULE"]
+
+
+def test_resolve_texts_passes_through_the_right_page_index(monkeypatch):
+    seen = []
+    def _record(pdf_path, page_index):
+        seen.append((pdf_path, page_index))
+        return "TEXT"
+    monkeypatch.setattr(classify, "extract_text_from_scanned_page", _record)
+    _resolve_texts("plan.pdf", [12], [""], _SyncPool())
+    assert seen == [("plan.pdf", 12)]
+
+
+def test_resolve_texts_handles_a_mixed_batch_independently(monkeypatch):
+    # Only the empty-native-text pages should trigger OCR; pages that
+    # already have a usable native text layer must pass through untouched.
+    monkeypatch.setattr(classify, "extract_text_from_scanned_page",
+                         lambda pdf_path, page_index: f"OCR page {page_index}")
+    result = _resolve_texts(
+        "plan.pdf",
+        [0, 1, 2, 3],
+        ["NATIVE TEXT", "", "   ", "MORE NATIVE TEXT"],
+        _SyncPool(),
+    )
+    assert result == ["NATIVE TEXT", "OCR page 1", "OCR page 2", "MORE NATIVE TEXT"]

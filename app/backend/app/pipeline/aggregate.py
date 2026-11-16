@@ -1,6 +1,6 @@
 from collections import Counter
 
-from app.pipeline.hardware import clean_result_hardware
+from app.pipeline.hardware import clean_result_hardware, normalise_model as _normalise_model
 
 
 def _most_common(values: list[str]) -> str:
@@ -41,9 +41,9 @@ def aggregate_results(extractions: list[dict]) -> dict:
             "anchor_bolts": {}, "hold_downs": [],
             "drawing_scale": "", "estimated": False,
         },
-        "floor_framing":   {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": [], "drawing_scale": "", "estimated": False},
+        "floor_framing":   {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": [], "total_joist_lf": 0, "drawing_scale": "", "estimated": False},
         "wall_framing":    {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": [], "shearwall_types": [], "shearwall_schedule": [], "drawing_scale": "", "estimated": False},
-        "roof_framing":    {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": [], "drawing_scale": "", "estimated": False},
+        "roof_framing":    {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": [], "total_rafter_lf": 0, "drawing_scale": "", "estimated": False},
         "framing_details": [],
         "simpson_hardware": [],
         "lumber_specs":    [],
@@ -97,6 +97,16 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["foundation"]["estimated"] = True
             if data.get("drawing_scale") and not result["foundation"]["drawing_scale"]:
                 result["foundation"]["drawing_scale"] = data["drawing_scale"]
+            # extract_dimensions_gemini's own footing-LF reading -- real geometry,
+            # not fabricated. inject_lf_data() overwrites this with PaddleOCR's
+            # total later when OCR finds something; this is what survives when
+            # OCR finds nothing (was previously discarded outright, see
+            # docs/pipeline-findings.md §38 and #3 of the 2026-11-14 fix plan).
+            _tlf = data.get("total_linear_feet") or 0
+            if isinstance(_tlf, (int, float)):
+                result["foundation"]["total_lf"] += _tlf
+                if _tlf:
+                    result["foundation"]["estimated"] = True
 
         elif cat == "floor_framing":
             # Dedup joists by (size, spacing_in) — same spec appears on multiple plan pages.
@@ -118,6 +128,15 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["floor_framing"]["estimated"] = True
             if data.get("drawing_scale") and not result["floor_framing"]["drawing_scale"]:
                 result["floor_framing"]["drawing_scale"] = data["drawing_scale"]
+            # extract_dimensions_gemini's real-geometry total (see foundation's
+            # total_lf above for the same fix) -- never distributed across
+            # individual joist/beam rows, just a real total the per-item
+            # schedule extraction couldn't give us (docs/pipeline-findings.md §38).
+            _tjlf = data.get("total_joist_lf") or 0
+            if isinstance(_tjlf, (int, float)):
+                result["floor_framing"]["total_joist_lf"] += _tjlf
+                if _tjlf:
+                    result["floor_framing"]["estimated"] = True
 
         elif cat == "wall_framing":
             if not result["wall_framing"]["exterior_walls"] and data.get("exterior_walls"):
@@ -142,6 +161,18 @@ def aggregate_results(extractions: list[dict]) -> dict:
                 result["roof_framing"]["estimated"] = True
             if data.get("drawing_scale") and not result["roof_framing"]["drawing_scale"]:
                 result["roof_framing"]["drawing_scale"] = data["drawing_scale"]
+            # Same real-geometry-total fix as floor_framing/foundation above.
+            _trlf = data.get("total_rafter_lf") or 0
+            if isinstance(_trlf, (int, float)):
+                result["roof_framing"]["total_rafter_lf"] += _trlf
+                if _trlf:
+                    result["roof_framing"]["estimated"] = True
+            # ridge_lf is the one concrete, unambiguous geometry match (single
+            # ridge beam) -- fill the schedule-table ridge_beam's linear_feet
+            # only when it came back 0, never overwrite a real extracted value.
+            _ridge_lf = data.get("ridge_lf") or 0
+            if _ridge_lf and result["roof_framing"]["ridge_beam"] and not result["roof_framing"]["ridge_beam"].get("linear_feet"):
+                result["roof_framing"]["ridge_beam"]["linear_feet"] = _ridge_lf
 
         elif cat == "framing_details":
             result["framing_details"].extend(data.get("connections") or [])
@@ -208,17 +239,13 @@ def _phase_for_model(model: str) -> str:
     return "general"
 
 
-def _normalise_model(m: str) -> str:
-    for prefix in ("Simpson Strong-Tie ", "Simpson Strong Tie ", "Simpson ", "SIMPSON "):
-        if m.upper().startswith(prefix.upper()):
-            return m[len(prefix):].strip()
-    return m.strip()
-
-
-def _merge_hardware(existing: list[dict], ocr_counts: dict[str, int]) -> list[dict]:
+def _merge_hardware(existing: list[dict], ocr_counts: dict[str, int], source: str = "ocr_callout") -> list[dict]:
     """
-    Merge OCR-counted hardware into existing simpson_hardware list.
-    OCR count takes priority when it's higher than Gemini's extracted qty.
+    Merge counted hardware into existing simpson_hardware list.
+    The new count takes priority when it's higher than Gemini's extracted qty.
+    `source` tags where the count came from (default "ocr_callout" for the
+    original caller; a non-OCR caller like the plan-symbol-legend pass
+    passes its own, so qty_source stays honest -- Rule 5).
     """
     # normalise inline (same logic as generator.py _hardware_table)
     merged = {_normalise_model(h.get("model", "")): h.copy()
@@ -230,9 +257,9 @@ def _merge_hardware(existing: list[dict], ocr_counts: dict[str, int]) -> list[di
             existing_qty = int(merged[model].get("qty", merged[model].get("qty_mentioned", 0)) or 0)
             if count > existing_qty:
                 merged[model]["qty"] = count
-                merged[model]["qty_source"] = "ocr_callout"
+                merged[model]["qty_source"] = source
         else:
-            merged[model] = {"model": model, "qty": count, "qty_source": "ocr_callout"}
+            merged[model] = {"model": model, "qty": count, "qty_source": source}
     return list(merged.values())
 
 
@@ -270,15 +297,18 @@ def inject_lf_data(result: dict, lf_data: dict) -> dict:
     return result
 
 
-def inject_hardware_counts(result: dict, ocr_counts: dict) -> dict:
-    """Merge OCR hardware callout counts into simpson_hardware + hardware_by_phase.
+def inject_hardware_counts(result: dict, ocr_counts: dict, source: str = "ocr_callout") -> dict:
+    """Merge hardware counts into simpson_hardware + hardware_by_phase.
     Independent of footing LF — runs even when LF is 0 (foundation-only LF scope
     means the dedicated all-structural hardware pass must inject on its own).
-    OCR count wins when higher than the extracted qty. Mutates result."""
+    The new count wins when higher than the extracted qty. `source` tags
+    qty_source so a non-OCR caller (e.g. the plan-symbol-legend pass, see
+    docs/pipeline-findings.md §41) doesn't get mislabeled "ocr_callout".
+    Mutates result."""
     if not ocr_counts:
         return result
     result["_ocr_hardware_counts"] = {**result.get("_ocr_hardware_counts", {}), **ocr_counts}
-    result["simpson_hardware"] = _merge_hardware(result.get("simpson_hardware", []), ocr_counts)
+    result["simpson_hardware"] = _merge_hardware(result.get("simpson_hardware", []), ocr_counts, source=source)
     for raw_model, count in ocr_counts.items():
         model = _normalise_model(raw_model)
         phase = _phase_for_model(model)
@@ -287,7 +317,7 @@ def inject_hardware_counts(result: dict, ocr_counts: dict) -> dict:
         if existing:
             if count > int(existing.get("qty", 0) or 0):
                 existing["qty"] = count
-                existing["qty_source"] = "ocr_callout"
+                existing["qty_source"] = source
         else:
-            phase_list.append({"model": model, "qty": count, "qty_source": "ocr_callout"})
+            phase_list.append({"model": model, "qty": count, "qty_source": source})
     return result

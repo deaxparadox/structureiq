@@ -104,9 +104,12 @@ def _call_gemini_text(google_api_key: str, crop_text: str) -> list[dict]:
     """Send crop text to Gemini and return parsed hardware list."""
     genai.configure(api_key=google_api_key)
     model = genai.GenerativeModel(model_name="gemini-flash-latest")
+    # max_output_tokens=8192 (was 2000): same silent-truncation risk as stage 2/3
+    # (see callout.py's _call_gemini_callout_vision) -- "thinking" tokens count
+    # against this budget before any visible JSON, and 2000 left too little room.
     config = genai.GenerationConfig(
         temperature=0,
-        max_output_tokens=2000,
+        max_output_tokens=8192,
         response_mime_type="application/json",
     )
     prompt = f"{_DETAIL_HW_PROMPT}\n\n<detail_text>\n{crop_text}\n</detail_text>"
@@ -130,7 +133,7 @@ def _call_gemini_vision(google_api_key: str, pil_image: Any) -> list[dict]:
     model = genai.GenerativeModel(model_name="gemini-flash-latest")
     config = genai.GenerationConfig(
         temperature=0,
-        max_output_tokens=2000,
+        max_output_tokens=8192,
         response_mime_type="application/json",
     )
     try:

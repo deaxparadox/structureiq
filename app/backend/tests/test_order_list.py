@@ -316,6 +316,30 @@ def test_build_order_list_includes_calculated_hanger_hardware():
     assert hanger_line["footage"] is None
 
 
+def test_build_order_list_suppresses_calculated_hardware_already_extracted():
+    # Real bug, 508 Via De La Paz (docs/pipeline-findings.md §37): A35 showed
+    # TWICE in the same order list -- once as "SST: A35" qty 170 under
+    # GENERAL / CONNECTIONS (quantities["hardware"], a schedule-LF-derived
+    # formula estimate) and again as "SST: A35" qty 9 under WALL FRAMING
+    # (hardware_by_phase, from real OCR-callout extraction) -- two numbers
+    # for one physical part, nothing indicating they're the same thing. The
+    # extraction-based count must win; the formula estimate must not also
+    # render for that model.
+    data = _base_data(
+        quantities={
+            "estimated": True, "floor_framing": [], "wall_framing": [], "plywood": [],
+            "hardware": [{"hanger": "A35", "size": "", "base_qty": 147,
+                           "waste_pct": 15, "estimated_qty": 170, "estimated": True}],
+        },
+        hardware_by_phase={"wall_framing": [{"model": "A35", "qty": 9, "qty_source": "ocr_callout"}]},
+    )
+    result = build_order_list(data)
+    all_lines = [l for s in result["sections"] for l in s["lines"]]
+    a35_lines = [l for l in all_lines if "A35" in l["description"]]
+    assert len(a35_lines) == 1
+    assert a35_lines[0]["qty"] == 9
+
+
 def test_build_order_list_wall_stud_line_includes_member_type_label():
     # Found validating against Melvin's real LAWSON RESIDENCE project
     # (2026-11-11): wall stud lines carried only the grade string as

@@ -14,7 +14,12 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-from app.pipeline.hardware import is_real_model, normalise_model, redistribute_hw_phases
+from app.pipeline.hardware import (
+    extraction_confirmed_models,
+    is_real_model,
+    normalise_model,
+    redistribute_hw_phases,
+)
 
 BRAND_YELLOW = colors.HexColor("#F5C518")
 BRAND_BLACK = colors.HexColor("#1A1A1A")
@@ -95,28 +100,17 @@ def _section_title(text: str, styles) -> list:
 def _hardware_table(hardware: list) -> Table | None:
     if not hardware:
         return None
-    # Deduplicate by model, keeping highest qty
-    # Normalise common prefixes so "Simpson H1" and "H1" merge
-    def _normalise(m: str) -> str:
-        for prefix in ("Simpson Strong-Tie ", "Simpson Strong Tie ", "Simpson "):
-            if m.startswith(prefix):
-                return m[len(prefix):]
-        return m
-
-    _GENERIC = {
-        "nails", "nail", "bolts", "bolt", "screws", "screw", "welds", "weld",
-        "strap", "straps", "holdown", "holdowns", "strong-tie", "hardware",
-        "anchor bolts", "anchor bolt", "joist hangers", "joist hanger",
-        "shear plates", "shear plate", "base plate", "post cap",
-    }
-
+    # Deduplicate by model, keeping highest qty. Use the shared normalise_model/
+    # is_real_model (single source of truth, app/pipeline/hardware.py) instead
+    # of a local copy -- a local copy here previously missed the "SIMP." prefix
+    # and hyphen variants the shared one now handles (docs/pipeline-findings.md §37).
     seen: dict[str, int] = {}
     for h in hardware:
         model = (h.get("model") or "").strip()
         if not model:
             continue
-        model = _normalise(model)
-        if model.lower() in _GENERIC:
+        model = normalise_model(model)
+        if not is_real_model(model):
             continue
         try:
             qty = int(h.get("qty", h.get("qty_mentioned", 0)) or 0)
@@ -351,7 +345,15 @@ def generate_report(data: dict, output_path: str) -> None:
 
         # Calculated Hardware — hanger counts derived from joist/rafter spacing
         # (separate 15% waste factor from lumber/plywood — confirmed by Melvin 2026-08-20)
-        hw_calc = qty.get("hardware", [])
+        # Skip any model already shown above in "Hardware Schedule — by Phase" —
+        # that table comes from real plan extraction (Vision/OCR/callout-engine);
+        # this one is a sqft/LF-derived formula estimate. Without this filter the
+        # same physical part can show twice with two different quantities and no
+        # indication they're the same part (confirmed real bug, 508 Via De La
+        # Paz's A35: 170 here vs 9 there; docs/pipeline-findings.md §37).
+        _confirmed = extraction_confirmed_models(data.get("hardware_by_phase", {}))
+        hw_calc = [item for item in qty.get("hardware", [])
+                   if normalise_model(item.get("hanger", "")) not in _confirmed]
         if hw_calc:
             hw_calc_rows = [["Hardware (calculated)", "Size", "Base Qty", "+Waste", "Order Qty"]]
             for item in hw_calc:
@@ -532,6 +534,13 @@ def generate_report(data: dict, output_path: str) -> None:
               and not _RR.search(str(r.get("size", "")))
               and (r.get("spacing_in") or r.get("span_ft") or r.get("linear_feet") or r.get("qty_pieces"))]
     beams  = [r for r in floor_framing.get("beams",  []) if isinstance(r, dict) and (r.get("span_ft") or r.get("linear_feet") or r.get("qty_pieces"))]
+    _total_joist_lf = floor_framing.get("total_joist_lf") or 0
+    if _total_joist_lf:
+        elements.extend(_section_title("Floor Framing — Plan Totals", styles))
+        elements.append(Paragraph(
+            f"Total joist LF (from drawing dimensions): {_total_joist_lf} ft *", styles["label"]
+        ))
+        elements.append(Spacer(1, 0.1 * inch))
     elements.extend(_framing_section(
         "Floor Framing — Joists", joists,
         ["Size", "Spacing (in)", "Span (ft)", f"Linear Ft{_ff_est}", f"Qty Pieces{_ff_est}"],
@@ -568,6 +577,13 @@ def generate_report(data: dict, output_path: str) -> None:
     roof_framing = data.get("roof_framing", {})
     _rf_est = " *" if roof_framing.get("estimated") else ""
     rafters = [r for r in roof_framing.get("rafters", []) if isinstance(r, dict) and (r.get("spacing_in") or r.get("span_ft") or r.get("linear_feet") or r.get("qty_pieces"))]
+    _total_rafter_lf = roof_framing.get("total_rafter_lf") or 0
+    if _total_rafter_lf:
+        elements.extend(_section_title("Roof Framing — Plan Totals", styles))
+        elements.append(Paragraph(
+            f"Total rafter LF (from drawing dimensions): {_total_rafter_lf} ft *", styles["label"]
+        ))
+        elements.append(Spacer(1, 0.1 * inch))
     elements.extend(_framing_section(
         "Roof Framing — Rafters", rafters,
         ["Size", "Spacing (in)", "Span (ft)", f"Linear Ft{_rf_est}", f"Qty Pieces{_rf_est}"],

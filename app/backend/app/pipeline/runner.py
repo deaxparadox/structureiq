@@ -186,6 +186,28 @@ def run_ocr_passes(pdf_path: str, result: dict, on_progress: ProgressCallback | 
         except Exception as e:
             emit("ocr", f"Hardware pass skipped: {e}", 95)
 
+        # Some firms mark hardware with a pure vector-icon symbol and never
+        # write the model name as text at each location -- only once, in an
+        # on-sheet legend ("DENOTES SIMP. HDU2 HOLDOWN"). Neither OCR nor
+        # Gemini vision can read a quantity that was never written as text
+        # (confirmed real case: 508 Via De La Paz undercounted its most
+        # common hold-down by 90%+ until this). Pure PDF-vector analysis,
+        # not OCR -- cheap and safe to always attempt; a scanned page or a
+        # page with no such legend returns {} and changes nothing. See
+        # docs/pipeline-findings.md §41.
+        try:
+            from app.pipeline.symbol_legend import extract_symbol_legend_counts
+            symbol_counts = extract_symbol_legend_counts(pdf_path, hw_idx)
+            if symbol_counts:
+                inject_hardware_counts(
+                    result,
+                    {m: v["qty"] for m, v in symbol_counts.items()},
+                    source="pdf_symbol_vector",
+                )
+                emit("ocr", f"Hardware: {len(symbol_counts)} type(s) from plan symbol legend", 95)
+        except Exception as e:
+            emit("ocr", f"Symbol-legend pass skipped: {e}", 95)
+
     # Re-clean after OCR injection so the final stored hardware is deduped,
     # noise-free, and counted (single source of truth shared with aggregate).
     clean_result_hardware(result)

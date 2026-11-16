@@ -14,10 +14,13 @@ import base64
 import json
 import time
 from collections.abc import Callable
+from concurrent.futures import ProcessPoolExecutor
 from io import BytesIO
 
 import pypdfium2 as pdfium
 from openai import OpenAI
+
+from app.pipeline.ocr import extract_text_from_scanned_page
 
 # ── Config ────────────────────────────────────────────────────────────────────
 
@@ -26,6 +29,16 @@ THUMBNAIL_QUALITY   = 70
 PAGES_PER_BATCH     = 4
 CLASSIFY_MODEL      = "gpt-4o-mini"
 MAX_TOKENS_CLASSIFY = 500
+
+# Scanned-page OCR text-layer synthesis (see _resolve_texts) runs in its own
+# small worker pool, capped at 2 -- NOT os.cpu_count(). Each worker loads its
+# own PaddleOCR model instance; measured on a real page at 1.5-2.7GB resident
+# memory during active OCR (own process, docs/pipeline-findings.md §39/#4).
+# Uncapped parallelism risks the same class of failure already seen in
+# production: a real worker OOM-kill at 14.2GB RSS from a far lighter,
+# fully-sequential OCR workload (§19). 2 was chosen deliberately conservative
+# per the user, without checking the deploy target's actual headroom.
+OCR_PARALLEL_WORKERS = 2
 
 # Pages in these categories always use Vision for extraction, even if text-heavy
 VISION_ONLY_CATEGORIES = {"floor_framing", "roof_framing", "foundation"}
@@ -265,6 +278,32 @@ def _secondary_category(cat: str, text: str) -> str | None:
     return None
 
 
+def _resolve_texts(
+    pdf_path: str, page_indices: list[int], native_texts: list[str], pool
+) -> list[str]:
+    """Return each page's text layer, synthesizing one via OCR (dispatched
+    concurrently across `pool`, an executor-like object with a .submit(fn,
+    *args) -> Future interface -- ProcessPoolExecutor in production,
+    capped at OCR_PARALLEL_WORKERS) for every page whose native pdfium text
+    layer is empty. A fully scanned PDF has an empty text layer on every
+    page, which unconditionally blacks out all 3 text-gated classification
+    safety nets below (_apply_schedule_override, the foundation-title
+    override, _secondary_category) -- confirmed on Paseo Miramar: 57/57
+    pages, zero native text, docs/pipeline-findings.md §37. Each page
+    degrades to "" (= no change from current behavior) if PaddleOCR/fitz
+    are unavailable or OCR finds nothing, same as
+    extract_text_from_scanned_page's own fallback."""
+    futures = {
+        i: pool.submit(extract_text_from_scanned_page, pdf_path, page_index)
+        for i, (page_index, native_text) in enumerate(zip(page_indices, native_texts))
+        if not native_text.strip()
+    }
+    resolved = list(native_texts)
+    for i, future in futures.items():
+        resolved[i] = future.result()
+    return resolved
+
+
 # ── Public API ────────────────────────────────────────────────────────────────
 
 def is_text_heavy(text: str, category: str) -> bool:
@@ -297,73 +336,78 @@ def classify_pages(
     pages: list[dict] = []
 
     try:
-        for batch_start in range(0, total, PAGES_PER_BATCH):
-            batch_end     = min(batch_start + PAGES_PER_BATCH, total)
-            batch_indices = list(range(batch_start, batch_end))
+        with ProcessPoolExecutor(max_workers=OCR_PARALLEL_WORKERS) as ocr_pool:
+            for batch_start in range(0, total, PAGES_PER_BATCH):
+                batch_end     = min(batch_start + PAGES_PER_BATCH, total)
+                batch_indices = list(range(batch_start, batch_end))
 
-            # Render thumbnails + read text layer for this batch
-            batch_items = []
-            batch_texts = []
-            for i in batch_indices:
-                thumb = _render_thumbnail(doc, i)
-                batch_items.append({"page_num": i + 1, "image_bytes": thumb})
+                # Render thumbnails + read text layer for this batch
+                batch_items = []
+                batch_texts = []
+                for i in batch_indices:
+                    thumb = _render_thumbnail(doc, i)
+                    batch_items.append({"page_num": i + 1, "image_bytes": thumb})
 
-                page_obj = doc[i]
-                tp = page_obj.get_textpage()
-                batch_texts.append(tp.get_text_range())
-                tp.close()
-                page_obj.close()
+                    page_obj = doc[i]
+                    tp = page_obj.get_textpage()
+                    batch_texts.append(tp.get_text_range())
+                    tp.close()
+                    page_obj.close()
 
-            # Vision classify this batch
-            results = _classify_batch(client, batch_items)
+                # Vision classify this batch
+                results = _classify_batch(client, batch_items)
 
-            # Build page dicts
-            for j, result in enumerate(results):
-                text = batch_texts[j] if j < len(batch_texts) else ""
-                cat  = result["category"]
+                # Synthesize a text layer (OCR, up to OCR_PARALLEL_WORKERS at
+                # once) for every page in this batch with an empty native one.
+                batch_texts = _resolve_texts(pdf_path, batch_indices, batch_texts, ocr_pool)
 
-                cat = _apply_schedule_override(cat, text)
+                # Build page dicts
+                for j, result in enumerate(results):
+                    text = batch_texts[j] if j < len(batch_texts) else ""
+                    cat  = result["category"]
 
-                # Foundation plan override: if the text layer contains an
-                # unambiguous foundation plan title and Vision missed it,
-                # correct the category. Only fires when not already schedules
-                # (schedule override already ran above and takes precedence).
-                if cat not in ("foundation", "schedules", "skip") and text:
-                    text_upper = text.upper()
-                    if any(p in text_upper for p in _FOUNDATION_PLAN_PHRASES):
-                        cat = "foundation"
+                    cat = _apply_schedule_override(cat, text)
 
-                # Architectural sheet exclusion: Vision sometimes classifies
-                # architect detail sheets (A-9.0 slab detail, A-9.1 basement
-                # detail) as "foundation" because they contain foundation-related
-                # drawings. These are cross-section details from the architectural
-                # set, not structural plan views. Sheet numbers starting with A-
-                # or A. identify them. Override to framing_details so they are
-                # extracted for connections but excluded from LF OCR.
-                if cat == "foundation":
-                    sn = (result.get("sheet_no") or "").upper().strip()
-                    if sn and (sn.startswith("A-") or sn.startswith("A.")):
-                        cat = "framing_details"
+                    # Foundation plan override: if the text layer contains an
+                    # unambiguous foundation plan title and Vision missed it,
+                    # correct the category. Only fires when not already schedules
+                    # (schedule override already ran above and takes precedence).
+                    if cat not in ("foundation", "schedules", "skip") and text:
+                        text_upper = text.upper()
+                        if any(p in text_upper for p in _FOUNDATION_PLAN_PHRASES):
+                            cat = "foundation"
 
-                pages.append({
-                    "page":     result["page_num"],
-                    "category": cat,
-                    "sheet_no": result["sheet_no"],
-                    "text":     text,
-                    "use_text": is_text_heavy(text, cat) and cat not in ("skip", "unknown"),
-                    "secondary_category": _secondary_category(cat, text),
-                })
+                    # Architectural sheet exclusion: Vision sometimes classifies
+                    # architect detail sheets (A-9.0 slab detail, A-9.1 basement
+                    # detail) as "foundation" because they contain foundation-related
+                    # drawings. These are cross-section details from the architectural
+                    # set, not structural plan views. Sheet numbers starting with A-
+                    # or A. identify them. Override to framing_details so they are
+                    # extracted for connections but excluded from LF OCR.
+                    if cat == "foundation":
+                        sn = (result.get("sheet_no") or "").upper().strip()
+                        if sn and (sn.startswith("A-") or sn.startswith("A.")):
+                            cat = "framing_details"
 
-            # Progress: classification runs from 8% to 35%
-            done_pct = 8 + int((batch_end / total) * 27)
-            on_progress(
-                "classifying",
-                f"Classified {batch_end}/{total} pages",
-                min(done_pct, 35),
-            )
+                    pages.append({
+                        "page":     result["page_num"],
+                        "category": cat,
+                        "sheet_no": result["sheet_no"],
+                        "text":     text,
+                        "use_text": is_text_heavy(text, cat) and cat not in ("skip", "unknown"),
+                        "secondary_category": _secondary_category(cat, text),
+                    })
 
-            if batch_end < total:
-                time.sleep(0.3)
+                # Progress: classification runs from 8% to 35%
+                done_pct = 8 + int((batch_end / total) * 27)
+                on_progress(
+                    "classifying",
+                    f"Classified {batch_end}/{total} pages",
+                    min(done_pct, 35),
+                )
+
+                if batch_end < total:
+                    time.sleep(0.3)
 
     finally:
         doc.close()

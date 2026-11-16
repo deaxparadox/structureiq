@@ -2,7 +2,12 @@ import math
 import re
 from collections import Counter
 
-from app.pipeline.hardware import is_real_model, normalise_model, redistribute_hw_phases
+from app.pipeline.hardware import (
+    extraction_confirmed_models,
+    is_real_model,
+    normalise_model,
+    redistribute_hw_phases,
+)
 from app.pipeline.quantities import estimate_quantities
 
 _HARDWARE_PHASE_TO_LABEL = {
@@ -175,9 +180,16 @@ def build_order_list(data: dict) -> dict:
     # same model into one entry with no field saying which phase(s) contributed
     # (see its own docstring) -- GENERAL / CONNECTIONS is the honest bucket,
     # not a guessed floor/roof split from note text.
+    # Skip any model already counted below from real plan extraction
+    # (hardware_by_phase) -- qty["hardware"] is a sqft/LF-derived formula
+    # estimate for the same physical part, and showing both as separate
+    # lines with different quantities and no cross-reference is a confirmed
+    # real bug (508 Via De La Paz's A35: 170 here vs 9 from extraction;
+    # docs/pipeline-findings.md §37).
+    _confirmed = extraction_confirmed_models(data.get("hardware_by_phase", {}))
     for item in qty.get("hardware", []):
         hanger = item.get("hanger", "")
-        if not hanger:
+        if not hanger or normalise_model(hanger) in _confirmed:
             continue
         working["GENERAL / CONNECTIONS"].append({
             "qty": item.get("estimated_qty", 0), "size": item.get("size", ""), "length": None,

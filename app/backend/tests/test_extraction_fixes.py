@@ -70,6 +70,27 @@ def test_inject_hardware_takes_higher_count():
     assert models["A35"]["qty_source"] == "ocr_callout"
 
 
+def test_inject_hardware_records_custom_source():
+    # The plan-symbol-legend pass (docs/pipeline-findings.md §41) is not OCR --
+    # tagging its counts "ocr_callout" would misrepresent where the number
+    # actually came from (Rule 5: quantities must stay traceable).
+    r = _blank_result()
+    inject_hardware_counts(r, {"HDU2": 21}, source="pdf_symbol_vector")
+    models = {h["model"]: h for h in r["simpson_hardware"]}
+    assert models["HDU2"]["qty"] == 21
+    assert models["HDU2"]["qty_source"] == "pdf_symbol_vector"
+    assert r["hardware_by_phase"]["foundation"][0]["qty_source"] == "pdf_symbol_vector"
+
+
+def test_inject_hardware_custom_source_on_existing_higher_count():
+    r = _blank_result()
+    r["simpson_hardware"] = [{"model": "HDU2", "qty": 2}]
+    inject_hardware_counts(r, {"HDU2": 21}, source="pdf_symbol_vector")
+    models = {h["model"]: h for h in r["simpson_hardware"]}
+    assert models["HDU2"]["qty"] == 21
+    assert models["HDU2"]["qty_source"] == "pdf_symbol_vector"
+
+
 # --- Task 1: page scoping ---------------------------------------------------
 
 def test_ocr_page_indices_lf_is_foundation_only():

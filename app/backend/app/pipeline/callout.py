@@ -251,13 +251,29 @@ def _call_gemini_callout_vision(google_api_key: str, pil_image, prompt: str = _V
 
     `prompt` defaults to the callout-marker prompt (stage 2) but is reused as-is
     by stage 3's detail-box locator (callout_resolve.py) with a different prompt —
-    both expect the same {"callouts": [...]} wire shape, just different fields."""
+    both expect the same {"callouts": [...]} wire shape, just different fields.
+
+    max_output_tokens=32768 (was 4000): "gemini-flash-latest" spends an internal,
+    uncontrollable "thinking" budget that counts against max_output_tokens before
+    any visible text is produced — confirmed via usage_metadata on real pages
+    (508 Via De La Paz p4, 2624 St George p32) at ~8000-8500 tokens of thinking
+    for a single densely-callout-marked plan sheet. At 4000 the model always hit
+    MAX_TOKENS mid-JSON with ZERO visible output, and the truncated text silently
+    failed `_parse_vision_response`'s json.loads — this is the real root cause of
+    the callout engine finding zero callouts on 3 of 8 real audited projects
+    (Paseo Miramar, 508 Via De La Paz, 2624 St George), not a detection failure:
+    re-running with a higher budget on those exact real pages returned
+    finish_reason=STOP and real, correct callout data every time
+    (docs/pipeline-findings.md §37/§38). The old SDK (google-generativeai 0.8.5)
+    has no `thinking_config` to disable thinking directly, so raising the budget
+    is the only control available; 32768 leaves ample headroom (real pages used
+    ~9000-11000 total) and is still well under the model's real 65536 ceiling."""
     import google.generativeai as genai
     genai.configure(api_key=google_api_key)
     model = genai.GenerativeModel(model_name="gemini-flash-latest")
     config = genai.GenerationConfig(
         temperature=0,
-        max_output_tokens=4000,
+        max_output_tokens=32768,
         response_mime_type="application/json",
     )
     try:

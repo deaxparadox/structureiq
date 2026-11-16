@@ -7,18 +7,30 @@ import re
 
 
 def normalise_model(m: str) -> str:
-    """Normalise a hardware model for dedup: strip 'Simpson'/'Simpson Strong-Tie'
-    prefixes ('Simpson H1' == 'H1') and trailing schedule footnote markers
-    ('HDU11*' == 'HDU11' — the asterisk is a schedule note, not a product code)."""
+    """Normalise a hardware model for dedup: strip 'Simpson'/'Simpson Strong-Tie'/
+    'SIMP.' prefixes ('Simpson H1' == 'SIMP. H1' == 'H1'), trailing schedule
+    footnote markers ('HDU11*' == 'HDU11' — the asterisk is a schedule note, not
+    a product code), and a stylistic hyphen in a short-prefix part number
+    ('A-35' == 'A35' — confirmed real dedup miss on 2624 St George St, where
+    Vision extracted 'SIMP. A-35' and OCR callout-counted the same part as bare
+    'A35', producing two unreconciled simpson_hardware entries for one part;
+    docs/pipeline-findings.md §37). Does not touch a hyphen elsewhere in the
+    string (e.g. 'HUG410-SDS', 'SET-XP') — those are real part-number suffixes,
+    not stylistic variants, and collapsing them would risk merging distinct
+    models."""
     if not m:
         return ""
     m = m.strip()
-    for prefix in ("Simpson Strong-Tie ", "Simpson Strong Tie ", "Simpson ", "SIMPSON "):
+    for prefix in ("Simpson Strong-Tie ", "Simpson Strong Tie ", "Simpson ", "SIMPSON ",
+                    "SIMP. ", "SIMP."):
         if m.upper().startswith(prefix.upper()):
             m = m[len(prefix):].strip()
             break
     # Trailing footnote asterisk(s): "HDU11*", "HDU8 *" -> "HDU11", "HDU8"
     m = re.sub(r"\s*\*+\s*$", "", m).strip()
+    # Stylistic hyphen right after a 1-2 letter prefix, immediately before a
+    # digit: "A-35" -> "A35", "U-26" -> "U26". Narrow on purpose (see docstring).
+    m = re.sub(r"^([A-Za-z]{1,2})-(\d)", r"\1\2", m)
     return m
 
 
@@ -203,3 +215,25 @@ def clean_result_hardware(result: dict) -> dict:
             phase["hardware"] = clean_hardware_list(phase["hardware"])
 
     return result
+
+
+def extraction_confirmed_models(hardware_by_phase: dict) -> set[str]:
+    """Normalised models that already have a real, nonzero count from plan
+    extraction (Vision/OCR-callout/callout-engine, as merged into
+    hardware_by_phase) -- used to suppress a *second*, independent
+    schedule-derived quantity estimate (quantities.hardware, from
+    estimate_shear_transfer_hardware/estimate_hanger_hardware) for the same
+    physical part. Without this, order_list.py and generator.py each render
+    both numbers as separate line items with no indication they're the same
+    part (confirmed real bug: 508 Via De La Paz's A35 showed qty=170 from the
+    LF-derived estimate AND qty=9 from OCR callout counting in the same
+    order list, with nothing reconciling them; docs/pipeline-findings.md
+    §37). The extraction-based count is preferred because it comes from
+    reading the plan, not from a sqft/LF formula."""
+    confirmed: set[str] = set()
+    for items in redistribute_hw_phases(hardware_by_phase or {}).values():
+        for h in items:
+            model = normalise_model(h.get("model", ""))
+            if model and is_real_model(model) and _qty_of(h) > 0:
+                confirmed.add(model)
+    return confirmed

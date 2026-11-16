@@ -2016,3 +2016,456 @@ issue), 0 failures.
 Not yet redeployed — same push(local)/scp(workaround for the VPS's dead
 GitHub key, see TODO.md)/rebuild/restart workflow as every prior fix this
 engagement.
+
+## 37. 8-project accuracy audit complete (`output/run/v1`) — 4 confirmed findings, fix plan approved
+
+Ran all 8 of Melvin's real plan PDFs through the real production pipeline
+(CLI driver calling the same `run_pipeline_sync`/`run_ocr_passes`/
+`run_callout_engine` functions the web app uses) and scored each against
+Melvin's own original 10-point requirement list. Full per-project gap
+tables + detailed, code-grounded "why this is happening" sections are in
+`output/run/v1/ACCURACY_REPORT.txt`; raw JSON/PDFs/logs are in
+`output/run/v1/<slug>/`.
+
+**Important caveat on scope:** this audit gives an accurate picture of
+*what's missing/empty and why* (every gap traces to a specific, code-read
+root cause, not speculation). It does NOT independently verify the
+accuracy of numbers that ARE populated, except on 508 Via De La Paz, the
+only project with outside ground truth (Melvin's confirmed real hold-down
+counts). For the other 7 projects, "populated but still wrong" is possible
+and unverified.
+
+**The 4 confirmed findings that matter most:**
+
+1. **508 Via De La Paz — confirmed 50-91% hold-down undercount against
+   real ground truth** (HDU2×22/HDU4×8/HDU8×2/HDU11×4; CLI run returned
+   HDU2×2/HDU4×1/HDU8×1/HDU11×1). Root cause: `ocr.py`'s
+   `count_hardware_callouts()` counts spatially-distinct OCR text hits of
+   a model name on the page — its own docstring says "each unique
+   occurrence on the plan = 1 piece at that location" — not installed
+   quantity. Structurally undercounts any model a firm labels once per
+   detail/schedule rather than at every physical location. The one
+   mechanism that could correct this — the callout engine, which
+   multiplies a detail's hardware list by its real occurrence count — found
+   **zero callouts** on this project, leaving no corrective signal.
+
+2. **2624 St George St — confirmed hardware-model dedup bug.**
+   `aggregate.py`'s `_normalise_model()` (lines 210-214) strips 4 known
+   "Simpson..." prefixes but not this project's own "SIMP." abbreviation,
+   and never normalizes hyphenation ("A-35" vs "A35"). Because the
+   normalized strings never collide, `_merge_hardware()`/
+   `inject_hardware_counts()` emit two separate, un-reconciled entries
+   with two different quantities for the same physical part — confirmed
+   for HDU2, HDU5, HDU8, HDU11, and A-35/A35 in this one project's output.
+
+3. **A35 double-counted two ways in the same raw JSON (Via De La Paz).**
+   `quantities.hardware`'s A35 entry (estimated_qty 170, derived from
+   shear-wall LF × schedule spacing) and `simpson_hardware`'s A35 entry
+   (qty 9, from OCR text-callout counting) are two fully independent
+   pipelines estimating the same part, with nothing in `aggregate.py`
+   cross-referencing them.
+
+4. **Floor-framing LF/piece-count fields are near-universally zero**
+   (confirmed on Paseo Miramar, Locke Ave, Via De La Paz, St George — scan
+   and digital both). `prompts.py`'s floor-framing prompt asks Vision to
+   read `span_ft`/`linear_feet`/`qty_pieces` directly off the drawing with
+   no escape hatch, unlike the LF/sqft prompts. Root cause revised
+   mid-audit from an initial "scan quality" hypothesis (correctly flagged
+   as unconfirmed when first written, on Paseo Miramar) to "per-firm
+   drafting convention" once the identical pattern showed up on 3
+   additional, 100%-text-layer PDFs.
+
+**Separately confirmed (Paseo Miramar, first fully-scanned PDF in the
+audit):** all 3 of `classify.py`'s deterministic text-layer safety nets
+(`_apply_schedule_override`, the foundation-title override,
+`_secondary_category`) are gated on `text`, read from pdfium's embedded
+PDF text layer — on a 100%-scanned PDF `text == ""` for every page, so all
+3 are unconditionally disabled at once. A new failure mode, distinct from
+ordinary Vision-classification run-to-run variance.
+
+**Fix plan — approved by user 2026-11-14, no time/cost constraint:**
+1. ✅ **Fixed same day.** St George dedup bug + A35-style cross-pipeline
+   reconciliation. Root cause was worse than first described: `hardware.py`'s
+   `normalise_model()` — its own docstring calls it "the single source of
+   truth," already consolidated from 3 earlier duplicates — was itself
+   missing "SIMP." and hyphen handling, AND two more undocumented duplicates
+   had regrown since: `aggregate.py`'s private `_normalise_model()` (identical
+   gap) and `report/generator.py`'s `_hardware_table()`'s local `_normalise`
+   (a 3rd copy, with its own separate, weaker noise list too). Fixed at the
+   root: extended the one shared `normalise_model()` (SIMP./SIMP prefix +
+   narrow stylistic-hyphen collapse, e.g. "A-35"→"A35", scoped to a 1-2 letter
+   prefix so real part-number suffixes like "HUG410-SDS" are untouched), then
+   deleted both duplicates in favor of it. Verified against the real St
+   George `simpson_hardware` data that exposed the bug: re-running
+   `clean_result_hardware()` on it now merges HDU2/HDU5/HDU8/HDU11/A35 down
+   from 20 to 15 entries, keeping the higher qty each time.
+   For the A35-style double-count (two independent pipelines — the LF/
+   schedule-derived `quantities.hardware` estimate and the OCR/callout-
+   extracted `hardware_by_phase`/`simpson_hardware` — producing two
+   unreconciled numbers for one part): added `extraction_confirmed_models()`
+   to `hardware.py` and used it in both real render paths (`order_list.py`'s
+   `build_order_list()` and `generator.py`'s "Hardware (calculated)" table)
+   to suppress the formula-estimate line for any model the plan extraction
+   already has a real, nonzero count for — extraction wins over formula.
+   Verified against the real 508 Via De La Paz data that has both pipelines
+   populated for A35: before the fix the real order list would render A35
+   twice (170 from the formula, 9 from extraction); after, once, at 9.
+   5 new tests (`test_hardware.py` ×4, `test_order_list.py` ×1), full backend
+   suite 255 passed/1 skipped (same pre-existing `test_pipeline.py` collection
+   issue as §36 — unrelated, not touched). Not yet deployed.
+2. ✅ **Fixed same day — see §38 below for full writeup.** Root cause was
+   response truncation from an SDK/model quirk (Gemini's internal "thinking"
+   tokens silently eating the output-token budget), not a detection failure.
+   Fixed by raising `max_output_tokens`; validated end-to-end on 2 of the 3
+   affected real projects. Important caveat: does not by itself close the
+   §37 hold-down undercount — see §38.
+3. Floor-framing LF/piece-count fallback (geometry formula and/or a
+   "return null not 0" prompt instruction). **New lead found while working
+   #2:** `extract.py`'s `extract_dimensions_gemini()` — the function that
+   reads `span_ft`/`linear_feet`/`qty_pieces` off the drawing — uses the
+   same `gemini-flash-latest` model with `max_output_tokens=2000` and the
+   same silent-`except: return {}` pattern. Given what #2 just proved about
+   this model's thinking-token behavior, this is a strong candidate for the
+   *actual* root cause of the floor-framing all-zero pattern, not (only) a
+   missing prompt escape hatch. Not yet verified — check first before
+   building the geometry-fallback.
+4. OCR-synthesize a text layer for scanned PDFs so the existing
+   `classify.py` safety nets work instead of needing new scanned-specific
+   logic.
+
+## 38. Fix #2 — root-caused and fixed why the callout engine found zero callouts on 3 of 8 projects
+
+Root cause was NOT a detection failure — it was silent response truncation.
+`callout.py`'s `_call_gemini_callout_vision()` (shared by stage 2 detection
+and stage 3's vision fallback) calls `gemini-flash-latest` with
+`max_output_tokens=4000`. That model spends an internal, uncontrollable
+"thinking" budget that counts against `max_output_tokens` *before* any
+visible text — confirmed via `usage_metadata` on the real pages that were
+failing: 508 Via De La Paz p4 and 2624 St George p32 each burned
+~7800-8500 thinking tokens before producing a single visible character,
+hitting `finish_reason=MAX_TOKENS` every time with the JSON cut off
+mid-object. `_parse_vision_response()`'s `json.loads()` then correctly fails
+on the truncated text, the regex fallback also fails on unbalanced braces,
+and the function silently returns `[]`. The log line "No callouts found on
+plan pages" was true of what the code could parse, not of what Gemini
+actually saw — visually confirmed by rendering the real 508 Via De La Paz
+p4 sheet directly: it has 24+ clear, correctly-drawn split-circle
+"11/S-6"-style detail callouts, exactly the convention the engine is
+designed for.
+
+The installed SDK (`google-generativeai` 0.8.5) has no `thinking_config` to
+turn thinking off (confirmed: passing it raises `ValueError: Unknown field
+for GenerationConfig`), so the only available lever is raising the budget
+enough to cover thinking + a full response. Confirmed the model's real
+ceiling via `genai.get_model(...).output_token_limit` = 65536. Raised
+`max_output_tokens` to 32768 in `_call_gemini_callout_vision()` (stage 2/3)
+and to 8192 in `callout_extract.py`'s two stage-4 extraction calls (same
+risk, smaller scope — was 2000).
+
+**Re-ran the real failing pages live against the Gemini API with the fix:**
+- 508 Via De La Paz (text-layer PDF): all 4 plan pages that previously
+  returned 0 callouts now return `finish_reason=STOP` with real data,
+  matching what's visually on the page (e.g. 24 pairs on p4).
+- 2624 St George (text-layer PDF): same pattern — real callouts recovered
+  (15 on the previously-empty p32).
+- Paseo Miramar (**scanned** PDF, 0% text layer): also fixed — 3 plan pages
+  went from 0 to 7/35/27 real callouts each. Confirms this was never a
+  scanned-vs-text-layer issue; it's a vision-response-budget bug
+  independent of document type, hitting every project (the budget was
+  always 4000 — these 3 just happened to be the ones with few/no other
+  signals to mask it).
+
+**Ran the full stage 2→3→4 callout engine end-to-end** (not just detection)
+against both real projects' already-aggregated results:
+- 508 Via De La Paz: 0→40 callout types found, 0/0→8/8 detail pages
+  resolved, `simpson_hardware` gained models that were previously 100%
+  invisible (CCQ44, ECCQ, H3, ST.2215, U26); A35 went 9→14.
+- 2624 St George: 0→29 callout types found, 0/0→29/29 detail pages
+  resolved, 11 new models surfaced (SSTB16, SSTB24, SSTB34, H3, LTP5,
+  MST27, SET-XP, ECC, …).
+
+**Important honest caveat — this does NOT by itself close the §37 hold-down
+undercount.** On 508 Via De La Paz, the known-ground-truth hold-down models
+(HDU2/4/8/11) did not change at all after this fix. Checked why: this
+firm's plans label hold-downs directly with their model name at each
+physical location rather than referencing them through a numbered
+detail-callout bubble — the callout-engine's "detail × occurrence-count"
+mechanism was never going to apply to a hardware class that isn't called
+out that way on this plan set. The fix is real and valuable on its own
+terms (it recovers real hardware the pipeline was silently discarding on
+*every* project, since the budget bug was unconditional, not specific to
+the 3 audited projects where it happened to be the whole story) — but
+closing the specific HDU-undercount number needs a different mechanism
+(the DWG geometry approach, already proven exact for 508's hold-downs, or
+a direct-label-aware counting method for the PDF-only path), tracked
+separately, not solved by this fix.
+
+No unit test added for the token-budget constants themselves — the bug
+only reproduces against the live Gemini API (thinking-token consumption is
+not something a mock can represent meaningfully), and the fix was
+validated directly against it, per above. Full backend suite re-run clean
+after the change (255 passed/1 skipped, same pre-existing unrelated
+`test_pipeline.py` collection issue). Not yet deployed.
+
+## 39. Fix #3 — investigated the floor-framing all-zero LF lead, found a different (and worse) root cause: real extracted geometry silently discarded by aggregate_results()
+
+The #3 lead from §37/TODO.md (`extract_dimensions_gemini()` sharing
+callout.py's thinking-token truncation bug, `max_output_tokens=2000`) was
+checked first, per the plan, and turned out to be a red herring: that
+call's own small schema doesn't hit the truncation ceiling in practice —
+confirmed directly against real data from `output/run/v1/via_de_la_paz`,
+whose `_pages[3].data` (the merged output of `extract_vision_gemini` +
+`extract_dimensions_gemini`, per `runner.py:71-75`) already contained a
+real, successfully-extracted `total_joist_lf: 750` and 6 real `beam_spans`
+entries with actual measured lengths (`L=13'-0"` → `13.0`, etc.) — the
+dimension pass worked.
+
+**The real root cause:** `aggregate.py`'s `aggregate_results()` builds its
+`floor_framing`/`roof_framing`/`foundation` output dicts from a fixed
+template (same class of bug as the `posts`-dropping bug in
+`test_aggregate.py`, found 2026-11-11) that never had a slot for
+`total_joist_lf`, `total_rafter_lf`, `ridge_lf`, or `total_linear_feet` —
+so every page's merge block explicitly copied over `joists`/`beams`/
+`rafters`/`hardware`/`drawing_scale`/`estimated` and silently dropped
+these four fields on the floor, even when a real, successfully-computed
+geometry total was sitting right there in the per-page `data` dict. This
+is why the audit saw `span_ft`/`linear_feet`/`qty_pieces` = 0 everywhere:
+those per-item fields come from the *schedule-table* extraction pass
+(`EXTRACTION_PROMPTS`, which reads a joist/hanger legend mapping a type
+mark to a size — no counts or lengths are on that table by nature), while
+the *actual* geometry totals (which do exist, from the separate dimension
+pass) were being computed correctly and then thrown away one function
+later.
+
+Confirmed the same disease already existed for foundations in a milder
+form: `foundation["total_lf"]` already has a working path (via
+`inject_lf_data()`, sourced from the separate PaddleOCR footing-LF pass)
+— so foundation sometimes showed a real total_lf, sometimes not, depending
+on whether that OCR path happened to find something, while Gemini's own
+`total_linear_feet` dimension reading for the same category (a second,
+independent real source) was unconditionally discarded regardless of
+whether OCR succeeded.
+
+**Fix:** `aggregate_results()` now accumulates `total_joist_lf` into
+`floor_framing`, `total_rafter_lf` into `roof_framing`, fills
+`roof_framing.ridge_beam.linear_feet` from `ridge_lf` only when the
+schedule pass left it at 0 (never overwrites a real extracted value), and
+sums `total_linear_feet` into `foundation.total_lf` as a fallback source
+(still overwritten by `inject_lf_data()`'s OCR total when OCR finds
+something, preserving existing precedent that OCR wins when both exist).
+None of this distributes a total across individual schedule-table rows —
+same "store the total, don't fabricate a per-item split" discipline
+`inject_lf_data()` already used for foundations. `report/generator.py`
+gained matching "Floor Framing — Plan Totals" / "Roof Framing — Plan
+Totals" sections (Rule 6 cascade) so the recovered numbers are actually
+visible; `order_list.py` needed no change (it only reads from
+`quantities.py`'s output, which this fix doesn't touch).
+
+6 new tests added to `test_aggregate.py` (RED confirmed before the fix,
+GREEN after). Validated against real data: re-ran `aggregate_results()`
+against the real, already-extracted `_pages` arrays from all 8 audited
+projects' `output/run/v1/*_raw.json` — confirmed real numbers now survive
+for via_de_la_paz (`total_joist_lf=750`, `foundation.total_lf=62.25`),
+st_george (`ridge_lf=40.5`, `foundation.total_lf=94.78`), lhert_song
+(`foundation.total_lf=121.5`), and whaleon (`foundation.total_lf=189.0`) —
+and regenerated via_de_la_paz's actual report PDF, confirming both new
+lines render ("Total footing LF: 62.25 ft *" and new "Total joist LF (from
+drawing dimensions): 750 ft *"). Full backend suite green (260 passed/1
+skipped, same pre-existing unrelated `test_pipeline.py` collection issue).
+
+**Honest caveat:** this fixes real data being *discarded after successful
+extraction* — it does not fix every project's floor/roof LF showing 0.
+Re-running the fix against all 8 projects' already-captured data shows
+`floor_framing.total_joist_lf`/`roof_framing.total_rafter_lf` recovered
+real numbers only for via_de_la_paz; `paseo_miramar`, `lhert_song`,
+`woodlane`, `whaleon`, `locke_ave`, and `svr` still show 0 for those two
+specific fields, meaning `extract_dimensions_gemini()`'s own dimension
+pass returned nothing for floor/roof framing on those projects' pages —
+a second, separate, *not yet diagnosed* failure mode (plan-page routing,
+scale-reading, or a real "no clean dimension line on this sheet"
+condition — unknown). That would need the same live-API diagnosis
+treatment §38 gave the callout engine. Not started; tracked here, not in
+this fix's scope.
+
+## 40. Fix #4 — OCR text-layer synthesis for scanned PDFs, capped at 2 parallel workers (user-directed cap, cost measured not assumed)
+
+Confirmed root cause (restating from §37): `classify.py`'s 3 text-gated
+classification safety nets (`_apply_schedule_override`, the foundation-
+title override, `_secondary_category`) all read from `text`, which comes
+only from pdfium's native PDF text layer. A fully scanned PDF has an empty
+text layer on every page — confirmed on the real Paseo Miramar file: 57/57
+pages, zero native text. All 3 safety nets are unconditionally dead on
+every scanned project, not just Paseo Miramar.
+
+**Fix:** `classify.py` now synthesizes a text layer via the existing
+`extract_text_from_scanned_page()` OCR function (`ocr.py`, already used
+elsewhere for scanned schedule-page extraction) whenever a page's native
+text is empty, before any of the 3 overrides run. New `_resolve_texts()`
+dispatches OCR concurrently across a worker pool, used once per
+classify-batch (4 pages).
+
+**Real, measured cost forced a scope decision before shipping.** Initial
+single-page OCR timing on a real Paseo Miramar page: 170-250s, and RSS
+peaked at 1.5-2.7GB during active tile inference (own OS process). Naive
+"OCR every page" would add an estimated +2.5-4 hours on top of this file's
+already-77-minute total run. Naive "parallelize across all cores" would
+need N workers × ~2GB RSS each — on this dev machine (14GB total, only
+~6GB available, 3.7GB already in swap) that risks the exact OOM-kill class
+already seen once in real production (§19, 14.2GB RSS from a far lighter
+sequential OCR workload). Flagged this to the user before implementing
+parallelism rather than guessing; user explicitly chose a hard cap of 2
+workers over checking the production VPS's actual RAM first — so the cap
+is deliberately conservative, not sized against real deploy headroom.
+
+`ProcessPoolExecutor(max_workers=2)` was used (not threads) because each
+worker needs its own independent PaddleOCR model instance — confirmed via
+a real run: both workers printed their own separate "Creating model"
+lines, proving 2 genuinely separate OS processes with 2 separate model
+instances, not shared state.
+
+**Validated against 8 real pages of the real Paseo Miramar PDF** (first
+8 pages extracted to their own file, full `classify_pages()` run with a
+real OpenAI client, real 2-worker OCR pool, no mocks):
+- Every page went from `text_len=0` (before this fix, unconditionally) to
+  real OCR'd text (1757-5712 chars).
+- 2 of the 8 pages (pages 4 and 8) were reclassified to `"schedules"` with
+  `use_text=True` — proof `_apply_schedule_override` actually fired using
+  OCR-synthesized text it could never have seen before. This is the
+  concrete, real-data proof the fix does what §37 asked for, not just that
+  OCR ran.
+- Total wall time: 1337.5s for 8 pages (~167s/page average) with the
+  2-worker cap already applied.
+
+**Honest caveat on the actual speedup.** 167s/page average with 2 workers
+is close to the single-page baseline (170-250s) measured *without* any
+parallelism, not roughly half of it. Most likely explanation: PaddleOCR's
+own inference call is itself multi-threaded, so 2 concurrent worker
+processes compete for the same CPU cores rather than getting 2 clean,
+independent cores each — contention eats most of the theoretical 2x gain.
+No direct 1-worker-vs-2-worker head-to-head timing was run to confirm this
+precisely (would cost another real ~15-20 min run); flagging it as the
+likely explanation, not a confirmed one. Extrapolating this run's
+measured ~167s/page to the full 57-page file: **~158 minutes (~2.6 hours)
+added**, not meaningfully better than the original "no parallelism"
+estimate. The 2-worker cap's real, confirmed benefit here is *safety*
+(bounded memory, no OOM risk) — not a dependable large speedup. If actual
+processing-time impact on real client uploads turns out to matter more
+than the OOM risk, parallelism level and/or approach should be revisited
+with real production headroom numbers, not assumed from this dev
+machine's.
+
+4 new/updated tests in `test_classify.py` (a `_SyncPool` test double runs
+`.submit()` synchronously in-process, so monkeypatching
+`extract_text_from_scanned_page` still works — a real `ProcessPoolExecutor`
+can't be unit-tested that way, since child processes don't see parent-
+process monkeypatches). Full backend suite green (259 passed, same
+pre-existing unrelated `test_pipeline.py` collection issue). Not yet
+deployed.
+
+## 41. 508 Via De La Paz's hold-down undercount (the audit's §37 headline finding) — root-caused and fixed: pure vector-icon symbols, no per-instance text, read directly from the PDF's own legend
+
+Picked this up after the audit flagged it (§37) and fix #2 (§38) confirmed
+it couldn't close it — this firm's hold-downs were never going to be caught
+by the callout-engine fix, because they aren't marked with a detail-callout
+bubble at all.
+
+**Root cause, confirmed by directly rendering the real sheet:** 508's
+foundation plan (`S-1`) marks every hold-down with a pure vector icon — a
+filled circle, arrow, diamond, or asterisk, one shape per model — and
+defines the mapping exactly once, in an on-sheet legend ("DENOTES SIMP.
+HDU2 HOLDOWN", one row per model). No model name is written as text at any
+individual location. This means:
+- The PDF's native text layer has only 1-2 mentions of each model (just the
+  legend + a stray schedule reference) — confirmed by direct regex count.
+  Nothing for OCR or native-text counting to read, at any location that
+  matters.
+- Full-page Gemini vision counting, even explicitly told the legend's
+  shape-to-model mapping and given a crop of the legend itself, still
+  undercounts badly on the most common model: tested live, got `{"HDU2":
+  8, "HDU4": 6, "HDU8": 1, "HDU11": 4}` against a real ground truth of
+  `22/8/2/4` — 36% on the most common one. Too many small, similar objects
+  on one busy sheet for the model to reliably enumerate.
+
+**Fix: `app/backend/app/pipeline/symbol_legend.py`**, a new PDF-vector
+analysis module (PyMuPDF/`fitz`, not OCR, not vision). Deliberately built
+self-calibrating, not hardcoded to this firm's specific shapes or CAD
+layer names (a hardcoded version would be a one-firm special case —
+checked, and this exact convention already also exists on a *second* real
+project, 2624 St George St, found incidentally while validating this
+module page-agnostically — so generalizing it cost nothing extra and paid
+off immediately):
+1. Find every `"DENOTES ... <MODEL> HOLD[-]?DOWN"` legend row via the
+   page's own text (the "HOLDOWN" spelling contracts to a single D —
+   `HOLD` + `OWN` — a naive `HOLD[\s-]?DOWN` pattern silently matches
+   nothing on the single most common spelling; fixed with
+   `HOLD\s*-?\s*(?:DOWN|OWN)`).
+2. For each row, locate its own icon — not by euclidean-nearest (a stray
+   unrelated mark closer to the text's far edge is a confirmed real
+   failure mode), but by inferring the text's reading direction from its
+   own aspect ratio and requiring the icon to sit strictly *before* the
+   label along that axis.
+3. Distill that icon into a signature: a stroke outline's exact
+   curve/line operator pattern + point count (circles and arrows both
+   carry one, distinguishable and stable regardless of scale), or, when
+   there's no stroke at all (a diamond's single filled polygon, an
+   asterisk's many small filled wedges), a piece-count + point-count +
+   area-ratio signature instead.
+4. Scan the rest of the document for matches to that signature, excluding
+   every legend row's own reference icon (not just the current one —
+   two different models' icons can coincidentally share a piece-count
+   signature). Single/near-single fill icons match directly; multi-piece
+   icons (e.g. a 12-piece asterisk) cluster by proximity first, then both
+   their piece-count *and* their overall cluster size must be close to
+   the reference's — piece-count alone let several small, unrelated
+   dimension-tick marks coincidentally cluster into a false "asterisk".
+
+**Honest limitations found and left as real, not covered up:**
+- Real instances on 508's actual plan are not always the same size as the
+  legend's own icon (confirmed: the legend's arrow icon is ~9.9×9.0pt,
+  real ones are ~6.3×6.9pt; a real diamond's measured aspect ratio is
+  inverted vs. the legend's, from overlapping nearby ink distorting its
+  bounding box) — point-count-based matching, not size/aspect matching,
+  is what actually holds up against this; the module leans on that, not
+  the other way round.
+- An unrelated same-signature false positive was found and excluded by
+  trial against the real file, not assumed away: a "SECTION" cut-flag
+  marker elsewhere in the document shares an arrow's line/point-count
+  signature, caught by requiring a comparable count of adjacent fill
+  pieces (the icon's co-occurring fill topology, which the section-flag
+  doesn't have) and a sanity bound on absolute size (excluded a 12×-bigger
+  engineer's-stamp circle that otherwise coincidentally matched).
+
+**Validated against the real 508 Via De La Paz PDF (ground truth from
+Melvin's real Ganahl order: HDU2×22, HDU4×8, HDU8×2, HDU11×4):**
+`HDU2=21, HDU4=7, HDU8=2, HDU11=4` — 2 of 4 exact, the other 2 off by
+exactly 1 each. Both residual gaps understood, not hidden: HDU8/HDU11
+exact; HDU4's single miss is one real instance sitting at a congested
+connection point where it visually overlaps another symbol, which both
+this method and an earlier template-matching attempt struggled with
+equally; HDU2's 21-vs-22 gap is most likely a real drawn-vs-ordered
+difference (Melvin's material order can legitimately include a buffer
+unit), not a detection miss — every one of the 21 found was independently
+visually confirmed against the real rendered sheet. This is a 10-20×
+improvement over the pipeline's prior 2/1/1/1 (from OCR-callout counting,
+itself reading only the legend's own 1-2 incidental text mentions), not a
+full 100% close.
+
+Wired into `runner.py`'s `run_ocr_passes()`, same page scope as the
+existing hardware-callout OCR pass, cheap to always attempt (pure vector
+analysis, <1s for a 14-page document, confirmed via direct timing) —
+degrades to a no-op on a scanned page or any page without this legend
+convention (confirmed against Paseo Miramar, fully scanned: returns `{}`
+in 0.17s, no crash). `aggregate.py`'s `inject_hardware_counts()` /
+`_merge_hardware()` gained an optional `source` parameter (defaulted to
+the existing `"ocr_callout"` for every other caller) so this pass's counts
+are tagged `qty_source: "pdf_symbol_vector"` instead of being mislabeled —
+Rule 5 requires quantities stay traceable to where they actually came
+from.
+
+18 new tests in `test_symbol_legend.py` (pure-logic unit tests for the
+signature/scan/pattern helpers + two end-to-end tests against a
+synthetic PDF built on the fly with `fitz`'s own drawing API, since the
+real client PDF can't ship in the repo), 2 new tests in
+`test_extraction_fixes.py` for the new `source` parameter. Full backend
+suite green (279 passed). Regenerated 508's actual report PDF end-to-end
+and confirmed the new counts render correctly. Not yet deployed.
