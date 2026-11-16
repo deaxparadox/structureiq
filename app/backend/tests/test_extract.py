@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from app.pipeline.extract import extract_text
+from app.pipeline.extract import _fill_derived_lf_totals, extract_text
 
 
 def test_schedules_complete_first_try_no_retry():
@@ -108,3 +108,48 @@ def test_schedules_retry_parse_error_keeps_primary_result():
         result = extract_text(None, "some text", "schedules")
     assert result["concrete_specs"] == ["c1"]
     assert "parse_error" not in result
+
+
+# --- _fill_derived_lf_totals -------------------------------------------------
+
+def test_fill_derived_lf_totals_computes_floor_joist_total_when_missing():
+    # Regression: real case (3611 Locke Ave) -- Gemini read the real span/
+    # spacing/width off the drawing but left total_joist_lf at 0 despite
+    # having everything needed to compute it.
+    result = {
+        "drawing_scale": "1/4\" = 1'-0\"", "joist_span_ft": 9,
+        "joist_spacing_in": 16, "floor_width_ft": 25.75, "total_joist_lf": 0,
+    }
+    out = _fill_derived_lf_totals("floor_framing", result)
+    # (25.75 / (16/12) + 2) * 9 = 191.8
+    assert out["total_joist_lf"] == 191.8
+
+
+def test_fill_derived_lf_totals_leaves_a_real_total_alone():
+    result = {"joist_span_ft": 9, "joist_spacing_in": 16, "floor_width_ft": 25.75, "total_joist_lf": 750}
+    out = _fill_derived_lf_totals("floor_framing", result)
+    assert out["total_joist_lf"] == 750
+
+
+def test_fill_derived_lf_totals_does_not_fabricate_without_real_inputs():
+    # Neither span nor width was actually read -- nothing to compute from,
+    # must stay 0 rather than invent a number (Rule 5).
+    result = {"joist_span_ft": 0, "joist_spacing_in": 16, "floor_width_ft": 0, "total_joist_lf": 0}
+    out = _fill_derived_lf_totals("floor_framing", result)
+    assert out["total_joist_lf"] == 0
+
+
+def test_fill_derived_lf_totals_computes_roof_rafter_total_when_missing():
+    result = {
+        "rafter_span_ft": 12, "rafter_spacing_in": 24,
+        "roof_width_ft": 40, "total_rafter_lf": 0,
+    }
+    out = _fill_derived_lf_totals("roof_framing", result)
+    # (40 / (24/12) + 2) * 12 = 264.0
+    assert out["total_rafter_lf"] == 264.0
+
+
+def test_fill_derived_lf_totals_noop_for_unrelated_category():
+    result = {"exterior_lf": 100}
+    out = _fill_derived_lf_totals("wall_framing", result)
+    assert out == {"exterior_lf": 100}

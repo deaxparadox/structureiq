@@ -2469,3 +2469,63 @@ real client PDF can't ship in the repo), 2 new tests in
 `test_extraction_fixes.py` for the new `source` parameter. Full backend
 suite green (279 passed). Regenerated 508's actual report PDF end-to-end
 and confirmed the new counts render correctly. Not yet deployed.
+
+## 42. Floor/roof LF dimension-pass gap (§39's leftover 4-of-8 projects) — found 3 separate causes, not 1; only the first is a real fixable bug
+
+Continuing #39's open item, diagnosed live against the real PDFs for
+3611 Locke Ave, 4248 Woodlane Court, and SVR (the 3 digital, non-scanned
+projects of the remaining 4 — Paseo Miramar is scanned, a separate,
+already-tracked issue). Found this is not one bug — it's 3 different
+things that all show up as the same symptom ("total_joist_lf"/
+"total_rafter_lf" = 0), and only the first one is actually fixable.
+
+**1. Fixed: Gemini reads the real inputs but doesn't reliably compute the
+derived total.** Confirmed on 3611 Locke Ave's real floor_framing page:
+`extract_dimensions_gemini()` returned `joist_span_ft=9`,
+`floor_width_ft=25.75` — both real, correctly read off the drawing — but
+`total_joist_lf=0`, despite every input the arithmetic needs already
+being there. A second live call on the same page returned the total
+correctly that time (`650`), confirming the model's own multiplication is
+non-deterministic even at `temperature=0`, not something to keep trusting.
+Fixed: `extract.py`'s new `_fill_derived_lf_totals()` computes the total
+itself (same `floor_width/spacing_ft + 2 rim joists, × span` formula
+quantities.py already uses as its geometric fallback) whenever the total
+comes back 0 but the real inputs are present — never fabricates one
+without real inputs (Rule 5). 5 new tests in `test_extract.py`, full suite
+green (284 passed).
+
+**2. Found, not fixed: at least one all-zero page is a genuine
+classification miss, not an extraction failure.** Woodlane's page 18,
+classified `roof_framing`, rendered and visually confirmed to be sheet
+A5.1 — an *architectural* roof plan (vent calculations, roofing material
+specs, tile layout) with zero structural framing content at all. Gemini
+correctly found nothing to extract; there was nothing there. Not fixed —
+would need a classify.py correction (this sheet's content doesn't match
+the "roof framing PLAN" category it's visually similar to from a
+thumbnail), scoped separately from this LF investigation.
+
+**3. Found, not fixed, and may not have a simple fix at all: the
+dimension-pass's schema doesn't fit genuinely complex roof geometry.**
+Woodlane's actual structural roof framing plan (page 32, "UPPER ROOF
+FRAMING PLAN", sheet S-4 — visually confirmed real rafter/ceiling-joist
+sizes and spacing: "2x10 RR @ 16\" O.C.", PARALLAM beams, a full shear-wall
+schedule) still returned `rafter_span_ft=0`/`roof_width_ft=0`. Not a
+Gemini failure this time either — this building's roof is a genuinely
+complex, multi-plane, multi-hip-and-valley shape with no single overall
+span or width dimension drawn anywhere, because none exists as a single
+number for an irregular roof like this. `DIMENSION_PROMPTS["roof_framing"]`
+assumes one rectangular roof plane (one span × one width); that
+assumption is simply false for an architecturally complex building, and
+no amount of re-prompting fixes a geometry the schema can't represent.
+Closing this would need a different approach entirely (per-roof-plane
+analysis, or a direct vision total-LF estimate across the whole irregular
+shape — the latter carries the same vision-undercounting risk already
+confirmed for hold-down symbols, §41). Not started; flagged as
+open-ended schema-redesign scope, not a bug fix, pending direction.
+
+**Net effect on the original "4 of 8 projects show 0" finding:** fix #1
+closes some of it (wherever Gemini's own arithmetic was the only gap),
+but causes #2 and #3 are real, separate limitations that fix #1 cannot
+touch — the floor/roof LF gap is not fully closed, and the remaining
+pieces are a classification accuracy problem and a prompt-schema design
+limitation respectively, not further instances of the same bug.

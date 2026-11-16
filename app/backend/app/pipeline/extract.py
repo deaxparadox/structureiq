@@ -104,6 +104,30 @@ def extract_text(client: OpenAI, text: str, category: str) -> dict:
     return result
 
 
+def _fill_derived_lf_totals(category: str, result: dict) -> dict:
+    """Gemini reliably reads span/spacing/width off the drawing but not
+    consistently the derived LF total -- confirmed real case: 3611 Locke
+    Ave's floor_framing dimension pass returned joist_span_ft=9,
+    floor_width_ft=25.75 (both real, correctly read) but total_joist_lf=0,
+    with every input the arithmetic needs already sitting right there.
+    Computes it ourselves instead of trusting the model's own multiplication
+    -- same formula already used as quantities.py's geometric fallback
+    (floor_width / spacing_ft + 2 rim joists, x span). Only fills the total
+    when it's missing AND the real inputs are present; never fabricates one
+    from nothing (Rule 5). Mutates and returns `result`."""
+    if category == "floor_framing":
+        span, width = result.get("joist_span_ft") or 0, result.get("floor_width_ft") or 0
+        if not result.get("total_joist_lf") and span and width:
+            spacing_ft = (result.get("joist_spacing_in") or 16) / 12
+            result["total_joist_lf"] = round((width / spacing_ft + 2) * span, 1)
+    elif category == "roof_framing":
+        span, width = result.get("rafter_span_ft") or 0, result.get("roof_width_ft") or 0
+        if not result.get("total_rafter_lf") and span and width:
+            spacing_ft = (result.get("rafter_spacing_in") or 16) / 12
+            result["total_rafter_lf"] = round((width / spacing_ft + 2) * span, 1)
+    return result
+
+
 def extract_dimensions_gemini(google_api_key: str, image, category: str) -> dict:
     """Second-pass dimension extraction — reads LF/scale from drawing image. Returns {} on any failure."""
     prompt = DIMENSION_PROMPTS.get(category)
@@ -120,7 +144,9 @@ def extract_dimensions_gemini(google_api_key: str, image, category: str) -> dict
         if not content or is_refusal(content):
             return {}
         result = _parse_response(content)
-        return {} if result.get("parse_error") else result
+        if result.get("parse_error"):
+            return {}
+        return _fill_derived_lf_totals(category, result)
     except Exception:
         return {}
 
