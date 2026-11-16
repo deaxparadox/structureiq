@@ -10,9 +10,20 @@ from app.pipeline import job_db
 from app.pipeline.aggregate import aggregate_results, inject_hardware_counts, inject_lf_data
 from app.pipeline.hardware import clean_result_hardware
 from app.pipeline.classify import classify_pages
-from app.pipeline.extract import extract_dimensions_gemini, extract_text, extract_vision, extract_vision_gemini
+from app.pipeline.extract import (
+    extract_dimensions_gemini,
+    extract_dimensions_gemini_tiled,
+    extract_text,
+    extract_vision,
+    extract_vision_gemini,
+)
 
 ProgressCallback = Callable[[str, str, int], None]
+
+# Categories where a single overall span/width can genuinely not exist (a
+# complex, multi-plane roof or floor) -- the only ones extract_dimensions_
+# gemini_tiled() has a prompt for. See docs/pipeline-findings.md §42/#44.
+_TILED_FALLBACK_LF_FIELD = {"floor_framing": "total_joist_lf", "roof_framing": "total_rafter_lf"}
 
 
 def _render_page_image(pdf_path: str, page_num: int, dpi: int = 250) -> object:
@@ -73,6 +84,19 @@ def extract_all_pages(
                         dim = extract_dimensions_gemini(google_api_key, image, category)
                         if dim:
                             data = {**data, **{k: v for k, v in dim.items() if v}}
+
+                        # A genuinely complex, multi-plane roof/floor has no
+                        # single overall span or width for the call above to
+                        # find -- confirmed real case (Woodlane Court),
+                        # docs/pipeline-findings.md §42/#44. Only tried when
+                        # the single-span reading came back empty, so a
+                        # simple rectangular building (the common case,
+                        # already handled above) never pays this extra cost.
+                        lf_field = _TILED_FALLBACK_LF_FIELD.get(category)
+                        if lf_field and not data.get(lf_field):
+                            tiled = extract_dimensions_gemini_tiled(google_api_key, image, category)
+                            if tiled:
+                                data = {**data, **{k: v for k, v in tiled.items() if v}}
 
                     else:
                         data = extract_vision(client, image, category)

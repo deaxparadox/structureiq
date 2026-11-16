@@ -1,6 +1,14 @@
-from unittest.mock import patch
+import json
+from unittest.mock import MagicMock, patch
 
-from app.pipeline.extract import _fill_derived_lf_totals, extract_text
+from app.pipeline.extract import (
+    _dedupe_sections,
+    _estimate_lf,
+    _fill_derived_lf_totals,
+    _image_tiles,
+    extract_dimensions_gemini_tiled,
+    extract_text,
+)
 
 
 def test_schedules_complete_first_try_no_retry():
@@ -153,3 +161,142 @@ def test_fill_derived_lf_totals_noop_for_unrelated_category():
     result = {"exterior_lf": 100}
     out = _fill_derived_lf_totals("wall_framing", result)
     assert out == {"exterior_lf": 100}
+
+
+# --- _estimate_lf / _image_tiles / _dedupe_sections --------------------------
+
+def test_estimate_lf_known_formula():
+    # (25.75 / (16/12) + 2) * 9 = 191.8125 (unrounded -- callers round)
+    assert round(_estimate_lf(9, 25.75, 16), 1) == 191.8
+
+
+def test_estimate_lf_defaults_spacing_when_zero():
+    assert _estimate_lf(9, 25.75, 0) == _estimate_lf(9, 25.75, 16)
+
+
+def test_image_tiles_returns_four_crops_covering_the_whole_image():
+    from PIL import Image
+    img = Image.new("RGB", (1000, 800))
+    tiles = _image_tiles(img, overlap_frac=0.1)
+    assert len(tiles) == 4
+    # each tile is roughly half the image in each dimension, plus overlap
+    for tile in tiles:
+        assert 400 < tile.size[0] < 700
+        assert 300 < tile.size[1] < 560
+
+
+def test_dedupe_sections_collapses_exact_duplicate_from_overlap():
+    a = {"member_size": "2x8", "spacing_in": 16, "span_ft": 14, "width_ft": 18}
+    b = dict(a)  # same physical member, read again from the adjacent tile
+    out = _dedupe_sections([a, b])
+    assert len(out) == 1
+
+
+def test_dedupe_sections_keeps_genuinely_distinct_sections():
+    a = {"member_size": "2x8", "spacing_in": 16, "span_ft": 14, "width_ft": 18}
+    b = {"member_size": "2x10", "spacing_in": 16, "span_ft": 20, "width_ft": 12}
+    out = _dedupe_sections([a, b])
+    assert len(out) == 2
+
+
+def test_dedupe_sections_member_size_match_is_case_insensitive():
+    a = {"member_size": "2x8", "spacing_in": 16, "span_ft": 14, "width_ft": 18}
+    b = {"member_size": "2X8", "spacing_in": 16, "span_ft": 14, "width_ft": 18}
+    out = _dedupe_sections([a, b])
+    assert len(out) == 1
+
+
+# --- extract_dimensions_gemini_tiled -----------------------------------------
+
+def _mock_response(payload: dict):
+    resp = MagicMock()
+    resp.text = json.dumps(payload)
+    return resp
+
+
+def _blank_image():
+    from PIL import Image
+    return Image.new("RGB", (200, 160))
+
+
+def test_tiled_sums_distinct_sections_found_across_different_tiles():
+    # Regression: real case (Woodlane Court's actual structural roof
+    # framing plan) -- the whole-sheet single-span/width prompt found
+    # nothing because no single overall dimension exists, but the sheet
+    # has several separately-dimensioned sections a per-tile prompt can
+    # find instead.
+    responses = [
+        _mock_response({"sections": [{"member_size": "2x8", "spacing_in": 16, "span_ft": 12, "width_ft": 16}]}),
+        _mock_response({"sections": []}),
+        _mock_response({"sections": [{"member_size": "2x10", "spacing_in": 16, "span_ft": 20, "width_ft": 10}]}),
+        _mock_response({"sections": []}),
+    ]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "roof_framing")
+    expected = round(_estimate_lf(12, 16, 16) + _estimate_lf(20, 10, 16), 1)
+    assert result == {"total_rafter_lf": expected, "estimated": True}
+
+
+def test_tiled_dedupes_the_same_section_seen_in_two_overlapping_tiles():
+    section = {"member_size": "2x8", "spacing_in": 16, "span_ft": 12, "width_ft": 16}
+    responses = [
+        _mock_response({"sections": [section]}),
+        _mock_response({"sections": [dict(section)]}),  # same real member, adjacent tile
+        _mock_response({"sections": []}),
+        _mock_response({"sections": []}),
+    ]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "roof_framing")
+    # Must NOT double-count -- a single section's worth of LF, not two.
+    assert result["total_rafter_lf"] == round(_estimate_lf(12, 16, 16), 1)
+
+
+def test_tiled_skips_sections_missing_span_or_width():
+    responses = [
+        _mock_response({"sections": [{"member_size": "2x8", "spacing_in": 16, "span_ft": 0, "width_ft": 18}]}),
+        _mock_response({"sections": [{"member_size": "2x10", "spacing_in": 16, "span_ft": 14, "width_ft": 0}]}),
+        _mock_response({"sections": []}),
+        _mock_response({"sections": []}),
+    ]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "roof_framing")
+    # Neither incomplete section has both values -- nothing to sum, never guessed.
+    assert result == {}
+
+
+def test_tiled_returns_empty_for_unsupported_category():
+    assert extract_dimensions_gemini_tiled("fake-key", object(), "foundation") == {}
+
+
+def test_tiled_returns_empty_when_nothing_found_anywhere():
+    responses = [_mock_response({"sections": []}) for _ in range(4)]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "floor_framing")
+    assert result == {}
+
+
+def test_tiled_floor_framing_uses_joist_field_name():
+    responses = [
+        _mock_response({"sections": [{"member_size": "2x8", "spacing_in": 16, "span_ft": 12, "width_ft": 16}]}),
+        _mock_response({"sections": []}),
+        _mock_response({"sections": []}),
+        _mock_response({"sections": []}),
+    ]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "floor_framing")
+    assert "total_joist_lf" in result

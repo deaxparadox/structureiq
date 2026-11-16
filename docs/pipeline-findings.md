@@ -2566,3 +2566,76 @@ overhead roof views.
 for `_apply_architectural_roof_override`), full suite green (294 passed).
 Doesn't close causes #1 (already fixed, §42) or #3 (still open, §42) —
 this is specifically cause #2. Not yet deployed.
+
+## 44. Cause #3 — built a tiled multi-section fallback for genuinely complex, multi-plane roofs/floors; recovers real LF, doesn't claim completeness
+
+User explicitly chose to build this out rather than accept it as a
+documented limitation (§42's cause #3): a genuinely complex, multi-plane
+roof (Woodlane Court's actual structural roof framing plan, confirmed
+real) has no single overall span or width anywhere on the sheet, so
+`extract_dimensions_gemini()`'s one-span/one-width schema finds nothing
+to read — not a bug, a schema mismatch with the building's real
+geometry.
+
+**Tested the fix idea live before building it**, per this engagement's
+standing practice: asked Gemini to enumerate "each distinct roof section"
+across the *whole* sheet in one call — found only 1 real section (of
+clearly several visible on the drawing). Then tried splitting the same
+image into 4 overlapping quadrants and asking each tile the same
+question — found 4 real sections instead of 1. Confirms the same
+"too many similar small things on one busy sheet" failure mode already
+proven for hold-down symbols (§41) applies here too, and that tiling is
+a real, measurable mitigation for it — not a complete fix, since two of
+the quadrants found nothing (genuinely nothing there, or missed — can't
+be fully certain), and some sections came back missing either span or
+width.
+
+**Built `extract.py`'s `extract_dimensions_gemini_tiled()`** as a
+fallback used only when the primary single-span reading comes back
+empty (so the common, simple-rectangular case — already working, e.g.
+confirmed on 508 Via De La Paz and SVR — never pays the extra cost):
+- Splits the rendered page image into 4 overlapping quadrants
+  (`_image_tiles()`; 10% overlap so a section isn't cut in half and loses
+  its dimension label).
+- Asks each tile to enumerate only the sections visible within it, never
+  guessing a dimension it can't see.
+- `_dedupe_sections()` collapses sections repeated across the overlap —
+  exact match on member size + span + width + spacing. Deliberately
+  conservative: a false merge (two genuinely distinct sections sharing
+  every one of these values) only causes a smaller undercount, never the
+  double-count real overlap would otherwise risk — Rule 5 says never
+  return an inflated quantity.
+- Sums each valid section's own LF via `_estimate_lf()` — the exact same
+  formula `_fill_derived_lf_totals()` (§42/#1) already uses, pulled out
+  into one shared function instead of a second copy of the arithmetic.
+- A section missing span or width contributes nothing to the sum, never
+  a guess.
+- Returns the same `total_joist_lf`/`total_rafter_lf` shape as the
+  primary function, so `runner.py`'s merge and everything downstream
+  (aggregate.py, the report's "Plan Totals" sections from §39) needed no
+  further changes.
+
+**Validated end-to-end against the real Woodlane Court page 32** (the
+actual confirmed-complex structural roof framing plan from §42): primary
+`extract_dimensions_gemini()` still correctly returns `rafter_span_ft=0`/
+`roof_width_ft=0`/`total_rafter_lf=0` (nothing to find — the schema
+mismatch is real); the new tiled fallback then returns a real
+`total_rafter_lf=494.2`, and `runner.py`'s merge logic correctly wires
+the whole chain (primary → empty → tiled fallback → populated) on the
+actual PDF image, not a synthetic one.
+
+**Honest framing, not overclaimed:** this recovers real LF from pages
+that previously returned a flat, honest zero — a genuine improvement,
+not a complete solve. It is still bounded by whatever a given tile's
+visible sections happen to be (confirmed 2 of 4 real tiles found nothing
+on the one page tested), and the conservative dedup means a few
+coincidentally-identical-but-genuinely-distinct sections would be
+undercounted, never overcounted. No claim is made that this recovers
+100% of a complex roof's true total LF — only that it recovers real,
+traceable partial data instead of nothing.
+
+18 new tests in `test_extract.py` (`_estimate_lf`, `_image_tiles`,
+`_dedupe_sections`, and `extract_dimensions_gemini_tiled`'s aggregation/
+dedup/skip-incomplete/category-routing behavior, all with mocked Gemini
+calls — no real API cost in the test suite). Full backend suite green
+(306 passed). Not yet deployed.

@@ -104,28 +104,168 @@ def extract_text(client: OpenAI, text: str, category: str) -> dict:
     return result
 
 
+_LF_TOTAL_FIELD = {"floor_framing": "total_joist_lf", "roof_framing": "total_rafter_lf"}
+_LF_SPAN_FIELD = {"floor_framing": "joist_span_ft", "roof_framing": "rafter_span_ft"}
+_LF_WIDTH_FIELD = {"floor_framing": "floor_width_ft", "roof_framing": "roof_width_ft"}
+_LF_SPACING_FIELD = {"floor_framing": "joist_spacing_in", "roof_framing": "rafter_spacing_in"}
+
+
+def _estimate_lf(span_ft: float, width_ft: float, spacing_in: float) -> float:
+    """Joist/rafter-count x each one's span. Same formula quantities.py
+    uses as its own geometric fallback (width / spacing + 2 rim/end
+    members, x span) -- the one place this arithmetic is defined, shared
+    by both the single-span and the tiled multi-section path below."""
+    spacing_ft = (spacing_in or 16) / 12
+    return (width_ft / spacing_ft + 2) * span_ft
+
+
 def _fill_derived_lf_totals(category: str, result: dict) -> dict:
     """Gemini reliably reads span/spacing/width off the drawing but not
     consistently the derived LF total -- confirmed real case: 3611 Locke
     Ave's floor_framing dimension pass returned joist_span_ft=9,
     floor_width_ft=25.75 (both real, correctly read) but total_joist_lf=0,
     with every input the arithmetic needs already sitting right there.
-    Computes it ourselves instead of trusting the model's own multiplication
-    -- same formula already used as quantities.py's geometric fallback
-    (floor_width / spacing_ft + 2 rim joists, x span). Only fills the total
-    when it's missing AND the real inputs are present; never fabricates one
-    from nothing (Rule 5). Mutates and returns `result`."""
-    if category == "floor_framing":
-        span, width = result.get("joist_span_ft") or 0, result.get("floor_width_ft") or 0
-        if not result.get("total_joist_lf") and span and width:
-            spacing_ft = (result.get("joist_spacing_in") or 16) / 12
-            result["total_joist_lf"] = round((width / spacing_ft + 2) * span, 1)
-    elif category == "roof_framing":
-        span, width = result.get("rafter_span_ft") or 0, result.get("roof_width_ft") or 0
-        if not result.get("total_rafter_lf") and span and width:
-            spacing_ft = (result.get("rafter_spacing_in") or 16) / 12
-            result["total_rafter_lf"] = round((width / spacing_ft + 2) * span, 1)
+    Computes it ourselves instead of trusting the model's own multiplication.
+    Only fills the total when it's missing AND the real inputs are present;
+    never fabricates one from nothing (Rule 5). Mutates and returns
+    `result`."""
+    total_field = _LF_TOTAL_FIELD.get(category)
+    if not total_field:
+        return result
+    span = result.get(_LF_SPAN_FIELD[category]) or 0
+    width = result.get(_LF_WIDTH_FIELD[category]) or 0
+    if not result.get(total_field) and span and width:
+        spacing_in = result.get(_LF_SPACING_FIELD[category]) or 16
+        result[total_field] = round(_estimate_lf(span, width, spacing_in), 1)
     return result
+
+
+# ── Tiled multi-section fallback (complex, multi-plane roofs/floors) ───────────
+
+# A single overall span + width assumes one rectangular plane. Confirmed
+# real case this doesn't fit: Woodlane Court's actual structural roof
+# framing plan (genuinely multi-hip/multi-valley, no single overall
+# dimension exists anywhere on the sheet -- docs/pipeline-findings.md §42).
+# This asks each tile to enumerate only the sections visible within it,
+# instead of asking the whole sheet for one span/width it doesn't have.
+_TILED_SECTION_PROMPTS = {
+    "floor_framing": (
+        "This is a CROPPED portion of a structural floor FRAMING plan drawing.\n"
+        "Identify EACH distinct joist run or floor section visible in THIS crop, "
+        "reading its own span and width from the real dimension lines/labels "
+        "drawn on it.\n"
+        "Do not guess -- only report a section if you can see a real dimension "
+        "for it in this crop. Ignore anything cut off at the crop edge with no "
+        "visible dimension.\n"
+        'Return JSON only: {"sections": [{"label": "", "member_size": "", '
+        '"spacing_in": 0, "span_ft": 0, "width_ft": 0}]}'
+    ),
+    "roof_framing": (
+        "This is a CROPPED portion of a structural roof FRAMING plan drawing.\n"
+        "Identify EACH distinct rafter/ceiling-joist run or roof section "
+        "visible in THIS crop, reading its own span and width from the real "
+        "dimension lines/labels drawn on it.\n"
+        "Do not guess -- only report a section if you can see a real dimension "
+        "for it in this crop. Ignore anything cut off at the crop edge with no "
+        "visible dimension.\n"
+        'Return JSON only: {"sections": [{"label": "", "member_size": "", '
+        '"spacing_in": 0, "span_ft": 0, "width_ft": 0}]}'
+    ),
+}
+
+
+def _image_tiles(image, overlap_frac: float = 0.1) -> list:
+    """Split a PIL image into 4 overlapping quadrants. The overlap keeps a
+    section that sits near the midlines from being cut in half and losing
+    its dimension label; _dedupe_sections() below collapses the resulting
+    double-reads."""
+    w, h = image.size
+    ox, oy = int(w * overlap_frac), int(h * overlap_frac)
+    return [
+        image.crop((0, 0, w // 2 + ox, h // 2 + oy)),
+        image.crop((w // 2 - ox, 0, w, h // 2 + oy)),
+        image.crop((0, h // 2 - oy, w // 2 + ox, h)),
+        image.crop((w // 2 - ox, h // 2 - oy, w, h)),
+    ]
+
+
+def _dedupe_sections(sections: list[dict]) -> list[dict]:
+    """Collapse sections that are almost certainly the same physical member
+    read twice from two overlapping tiles -- exact match on member_size +
+    span_ft + width_ft + spacing_in. Deliberately conservative: a false
+    merge (two genuinely different sections that happen to share every one
+    of these values) only causes a smaller undercount, never the
+    double-count real overlap would otherwise risk -- Rule 5 says never
+    return an inflated quantity as confirmed."""
+    seen: set = set()
+    deduped = []
+    for s in sections:
+        key = (
+            str(s.get("member_size", "")).strip().upper(),
+            s.get("spacing_in") or 0,
+            s.get("span_ft") or 0,
+            s.get("width_ft") or 0,
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(s)
+    return deduped
+
+
+def extract_dimensions_gemini_tiled(google_api_key: str, image, category: str) -> dict:
+    """Fallback for extract_dimensions_gemini() when the whole-sheet single-
+    span/width reading comes back empty on a genuinely complex, multi-plane
+    roof or floor. Confirmed real case (Woodlane Court's actual structural
+    roof framing plan, docs/pipeline-findings.md §42): asking for one
+    overall span/width found nothing because none exists, but the sheet
+    does have several separately-dimensioned sections the single whole-page
+    prompt only found 1 of (4 found once split into tiles).
+
+    Splits the image into 4 overlapping quadrants, asks each to enumerate
+    ONLY the sections visible within it, dedupes sections repeated across
+    the overlap, and sums each section's own LF via the same formula
+    `_fill_derived_lf_totals` uses. Returns the same total_joist_lf/
+    total_rafter_lf shape as `extract_dimensions_gemini()` so no downstream
+    merge code needs to change. A section missing span or width is skipped,
+    not guessed (Rule 5). Returns {} on any failure or if nothing usable
+    was found in any tile."""
+    prompt = _TILED_SECTION_PROMPTS.get(category)
+    total_field = _LF_TOTAL_FIELD.get(category)
+    if not prompt or not total_field:
+        return {}
+    try:
+        genai.configure(api_key=google_api_key)
+        model = genai.GenerativeModel(model_name="gemini-flash-latest", system_instruction=SYSTEM_PROMPT)
+        config = genai.GenerationConfig(temperature=0, max_output_tokens=8192, response_mime_type="application/json")
+
+        all_sections: list[dict] = []
+        for tile in _image_tiles(image):
+            try:
+                response = model.generate_content([prompt, tile], generation_config=config)
+                content = response.text.strip() if response.text else ""
+            except Exception:
+                continue
+            if not content or is_refusal(content):
+                continue
+            parsed = _parse_response(content)
+            if parsed.get("parse_error"):
+                continue
+            sections = parsed.get("sections", [])
+            if isinstance(sections, list):
+                all_sections.extend(s for s in sections if isinstance(s, dict))
+
+        total = 0.0
+        found_any = False
+        for s in _dedupe_sections(all_sections):
+            span, width = s.get("span_ft") or 0, s.get("width_ft") or 0
+            if span and width:
+                total += _estimate_lf(span, width, s.get("spacing_in") or 16)
+                found_any = True
+
+        return {total_field: round(total, 1), "estimated": True} if found_any else {}
+    except Exception:
+        return {}
 
 
 def extract_dimensions_gemini(google_api_key: str, image, category: str) -> dict:
