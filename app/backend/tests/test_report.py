@@ -83,6 +83,51 @@ def test_generate_report_renders_calculated_hardware_section(tmp_path):
     assert "LUS" in full_text
 
 
+def test_generate_report_plywood_description_not_duplicated_as_separate_grade_column(tmp_path):
+    # Real case found via live VPS validation (Woodlane Court): the plywood
+    # table rendered a long real grade string in BOTH the Description cell
+    # (built as "Subfloor (thickness grade)") AND a separate "Grade" column
+    # showing the same text again -- with no Paragraph wrapping, the long
+    # real string visually bled into the neighboring columns. The "Grade"
+    # column was pure redundancy; dropping it also fixes the overflow.
+    # docs/pipeline-findings.md §50.
+    long_grade = "T&G STURD-I-FLOOR EXPOSURE 1 WOOD STRUCTURAL PANEL PSR 48/24"
+    sample_data = {
+        "project": {"name": "Test", "address": "Test", "total_sqft": 2000},
+        "foundation": {},
+        "simpson_hardware": [],
+        "framing_details": [],
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": [], "sheathing": {}, "hardware": []},
+        "floor_framing": {"joists": [], "beams": [], "posts": [], "blocking": {}, "hardware": []},
+        "roof_framing": {"rafters": [], "ridge_beam": {}, "hip_valley": [], "sheathing": {}, "hardware": []},
+        "quantities": {
+            "total_sqft": 2000,
+            "estimated": True,
+            "floor_framing": [], "wall_framing": [], "hardware": [],
+            "plywood": [{
+                "description": f'Subfloor (3/4" {long_grade})',
+                "grade": long_grade, "thickness": '3/4"', "size": "4x8",
+                "base_qty": 69, "waste_pct": 10, "estimated_qty": 76, "estimated": True,
+                "note": "from plan extraction",
+            }],
+        },
+        "waste_factors": {},
+        "notes": [],
+    }
+    output_path = tmp_path / "report.pdf"
+    generate_report(sample_data, str(output_path))
+
+    import fitz
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    # The grade text appears once (in the Description cell), not a second
+    # time in a separate redundant "Grade" column. Collapse whitespace since
+    # the wrapped Paragraph cell may insert its own line break mid-string.
+    normalized = " ".join(full_text.split())
+    assert normalized.count(long_grade) == 1
+
+
 def test_generate_report_renders_dwg_holdowns_section(tmp_path):
     sample_data = {
         "project": {"name": "508 Via De La Paz", "address": "508 Via De La Paz", "total_sqft": 0},

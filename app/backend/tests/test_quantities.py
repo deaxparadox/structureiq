@@ -698,3 +698,19 @@ def test_plywood_none_sheathing_dicts_use_generic_defaults():
     results = estimate_plywood(2000, floor_sheathing=None, wall_sheathing=None, roof_sheathing=None)
     assert len(results) == 3
     assert all(r["estimated"] for r in results)
+
+
+def test_plywood_description_does_not_duplicate_thickness_already_in_grade_text():
+    # Real case: Woodlane Court's real extraction put the thickness into BOTH
+    # `thickness` AND the start of `type`'s own text (the plan's note reads as
+    # one continuous phrase: '3/4" T&G STURD-I-FLOOR EXPOSURE 1 WOOD
+    # STRUCTURAL PANEL PSR 48/24'), so the naive f"{thickness} {grade}" format
+    # printed the thickness twice -- confirmed live on the deployed report PDF
+    # and order-list PDF (docs/pipeline-findings.md §50).
+    results = estimate_plywood(2000, floor_sheathing={
+        "type": '3/4" T&G STURD-I-FLOOR EXPOSURE 1 WOOD STRUCTURAL PANEL PSR 48/24',
+        "thickness": '3/4"', "sheets_4x8": 0,
+    })
+    floor = next(r for r in results if r["description"].startswith("Subfloor"))
+    assert floor["description"].count('3/4"') == 1
+    assert floor["description"] == 'Subfloor (3/4" T&G STURD-I-FLOOR EXPOSURE 1 WOOD STRUCTURAL PANEL PSR 48/24)'

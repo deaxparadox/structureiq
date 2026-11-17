@@ -1,12 +1,16 @@
 import os
+from xml.sax.saxutils import escape as _xml_escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from app.pipeline.order_list import build_order_list
 from app.report.generator import BRAND_BLACK, BRAND_LIGHT, BRAND_YELLOW, _header_block, _styles
+
+_DESC_CELL = ParagraphStyle("orderDesc", fontName="Helvetica", fontSize=8, leading=10)
 
 _COL_WIDTHS = [0.5 * inch, 0.6 * inch, 1.6 * inch, 0.7 * inch, 3.3 * inch, 0.8 * inch]
 _HEADERS = ["LN#", "QTY", "SIZE", "LENGTH", "DESCRIPTION", "FOOTAGE"]
@@ -41,7 +45,13 @@ def _section_table(section: dict, styles) -> Table:
     for line in section["lines"]:
         rows.append([
             _cell(line["ln"]), _qty_cell(line), _cell(line["size"]),
-            _cell(line["length"]), _cell(line["description"]), _cell(line["footage"]),
+            _cell(line["length"]),
+            # Wrapped in a Paragraph so a long real plan-extracted description
+            # grows the row height instead of bleeding into (and clipping
+            # into) the FOOTAGE column -- confirmed live on the deployed
+            # order-list PDF (docs/pipeline-findings.md §50).
+            Paragraph(_xml_escape(_cell(line["description"])), _DESC_CELL),
+            _cell(line["footage"]),
         ])
     subtotal_label = f"{section['label']} SUBTOTAL"
     rows.append(["", "", "", "", subtotal_label, _subtotal_display(section["board_ftg"], section["square_ftg"])])

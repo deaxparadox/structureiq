@@ -281,6 +281,17 @@ def estimate_wall_framing(wall_framing: dict, total_sqft: int) -> list[dict]:
     return results
 
 
+def _sheathing_description(prefix: str, thickness: str, grade: str) -> str:
+    """Avoid printing the thickness twice when the plan's own extracted
+    `type` text already starts with it (real case: Woodlane Court's note
+    reads as one continuous phrase, '3/4" T&G STURD-I-FLOOR EXPOSURE 1
+    WOOD STRUCTURAL PANEL PSR 48/24' -- confirmed live on the deployed
+    report/order-list PDFs, docs/pipeline-findings.md §50)."""
+    if thickness and grade.strip().startswith(thickness.strip()):
+        return f"{prefix} ({grade})"
+    return f"{prefix} ({thickness} {grade})"
+
+
 def estimate_plywood(total_sqft: int, has_floor: bool = True,
                      has_roof: bool = True, has_walls: bool = True,
                      floor_sheathing: dict | None = None,
@@ -321,7 +332,7 @@ def estimate_plywood(total_sqft: int, has_floor: bool = True,
             w = _with_waste(total_sqft / 32, "plywood")
             note = f"estimated from {total_sqft} sqft floor area"
         results.append({
-            "description": f"Subfloor ({thickness} {grade})", "size": "4x8",
+            "description": _sheathing_description("Subfloor", thickness, grade), "size": "4x8",
             "thickness": thickness, "grade": grade,
             **w, "estimated": not bool(real_count),
             "note": note,
@@ -340,7 +351,7 @@ def estimate_plywood(total_sqft: int, has_floor: bool = True,
             w = _with_waste(wall_area / 32, "plywood")
             note = f"estimated from {total_sqft} sqft (perimeter × height)"
         results.append({
-            "description": f"Wall sheathing ({thickness} {grade})", "size": "4x10",
+            "description": _sheathing_description("Wall sheathing", thickness, grade), "size": "4x10",
             "thickness": thickness, "grade": grade,
             **w, "estimated": not bool(real_count),
             "note": note,
@@ -358,7 +369,7 @@ def estimate_plywood(total_sqft: int, has_floor: bool = True,
             w = _with_waste(roof_area / 32, "plywood")
             note = f"estimated from {total_sqft} sqft (floor × 1.3 roof factor)"
         results.append({
-            "description": f"Roof sheathing ({thickness} {grade})", "size": "4x8",
+            "description": _sheathing_description("Roof sheathing", thickness, grade), "size": "4x8",
             "thickness": thickness, "grade": grade,
             **w, "estimated": not bool(real_count),
             "note": note,

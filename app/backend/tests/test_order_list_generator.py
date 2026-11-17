@@ -73,6 +73,36 @@ def test_generate_order_list_report_marks_estimated_lines_in_pdf(tmp_path):
     assert "estimated" in full_text.lower()
 
 
+def test_generate_order_list_report_wraps_long_description_instead_of_overflowing(tmp_path):
+    # Real case found via live VPS validation (Woodlane Court): a real long
+    # plywood description (plan-extracted grade/type text) rendered as a
+    # plain unwrapped string cell and visually bled into the FOOTAGE column.
+    # docs/pipeline-findings.md §50.
+    long_grade = "T&G STURD-I-FLOOR EXPOSURE 1 WOOD STRUCTURAL PANEL PSR 48/24"
+    data = {
+        "project": {"name": "Test", "total_sqft": 2000},
+        "lumber_specs": [], "foundation": {},
+        "floor_framing": {"joists": [], "beams": [], "posts": []},
+        "wall_framing": {"exterior_walls": {}, "interior_walls": {}, "headers": []},
+        "roof_framing": {"rafters": []}, "hardware_by_phase": {},
+        "quantities": {
+            "floor_framing": [], "wall_framing": [], "beams": [], "rafters": [],
+            "plywood": [{
+                "description": f'Subfloor (3/4" {long_grade})',
+                "size": "4x8", "estimated_qty": 69, "estimated": True,
+            }],
+            "hardware": [],
+        },
+    }
+    output_path = tmp_path / "order_list.pdf"
+    generate_order_list_report(data, str(output_path))
+    doc = fitz.open(str(output_path))
+    full_text = "".join(page.get_text() for page in doc)
+    doc.close()
+    normalized = " ".join(full_text.split())
+    assert normalized.count(long_grade) == 1
+
+
 def test_generate_order_list_report_shows_grand_totals(tmp_path):
     data = {
         "project": {"name": "Test", "total_sqft": 2000},

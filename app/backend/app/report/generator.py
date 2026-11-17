@@ -1,5 +1,6 @@
 import os
 from datetime import date
+from xml.sax.saxutils import escape as _xml_escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
@@ -327,20 +328,27 @@ def generate_report(data: dict, output_path: str) -> None:
                 [2.5*inch, 1.0*inch, 1.0*inch, 0.9*inch, 1.6*inch]))
             elements.append(Spacer(1, 0.08 * inch))
 
-        # Plywood — show Base + Waste% + Order Sheets
-        ply_rows = [["Plywood / Sheathing", "Grade", "Base", "+Waste", "Order Sheets"]]
+        # Plywood — show Base + Waste% + Order Sheets. No separate "Grade"
+        # column: the Description cell already includes thickness+grade
+        # (quantities.py's _sheathing_description), so a second column
+        # showing the same text was pure redundancy that, with no Paragraph
+        # wrapping, visually bled into the neighboring columns on a real
+        # long grade string (confirmed live on Woodlane Court's deployed
+        # report, docs/pipeline-findings.md §50). Description is wrapped in
+        # a Paragraph so it grows the row height instead of overflowing.
+        ply_cell = ParagraphStyle("plyCell", fontName="Helvetica", fontSize=9, leading=11)
+        ply_rows = [["Plywood / Sheathing", "Base", "+Waste", "Order Sheets"]]
         for item in qty.get("plywood", []):
             base = item.get("base_qty", item.get("estimated_qty", 0))
             wpct = item.get("waste_pct")
             ply_rows.append([
-                item.get("description", ""),
-                item.get("grade", ""),
+                Paragraph(_xml_escape(item.get("description", "")), ply_cell),
                 str(base),
                 f"+{wpct}%" if wpct else "—",
                 str(item.get("estimated_qty", 0)),
             ])
         if len(ply_rows) > 1:
-            elements.append(_std_table(ply_rows, [2.5*inch, 1.8*inch, 0.9*inch, 0.9*inch, 1.9*inch]))
+            elements.append(_std_table(ply_rows, [4.3*inch, 0.9*inch, 0.9*inch, 1.9*inch]))
             elements.append(Spacer(1, 0.1 * inch))
 
         # Calculated Hardware — hanger counts derived from joist/rafter spacing

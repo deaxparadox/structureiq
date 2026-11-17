@@ -2931,3 +2931,71 @@ the full pipeline path end-to-end.
 trigger, does-not-fire on a real wall_framing plan, only-applies-to-
 wall_framing-category). Full backend suite green (339 passed, 1
 skipped). Not yet deployed.
+
+---
+
+## 50. Two real plywood/sheathing rendering bugs found via live VPS validation of §48/§49 — duplicate thickness + table text overflow (one with real content loss) — both fixed
+
+After deploying §48/§49, ran a full real end-to-end validation: uploaded
+the real Woodlane Court PDF through the actual deployed web app (not a
+script), waited out the real ~51-minute pipeline run, and pulled the
+real generated report + order-list PDFs via the API. The anchor-bolt fix
+(§48) confirmed correct in production (`185 (est.)`), and the floor/roof
+LF totals (§44/cause #3) confirmed correct (`505.9 ft` / `175.0 ft`).
+But inspecting the real rendered PDFs surfaced two new, real bugs in the
+§46 sheathing fix's downstream rendering — found only because this was a
+real file with real long extracted text, not a short synthetic test
+string:
+
+**Bug A — duplicate thickness.** Woodlane's real floor-sheathing note
+reads as one continuous phrase: `3/4" T&G STURD-I-FLOOR EXPOSURE 1 WOOD
+STRUCTURAL PANEL PSR 48/24`. The extraction correctly also captured
+`"3/4\""` into the separate `thickness` field, so `estimate_plywood()`'s
+`f"Subfloor ({thickness} {grade})"` printed the thickness twice:
+`"Subfloor (3/4\" 3/4\" T&G STURD-I-FLOOR...)"`. Fixed with a new
+`_sheathing_description()` helper in `quantities.py`: skips the
+duplicate when `grade` already starts with `thickness`.
+
+**Bug B — table text overflow, with real content loss in the order-list
+PDF.** `generator.py`'s plywood table rendered the SAME long grade text
+in both the Description cell and a separate, pointlessly redundant
+"Grade" column; `order_list_generator.py`'s DESCRIPTION column held the
+same long string. Neither table wrapped text (`_std_table`/`_cell` used
+raw strings, not `Paragraph` flowables), so a long real string simply
+bled into the neighboring column at render time. On the order-list PDF
+this was worse than cosmetic: the real text was measurably **clipped
+mid-string** (`"...PSR 48"` then straight to the footage number — `/24)`
+never appears anywhere in the extracted PDF text at all), a real,
+silent, verified content-loss bug, not just a visual artifact.
+
+**Fixed:** dropped the redundant "Grade" column in `generator.py` (the
+Description cell already has it) and wrapped Description in a
+`Paragraph` so it wraps within its own cell, growing row height instead
+of overflowing. Wrapped the order-list's DESCRIPTION cell in a
+`Paragraph` the same way. Discovered and fixed a **third**, directly
+related bug while doing this: passing raw extracted text straight into
+`Paragraph()` breaks on a literal `&` (ReportLab's `Paragraph` is a
+mini-XML parser; `"T&G"` → mangled, mid-string content loss again) --
+very common in real lumber/plywood notes ("Tongue & Groove"). Fixed by
+XML-escaping (`xml.sax.saxutils.escape`) before wrapping. This is a
+narrow, scoped fix to the two `Paragraph` calls this fix adds; other
+pre-existing `Paragraph` calls elsewhere in `generator.py` (framing
+connections, lumber specs, etc.) share this same latent risk whenever
+their source text contains a literal `&`/`<`/`>` — not fixed here, not
+yet confirmed to have actually fired on any real data, flagged as a
+separate pre-existing risk rather than silently patched everywhere
+without its own validation.
+
+**Validated against the real Woodlane data, both before and after.**
+Regenerated both PDFs directly from the real stored raw JSON pulled off
+the VPS: confirmed the "Subfloor (...)" row now wraps cleanly onto two
+lines inside its own cell in both PDFs, the Order Sheets/Footage columns
+render correctly beside it with no clipping, and the duplicate-thickness
+text (an artifact of the stored, pre-fix `quantities` blob) disappears
+on the next fresh pipeline run (this fix only affects newly computed
+quantities, not already-stored historical results, same as every other
+fix this session).
+
+3 new tests (`test_quantities.py`, `test_report.py`,
+`test_order_list_generator.py`). Full backend suite green (342 passed,
+1 skipped). Not yet deployed.
