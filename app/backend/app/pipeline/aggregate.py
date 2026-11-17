@@ -1,3 +1,4 @@
+import math
 from collections import Counter
 
 from app.pipeline.hardware import clean_result_hardware, normalise_model as _normalise_model
@@ -311,6 +312,27 @@ def inject_lf_data(result: dict, lf_data: dict) -> dict:
             avg_d = sum(d[1] for d in dims) / len(dims)
             foundation["concrete_cubic_yards"] = round(grand_lf * (avg_w / 12) * (avg_d / 12) / 27, 1)
 
+    return result
+
+
+def derive_anchor_bolt_qty(result: dict) -> dict:
+    """Anchor-bolt qty is confirmed real on all 8 audited projects (see
+    docs/pipeline-findings.md §48): never stated as a literal count on a
+    real plan -- only size + spacing are. Derive qty from the real total
+    footing LF (foundation.total_lf, already fixed/trusted -- see §38)
+    and the real spacing, same ceil(lf_in/spacing) formula already used
+    by estimate_shear_transfer_hardware. Never overwrites a real qty."""
+    foundation = result.get("foundation", {})
+    anchor = foundation.get("anchor_bolts") or {}
+    if anchor.get("qty"):
+        return result
+    spacing_in = anchor.get("spacing_in") or 0
+    total_lf = foundation.get("total_lf") or 0
+    if not spacing_in or not total_lf:
+        return result
+    anchor["qty"] = math.ceil(total_lf * 12 / spacing_in)
+    anchor["estimated"] = True
+    foundation["anchor_bolts"] = anchor
     return result
 
 

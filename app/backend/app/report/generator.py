@@ -457,10 +457,13 @@ def generate_report(data: dict, output_path: str) -> None:
 
     anchor = foundation.get("anchor_bolts") or {}
     if anchor.get("size"):
+        qty_str = str(anchor.get("qty", 0)) if anchor.get("qty") else "per plan"
+        if anchor.get("qty") and anchor.get("estimated"):
+            qty_str += " (est.)"
         ab_rows = [["Size", "Spacing (in)", "Qty"], [
             anchor.get("size", "—"),
             str(anchor.get("spacing_in", 0)) if anchor.get("spacing_in") else "per plan",
-            str(anchor.get("qty", 0)) if anchor.get("qty") else "per plan",
+            qty_str,
         ]]
         elements.append(Paragraph("Anchor Bolts", styles["label"]))
         elements.append(_std_table(ab_rows, [2.5 * inch, 2.5 * inch, 2.0 * inch]))

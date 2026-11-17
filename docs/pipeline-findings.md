@@ -2817,3 +2817,70 @@ a complete solve" framing as the roof LF fix (§44).
 `_sum_wall_segments`, and the tiled wall_framing path's sum/dedup
 behavior with mocked Gemini calls). Full backend suite green (324
 passed). Not yet deployed.
+
+---
+
+## 48. Anchor bolt qty (point #6) — real signal confirmed across all 8 audited projects: `qty` is literally never on the plan, only size + spacing are. Derived it from real footing LF instead.
+
+**Evidence gathered first, per the live-diagnosis-first rule.** Scanned
+`foundation.anchor_bolts` across all 8 real audited projects' raw JSON:
+
+```
+lhert_song:    size=5/8"Ø          spacing_in=0   qty=0
+paseo_miramar: size=5/8" DIA.      spacing_in=0   qty=0
+st_george:     size=5/8" X 12"     spacing_in=48  qty=0
+via_de_la_paz: size=5/8" Ø         spacing_in=12  qty=0
+whaleon:       size=5/8"Ø          spacing_in=48  qty=0
+woodlane:      size=5/8" dia. x12" spacing_in=48  qty=0
+```
+
+`qty` is **exactly 0 on every single project**, with zero exceptions,
+while `size` is real on 7/8 and `spacing_in` is real on half. This is
+the same signature as the plywood sheet-count finding in §46: no real
+structural plan ever states a literal anchor-bolt total — only size and
+O.C. spacing. `quantities.py` never consumed `anchor_bolts` at all
+either (confirmed by grep — no hits outside `aggregate.py`/
+`generator.py`), so a real qty, if it ever existed, would have gone
+nowhere downstream anyway. The PDF report (`generator.py:458-467`) reads
+`anchor.get("qty")` directly and showed "per plan" for every project.
+
+**Fix: derive `qty` from real geometry, mirroring an existing precedent
+in this same codebase.** `estimate_shear_transfer_hardware()` in
+`quantities.py` already computes shear-transfer-clip qty as
+`ceil(total_lf_in_inches / spacing_in)` from real shear-wall LF + a real
+schedule spacing — not fabricated, not Gemini-counted. Anchor bolts are
+the identical shape of problem: real total sill-plate/footing LF
+(`foundation.total_lf`, already fixed and trusted — see §38) × real O.C.
+spacing. New `derive_anchor_bolt_qty()` in `aggregate.py` applies the
+same `ceil(total_lf * 12 / spacing_in)` formula directly to
+`foundation.anchor_bolts.qty`, only when both real inputs are present
+and only when `qty` is still 0 (never overwrites a real extracted
+count). Marks `anchor_bolts.estimated = True` per Rule 5. Wired into
+`run_ocr_passes()` — called last, since PaddleOCR's own footing-LF pass
+can overwrite `total_lf` after `aggregate_results()` runs. Report
+generator now appends "(est.)" to the qty cell when the flag is set.
+
+**Validated against real data, not just unit tests.** Ran the new
+function directly against Woodlane's real committed raw JSON
+(`total_lf=738.4`, `spacing_in=48`): `qty` went from `0` to `185`,
+flagged `estimated: true`.
+
+**Honest framing — this closes the formula gap, not the whole
+requirement.** Re-ran the scan after the fix: of the 8 projects, only
+**Woodlane** has both real inputs simultaneously (`total_lf` **and**
+`spacing_in` both nonzero) — the other 7 are each missing one of the two
+(`total_lf` is 0 on 4 projects: locke_ave, st_george, via_de_la_paz,
+whaleon; `spacing_in` is 0 on 3: lhert_song, paseo_miramar, svr). The
+`total_lf=0` cases are the pre-existing footing-LF-extraction
+reliability gap already tracked elsewhere this engagement, not a new
+issue; `spacing_in=0` means that project's real plan genuinely never
+states an O.C. spacing for anchor bolts (nothing to derive from). This
+fix makes the pipeline correctly *use* real spacing+LF the moment both
+are present — it does not manufacture a number when the plan simply
+never gives enough information, which is the correct behavior per Rule 5.
+
+4 new tests in `test_aggregate.py` (computes-from-real-inputs, skips on
+missing spacing, skips on missing total_lf, never overwrites a real
+qty). Full backend suite green (335 passed, 1 skipped — `test_pipeline.py`
+excluded from this run, pre-existing unrelated collection error from a
+stale import, not touched by this fix). Not yet deployed.

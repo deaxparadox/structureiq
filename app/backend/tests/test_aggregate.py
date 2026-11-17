@@ -1,4 +1,4 @@
-from app.pipeline.aggregate import aggregate_results
+from app.pipeline.aggregate import aggregate_results, derive_anchor_bolt_qty
 
 
 def test_aggregate_results_includes_posts_from_floor_framing():
@@ -151,3 +151,30 @@ def test_aggregate_results_first_real_sheathing_note_wins():
     ]
     result = aggregate_results(extractions)
     assert result["floor_framing"]["sheathing"]["type"] == "FIRST"
+
+
+def test_derive_anchor_bolt_qty_computes_from_total_lf_and_spacing():
+    result = {"foundation": {"total_lf": 100.0, "anchor_bolts": {"size": "5/8\"", "spacing_in": 48, "qty": 0}}}
+    derive_anchor_bolt_qty(result)
+    # ceil(100 * 12 / 48) = 25
+    assert result["foundation"]["anchor_bolts"]["qty"] == 25
+    assert result["foundation"]["anchor_bolts"]["estimated"] is True
+
+
+def test_derive_anchor_bolt_qty_skips_when_no_spacing():
+    result = {"foundation": {"total_lf": 100.0, "anchor_bolts": {"size": "5/8\"", "spacing_in": 0, "qty": 0}}}
+    derive_anchor_bolt_qty(result)
+    assert result["foundation"]["anchor_bolts"]["qty"] == 0
+
+
+def test_derive_anchor_bolt_qty_skips_when_no_total_lf():
+    result = {"foundation": {"total_lf": 0, "anchor_bolts": {"size": "5/8\"", "spacing_in": 48, "qty": 0}}}
+    derive_anchor_bolt_qty(result)
+    assert result["foundation"]["anchor_bolts"]["qty"] == 0
+
+
+def test_derive_anchor_bolt_qty_does_not_overwrite_real_qty():
+    result = {"foundation": {"total_lf": 100.0, "anchor_bolts": {"size": "5/8\"", "spacing_in": 48, "qty": 9}}}
+    derive_anchor_bolt_qty(result)
+    assert result["foundation"]["anchor_bolts"]["qty"] == 9
+    assert "estimated" not in result["foundation"]["anchor_bolts"]

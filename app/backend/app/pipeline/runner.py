@@ -7,7 +7,7 @@ from pdf2image import convert_from_path
 from sqlalchemy import create_engine
 
 from app.pipeline import job_db
-from app.pipeline.aggregate import aggregate_results, inject_hardware_counts, inject_lf_data
+from app.pipeline.aggregate import aggregate_results, derive_anchor_bolt_qty, inject_hardware_counts, inject_lf_data
 from app.pipeline.hardware import clean_result_hardware
 from app.pipeline.classify import classify_pages
 from app.pipeline.extract import (
@@ -263,6 +263,9 @@ def run_ocr_passes(pdf_path: str, result: dict, on_progress: ProgressCallback | 
     # Re-clean after OCR injection so the final stored hardware is deduped,
     # noise-free, and counted (single source of truth shared with aggregate).
     clean_result_hardware(result)
+    # foundation.total_lf is only final once OCR has had its chance to
+    # override it above, so anchor-bolt qty derivation runs last.
+    derive_anchor_bolt_qty(result)
     return result
 
 
