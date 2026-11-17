@@ -219,6 +219,34 @@ def _apply_architectural_roof_override(cat: str, sheet_no: str, text: str) -> st
         return "skip"
     return cat
 
+
+# Title phrase confirming a page is an ARCHITECTURAL wall-section detail
+# sheet (vertical roof-to-wall-to-foundation assembly cuts: insulation,
+# gypsum, stucco layers), not an overhead shear-wall/wall-framing plan --
+# "WALL SECTION(S)" never appears on a real structural wall/shearwall plan
+# sheet (those are titled "SHEAR WALL PLAN", "WALL FRAMING PLAN", etc.).
+# Confirmed real case: Whaleon Residence sheets A4-1.1/A4-1.2 "WALL
+# SECTIONS" -- zero Simpson hardware or schedule content on either page
+# (docs/pipeline-findings.md §49).
+_ARCHITECTURAL_WALL_SECTION_PHRASES = ["WALL SECTION"]
+
+
+def _apply_architectural_wall_section_override(cat: str, sheet_no: str, text: str) -> str:
+    """Correct Vision classifying an architectural wall-section detail sheet
+    as "wall_framing" because both show "wall" content. Same shape of fix
+    as _apply_architectural_roof_override: these sheets have no overhead
+    dimension/schedule data to extract at all (confirmed on the real
+    Whaleon Residence A4-1.1/A4-1.2 -- no Simpson hardware, no shearwall
+    schedule, just assembly-layer labels), so this routes to "skip" rather
+    than "framing_details". docs/pipeline-findings.md §49."""
+    if cat != "wall_framing":
+        return cat
+    if _is_architectural_sheet_no(sheet_no) or any(
+        p in text.upper() for p in _ARCHITECTURAL_WALL_SECTION_PHRASES
+    ):
+        return "skip"
+    return cat
+
 # Phrases that ONLY appear in structural spec/schedule pages — never in
 # graphical framing plans, foundation plans, or architectural drawings.
 # Used to correct Vision misclassifications on text-dense pages.
@@ -428,6 +456,7 @@ def classify_pages(
                         cat = "framing_details"
 
                     cat = _apply_architectural_roof_override(cat, result.get("sheet_no") or "", text)
+                    cat = _apply_architectural_wall_section_override(cat, result.get("sheet_no") or "", text)
 
                     pages.append({
                         "page":     result["page_num"],

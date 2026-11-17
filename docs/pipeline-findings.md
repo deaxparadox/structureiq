@@ -2884,3 +2884,50 @@ missing spacing, skips on missing total_lf, never overwrites a real
 qty). Full backend suite green (335 passed, 1 skipped — `test_pipeline.py`
 excluded from this run, pre-existing unrelated collection error from a
 stale import, not touched by this fix). Not yet deployed.
+
+---
+
+## 49. `wall_framing` architectural-sheet misclassification (§47's logged bug) — fixed with the same override pattern as §43's roof plan, but live re-classification no longer reproduces the original miscategorization
+
+**Fix built, mirroring `_apply_architectural_roof_override()` exactly.**
+New `_apply_architectural_wall_section_override()` in `classify.py`:
+when Vision classifies a page `wall_framing` AND (its sheet number is
+architectural-style, e.g. "A4-1.1", OR its text contains "WALL SECTION"),
+route it to `"skip"` instead. Wired into `classify_pages()` right after
+the roof override.
+
+**Verified safe against real pages first, before writing any code.**
+Rendered and visually inspected the real Whaleon Residence pages 43/44
+(`pdftoppm`): both are sheet "A4-1.1"/"A4-1.2", titled "WALL SECTIONS",
+zero Simpson hardware model numbers and zero schedule tables anywhere —
+pure architectural assembly-layer cross-sections (insulation, gypsum,
+stucco stackup). Confirmed "skip" is the right target (not
+`"framing_details"`, unlike the foundation/architectural-sheet-number
+override elsewhere in this file) because there is genuinely nothing
+structural to extract here, same as the roof case. Also rendered and
+inspected 6 real `wall_framing`-classified pages from 3 other projects
+(LHERT SONG S-2.1/S-1.2, St George S-1/S-2, via_de_la_paz S-1) to confirm
+none contain "WALL SECTION" as incidental cross-reference text and none
+carry an architectural sheet number — the override does not misfire on
+any real structural sheet checked.
+
+**Honest finding from the live validation run: the originally-logged bug
+no longer reproduces.** Called the real `_classify_batch()` against
+Whaleon's actual page 43 three times (live GPT-4o-mini calls, not
+mocked) — it now classifies the page `"framing_details"` directly on
+every trial, never `"wall_framing"`. `"framing_details"` is itself a
+defensible category for this page shape (isolated detail content, no
+overall plan view) even though no hardware is actually present to
+extract from it, so this is not obviously wrong either. Vision's
+classification call is evidently non-deterministic across runs/model
+updates — the original §47 finding captured one specific miscall, not a
+fully reliable repro. The new override is still correct, tested, and
+cheap to keep as defense-in-depth for whenever Vision's answer does land
+on `wall_framing` for a page shaped like this (as it provably did once
+already), but this round's live check could not re-trigger it to prove
+the full pipeline path end-to-end.
+
+4 new tests in `test_classify.py` (sheet-number trigger, title-phrase
+trigger, does-not-fire on a real wall_framing plan, only-applies-to-
+wall_framing-category). Full backend suite green (339 passed, 1
+skipped). Not yet deployed.

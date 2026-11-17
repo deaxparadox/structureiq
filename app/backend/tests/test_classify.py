@@ -3,6 +3,7 @@ from concurrent.futures import Future
 import app.pipeline.classify as classify
 from app.pipeline.classify import (
     _apply_architectural_roof_override,
+    _apply_architectural_wall_section_override,
     _apply_schedule_override,
     _is_architectural_sheet_no,
     _resolve_texts,
@@ -229,3 +230,29 @@ def test_architectural_roof_override_does_not_fire_on_real_roof_framing_plan():
 
 def test_architectural_roof_override_only_applies_to_roof_framing_category():
     assert _apply_architectural_roof_override("foundation", "A5.1", "ROOF PLAN") == "foundation"
+
+
+# --- _apply_architectural_wall_section_override -------------------------------
+
+def test_architectural_wall_section_override_by_sheet_number():
+    # Regression: Whaleon Residence sheet A4-1.1 "WALL SECTIONS" -- an
+    # architectural vertical cross-section detail sheet (roof-to-wall-to-
+    # foundation assembly cuts, zero Simpson hardware/schedule content)
+    # classified "wall_framing" by Vision because both show "wall" content.
+    assert _apply_architectural_wall_section_override("wall_framing", "A4-1.1", "") == "skip"
+
+
+def test_architectural_wall_section_override_by_title_phrase():
+    text = "WALL SECTIONS SCALE: 3/4\" = 1'-0\""
+    assert _apply_architectural_wall_section_override("wall_framing", "", text) == "skip"
+
+
+def test_architectural_wall_section_override_does_not_fire_on_real_wall_framing_plan():
+    # The real structural sheet (LHERT SONG S-2.1, "FOUNDATION AND BASEMENT
+    # PLANS" with a real Shearwall Schedule) must be left alone.
+    text = "FOUNDATION AND BASEMENT PLANS SHEARWALL SCHEDULE"
+    assert _apply_architectural_wall_section_override("wall_framing", "S-2.1", text) == "wall_framing"
+
+
+def test_architectural_wall_section_override_only_applies_to_wall_framing_category():
+    assert _apply_architectural_wall_section_override("foundation", "A4-1.1", "WALL SECTIONS") == "foundation"
