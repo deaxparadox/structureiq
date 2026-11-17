@@ -3,9 +3,11 @@ from unittest.mock import MagicMock, patch
 
 from app.pipeline.extract import (
     _dedupe_sections,
+    _dedupe_wall_segments,
     _estimate_lf,
     _fill_derived_lf_totals,
     _image_tiles,
+    _sum_wall_segments,
     extract_dimensions_gemini_tiled,
     extract_text,
 )
@@ -300,3 +302,80 @@ def test_tiled_floor_framing_uses_joist_field_name():
         mock_genai.GenerativeModel.return_value = mock_model
         result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "floor_framing")
     assert "total_joist_lf" in result
+
+
+# --- wall_framing tiled fallback (_dedupe_wall_segments / _sum_wall_segments) --
+
+def test_dedupe_wall_segments_collapses_exact_duplicate_from_overlap():
+    a = {"wall_type": "exterior", "length_ft": 20}
+    b = dict(a)
+    out = _dedupe_wall_segments([a, b])
+    assert len(out) == 1
+
+
+def test_dedupe_wall_segments_keeps_distinct_segments():
+    a = {"wall_type": "exterior", "length_ft": 20}
+    b = {"wall_type": "exterior", "length_ft": 15}
+    out = _dedupe_wall_segments([a, b])
+    assert len(out) == 2
+
+
+def test_dedupe_wall_segments_wall_type_match_is_case_insensitive():
+    a = {"wall_type": "Exterior", "length_ft": 20}
+    b = {"wall_type": "EXTERIOR", "length_ft": 20}
+    assert len(_dedupe_wall_segments([a, b])) == 1
+
+
+def test_sum_wall_segments_splits_exterior_and_interior():
+    segments = [
+        {"wall_type": "exterior", "length_ft": 20},
+        {"wall_type": "exterior", "length_ft": 15},
+        {"wall_type": "interior", "length_ft": 10},
+    ]
+    result = _sum_wall_segments(segments)
+    assert result == {"exterior_lf": 35.0, "interior_lf": 10.0, "estimated": True}
+
+
+def test_sum_wall_segments_ignores_unrecognised_wall_type():
+    segments = [{"wall_type": "garage door header", "length_ft": 8}]
+    assert _sum_wall_segments(segments) == {}
+
+
+def test_sum_wall_segments_returns_empty_when_nothing_found():
+    assert _sum_wall_segments([]) == {}
+
+
+def test_tiled_wall_framing_sums_segments_across_tiles():
+    # Mirrors the real roof/floor finding (§42/#44): a complex building's
+    # exterior/interior perimeter has no single overall LF to read in one
+    # shot, but is made of several separately-dimensioned wall segments a
+    # per-tile prompt can find.
+    responses = [
+        _mock_response({"segments": [{"wall_type": "exterior", "length_ft": 20}]}),
+        _mock_response({"segments": [{"wall_type": "exterior", "length_ft": 15}]}),
+        _mock_response({"segments": [{"wall_type": "interior", "length_ft": 10}]}),
+        _mock_response({"segments": []}),
+    ]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "wall_framing")
+    assert result == {"exterior_lf": 35.0, "interior_lf": 10.0, "estimated": True}
+
+
+def test_tiled_wall_framing_dedupes_segment_seen_in_two_overlapping_tiles():
+    segment = {"wall_type": "exterior", "length_ft": 20}
+    responses = [
+        _mock_response({"segments": [segment]}),
+        _mock_response({"segments": [dict(segment)]}),  # same real wall, adjacent tile
+        _mock_response({"segments": []}),
+        _mock_response({"segments": []}),
+    ]
+    mock_model = MagicMock()
+    mock_model.generate_content.side_effect = responses
+    with patch("app.pipeline.extract.genai") as mock_genai:
+        mock_genai.GenerativeModel.return_value = mock_model
+        result = extract_dimensions_gemini_tiled("fake-key", _blank_image(), "wall_framing")
+    # Must NOT double-count -- one wall's worth of LF, not two.
+    assert result["exterior_lf"] == 20.0

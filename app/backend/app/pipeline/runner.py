@@ -24,6 +24,26 @@ ProgressCallback = Callable[[str, str, int], None]
 # complex, multi-plane roof or floor) -- the only ones extract_dimensions_
 # gemini_tiled() has a prompt for. See docs/pipeline-findings.md §42/#44.
 _TILED_FALLBACK_LF_FIELD = {"floor_framing": "total_joist_lf", "roof_framing": "total_rafter_lf"}
+_TILED_FALLBACK_CATEGORIES = {"floor_framing", "roof_framing", "wall_framing"}
+
+# Categories with a DIMENSION_PROMPTS entry -- independent of GEMINI_CATEGORIES
+# below, which only controls which provider handles the PRIMARY extraction.
+# wall_framing's primary extraction deliberately stays on GPT-4o (unchanged,
+# untested otherwise as part of this fix) but still gets this separate Gemini
+# dimension-pass call layered on top, same as foundation/floor/roof already
+# get -- the dimension pass was simply never called for this category at all
+# before. See docs/pipeline-findings.md §47.
+_DIMENSION_PASS_CATEGORIES = {"foundation", "floor_framing", "roof_framing", "wall_framing"}
+
+
+def _lf_still_missing(category: str, data: dict) -> bool:
+    """True when the dimension pass (or its tiled fallback) hasn't yet
+    produced this category's LF total -- wall_framing has two fields
+    (exterior/interior) to check instead of one."""
+    if category == "wall_framing":
+        return not data.get("exterior_lf") and not data.get("interior_lf")
+    field = _TILED_FALLBACK_LF_FIELD.get(category)
+    return bool(field) and not data.get(field)
 
 
 def _render_page_image(pdf_path: str, page_num: int, dpi: int = 250) -> object:
@@ -81,26 +101,34 @@ def extract_all_pages(
                     if google_api_key and category in GEMINI_CATEGORIES:
                         data = extract_vision_gemini(google_api_key, image, category)
                         method = "vision_gemini"
+                    else:
+                        data = extract_vision(client, image, category)
+                        method = "vision"
+
+                    # Dimension pass -- reads real LF/scale off the drawing,
+                    # independent of which provider handled the primary
+                    # extraction above (unlike GEMINI_CATEGORIES, which only
+                    # controls that). wall_framing has a DIMENSION_PROMPTS
+                    # entry but was never included here at all until this
+                    # fix -- docs/pipeline-findings.md §47.
+                    if google_api_key and category in _DIMENSION_PASS_CATEGORIES:
                         dim = extract_dimensions_gemini(google_api_key, image, category)
                         if dim:
                             data = {**data, **{k: v for k, v in dim.items() if v}}
 
-                        # A genuinely complex, multi-plane roof/floor has no
-                        # single overall span or width for the call above to
-                        # find -- confirmed real case (Woodlane Court),
-                        # docs/pipeline-findings.md §42/#44. Only tried when
-                        # the single-span reading came back empty, so a
-                        # simple rectangular building (the common case,
-                        # already handled above) never pays this extra cost.
-                        lf_field = _TILED_FALLBACK_LF_FIELD.get(category)
-                        if lf_field and not data.get(lf_field):
+                        # A genuinely complex, multi-plane building has no
+                        # single overall dimension for the call above to
+                        # find -- confirmed real case (Woodlane Court's roof,
+                        # docs/pipeline-findings.md §42/#44; the same
+                        # multi-plane mismatch applies to wall perimeter LF,
+                        # §47). Only tried when the single-shot reading came
+                        # back empty, so a simple rectangular building (the
+                        # common case, already handled above) never pays
+                        # this extra cost.
+                        if category in _TILED_FALLBACK_CATEGORIES and _lf_still_missing(category, data):
                             tiled = extract_dimensions_gemini_tiled(google_api_key, image, category)
                             if tiled:
                                 data = {**data, **{k: v for k, v in tiled.items() if v}}
-
-                    else:
-                        data = extract_vision(client, image, category)
-                        method = "vision"
                 extractions.append({"page": page_num, "category": category, "data": data, "method": method})
             except Exception as e:
                 extractions.append({

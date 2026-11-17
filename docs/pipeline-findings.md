@@ -2750,3 +2750,70 @@ STRUCT. I PLYWOOD/OSB, SPAN RATING 16/32)"` instead of the old generic
 
 9 new tests (4 in `test_aggregate.py`, 5 in `test_quantities.py`), full
 backend suite green (316 passed). Not yet deployed.
+
+## 47. Wall perimeter LF (point #7) — root cause fixed: the dimension pass was never called for this category at all, plus the same multi-plane-geometry mismatch as roof LF
+
+**Root cause #1, confirmed and fixed:** `DIMENSION_PROMPTS["wall_framing"]`
+already existed (asks for `exterior_lf`/`interior_lf`), but `runner.py`'s
+`GEMINI_CATEGORIES` — which gates both which provider handles primary
+extraction *and*, until this fix, whether the separate dimension-pass call
+even runs — never included `"wall_framing"`. The call was simply never
+made, on any project, ever.
+
+**Fixed by decoupling the two concerns.** `GEMINI_CATEGORIES` is
+unchanged (`wall_framing`'s primary extraction deliberately stays on
+GPT-4o — switching providers there wasn't this fix's job and wasn't
+tested). A new `_DIMENSION_PASS_CATEGORIES` set (adding `wall_framing`
+alongside the existing three) now gates the dimension-pass call
+independently, so it runs regardless of which provider handled the
+primary extraction above it.
+
+**Root cause #2, confirmed live, same as roof LF (§42):** even with the
+pass now wired in, it returns `0/0` on real pages — tested directly
+against 508 Via De La Paz's real foundation/shear-wall plan (page 3):
+`{"drawing_scale": "1/4\" = 1'-0\"", "exterior_lf": 0, "interior_lf": 0}`.
+Same root issue as roof: most real buildings have no single "exterior
+wall LF" dimension drawn anywhere, just many separate wall-segment
+lengths around an irregular footprint.
+
+**Fix: extended the already-built tiled fallback (§44) to a third
+category.** `extract_dimensions_gemini_tiled()` now branches on
+`category`: `wall_framing` uses a new segment-enumeration prompt
+(`{"segments": [{"label", "wall_type": "exterior"|"interior",
+"length_ft"}]}`) instead of floor/roof's span×width-based one — no
+formula needed, since the prompt asks for each segment's length
+directly. New `_dedupe_wall_segments()`/`_sum_wall_segments()` collapse
+overlap-duplicate segments (same conservative exact-match logic as
+`_dedupe_sections()`) and sum by exterior/interior, returning the same
+`exterior_lf`/`interior_lf` shape `extract_dimensions_gemini()` already
+returns for this category — no downstream merge code changes needed.
+
+**Validated against the real 508 PDF, end to end:** the same page 3 that
+returned `0/0` from the primary call recovered real, non-fabricated data
+from the tiled fallback: `{"exterior_lf": 7.2, "interior_lf": 62.2,
+"estimated": true}`.
+
+**Found a related, separate bug while testing — not fixed, flagged for
+later.** Whaleon Residence's page 43, classified `wall_framing`, turned
+out on inspection to be sheet "A4-1.1 WALL SECTIONS" — an architectural
+*vertical cross-section* detail sheet (wall assembly layers: roof-to-
+wall-to-foundation), not an overhead plan at all. Same bug class as the
+roof misclassification fixed in §43, just never checked for
+`wall_framing`. Both the primary and tiled calls correctly returned
+nothing for this page (Rule 5 — there was genuinely nothing to find on
+the *wrong* page), which is why it surfaced during testing rather than
+causing a wrong number. Not fixed this round; a `classify.py` override
+analogous to `_apply_architectural_roof_override()` would be the natural
+fix, scoped separately.
+
+**Honest framing, not overclaimed:** 7.2/62.2 LF is almost certainly a
+real but significant undercount of this building's true perimeter — most
+wall segments on a foundation/shear-wall plan don't carry an explicit,
+confidently-readable "exterior vs interior" label paired with a
+dimension. Same "recovers real partial data instead of a flat zero, not
+a complete solve" framing as the roof LF fix (§44).
+
+8 new tests in `test_extract.py` (`_dedupe_wall_segments`,
+`_sum_wall_segments`, and the tiled wall_framing path's sum/dedup
+behavior with mocked Gemini calls). Full backend suite green (324
+passed). Not yet deployed.

@@ -171,6 +171,20 @@ _TILED_SECTION_PROMPTS = {
         'Return JSON only: {"sections": [{"label": "", "member_size": "", '
         '"spacing_in": 0, "span_ft": 0, "width_ft": 0}]}'
     ),
+    "wall_framing": (
+        "This is a CROPPED portion of a structural wall framing or shear "
+        "wall plan drawing (an overhead view of exterior and interior "
+        "walls).\n"
+        "Identify EACH distinct exterior or interior wall segment visible "
+        "in THIS crop, reading its own length from the real dimension "
+        "lines/labels drawn on it, and whether it is an exterior or "
+        "interior wall.\n"
+        "Do not guess -- only report a segment if you can see a real "
+        "dimension for it in this crop. Ignore anything cut off at the "
+        "crop edge with no visible dimension.\n"
+        'Return JSON only: {"segments": [{"label": "", "wall_type": '
+        '"exterior or interior", "length_ft": 0}]}'
+    ),
 }
 
 
@@ -213,33 +227,75 @@ def _dedupe_sections(sections: list[dict]) -> list[dict]:
     return deduped
 
 
+def _dedupe_wall_segments(segments: list[dict]) -> list[dict]:
+    """Same overlap-collapse logic as _dedupe_sections, for wall segments --
+    a different schema (wall_type + length_ft, no member size/spacing)."""
+    seen: set = set()
+    deduped = []
+    for s in segments:
+        key = (str(s.get("wall_type", "")).strip().lower(), s.get("length_ft") or 0)
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(s)
+    return deduped
+
+
+def _sum_wall_segments(segments: list[dict]) -> dict:
+    """Sum deduped wall segments by exterior/interior, matching
+    extract_dimensions_gemini()'s wall_framing output shape
+    (exterior_lf/interior_lf) so no downstream merge code needs to change."""
+    totals = {"exterior": 0.0, "interior": 0.0}
+    found_any = False
+    for s in _dedupe_wall_segments(segments):
+        wall_type = str(s.get("wall_type", "")).strip().lower()
+        length = s.get("length_ft") or 0
+        if wall_type in totals and length:
+            totals[wall_type] += length
+            found_any = True
+    if not found_any:
+        return {}
+    return {
+        "exterior_lf": round(totals["exterior"], 1),
+        "interior_lf": round(totals["interior"], 1),
+        "estimated": True,
+    }
+
+
 def extract_dimensions_gemini_tiled(google_api_key: str, image, category: str) -> dict:
     """Fallback for extract_dimensions_gemini() when the whole-sheet single-
-    span/width reading comes back empty on a genuinely complex, multi-plane
-    roof or floor. Confirmed real case (Woodlane Court's actual structural
-    roof framing plan, docs/pipeline-findings.md §42): asking for one
-    overall span/width found nothing because none exists, but the sheet
-    does have several separately-dimensioned sections the single whole-page
-    prompt only found 1 of (4 found once split into tiles).
+    dimension reading comes back empty on a genuinely complex, multi-plane
+    building. Confirmed real case (Woodlane Court's actual structural roof
+    framing plan, docs/pipeline-findings.md §42): asking for one overall
+    span/width found nothing because none exists, but the sheet does have
+    several separately-dimensioned sections the single whole-page prompt
+    only found 1 of (4 found once split into tiles). The same multi-plane
+    mismatch applies to wall perimeter LF (§47) -- most real buildings have
+    no single "exterior wall LF", just many separate wall-segment lengths
+    around an irregular footprint.
 
-    Splits the image into 4 overlapping quadrants, asks each to enumerate
-    ONLY the sections visible within it, dedupes sections repeated across
-    the overlap, and sums each section's own LF via the same formula
-    `_fill_derived_lf_totals` uses. Returns the same total_joist_lf/
-    total_rafter_lf shape as `extract_dimensions_gemini()` so no downstream
-    merge code needs to change. A section missing span or width is skipped,
-    not guessed (Rule 5). Returns {} on any failure or if nothing usable
-    was found in any tile."""
+    Splits the image into 4 overlapping quadrants and asks each to
+    enumerate ONLY what's visible within it, never guessing a dimension it
+    can't see. floor_framing/roof_framing: sums each section's own LF via
+    `_estimate_lf()` (the same formula `_fill_derived_lf_totals` uses).
+    wall_framing: sums each segment's own length by exterior/interior
+    directly (no span×width formula needed -- the prompt asks for the
+    length itself). Returns the same shape `extract_dimensions_gemini()`
+    returns for that category, so no downstream merge code needs to
+    change. Returns {} on any failure or if nothing usable was found in
+    any tile."""
     prompt = _TILED_SECTION_PROMPTS.get(category)
-    total_field = _LF_TOTAL_FIELD.get(category)
-    if not prompt or not total_field:
+    if not prompt:
+        return {}
+    if category != "wall_framing" and not _LF_TOTAL_FIELD.get(category):
         return {}
     try:
         genai.configure(api_key=google_api_key)
         model = genai.GenerativeModel(model_name="gemini-flash-latest", system_instruction=SYSTEM_PROMPT)
         config = genai.GenerationConfig(temperature=0, max_output_tokens=8192, response_mime_type="application/json")
 
-        all_sections: list[dict] = []
+        key_name = "segments" if category == "wall_framing" else "sections"
+        all_items: list[dict] = []
         for tile in _image_tiles(image):
             try:
                 response = model.generate_content([prompt, tile], generation_config=config)
@@ -251,13 +307,17 @@ def extract_dimensions_gemini_tiled(google_api_key: str, image, category: str) -
             parsed = _parse_response(content)
             if parsed.get("parse_error"):
                 continue
-            sections = parsed.get("sections", [])
-            if isinstance(sections, list):
-                all_sections.extend(s for s in sections if isinstance(s, dict))
+            items = parsed.get(key_name, [])
+            if isinstance(items, list):
+                all_items.extend(s for s in items if isinstance(s, dict))
 
+        if category == "wall_framing":
+            return _sum_wall_segments(all_items)
+
+        total_field = _LF_TOTAL_FIELD[category]
         total = 0.0
         found_any = False
-        for s in _dedupe_sections(all_sections):
+        for s in _dedupe_sections(all_items):
             span, width = s.get("span_ft") or 0, s.get("width_ft") or 0
             if span and width:
                 total += _estimate_lf(span, width, s.get("spacing_in") or 16)
