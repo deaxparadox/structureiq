@@ -1,0 +1,4 @@
+inputs/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+inputs/**/*.PDF filter=lfs diff=lfs merge=lfs -text
+inputs/**/*.dwg filter=lfs diff=lfs merge=lfs -text
+inputs/**/*.DWG filter=lfs diff=lfs merge=lfs -text
