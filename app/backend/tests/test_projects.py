@@ -63,6 +63,7 @@ async def test_list_projects_empty(client: AsyncClient, auth_headers):
 async def test_upload_creates_project(client: AsyncClient, auth_headers, tmp_path, monkeypatch):
     monkeypatch.setattr("app.routers.projects._executor", None)
     monkeypatch.setattr("app.routers.projects._submit_pipeline", lambda *a, **kw: None)
+    monkeypatch.setattr("app.routers.projects._submit_takeoff", lambda *a, **kw: None)
     monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path))
 
     pdf_bytes = b"%PDF-1.4 fake pdf content"
@@ -111,6 +112,7 @@ async def test_upload_rejects_unsupported_extension(client: AsyncClient, auth_he
 async def test_upload_combined_pdf_and_dwg_creates_project(client: AsyncClient, auth_headers, tmp_path, monkeypatch):
     monkeypatch.setattr("app.routers.projects._executor", None)
     monkeypatch.setattr("app.routers.projects._submit_combined_pipeline", lambda *a, **kw: None)
+    monkeypatch.setattr("app.routers.projects._submit_takeoff", lambda *a, **kw: None)
     monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path))
 
     r = await client.post(
@@ -130,6 +132,7 @@ async def test_upload_combined_pdf_and_dwg_creates_project(client: AsyncClient, 
 async def test_upload_combined_file_order_independent(client: AsyncClient, auth_headers, tmp_path, monkeypatch):
     monkeypatch.setattr("app.routers.projects._executor", None)
     monkeypatch.setattr("app.routers.projects._submit_combined_pipeline", lambda *a, **kw: None)
+    monkeypatch.setattr("app.routers.projects._submit_takeoff", lambda *a, **kw: None)
     monkeypatch.setattr("app.config.settings.upload_dir", str(tmp_path))
 
     r = await client.post(

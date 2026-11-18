@@ -78,6 +78,16 @@ def _submit_combined_pipeline(project_id: str, pdf_path: str, dwg_path: str, wor
     future.add_done_callback(lambda f: _fail_project_if_worker_crashed(f, project_id, db_sync_url))
 
 
+def _submit_takeoff(project_id: str, pdf_path: str, db_sync_url: str, openai_api_key: str, dwg_path: str | None, project_name: str) -> None:
+    from app.takeoff.worker import takeoff_worker
+
+    future = _executor.submit(
+        takeoff_worker, project_id, pdf_path, db_sync_url, openai_api_key,
+        dwg_path, settings.upload_dir, project_name, settings.takeoff_model, settings.google_api_key,
+    )
+    future.add_done_callback(lambda f: _fail_project_if_worker_crashed(f, project_id, db_sync_url))
+
+
 @router.post("/upload", response_model=ProjectOut)
 async def upload_project(
     name: str = Form(...),
@@ -124,7 +134,16 @@ async def upload_project(
     await db.commit()
     await db.refresh(project)
 
-    if pdf_path is not None and dwg_path is not None:
+    if pdf_path is not None and settings.takeoff_engine:
+        _submit_takeoff(
+            project_id=str(project.id),
+            pdf_path=str(pdf_path),
+            db_sync_url=settings.database_sync_url,
+            openai_api_key=settings.openai_api_key,
+            dwg_path=str(dwg_path) if dwg_path is not None else None,
+            project_name=name,
+        )
+    elif pdf_path is not None and dwg_path is not None:
         _submit_combined_pipeline(
             project_id=str(project.id),
             pdf_path=str(pdf_path),

@@ -75,7 +75,13 @@ async def download_report(
         data = {**analysis.raw_json}
         data.setdefault("project", {"name": project.name})
         loop = asyncio.get_event_loop()
-        await loop.run_in_executor(None, generate_report, data, pdf_path)
+        if data.get("engine") == "takeoff_v2":
+            from app.report.order_pdf import generate_order_pdf
+
+            data["project"] = {**data["project"], "name": project.name}
+            await loop.run_in_executor(None, generate_order_pdf, data, pdf_path)
+        else:
+            await loop.run_in_executor(None, generate_report, data, pdf_path)
         analysis.report_pdf_path = pdf_path
         await db.commit()
     else:

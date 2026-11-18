@@ -1,0 +1,18 @@
+source,section,ln,qty,size,length,lf_total,description,footage,footage_unit,um,price,amount,category,confidence,plan_trace
+Ganahl #602482,HARDWARE,1,22,,,,SST: HDU2-SDS2.5,,,E,23.34,513.48,hardware_holdown,H,"HDU2 x22: S-1 filled-circle symbols counted = 21 (vector cluster count, verified visually) -> 22 ordered (+1 spare or missed)."
+Ganahl #602482,HARDWARE,2,8,,,,SST: HDU4-SDS2.5,,,E,28.31,226.48,hardware_holdown,H,HDU4 x8: S-1 pentagon symbols = 8 EXACT.
+Ganahl #602482,HARDWARE,3,2,,,,SST: HDU8-SDS2.5,,,E,46.06,92.12,hardware_holdown,H,"HDU8 x2: S-1 diamond symbols = 2 EXACT (on L=13'-0"" wall)."
+Ganahl #602482,HARDWARE,4,4,,,,SST: HDU11-SDS2.5,,,E,55.55,222.20,hardware_holdown,H,HDU11 x4: S-1 star symbols = 4 EXACT.
+Ganahl #602482,HARDWARE,5,10,,,,SST: MST48 12 GA,,,E,12.00,120.00,hardware_strap,H,MST48 x10: S-2 filled-triangle 'MST48 VERT.' symbols ~16 counted; 10 MST48 + 5 MST60 = 15 (estimator split by floor depth).
+Ganahl #602482,HARDWARE,6,3,"24"" X 10'",,,HFX2410 HARDYFRAME PN1-1/8,,,E,836.40,2509.20,shear_panel_proprietary,H,HFX2410 x3 EXACT (re-quoted from lumber order).
+Ganahl #602482,HARDWARE,7,2,"24"" X 8'",,,HFX2408 HARDYFRAME PN1-1/8,,,E,744.60,1489.20,shear_panel_proprietary,H,HFX2408 x2 EXACT.
+Ganahl #602482,HARDWARE,8,2,"21"" X 10'",,,HFX2110 HARDYFRAME PN-1-1/8,,,E,883.23,1766.46,shear_panel_proprietary,H,HFX2110 x2 EXACT.
+Ganahl #602482,HARDWARE,9,2,"12"" X 8'",,,HFX1208 HARDYFRAME PN-1-1/8,,,E,493.43,986.86,shear_panel_proprietary,H,HFX1208 x2 EXACT.
+Ganahl #602482,HARDWARE,10,20,,,,SST: MST37 12 GA,,,E,9.30,186.00,hardware_strap,M,MST37 x20: S-2/S-3 wavy 'MST37 HORZ.' symbols ~17 counted by vector curves.
+Ganahl #602482,HARDWARE,11,5,,,,SST: MST60 10 GA,,,E,21.58,107.90,hardware_strap,M,MST60 x5 (see ln 5).
+Ganahl #602482,HARDWARE,12,30,,,,SST: HU212,,,E,11.15,334.50,hardware_hanger,M,"HU212 x30: 2x12 joists hanging on flush PSL beams (S-2), ~2 joists x beam length/1.33 per side."
+Ganahl #602482,HARDWARE,15,1,,,,SST: HU612,,,E,20.50,20.50,hardware_hanger,M,HU612 x1: 6x beam-to-beam hanger (hanger legend 'SIMP U612' for 5.25x/6x6).
+Ganahl #602482,HARDWARE,16,50,,,,SST: U210,,,E,3.56,178.00,hardware_hanger,M,U210 x50: rafters/CJ at flush beams & ridge (hanger legend U210 for members 1/2).
+Ganahl #602482,HARDWARE,18,5,"24"" X 1 1/8""",,,HFXT24 HARDYFRAME TEMPLATE,,,E,19.08,95.40,shear_panel_proprietary,H,"HFXT24 x5 = one anchor template per 24"" frame (3+2) EXACT."
+Ganahl #602482,HARDWARE,19,2,"21"" X 1-1/8""",,,HFXT21 HARDYFRAME TEMPLATE,,,E,19.08,38.16,shear_panel_proprietary,H,HFXT21 x2 EXACT.
+Ganahl #602482,HARDWARE,20,2,"12"" X 1 1/8""",,,HFXT12 HARDYFRAME TEMPLATE,,,E,17.61,35.22,shear_panel_proprietary,H,HFXT12 x2 EXACT.

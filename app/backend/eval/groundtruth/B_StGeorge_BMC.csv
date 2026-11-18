@@ -1,0 +1,23 @@
+source,section,ln,qty,size,length,lf_total,description,footage,footage_unit,um,price,amount,category,confidence,plan_trace
+BMC pick ticket 78993257-00,PICKUP 04/22/26,1,1,box,,,HF270061 | HF 270061 3/8 FLT WASH CPAK,,,box,,29.00,anchor/rod/nut/washer,H,3/8 flat washers
+BMC pick ticket 78993257-00,PICKUP 04/22/26,2,2,CASE,,,ALP245147CSE | ALPINE CRYSTAL GYSR BTL WATER 16.9OZ 24PK,,,CASE,,16.38,misc/tools,H,drinking water - not material
+BMC pick ticket 78967309-00,PICKUP 04/17/26,1,1,EA,,,FRD1280X | FREUD 12X80T FINE FINISH DIABLO BLADE,,,EA,,62.99,misc/tools,H,saw blade
+BMC pick ticket 78975017-00,PICKUP 04/20/26,1,20,PC,,,D2416SGPREM | DOUG FIR 2X4X16 STD&BTR S4S S-GRN PREM (20 @ 16'),213.34,BF,PC,,217.61,wall_plate,H,field top-up 2x4x16
+BMC pick ticket 78963064-00,PICKUP 04/16/26,1,4,EA,,,SSTHH4 | SST HH4 HEADER HGR,,,EA,,56.00,hardware_hanger,H,header hanger
+BMC pick ticket 78963064-00,PICKUP 04/16/26,2,1,PC,,,D412101 | DOUG FIR 4X12X10 #1 S4S S-GRN (1 @ 10'),40.00,BF,PC,,53.48,beam_sawn,H,field add 4x12x10
+BMC pick ticket 78963064-00,PICKUP 04/16/26,3,20,PC,,,D2416SGPREM | DOUG FIR 2X4X16 STD&BTR S4S S-GRN PREM (20 @ 16'),213.34,BF,PC,,237.28,wall_plate,H,field top-up 2x4x16
+BMC pick ticket 78963064-00,PICKUP 04/16/26,4,2,EA,,,FRDS0912BW25 | FREUD 9X4/6TPI RECIP BLADE NAIL EMBEDDED 25PK,,,EA,,141.98,misc/tools,H,blades
+BMC pick ticket 78964358-00,PICKUP 04/16/26,1,7,EA,,,FRD0724DA | FREUD 7-1/4X24T DEMO DEMON DIABLO BLADE,,,EA,,125.93,misc/tools,H,blades
+BMC pick ticket 78964358-00,PICKUP 04/16/26,2,25,EA,,,"FRDBD045040101F | FREUD 4-1/2X.040X7/8"" METAL CUTOFF DISC",,,EA,,99.75,misc/tools,H,discs
+BMC pick ticket 78964358-00,PICKUP 04/16/26,3,50,EA,,,SSTSDS25300 | SST SDS25300 1/4X3 SDS SCREW 950CT,,,EA,,23.50,nails/fasteners,H,SDS screws (hold-down fasteners)
+BMC pick ticket 78947160-00,PICKUP 04/14/26,1,8,EA,,,HF371926 | HF 371926 3/8X2 1/4 WEDGE ANCH,,,EA,,15.12,anchor/rod/nut/washer,H,wedge anchors
+BMC pick ticket 78947160-00,PICKUP 04/14/26,2,1,EA,,,HF371950 | HF 371950 5/8X6 WEDGE ANCH 10CT,,,EA,,4.69,anchor/rod/nut/washer,H,wedge anchors (retrofit)
+BMC pick ticket 78947160-00,PICKUP 04/14/26,3,1,EA,,,SSTPC4Z | SST PC4Z 4X4-8 POST CAPS ADJ ZMAX,,,EA,,29.25,hardware_post_base_cap,H,post cap
+BMC pick ticket 78937656-00,PICKUP 04/11/26,1,3,ROLL,,,CS1650 | CLR POLY 4MIL 16X50 STD,,,ROLL,,176.97,misc/tools,H,poly sheeting
+BMC pick ticket 78937656-00,PICKUP 04/11/26,2,1,EA,,,OT33132 | OLY TURBOKNIFE X RED,,,EA,,15.99,misc/tools,H,knife
+BMC pick ticket 78932394-00,PICKUP 04/10/26,1,6,PC,,,y2332tg5 | SYP 23/32 4X8 RATED SHEATHING T&G 5 PLY,,,PC,,222.57,sheathing_floor,H,6 sheets subfloor (not on Ganahl order)
+BMC pick ticket 78858596-00,PICKUP 03/26/26,1,4,PC,,,TF4408 | TRTD FIR 4X4X8 #2 GRD CNT,42.67,BF,PC,,78.65,post,H,PT 4x4 posts (not on Ganahl order)
+BMC pick ticket 78808361-00,PICKUP 03/16/26,1,1,PC,,,D41212 | DOUG FIR 4X12X12 #2 S4S S-GRN (1 @ 12'),48.00,BF,PC,,55.41,beam_sawn,H,field add 4x12x12
+BMC pick ticket 78808361-00,PICKUP 03/16/26,2,1,EA,,,MKXT269T | MAKITA 18V LXT 5AH 2PC DRILL IMPACT COMBO KT,,,EA,,329.00,misc/tools,H,tool
+BMC pick ticket 78808361-00,PICKUP 03/16/26,3,13,EA,,,FRD0724DA | FREUD 7-1/4X24T DEMO DEMON DIABLO BLADE,,,EA,,233.87,misc/tools,H,blades
+BMC pick ticket 78822189-00,PICKUP 03/18/26,1,1,BOX,,,GN238148HG4M | GUN NAIL 2-3/8 X.148 HDG PLYWOOD 4M,,,BOX,,74.47,nails/fasteners,H,sheathing nails

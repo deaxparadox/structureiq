@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { getToken } from '@/lib/auth'
 import { getProject } from '@/lib/api'
 import ResultsPanel from '@/components/ResultsPanel'
+import OrderList from '@/components/OrderList'
 import type { ProjectDetail } from '@/types'
 
 export default function ResultsPage() {
@@ -47,7 +48,7 @@ export default function ResultsPage() {
         </Link>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-10">
+      <main className="max-w-5xl mx-auto px-4 py-10">
         {loading && (
           <div className="flex items-center justify-center py-20">
             <div className="w-8 h-8 border-2 border-brand-yellow border-t-transparent rounded-full animate-spin" />
@@ -78,7 +79,11 @@ export default function ResultsPage() {
           </div>
         )}
 
-        {!loading && !error && project && project.status === 'done' && (
+        {!loading && !error && project && project.status === 'done' && project.raw_json?.engine === 'takeoff_v2' && (
+          <OrderList projectId={id} projectName={project.name} rawJson={project.raw_json} />
+        )}
+
+        {!loading && !error && project && project.status === 'done' && project.raw_json?.engine !== 'takeoff_v2' && (
           <ResultsPanel
             projectId={id}
             projectName={project.name}

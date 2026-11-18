@@ -1,0 +1,37 @@
+source,section,ln,qty,size,length,lf_total,description,footage,footage_unit,um,price,amount,category,confidence,plan_trace
+Ganahl #587878,MATERIAL,1.0,26,2 X 6,20,,#2 & BTR DF S4S,520,BF,M,819.00,425.88,floor_joist,M,"2x6x20 x26 = new 2x6 floor joists @16"" (S-1 legend 3) in raised-floor area ~21' wide x ~21' -> ~17 joists + short bays."
+Ganahl #587878,MATERIAL,2.0,294,2 X 4,10,,STD & BTR DF S4S,1960,BF,M,584.00,1144.70,stud_long,M,2x4x10 x294 studs (no precuts on this job) for 2x4 walls.
+Ganahl #587878,MATERIAL,3.0,20,4 X 4,18,,#2 & BTR DF S4S,480,BF,M,838.00,402.26,post,L,4x4x18 x20: header/post stock (2x4-wall schedule allows 4x4 headers <=3'); not individually traceable.
+Ganahl #587878,MATERIAL,4.0,8,3 X 4,12,,#2 BTR DF BORATE TRTD .17,96,BF,M,1225.00,117.60,sill_plate,M,3x4 PT sill at shear walls.
+Ganahl #587878,MATERIAL,5.0,10,2 X 4,20,,#2/BTR DF BORATE TRTD .17,133,BF,M,963.00,128.41,sill_plate,M,"2x4x20 PT sill (sold as pieces, not LF)."
+Ganahl #587878,MATERIAL,6.0,35,2 X 4,20,,STD & BTR DF S4S,467,BF,M,753.00,351.42,wall_plate,M,"2x4x20 x35 plates (pieces, not random LF)."
+Ganahl #587878,MATERIAL,7.0,15,4 X 4,14,,#2 & BTR DF S4S,280,BF,M,838.00,234.65,post,L,4x4x14 x15 post/header stock.
+Ganahl #587878,MATERIAL,8.0,1,5 1/4x11 1/4,12,,PARALLAM 2.2E,72,BF,L,25.88,310.56,beam_engineered,H,"PSL 5.25x11.25x12 = '(N) 5.25x11.25 PARALLAM FLUSH BM.' right half, measured 10'-5"" -> 12'."
+Ganahl #587878,MATERIAL,9.0,1,5 1/4x11 1/4,20,,PARALLAM 2.2E,120,BF,L,25.88,517.60,beam_engineered,H,"PSL 5.25x11.25x20 = same line left half, measured 17'-1"" -> 20'."
+Ganahl #587878,MATERIAL,10.0,1,3 1/2X11 7/8,14,,PARALLAM 2.2E,56,BF,L,16.81,235.34,beam_engineered,H,"PSL 3.5x11.875x14 = '(N) 3.5x11.875 PARALLAM FLUSH BM.', measured 12'-2"" -> 14'."
+Ganahl #587878,MATERIAL,11.0,1,3 1/2 X 9 1/2,20,,PARALLAM 2.2E,67,BF,L,14.63,292.60,beam_engineered,H,"PSL 3.5x9.5x20 = '(N) 3.5x9.5 PARALLAM FLUSH BM.' grid B, measured 14'-2"" (+ adjacent 5'-7"" 4x12 on same line) -> 20' (rounded up beyond next length: judgment)."
+Ganahl #587878,MATERIAL,12.0,1,4 X 12,18,,#1 & BTR DF S4S,72,BF,M,938.00,67.54,beam_sawn,H,"4x12x18 = '(N) 4X12' right wall upper bldg, measured 16'-2"" -> 18'."
+Ganahl #587878,MATERIAL,13.0,1,4 X 12,10,,#1 & BTR DF S4S,40,BF,M,938.00,37.52,beam_sawn,H,"4x12x10 = '(N) 4X12' lower-right wall, measured 9'-0"" -> 10'."
+Ganahl #587878,MATERIAL,14.0,3,4 X 12,8,,#1 & BTR DF S4S,96,BF,M,938.00,90.05,beam_sawn,H,"4x12x8 x3 = three '(N) 4X12 FLUSH BM.' measured 5'-7"", 5'-7"", 6'-0"" -> 8' each EXACT."
+Ganahl #587878,MATERIAL,15.0,1,4 X 12,12,,#1 & BTR DF S4S,48,BF,M,938.00,45.02,beam_sawn,H,"4x12x12 = '(N) 4X12' bottom wall upper bldg, measured 11'-0"" -> 12'."
+Ganahl #587878,MATERIAL,16.0,1,4 X 8,10,,#2 & BTR DF S4S,27,BF,M,950.00,25.33,beam_sawn,M,4x8x10 = '(N) 4x8 GIRDER' (S-1 shows 4 girders ~11-12'); only 1 ordered -> rest likely in 4x10x12 x4 or existing.
+Ganahl #587878,MATERIAL,17.0,6,4 X 6,8,,#2 & BTR DF S4S,96,BF,M,894.00,85.82,header,M,4x6x8 x6 headers (2x4-wall schedule: <=5' -> 4x6).
+Ganahl #587878,MATERIAL,18.0,20,4 X 4,10,,#2 & BTR DF S4S,267,BF,M,838.00,223.48,post,L,"4x4x10 x20 posts (HD posts, pad posts) / header stock."
+Ganahl #587878,MATERIAL,19.0,120,2 X 4,8,,STD & BTR DF S4S,640,BF,M,478.00,305.94,stud_long,M,2x4x8 x120 studs/cripples for 8' walls.
+Ganahl #587878,MATERIAL,20.0,65,2 X 10,22,,#2 & BTR DF S4S,2383,BF,M,969.00,2309.50,rafter,M,"2x10x22 x65 = '2-2X10 ROOF RAFTERS @16' (S-2 legend 1, doubled)."
+Ganahl #587878,MATERIAL,21.0,30,2 X 10,16,,#2 & BTR DF S4S,800,BF,M,944.00,755.22,ceiling_joist,L,2x10x16 x30 = ceiling joists / '2-2X10 CJ @16' (legend 3).
+Ganahl #587878,MATERIAL,22.0,65,2 X 10,26,,#2 & BTR DF S4S,2817,BF,M,1844.00,5194.04,rafter,M,"2x10x26 x65 = doubled rafters, longer slope."
+Ganahl #587878,MATERIAL,23.0,25,2 X 10,20,,#2 & BTR DF S4S,833,BF,M,906.00,755.02,ceiling_joist,L,2x10x20 x25 ceiling joists (CJ schedule: 2x10@16 max span 20').
+Ganahl #587878,MATERIAL,24.0,12,2 X 10,8,,#2 & BTR DF S4S,160,BF,M,506.00,80.96,blocking,M,2x10x8 x12 solid blocking ('(N) 2x SOLID BLK'G' on S-1/S-2).
+Ganahl #587878,MATERIAL,25.0,2,4 X 6,8,,#2 & BTR DF S4S,32,BF,M,894.00,28.61,header,M,4x6x8 headers.
+Ganahl #587878,MATERIAL,26.0,80,4 X 8 X 15/32,,,CD STR 1 5-PLY 32/16 EXP 1,2560,SF,S,863.00,2209.28,sheathing_roof,M,"15/32 4x8 x80 = 2560 sf roof sheathing (S-2 roof sheathing 1/2"" CDX)."
+Ganahl #587878,MATERIAL,27.0,120,4 X 10 15/32,,,CD STR 1 4-PLY 32/16 (TEN),4800,SF,S,888.00,4262.40,sheathing_wall,M,15/32 4x10 x120 = 4800 sf wall shear sheathing (STR1 4-ply 10' sheets).
+Ganahl #587878,MATERIAL,28.0,1,4 X 10,8,,#2 & BTR DF S4S,27,BF,M,888.00,23.68,header,H,"4x10x8 = '(N) 4X10' S-2, measured 4'-3"" -> 8'."
+Ganahl #587878,MATERIAL,29.0,3,4 X 4,14,,#2 & BTR DF S4S,56,BF,M,838.00,46.93,post,L,4x4x14 posts.
+Ganahl #587878,MATERIAL,30.0,4,4 X 10,12,,#2 & BTR DF S4S,160,BF,M,888.00,142.08,header,L,4x10x12 x4: headers or the S-1 '(N) 4x8 GIRDER' x4 upsized (~11-12' each).
+Ganahl #587878,MATERIAL,31.0,40,2 X 4,12,,STD & BTR DF S4S,320,BF,M,628.00,200.97,stud_long,L,2x4x12 tall studs/blocking.
+Ganahl #587878,MATERIAL,32.0,4,2 X 10,18,,#2 & BTR DF S4S,120,BF,M,894.00,107.28,ceiling_joist,L,2x10x18 x4.
+Ganahl #587878,MATERIAL,33.0,30,2 X 6,10,,#2 & BTR DF S4S,300,BF,M,656.00,196.80,stud_long,M,2x6x10 x30 = 2x6 plumbing walls ('USE 2X6 STUDS FOR ALL PLUMBING WALLS').
+Ganahl #587878,MATERIAL,34.0,6,2 X 6,16,,#2 & BTR DF S4S,96,BF,M,831.00,79.78,wall_plate,L,2x6x16 plates for 2x6 walls.
+Ganahl #587878,MATERIAL,35.0,6,1-7/16x11-1/4,20,,WINDSOR ONE 2 x 12 S1S2E,240,BF,E,182.25,1093.50,fascia/trim,M,Windsor One 2x12 fascia 20' x6.
+Ganahl #587878,MATERIAL,36.0,6,1-7/16X11-1/4,16,,WINDSOR ONE 2 X 12 S1S2E,192,BF,E,145.80,874.80,fascia/trim,M,Windsor One 2x12 fascia 16' x6.

@@ -1,0 +1,159 @@
+source,section,ln,qty,size,length,lf_total,description,footage,footage_unit,um,price,amount,category,confidence,plan_trace
+Ganahl #565458,1ST FLOOR,1,,2 X 4,64,64,#2/BTR DF BORATE TRTD .17,43,BF,M,909.00,38.79,sill_plate,M,PT 2x4 sill 64 LF under the few 2x4 interior bearing walls on footings (S-1 interior cont. ftg).
+Ganahl #565458,1ST FLOOR,2,,2 X 6,284,284,#2 BTR DF BORATE TRTD .17,284,BF,M,933.00,264.97,sill_plate,H,PT 2x6 sill 284 LF = 1st-floor footing perimeter (house ~59.7'x38.2' on S-1 => ~196 LF ext.) + interior 2x6 walls on cont. ftgs; S-1 note 'plates/sills on concrete shall be treated'.
+Ganahl #565458,1ST FLOOR,3,,3 X 6,80,80,#2 BTR DF BORATE TRTD .17,120,BF,M,1366.00,163.92,sill_plate,M,"PT 3x6 sill 80 LF = 3x sill under high-load shear walls (S-0 shear wall schedule types 3/4/5; S-1 walls L=7'-2"",6'-9"",10'-10"",13'-0"",15'-6"",9'-0"" ~62 LF + waste)."
+Ganahl #565458,1ST FLOOR,4,,2 X 4,272,272,STD & BTR DF S4S 60% 16'+,181,BF,M,667.00,120.96,wall_plate,M,2x4 plates 272 LF random 16'+ = ~3x LF of 1F 2x4 walls (~90 LF).
+Ganahl #565458,1ST FLOOR,5,,2 X 6,1532,1532,#2 & BTR DF S4S 60% 16'+,1532,BF,M,718.00,1099.98,wall_plate,M,2x6 plates 1532 LF random 16'+ = ~3x LF of 1F 2x6 walls (sole + double top + waste; ~510 LF wall).
+Ganahl #565458,1ST FLOOR,6,,3 X 6,28,28,#2 & BTR DF S4S,42,BF,M,884.00,37.13,wall_plate,M,3x6 top/sole plates 28 LF at heavy shear walls.
+Ganahl #565458,1ST FLOOR,7,60,2 X 4-116 1/4,10,,#2 DF S4S,400,BF,M,666.00,266.41,stud_precut,M,2x4 precut 116-1/4 (10' plate ht) x60 ~ 1 stud/LF of 1F 2x4 wall.
+Ganahl #565458,1ST FLOOR,8,16,2 X 4,10,,STD & BTR DF S4S,107,BF,M,637.00,67.95,stud_long,M,2x4x10 x16 trimmers/cripples/extra for 2x4 walls.
+Ganahl #565458,1ST FLOOR,9,300,2 X 6-116 1/4,10,,#2 DF S4S,3000,BF,M,728.00,2184.00,stud_precut,M,"2x6 precut 116-1/4 x300 = 1F 2x6 walls @16"" o.c. (~0.6-0.75/LF + corners/openings)."
+Ganahl #565458,1ST FLOOR,10,52,2 X 6,10,,#2 & BTR DF S4S,520,BF,M,700.00,364.00,stud_long,M,2x6x10 x52 trimmers/king studs/backing at openings (not precut).
+Ganahl #565458,1ST FLOOR,11,28,2 X 6,12,,#2 & BTR DF S4S,336,BF,M,651.00,218.74,stud_long,M,"2x6x12 x28 tall studs: vaulted/raked walls (S-2 vaulted ceiling area, CALIFORNIA FRAMING)."
+Ganahl #565458,1ST FLOOR,12,12,2 X 6,14,,#2 & BTR DF S4S,168,BF,M,688.00,115.58,stud_long,M,2x6x14 x12 tall studs at vaulted area.
+Ganahl #565458,1ST FLOOR,13,8,2 X 6,16,,#2 & BTR DF S4S,128,BF,M,871.00,111.49,stud_long,M,2x6x16 x8 tall studs at vaulted/gable walls.
+Ganahl #565458,1ST FLOOR,14,10,2 X 6,20,,#2 & BTR DF S4S,200,BF,M,859.00,171.80,stud_long,M,2x6x20 x10 tallest studs at vaulted gable / stair wall.
+Ganahl #565458,1ST FLOOR,15,12,3 X 6,10,,#2 & BTR DF S4S,180,BF,M,915.00,164.70,stud_long,M,3x6x10 x12 = 3x studs at adjoining panel edges of high-capacity shear walls (S-0 schedule).
+Ganahl #565458,1ST FLOOR,16,6,3 X 6,12,,#2 & BTR DF S4S,108,BF,M,866.00,93.53,stud_long,L,3x6x12 x6 3x shear studs at taller walls.
+Ganahl #565458,1ST FLOOR,17,2,3 X 6,14,,#2 & BTR DF S4S,42,BF,M,866.00,36.37,stud_long,L,3x6x14 x2 3x shear studs.
+Ganahl #565458,1ST FLOOR,18,2,3 X 6,20,,#2 & BTR DF S4S,60,BF,M,915.00,54.90,stud_long,L,3x6x20 x2 3x shear studs at tall wall.
+Ganahl #565458,1ST FLOOR,19,20,2 X 6,10,,#2 & BTR DF S4S,200,BF,M,700.00,140.00,stud_long,L,2x6x10 x20 additional studs/blocking (estimator extra).
+Ganahl #565458,1ST FLOOR,20,1,4 X 6,14,,#2 & BTR DF S4S,28,BF,M,884.00,24.75,header,M,4x6x14: gang-cut 4x6 headers for <=3' openings ('6X4' per header schedule S-2).
+Ganahl #565458,1ST FLOOR,21,2,4 X 6,16,,#2 & BTR DF S4S,64,BF,M,884.00,56.58,header,M,4x6x16 x2: gang-cut small headers.
+Ganahl #565458,1ST FLOOR,22,2,6 X 6,14,,#1 & BTR DF S4S,84,BF,M,1494.00,125.50,header,M,"6x6x14 x2: headers for 3'-5' openings in 2x6 walls (S-2 HDR 3'-1"",3'-1"",3'-2""; schedule: 3-2x6 OR 6x6)."
+Ganahl #565458,1ST FLOOR,23,1,6 X 8,14,,#1 & BTR DF S4S,56,BF,M,1494.00,83.66,header,H,"6x8x14: 6x8 headers for 5'-8' openings (S-2 HDR 6'-1"",5'-2"",6'-5"",6'-5"",6'-3"" = 30.3' + bearing; lines 23/27/40 = 42 LF)."
+Ganahl #565458,1ST FLOOR,24,1,6 X 10,10,,#1 & BTR DF S4S,50,BF,M,1494.00,74.70,header,H,"6x10x10: '6X10 HDR' over B-line top wall opening, measured 6'-4"" (S-2) -> rounded to 10' stock."
+Ganahl #565458,1ST FLOOR,25,1,6 X 10,14,,#1 & BTR DF S4S,70,BF,M,1494.00,104.58,header,H,"6x10x14: '6X10 HDR' on grid-B wall, measured 14'-0.7"" (S-2)."
+Ganahl #565458,1ST FLOOR,26,1,6 X 12,12,,#1 & BTR DF S4S,72,BF,M,1494.00,107.57,header,H,"6x12x12: the single >8' generic HDR (9'-0"" opening on S-2; schedule says 'over 8'-0"" see plan') -> 6x12x12."
+Ganahl #565458,1ST FLOOR,27,1,6 X 8,14,,#1 & BTR DF S4S,56,BF,M,1494.00,83.66,beam_sawn,H,"6x8x14: two '6X8 BM.' on S-2 (6'-5"" + 4'-4"" = 10.75') cut from one 14'."
+Ganahl #565458,1ST FLOOR,28,1,3 1/2x11 1/4,7,,PARALLAM 2.2E,28,BF,L,16.19,113.33,beam_engineered,L,PSL 3.5x11.25x7: no matching 3.5x member on S-2/S-3 found; possibly garage HDR or a short flush beam - UNMATCHED.
+Ganahl #565458,1ST FLOOR,29,1,3 1/2x11 1/4,16,,PARALLAM 2.2E,64,BF,L,16.19,259.04,beam_engineered,H,"PSL 3.5x11.25x16 = '3.5X11.25 PSL HDR' grid-A wall S-2, measured 14'-11"" -> 16'."
+Ganahl #565458,1ST FLOOR,30,1,5 1/4x11 1/4,9,,PARALLAM 2.2E,54,BF,L,24.94,224.46,beam_engineered,H,"PSL 5.25x11.25x9 = '5.25x11.25 Parallam FLUSH BM.' S-2 between C.2-D, measured 8'-7"" -> 9'."
+Ganahl #565458,1ST FLOOR,31,3,5 1/4x11 1/4,16,,PARALLAM 2.2E,288,BF,L,24.94,1197.12,beam_engineered,H,"PSL 5.25x11.25x16 x3 = S-2 flush beams measured 15'-6"" (horiz.), 15'-6"" (vert. grid A.5), 14'-7.5"" (grid D) -> 16' each."
+Ganahl #565458,1ST FLOOR,32,1,5 1/4x11 1/4,20,,PARALLAM 2.2E,120,BF,L,24.94,498.80,beam_engineered,M,"PSL 5.25x11.25x20 = either '5.25x11.25 FLUSH CLG. BM.' (18'-6"") or garage '5.25X11.25 PSL HDR.' (19'-3""); plan has both, order has one 20'."
+Ganahl #565458,1ST FLOOR,33,1,5 1/4x11 1/4,22,,PARALLAM 2.2E,132,BF,L,24.94,548.68,beam_engineered,H,"PSL 5.25x11.25x22 = '5.25X11.25 PSL HDR.' right exterior wall S-2, measured 20'-6"" -> 22'."
+Ganahl #565458,1ST FLOOR,34,1,7 X 16,28,,PARALLAM 2.2E,261,BF,L,49.37,1382.36,beam_engineered,H,"PSL 7x16x28 = '7X16 PSL RDG. BM.' S-2 vaulted area, measured 27'-3"" -> 28'."
+Ganahl #565458,1ST FLOOR,34.1,1,4 X 4,10,,#2 & BTR DF S4S,13,BF,M,866.00,11.55,post,M,4x4x10 single post (legend '4x4 post U.N.O.').
+Ganahl #565458,1ST FLOOR,35,34,4 X 6,10,,#1 & BTR DF S4S,680,BF,M,939.00,638.52,post,H,4x6x10 #1 x34 = full-height hold-down posts: S-1 HDU2 x21-22 + HDU4 x8 = ~30 + spares.
+Ganahl #565458,1ST FLOOR,36,1,4 X 6,12,,#1 & BTR DF S4S,24,BF,M,933.00,22.39,header,L,4x6x12 header stock.
+Ganahl #565458,1ST FLOOR,37,1,4 X 6,14,,#1 & BTR DF S4S,28,BF,M,933.00,26.12,header,L,4x6x14 header stock.
+Ganahl #565458,1ST FLOOR,38,4,4 X 6,08,,#1 & BTR DF S4S,64,BF,M,939.00,60.10,post,L,4x6x8 x4 short posts / header stock.
+Ganahl #565458,1ST FLOOR,39,6,6 X 6,10,,#1 & BTR DF S4S,180,BF,M,1494.00,268.92,post,H,"6x6x10 x6 = posts for HDU11 (x4, star symbol S-1) + HDU8 (x2, diamond S-1), which need 6x/heavier posts."
+Ganahl #565458,1ST FLOOR,40,1,6 X 8,14,,#1 & BTR DF S4S,56,BF,M,1494.00,83.66,header,H,6x8x14 (see ln 23).
+Ganahl #565458,1ST FLOOR,41,1,6 X 6,16,,#1 & BTR DF S4S,48,BF,M,1494.00,71.71,post,L,"6x6x16: posts under PSL beam ends (6x6 per hanger legend for 5.25x members), cut to length."
+Ganahl #565458,1ST FLOOR,42,12,2 X 12,12,,#2 & BTR DF S4S,288,BF,M,872.00,251.14,floor_joist,H,"2nd-floor 2x12 FJ @16"" (S-2 legend 3). Gray floor area ~842 sf; region 22.3'x22' split at C.2 -> 12-14' joists."
+Ganahl #565458,1ST FLOOR,43,26,2 X 12,14,,#2 & BTR DF S4S,728,BF,M,915.00,666.12,floor_joist,H,2x12x14 x26 FJ (see ln 42).
+Ganahl #565458,1ST FLOOR,44,4,2 X 12,16,,#2 & BTR DF S4S,128,BF,M,945.00,120.96,floor_joist,M,2x12x16 FJ.
+Ganahl #565458,1ST FLOOR,45,5,2 X 12,18,,#2 & BTR DF S4S,180,BF,M,890.00,160.20,floor_joist,M,2x12x18 FJ.
+Ganahl #565458,1ST FLOOR,46,8,2 X 12,24,,#2 & BTR DF S4S,384,BF,M,1287.00,494.21,floor_joist,M,2x12x24 x8: DBL F.J. under walls / long spans (S-2 '(N) DBL. F.J.' x5).
+Ganahl #565458,1ST FLOOR,47,8,2 X 12,16,,#2 & BTR DF S4S,256,BF,M,945.00,241.92,floor_joist,M,2x12x16 x8 FJ / rim.
+Ganahl #565458,1ST FLOOR,48,3,2 X 12,20,,#2 & BTR DF S4S,120,BF,M,1043.00,125.16,floor_joist,M,2x12x20 FJ / rim.
+Ganahl #565458,1ST FLOOR,49,6,2 X 8,12,,#2 & BTR DF S4S,96,BF,M,622.00,59.71,header,L,2x8 built-up headers (schedule allows 3-2x8) or stair/blocking - unclear.
+Ganahl #565458,1ST FLOOR,50,6,2 X 8,14,,#2 & BTR DF S4S,112,BF,M,609.00,68.21,header,L,2x8 (see 49).
+Ganahl #565458,1ST FLOOR,51,8,2 X 8,14,,#2 & BTR DF S4S,149,BF,M,609.00,90.95,header,L,2x8 (see 49).
+Ganahl #565458,1ST FLOOR,52,4,2 X 14,24,,#1 & BTR DF S4S,224,BF,M,2299.00,514.99,floor_joist,L,"2x14x24 #1 x4: deep members, likely stair stringers/long-span joists - not labeled on plan."
+Ganahl #565458,1ST FLOOR,53,5,4 X 8 X 23/32,,,T&G PLY UL/STURDI 24/OC,160,SF,S,1157.00,185.12,sheathing_floor,H,"23/32 T&G subfloor; S-2 'FLOOR SHEATHING 3/4"" T&G'. 5+33+1 = 39 sheets vs ~842-1078 sf 2F area (+15-45% waste)."
+Ganahl #565458,1ST FLOOR,54,33,4 X 8 X 23/32,,,CD STR 1 T&G PLY 48/24 EXP1,1056,SF,S,1084.00,1144.70,sheathing_floor,H,see 53.
+Ganahl #565458,1ST FLOOR,55,30,4 X 8 X 15/32,,,CD STR 1 5-PLY 32/16 EXP 1,960,SF,S,819.00,786.24,sheathing_wall,M,"15/32 4x8 x30 = interior shear walls 1F (S-1/S-2 L= walls ~73 LF x 10', some both sides)."
+Ganahl #565458,1ST FLOOR,56,50,4 X 10 15/32,,,CD STR 1 4-PLY 32/16 (TEN),2000,SF,S,855.00,1710.00,sheathing_wall,H,15/32 4x10 x50 = exterior 1F walls: perimeter ~196-200 LF x 10' = 2000 sf = 50 sheets EXACT.
+Ganahl #565458,1ST FLOOR,57,1,4 X 8 X 23/32,,,PLYWOOD SHEATHING 48/24,32,SF,S,1000.00,32.00,sheathing_floor,L,1 sheet 23/32 misc.
+Ganahl #565458,1ST FLOOR,58,22,2 X 10,28,,#2 & BTR DF S4S,1027,BF,M,2104.00,2160.15,rafter,H,"2x10x28 x22 = 1-story vaulted roof rafters (S-2 legend 1, 2x10 @16) from 7x16 ridge (y=1101) to wall ~25.4' run + slope -> 28'; ridge 27.3' long / 1.33 = 21.5 -> 22."
+Ganahl #565458,1ST FLOOR,59,2,2 X 6,14,,#2 & BTR DF S4S,28,BF,M,688.00,19.26,blocking,L,misc 2x6
+Ganahl #565458,1ST FLOOR,60,10,2 X 4,12,,STD & BTR DF S4S,80,BF,M,679.00,54.32,blocking,L,misc 2x4 (backing/blocking)
+Ganahl #565458,1ST FLOOR,61,6,2 X 4,16,,STD & BTR DF S4S,64,BF,M,801.00,51.27,blocking,L,misc 2x4
+Ganahl #565458,1ST FLOOR,62,8,2 X 4,20,,STD & BTR DF S4S,107,BF,M,801.00,85.44,blocking,L,misc 2x4
+Ganahl #565458,1ST FLOOR,63,22,2 X 6,16,,#2 & BTR DF S4S,352,BF,M,871.00,306.59,blocking,L,2x6x16 x22: blocking/ledgers/backing (not traceable).
+Ganahl #565458,1ST FLOOR,64,6,2 X 6,20,,#2 & BTR DF S4S,120,BF,M,859.00,103.08,blocking,L,2x6x20 misc
+Ganahl #565458,1ST FLOOR,65,4,2 X 4,14,,STD & BTR DF S4S,37,BF,M,679.00,25.35,blocking,L,misc 2x4
+Ganahl #565458,2ND FLOOR,66,,2 X 4,626,626,STD & BTR DF S4S 60% 16'+,417,BF,M,667.00,278.38,wall_plate,M,2F 2x4 plates 626 LF ~ 3.5-4x LF of 2F 2x4 walls (S-3 wall lines ~388 LF total incl. 2x6).
+Ganahl #565458,2ND FLOOR,67,,2 X 6,720,720,#2 & BTR DF S4S 60% 16'+,720,BF,M,718.00,516.96,wall_plate,M,2F 2x6 plates 720 LF (exterior 2F walls ~127 LF perimeter + 2x6 plumbing walls) x ~3-4.
+Ganahl #565458,2ND FLOOR,68,,3 X 6,24,24,#2 & BTR DF S4S,36,BF,M,884.00,31.82,sill_plate,M,3x6 24 LF: 3x sill under 2F shear walls (on wood floor).
+Ganahl #565458,2ND FLOOR,69,96,2 X 4-92 1/4,08,,#2 DF S4S,512,BF,M,550.00,281.61,stud_precut,M,2x4 precut 92-1/4 (8' plate ht) x96 for 2F 2x4 walls.
+Ganahl #565458,2ND FLOOR,70,24,2 X 4,10,,STD & BTR DF S4S,160,BF,M,637.00,101.93,stud_long,M,2x4x10 trimmers/kings.
+Ganahl #565458,2ND FLOOR,71,16,2 X 4,12,,STD & BTR DF S4S,128,BF,M,679.00,86.92,stud_long,M,2x4x12 tall studs.
+Ganahl #565458,2ND FLOOR,72,152,2 X 6-92 1/4,08,,#2 DF S4S,1216,BF,M,526.00,639.62,stud_precut,M,2x6 precut 92-1/4 x152 for 2F 2x6 walls.
+Ganahl #565458,2ND FLOOR,73,12,2 X 6,10,,#2 & BTR DF S4S,120,BF,M,700.00,84.00,stud_long,M,2x6x10.
+Ganahl #565458,2ND FLOOR,74,4,3 X 6,08,,#2 & BTR DF S4S,48,BF,M,835.00,40.08,stud_long,M,3x6x8 x4 3x shear studs 2F.
+Ganahl #565458,2ND FLOOR,75,1,4 X 6,12,,#2 & BTR DF S4S,24,BF,M,884.00,21.22,header,M,"4x6 header stock (S-3 HDRs: 2'-0"",2'-0"",3'-0"",2'-7"",2'-7"",2'-1"",2'-10"",2'-6"",3'-1"" x3 ...)."
+Ganahl #565458,2ND FLOOR,76,2,4 X 6,14,,#2 & BTR DF S4S,56,BF,M,884.00,49.50,header,M,4x6x14 header stock (gang-cut).
+Ganahl #565458,2ND FLOOR,77,2,4 X 6,16,,#2 & BTR DF S4S,64,BF,M,884.00,56.58,header,M,4x6x16 header stock.
+Ganahl #565458,2ND FLOOR,78,1,4 X 10,08,,#2 & BTR DF S4S,27,BF,M,888.00,23.68,header,H,"4x10x8 = '4X10 HDR' S-3, measured 6'-7"" -> 8'."
+Ganahl #565458,2ND FLOOR,79,1,4 X 12,12,,#1 & BTR DF S4S,48,BF,M,927.00,44.50,beam_sawn,H,"4x12x12 = two '4X12 BM.' S-3 measured 3'-11"" + 6'-1"" = 10' -> one 12'."
+Ganahl #565458,2ND FLOOR,80,1,6 X 6,08,,#1 & BTR DF S4S,24,BF,M,1494.00,35.86,post,L,"6x6x8 post (2F, under 3.5 PSL ridge?)."
+Ganahl #565458,2ND FLOOR,81,1,6 X 10,10,,#1 & BTR DF S4S,50,BF,M,1494.00,74.70,header,M,"6x10x10: third '6X10 HDR' on S-2 (6'-2"") -> listed in 2F section."
+Ganahl #565458,2ND FLOOR,82,1,3 1/2x11 1/4,10,,PARALLAM 2.2E,40,BF,L,16.19,161.90,beam_engineered,H,"PSL 3.5x11.25x10 = '3.5X11.25 PSL HDR.' S-3 grid A.5, measured 9'-5"" -> 10'."
+Ganahl #565458,2ND FLOOR,83,1,3 1/2x11 1/4,17,,PARALLAM 2.2E,68,BF,L,16.19,275.23,beam_engineered,H,"PSL 3.5x11.25x17 = '3.5X11.25 PSL RDG. BM.' S-3, measured 15'-8.5"" -> 17' (PSL sold in 1' increments)."
+Ganahl #565458,2ND FLOOR,84,1,4 X 4,4,,#2 & BTR DF S4S,5,BF,M,866.00,4.62,post,L,4x4x4 short post/block.
+Ganahl #565458,2ND FLOOR,85,5,BF MILLING,,,"CTL 72""+ IN LENGTH",,,H,13.75,0.69,misc/tools,H,milling charge (cut-to-length).
+Ganahl #565458,2ND FLOOR,86,6,4 X 4,08,,#2 & BTR DF S4S,64,BF,M,866.00,55.43,post,M,4x4x8 x6 posts 2F (legend 4x4 post UNO).
+Ganahl #565458,2ND FLOOR,87,17,4 X 6,08,,#2 & BTR DF S4S,272,BF,M,884.00,240.45,post,H,4x6x8 x17 = 2F shear-wall end posts at MST48/MST60 strap locations (S-2: ~16 MST48 triangles).
+Ganahl #565458,2ND FLOOR,88,2,4 X 6,10,,#2 & BTR DF S4S,40,BF,M,884.00,35.36,post,M,4x6x10 x2 posts.
+Ganahl #565458,2ND FLOOR,89,1,4 X 6,18,,#2 & BTR DF S4S,36,BF,M,884.00,31.82,header,L,4x6x18 header stock.
+Ganahl #565458,2ND FLOOR,90,28,2 X 10,14,,#2 & BTR DF S4S,653,BF,M,927.00,605.65,ceiling_joist,M,"2x10x14 x28 = 2F ceiling joists (S-3 legend 2, 2x10 @16) ~ 11-13' spans."
+Ganahl #565458,2ND FLOOR,91,9,2 X 10,24,,#2 & BTR DF S4S,360,BF,M,945.00,340.21,ceiling_joist,M,2x10x24 x9 ceiling joists full-width (2F ~23.3' wide).
+Ganahl #565458,2ND FLOOR,92,4,2 X 10,16,,#2 & BTR DF S4S,107,BF,M,939.00,100.16,ceiling_joist,M,2x10x16 x4.
+Ganahl #565458,2ND FLOOR,93,2,2 X 6,12,,#2 & BTR DF S4S,24,BF,M,651.00,15.62,blocking,L,misc
+Ganahl #565458,2ND FLOOR,94,2,2 X 6,14,,#2 & BTR DF S4S,28,BF,M,688.00,19.26,blocking,L,misc
+Ganahl #565458,2ND FLOOR,95,8,2 X 4,12,,STD & BTR DF S4S,64,BF,M,679.00,43.46,blocking,L,misc
+Ganahl #565458,2ND FLOOR,96,14,2 X 4,16,,STD & BTR DF S4S,149,BF,M,801.00,119.62,blocking,L,misc
+Ganahl #565458,2ND FLOOR,97,32,4 X 8 X 15/32,,,CD STR 1 5-PLY 32/16 EXP 1,1024,SF,S,819.00,838.66,sheathing_wall,H,15/32 4x8 x32 = 2F exterior walls: perimeter ~23.3'x40' = 127 LF x 8' = 1013 sf = 32 sheets EXACT.
+Ganahl #565458,2ND FLOOR,98,2,4 X 10 15/32,,,CD STR 1 4-PLY 32/16 (TEN),80,SF,S,855.00,68.40,sheathing_wall,M,4x10 x2 at taller 2F walls.
+Ganahl #565458,2ND FLOOR,99,4,4 X 8 X 23/32,,,PLYWOOD SHEATHING 48/24,128,SF,S,1000.00,128.00,sheathing_floor,L,23/32 x4 misc/landing.
+Ganahl #565458,ROOF,100,2,2 X 12,16,,#2 & BTR DF S4S,64,BF,M,945.00,60.48,ridge_hip,H,2x12 hips: S-3 '2X12 HIP' x4 (main roof hip) + S-2 '2X12 RDG. BRD' x2 (lower roofs).
+Ganahl #565458,ROOF,101,2,2 X 12,18,,#2 & BTR DF S4S,72,BF,M,890.00,64.08,ridge_hip,H,2x12x18 hips/ridges.
+Ganahl #565458,ROOF,102,4,2 X 12,20,,#2 & BTR DF S4S,160,BF,M,1043.00,166.88,ridge_hip,H,2x12x20 hips/ridges.
+Ganahl #565458,ROOF,103,4,2 X 12,20,,#2 & BTR DF S4S,160,BF,M,1043.00,166.88,ridge_hip,H,2x12x20 hips/ridges (dup line).
+Ganahl #565458,ROOF,104,28,2 X 10,10,,#2 & BTR DF S4S,467,BF,M,640.00,298.67,rafter,M,2x10 rafters @16 (S-3 legend 1; jack rafters at hips are short -> 10/12').
+Ganahl #565458,ROOF,105,16,2 X 10,12,,#2 & BTR DF S4S,320,BF,M,799.00,255.69,rafter,M,2x10x12 jacks.
+Ganahl #565458,ROOF,106,88,2 X 10,14,,#2 & BTR DF S4S,2053,BF,M,927.00,1903.48,rafter,H,"2x10x14 x88 common rafters main hip roof + lower roof (S-2/S-3 legend 1, 2x10 @16)."
+Ganahl #565458,ROOF,107,68,2 X 10,16,,#2 & BTR DF S4S,1813,BF,M,939.00,1702.75,rafter,H,2x10x16 x68 common rafters.
+Ganahl #565458,ROOF,108,,2 X 10,242,242,#2 & BTR DF S4S,403,BF,M,860.00,346.87,rafter,M,2x10 242 LF random = jack rafters / hip-cut waste.
+Ganahl #565458,ROOF,109,10,2 X 6,08,,#2 & BTR DF S4S,80,BF,M,566.00,45.28,blocking,M,2x6 eave/frieze blocking.
+Ganahl #565458,ROOF,110,,2 X 6,160,160,#2 & BTR DF S4S 60% 16'+,160,BF,M,718.00,114.88,blocking,M,2x6 160 LF random: rafter ties/frieze blocking.
+Ganahl #565458,ROOF,111,16,2 X 6,08,,#2 & BTR DF S4S,128,BF,M,566.00,72.45,blocking,M,2x6x8 blocking.
+Ganahl #565458,ROOF,112,8,2 X 6,10,,#2 & BTR DF S4S,80,BF,M,700.00,56.00,blocking,M,2x6x10 blocking.
+Ganahl #565458,ROOF,113,10,2 X 4,08,,STD & BTR DF S4S,53,BF,M,533.00,28.43,blocking,H,"2x4 cripples: S-3 legend 1 'support on 2x4 cripple studs on the double ceiling joists @32"" o.c.'"
+Ganahl #565458,ROOF,114,6,2 X 4,10,,STD & BTR DF S4S,40,BF,M,637.00,25.48,blocking,H,2x4 cripples (see 113).
+Ganahl #565458,ROOF,115,10,2 X 4,12,,STD & BTR DF S4S,80,BF,M,679.00,54.32,blocking,H,2x4 cripples.
+Ganahl #565458,ROOF,116,4,2 X 4,16,,STD & BTR DF S4S,43,BF,M,801.00,34.18,blocking,H,2x4 struts/braces.
+Ganahl #565458,ROOF,117,10,2 X 4,16,,STD & BTR DF S4S,107,BF,M,801.00,85.44,blocking,H,2x4 struts.
+Ganahl #565458,ROOF,118,6,2 X 4,20,,STD & BTR DF S4S,80,BF,M,801.00,64.08,blocking,H,2x4 purlin braces.
+Ganahl #565458,ROOF,119,6,1 X 6,16,,STD & BTR DF/HF S4S/S1S2E,48,BF,M,1051.00,50.45,fascia/trim,M,1x6 trim.
+Ganahl #565458,ROOF,120,6,2 X 6,22,,#2 & BTR DF S4S,132,BF,M,970.00,128.04,rafter,L,2x6x22 barge/outlookers - not on plan.
+Ganahl #565458,ROOF,121,,1-7/16X 7-1/4,348,348,WINDSOR ONE 2 X 8 S1S2E,464,BF,L,6.07,2112.36,fascia/trim,H,Windsor One 2x8 fascia 348 LF = roof eave/rake perimeter (main ~200 + upper ~130).
+Ganahl #565458,ROOF,122,52,"11/16""X7-1/2""",16,,1X8 W/ONE+ FJ PRMD T&G VJT,555,BF,E,44.95,2337.40,fascia/trim,M,"1x8 T&G V-joint exposed eave soffit boards x52 = eave length x overhang / board coverage (architectural, not on S-sheets)."
+Ganahl #565458,ROOF,123,,,,,"WOT&G8.16 PROTECTED, PRIME ENDS W/WEC-4 OR WEC-12",,,,,,misc/tools,H,note line
+Ganahl #565458,ROOF,124,106,4 X 8 X 15/32,,,3 OR 4 PLY RATED 32/16,3392,SF,S,651.00,2208.19,sheathing_roof,H,"15/32 roof sheathing x106 = 3392 sf: roof footprint ~2600 sf incl. overhangs x slope factor + ~15% waste (S-3 'ROOF SHEATHING 1/2"" CDX')."
+Ganahl #565458,ROOF,125,2,2 X 6,18,,#2 & BTR DF S4S,36,BF,M,767.00,27.61,rafter,L,2x6x18 misc.
+Ganahl #565458,HARDYFRAMES,126,2,"21"" X 10'",,,HFX2110 HARDYFRAME PN-1-1/8,,,E,851.30,1702.60,shear_panel_proprietary,H,HFX2110 x2 = S-1/S-2 'HFX-21x10' x2 EXACT.
+Ganahl #565458,HARDYFRAMES,127,2,"24"" X 8'",,,HFX2408 HARDYFRAME PN1-1/8,,,E,717.69,1435.38,shear_panel_proprietary,H,HFX2408 x2 = 'HFX-24x8' x2 EXACT.
+Ganahl #565458,HARDYFRAMES,128,3,"24"" X 10'",,,HFX2410 HARDYFRAME PN1-1/8,,,E,806.17,2418.51,shear_panel_proprietary,H,HFX2410 x3 = 'HFX-24x10' x3 EXACT.
+Ganahl #565458,DETACHED GARAGED,129,,2 X 6,72,72,#2 BTR DF BORATE TRTD .17,72,BF,M,933.00,67.18,sill_plate,H,"Garage PT sill 72 LF = garage perimeter (19'-9"" x 20'-0"" = 79.5 LF) less door opening."
+Ganahl #565458,DETACHED GARAGED,130,,,,,INTERIOR USE ONLY,,,,,,misc/tools,H,note line
+Ganahl #565458,DETACHED GARAGED,131,,2 X 6,300,300,#2 & BTR DF S4S 60% 16'+,300,BF,M,718.00,215.40,wall_plate,H,Garage plates 300 LF ~ 3.8 x 79.5 LF perimeter.
+Ganahl #565458,DETACHED GARAGED,132,32,2 X 6-116 1/4,10,,#2 DF S4S,320,BF,M,728.00,232.96,stud_precut,H,Garage studs: 32 precut + 12/24/12 long = 80 studs for ~80 LF wall (1 stud/LF).
+Ganahl #565458,DETACHED GARAGED,133,12,2 X 6,10,,#2 & BTR DF S4S,120,BF,M,700.00,84.00,stud_long,M,garage studs
+Ganahl #565458,DETACHED GARAGED,134,24,2 X 6,12,,#2 & BTR DF S4S,288,BF,M,651.00,187.49,stud_long,M,garage gable/tall studs
+Ganahl #565458,DETACHED GARAGED,135,12,2 X 6,14,,#2 & BTR DF S4S,168,BF,M,688.00,115.58,stud_long,M,garage gable studs
+Ganahl #565458,DETACHED GARAGED,136,1,4 X 6,6,,#2 & BTR DF S4S,12,BF,M,884.00,10.61,header,M,"4x6x6 garage header (S-2 garage HDR 6'-4"")."
+Ganahl #565458,DETACHED GARAGED,137,12,BF MILLING,,,"CTL 72""+ IN LENGTH",,,H,13.75,1.65,misc/tools,H,milling charge
+Ganahl #565458,DETACHED GARAGED,138,4,4 X 6,10,,#2 & BTR DF S4S,80,BF,M,884.00,70.72,post,M,4x6x10 x4 garage HD/shear posts.
+Ganahl #565458,DETACHED GARAGED,139,2,4 X 6,12,,#2 & BTR DF S4S,48,BF,M,884.00,42.43,header,L,4x6x12 garage headers.
+Ganahl #565458,DETACHED GARAGED,140,32,2 X 10,20,,#2 & BTR DF S4S,1067,BF,M,902.00,962.15,ceiling_joist,H,2x10x20 x32 = garage '2-2x10 ceiling joists @16' (S-2 legend 2): ~20' wide / 1.33 + 1 = 16 rows x 2 (doubled) = 32 EXACT.
+Ganahl #565458,DETACHED GARAGED,141,1,2 X 6,20,,#2 & BTR DF S4S,20,BF,M,859.00,17.18,blocking,L,misc
+Ganahl #565458,DETACHED GARAGED,142,4,2 X 6,16,,#2 & BTR DF S4S,64,BF,M,871.00,55.74,blocking,L,misc
+Ganahl #565458,DETACHED GARAGED,143,6,2 X 6,22,,#2 & BTR DF S4S,132,BF,M,970.00,128.04,blocking,L,2x6x22 misc
+Ganahl #565458,DETACHED GARAGED,144,18,4 X 8 X 15/32,,,CD STR 1 5-PLY 32/16 EXP 1,576,SF,S,819.00,471.74,sheathing_wall,M,garage wall sheathing: ~80 LF x 9-10' ~ 25 sheets (18 4x8 + 7 4x10).
+Ganahl #565458,DETACHED GARAGED,145,7,4 X 10 15/32,,,CD STR 1 4-PLY 32/16 (TEN),280,SF,S,855.00,239.40,sheathing_wall,M,see 144.
+Ganahl #565458,DETACHED GARAGED ROOF,146,1,2 X 12,24,,#2 & BTR DF S4S,48,BF,M,1287.00,61.78,ridge_hip,H,"Garage '2X12 RDG. BRD' (S-2 garage, ~20' + overhangs) -> 24'."
+Ganahl #565458,DETACHED GARAGED ROOF,147,33,2 X 10,14,,#2 & BTR DF S4S,770,BF,M,927.00,713.80,rafter,H,Garage 2x10 rafters @16 x33: 2 sides x (19.75'/1.33 + 1 = 16) = 32 + 1; run 10' + slope + overhang -> 14'.
+Ganahl #565458,DETACHED GARAGED ROOF,148,,2 X 10,42,42,#2 & BTR DF S4S,70,BF,M,860.00,60.20,rafter,M,2x10 42 LF random (hips/jacks).
+Ganahl #565458,DETACHED GARAGED ROOF,149,4,2 X 6,08,,#2 & BTR DF S4S,32,BF,M,566.00,18.11,blocking,M,garage eave blocking
+Ganahl #565458,DETACHED GARAGED ROOF,150,4,2 X 6,12,,#2 & BTR DF S4S,48,BF,M,651.00,31.25,blocking,M,garage blocking
+Ganahl #565458,DETACHED GARAGED ROOF,151,8,2 X 4,16,,STD & BTR DF S4S,85,BF,M,801.00,68.36,blocking,H,2x4 cripples on DBL CJ (legend 1 note).
+Ganahl #565458,DETACHED GARAGED ROOF,152,6,2 X 4,14,,STD & BTR DF S4S,56,BF,M,679.00,38.03,blocking,H,2x4 cripples.
+Ganahl #565458,DETACHED GARAGED ROOF,153,4,2 X 4,10,,STD & BTR DF S4S,27,BF,M,637.00,16.99,blocking,H,2x4 cripples.
+Ganahl #565458,DETACHED GARAGED ROOF,154,,1-7/16X 5-1/2,116,116,WINDSOR ONE 2 X 6 S1S2E,116,BF,L,4.49,520.84,fascia/trim,H,Windsor One 2x6 fascia 116 LF = garage eave/rake perimeter (~2 x (22+24) + extra).
+Ganahl #565458,DETACHED GARAGED ROOF,155,31,"11/16""X7-1/2""",16,,1X8 W/ONE+ FJ PRMD T&G VJT,331,BF,E,44.95,1393.45,fascia/trim,M,1x8 T&G soffit boards x31.
+Ganahl #565458,DETACHED GARAGED ROOF,156,20,4 X 8 X 15/32,,,3 OR 4 PLY RATED 32/16,640,SF,S,651.00,416.64,sheathing_roof,H,garage roof 20 sheets = 640 sf: ~22'x23' footprint (506 sf) x slope ~1.1 + waste.
+Ganahl #565458,DETACHED GARAGED HARDYFRAME,157,2,"12"" X 8'",,,HFX1208 HARDYFRAME PN-1-1/8,,,E,475.59,951.18,shear_panel_proprietary,H,HFX1208 x2 = garage 'HFX-12x8' x2 on S-1/S-2 EXACT.

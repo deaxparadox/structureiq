@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     register_secret: str = ""
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 480
+    # New takeoff engine (app/takeoff): full Ganahl-style order. False = legacy pipeline.
+    takeoff_engine: bool = True
+    takeoff_model: str = "gemini-4-carbon"
 
 
 settings = Settings()
