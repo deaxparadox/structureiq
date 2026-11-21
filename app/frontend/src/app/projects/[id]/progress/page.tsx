@@ -29,7 +29,7 @@ export default function ProgressPage() {
       <main className="max-w-2xl mx-auto px-4 py-10">
         <h2 className="text-2xl font-semibold text-white mb-2">Processing your plans…</h2>
         <p className="text-gray-400 text-sm mb-8">
-          Our AI is analysing your PDF. This usually takes 1–3 minutes. You can leave this page — the results will be saved.
+          Our AI is analysing your plans. A full takeoff usually takes 20–30 minutes. You can leave this page — the results will be saved.
         </p>
 
         <ProgressFeed projectId={id} />
