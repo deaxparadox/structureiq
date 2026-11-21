@@ -7,13 +7,16 @@ raw_json shape (engine == "takeoff_v2"):
   "settings": ProjectSettings,
   "order": [Line...],            # Ganahl-format order lines, sorted by section
   "facts": [Fact...],            # evidence behind every line (page, quote, method)
+  "settings_original": ProjectSettings,  # what the AI assumed (settings = effective, after corrections)
+  "overrides": Overrides, "override_notes": [str],  # estimator corrections (Adjust assumptions)
+  "assumptions": {...},          # per-level plate height / stud sizes, roof pitch -> the adjust panel
+  "warnings": [str],             # NOT ORDERED / verify messages from the rules
   "summary": str, "stats": {...},
   "dwg": {...} | absent          # exact DWG hold-down counts, when a DWG was uploaded
 }
 """
 from __future__ import annotations
 
-import dataclasses
 import logging
 import shutil
 import traceback
@@ -26,7 +29,7 @@ from sqlalchemy import create_engine
 from app.pipeline import job_db
 
 from .agent import DEFAULT_MODEL, run_takeoff
-from .rules import build_order
+from .overrides import recompute
 from .tools import ToolBox
 
 log = logging.getLogger(__name__)
@@ -66,19 +69,18 @@ def run_takeoff_job(pdf_path: str, openai_api_key: str, model: str = DEFAULT_MOD
     key = google_api_key if model.startswith("gemini") else openai_api_key
     stats = run_takeoff(box, model=model, api_key=key, on_event=ev,
                         project_hint=f"Project: {project_name}" if project_name else "")
-    warnings: list[str] = []
-    lines = build_order(box.facts, box.settings, warnings)
-    return {
+    result = {
         "engine": "takeoff_v2",
         "model": model,
         "project": {"name": box.settings.name or project_name, "address": box.settings.address},
         "settings": box.settings.model_dump(),
-        "order": [dataclasses.asdict(l) for l in lines],
         "facts": [f.model_dump() for f in box.facts],
-        "warnings": warnings,
         "summary": box.finished,
         "stats": {k: v for k, v in stats.__dict__.items() if k != "trace"},
     }
+    # same code path as the estimator's 'Adjust assumptions' recompute: order, warnings,
+    # settings_original, overrides (none yet) and the assumptions panel data
+    return recompute(result)
 
 
 def takeoff_worker(project_id: str, pdf_path: str, db_sync_url: str, openai_api_key: str,

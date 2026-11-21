@@ -173,3 +173,62 @@ async def test_get_project_not_found(client: AsyncClient, auth_headers):
 async def test_requires_auth(client: AsyncClient):
     r = await client.get("/api/projects")
     assert r.status_code in (401, 403)
+
+
+async def _done_project(db_session, raw, report_pdf_path=None, name="508 Via"):
+    from sqlalchemy import select
+
+    from app.models import AnalysisResult, Project, User
+
+    user = (await db_session.execute(select(User).where(User.username == "melvin"))).scalar_one()
+    p = Project(user_id=user.id, name=name, status="done")
+    db_session.add(p)
+    await db_session.flush()
+    db_session.add(AnalysisResult(project_id=p.id, raw_json=raw, report_pdf_path=report_pdf_path))
+    await db_session.commit()
+    return p
+
+
+def _takeoff_raw():
+    from app.takeoff.schema import Fact, ProjectSettings
+
+    wall = Fact(kind="wall", level="2ND FLOOR", size="2x6", lf=100, height_ft=9, exterior=True,
+                page=1, method="measured", evidence="test", confidence=0.9)
+    return {"engine": "takeoff_v2", "facts": [wall.model_dump()], "order": [],
+            "settings": ProjectSettings(levels=["2ND FLOOR"], plate_height_ft={"2ND FLOOR": 9}).model_dump()}
+
+
+@pytest.mark.asyncio
+async def test_recompute_rebuilds_the_order_from_saved_facts(client: AsyncClient, auth_headers, db_session, tmp_path):
+    old_pdf = tmp_path / "old_order.pdf"
+    old_pdf.write_bytes(b"%PDF-1.4 stale")
+    p = await _done_project(db_session, _takeoff_raw(), str(old_pdf))
+
+    # results saved before the panel existed still get their assumptions on GET
+    r = await client.get(f"/api/projects/{p.id}", headers=auth_headers)
+    assert r.json()["raw_json"]["assumptions"]["levels"][0]["plate_height_ft"] == 9
+
+    r = await client.post(f"/api/projects/{p.id}/recompute", headers=auth_headers,
+                          json={"plate_height_ft": {"2ND FLOOR": 8}})
+    assert r.status_code == 200
+    raw = r.json()["raw_json"]
+    assert any(o["size"] == "2 X 6-92 1/4" for o in raw["order"])
+    assert raw["overrides"]["plate_height_ft"] == {"2ND FLOOR": 8} and raw["override_notes"]
+    assert not old_pdf.exists()  # stale order PDF dropped -> regenerated on next download
+
+    r = await client.get(f"/api/projects/{p.id}", headers=auth_headers)
+    assert r.json()["raw_json"]["overrides"]["plate_height_ft"] == {"2ND FLOOR": 8}  # persisted
+
+    r = await client.post(f"/api/projects/{p.id}/recompute", headers=auth_headers, json={"exterior_stud": {"2ND FLOOR": "2x5"}})
+    assert r.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_recompute_rejects_legacy_results_and_unknown_projects(client: AsyncClient, auth_headers, db_session):
+    import uuid
+
+    p = await _done_project(db_session, {"pages": []}, name="legacy")
+    r = await client.post(f"/api/projects/{p.id}/recompute", headers=auth_headers, json={})
+    assert r.status_code == 400
+    r = await client.post(f"/api/projects/{uuid.uuid4()}/recompute", headers=auth_headers, json={})
+    assert r.status_code == 404

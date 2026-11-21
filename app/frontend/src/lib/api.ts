@@ -58,6 +58,22 @@ export async function uploadProject(name: string, file: File, file2?: File): Pro
   return request<ProjectOut>('/api/projects/upload', { method: 'POST', body: form })
 }
 
+export interface TakeoffOverrides {
+  plate_height_ft: Record<string, number>
+  exterior_stud: Record<string, string>
+  interior_stud: Record<string, string>
+  roof_pitch: string | null
+  typical_hardware: boolean
+}
+
+/** Rebuild a takeoff order from the saved takeoff with the estimator's corrections (no AI re-run). */
+export async function recomputeOrder(id: string, overrides: TakeoffOverrides): Promise<ProjectDetail> {
+  return request<ProjectDetail>(`/api/projects/${id}/recompute`, {
+    method: 'POST',
+    body: JSON.stringify(overrides),
+  })
+}
+
 export async function deleteProject(id: string): Promise<void> {
   await request<void>(`/api/projects/${id}`, { method: 'DELETE' })
 }

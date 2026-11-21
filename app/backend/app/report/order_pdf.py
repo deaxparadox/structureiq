@@ -67,9 +67,13 @@ def generate_order_pdf(data: dict, out_path: str) -> str:
         sf_total += sec_sf
     story += [Spacer(1, 10),
               Paragraph(f"<b>BOARD FTG TOTAL: {bf_total:,.0f}&nbsp;&nbsp;&nbsp;&nbsp;SQUARE FTG TOTAL: {sf_total:,.0f}</b>", ss["BodyText"])]
+    adjusted = list(data.get("override_notes") or [])
+    if adjusted:
+        story.append(Paragraph("Adjusted by the estimator", hdr))
+        story += [_p(f"• {x}", small) for x in adjusted]
     notes = list(data.get("warnings") or []) + ((data.get("settings") or {}).get("notes") or [])
     if notes:
-        story.append(Paragraph("Assumptions / items to verify", hdr))
+        story.append(Paragraph("AI notes / items to verify", hdr))
         story += [_p(f"• {x}", small) for x in notes[:30]]
     doc.build(story)
     return out_path

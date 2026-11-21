@@ -33,7 +33,7 @@ def _hw_key(desc: str) -> str:
     if m:
         return f"HFX{int(m.group(1)):02d}{int(m.group(2)):02d}"
     d = d.replace(" ", "")
-    for pat in (r"HFX\d{4}", r"HDUE?\d+", r"MSTC?I?\d{2}", r"CMSTC?\d+", r"HUC?Q?\d{3,4}", r"U\d{3}", r"LUS\w+?\d{2,3}",
+    for pat in (r"HFXT\d{2}", r"HFX\d{4}", r"HDUE?\d+", r"MSTC?I?\d{2}", r"CMSTC?\d+", r"HUC?Q?\d{3,4}", r"U\d{3}", r"LUS\w+?\d{2,3}",
                 r"A35", r"H2\.5A?", r"H\d+", r"ECCQ\d+", r"LTP4", r"WSWH?[-\w]*", r"ST\d+", r"HTT\d+", r"PHD\d+", r"STHD\d+"):
         m = re.search(pat, d)
         if m:
@@ -103,8 +103,6 @@ def score(lines: list[Line], truth_rows: list[dict]) -> dict:
             gen_h[_hw_key(ln.description)] += ln.qty or 0
     for r in truth_rows:
         if r["category"].startswith("hardware") or r["category"] == "shear_panel_proprietary":
-            if "TEMPLATE" in r["description"].upper():
-                continue
             tru_src[_hw_key(r["description"])][r.get("_src")] += float(r.get("qty") or 0)
     # the same item can appear on both the lumber and the hardware order (HardyFrames): count it once
     tru_h = {k: max(v.values()) for k, v in tru_src.items()}

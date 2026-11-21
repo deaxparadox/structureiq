@@ -16,6 +16,8 @@ from app.pipeline.combined_worker import combined_pipeline_worker
 from app.pipeline.dwg_worker import dwg_pipeline_worker
 from app.pipeline.runner import pipeline_worker
 from app.schemas import ProjectDetail, ProjectOut
+from app.takeoff.overrides import Overrides, recompute
+from app.takeoff.overrides import assumptions_for as takeoff_assumptions
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
 _executor = None  # initialized via lifespan in main.py
@@ -203,9 +205,53 @@ async def get_project(
     out = ProjectDetail.model_validate(project)
 
     if project.result:
-        out.raw_json = project.result.raw_json
+        raw = project.result.raw_json
+        if isinstance(raw, dict) and raw.get("engine") == "takeoff_v2" and "assumptions" not in raw:
+            # results saved before the 'Adjust assumptions' panel existed: derive it on the fly
+            try:
+                raw = {**raw, "assumptions": takeoff_assumptions(raw)}
+            except Exception:  # never block showing a finished takeoff over this
+                pass
+        out.raw_json = raw
         out.report_pdf_url = f"/api/projects/{project_id}/report"
 
+    return out
+
+
+@router.post("/{project_id}/recompute", response_model=ProjectDetail)
+async def recompute_order(
+    project_id: uuid.UUID,
+    body: Overrides,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Re-apply the estimator's corrections (plate heights, stud sizes, roof pitch,
+    typical hardware) to the recorded takeoff facts and rebuild the order. Pure rules —
+    no AI call, so it is instant and free."""
+    result = await db.execute(
+        select(Project)
+        .options(selectinload(Project.result))
+        .where(Project.id == project_id, Project.user_id == current_user.id)
+    )
+    project = result.scalar_one_or_none()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if project.status != "done" or not project.result:
+        raise HTTPException(status_code=400, detail="Analysis not complete")
+    raw = project.result.raw_json or {}
+    if raw.get("engine") != "takeoff_v2":
+        raise HTTPException(status_code=400, detail="Adjusting assumptions is only available for material takeoff results")
+
+    new_raw = recompute(raw, body)
+    old_pdf = project.result.report_pdf_path
+    project.result.raw_json = new_raw
+    project.result.report_pdf_path = None  # the order changed: regenerate the PDF on next download
+    out = ProjectDetail.model_validate(project)
+    await db.commit()
+    if old_pdf:
+        Path(old_pdf).unlink(missing_ok=True)
+    out.raw_json = new_raw
+    out.report_pdf_url = f"/api/projects/{project_id}/report"
     return out
 
 

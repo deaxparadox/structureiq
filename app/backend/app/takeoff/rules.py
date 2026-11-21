@@ -31,6 +31,37 @@ HEADER_TABLE = {  # opening width (ft, <=) -> header size by wall stud width (CB
 BLOCKING_ALLOWANCE = 0.10  # of a level's wall-framing BF, as 16' stock of the level's main stud size (real: 508 ~20%, St George ~4%) — VERIFY with client
 INTERIOR_PER_EXTERIOR = 1.5  # interior partitions ~1.4-1.7x exterior wall LF on 508 Via (real order); used only when partitions aren't drawn
 HOLDOWN_POST = {"HDU2": "4x6", "HDU4": "4x6", "HDU5": "4x6", "HDU8": "6x6", "HDU11": "6x6", "HDU14": "6x6", "HDUE": "4x6"}
+PLATES_FT = 0.375  # sole + double top plate (3 x 1 1/2") — a post or stud runs plate to plate
+LONG_STUD_MIN_STOCK = 10  # kings/trimmers: 10' stock for 8-10' walls (real 508 orders: 2x6x10 / 2x4x10, never 12')
+ACTUAL_THICKNESS = {"3/8": "11/32", "1/2": "15/32", "5/8": "19/32", "3/4": "23/32", "1 1/8": "1 1/8"}
+MST_GAUGE = {"MST27": "12 GA", "MST37": "12 GA", "MST48": "12 GA", "MST60": "10 GA", "MST72": "10 GA"}
+GROUND_RX = r"1ST|FIRST|LEVEL 1|GROUND|GARAGE|MAIN|ADU"
+GARAGE_RX = r"GARAGE|SHED|CARPORT"
+
+
+def sheet_thickness(spec: str | None) -> str | None:
+    """Nominal panel thickness from a plan note -> the actual thickness a yard lists (1/2" -> 15/32)."""
+    m = re.search(r"(\d+\s+\d+/\d+|\d+/\d+)", spec or "")
+    if not m:
+        return None
+    t = re.sub(r"\s+", " ", m.group(1))
+    return ACTUAL_THICKNESS.get(t, t)
+
+
+def ply_item(use: str, sheet: str, thick: str | None, spec: str | None) -> tuple[str, str]:
+    """(size, description) for a panel line, in the item names Ganahl uses on Mel's real orders."""
+    t = thick or ("23/32" if use == "floor" else "15/32")
+    size = f"{sheet} {t}" if sheet == "4 X 10" else f"{sheet} X {t}"
+    s = (spec or "").upper()
+    if "OSB" in s and "PLY" not in s:
+        return size, f"OSB {t} {'T&G ' if use == 'floor' else ''}RATED SHEATHING"
+    if use == "floor":
+        return size, "CD STR 1 T&G PLY 48/24 EXP1" if t == "23/32" else f"CD STR 1 T&G PLY {t}"
+    if use == "roof" and "CDX" in s:
+        return size, "3 OR 4 PLY RATED 32/16" if t == "15/32" else f"CDX PLY {t}"
+    if t == "15/32":
+        return size, "CD STR 1 4-PLY 32/16 (TEN)" if sheet == "4 X 10" else "CD STR 1 5-PLY 32/16 EXP 1"
+    return size, f"CD STR 1 PLY {t}"
 
 
 @dataclass
@@ -95,9 +126,12 @@ def parse_size(size: str | None) -> tuple[float, float] | None:
 
 
 def norm_size(size: str | None) -> str:
+    """'6x10' -> '6 X 10'. Smaller dimension first, the way a yard lists stock:
+    a header schedule's '6x4' (6" wall width x 4" deep) is the 4 X 6 the yard sells."""
     p = parse_size(size)
     if not p:
         return (size or "").upper()
+    p = tuple(sorted(p))
     def f(v):
         whole = int(v)
         frac = v - whole
@@ -141,12 +175,44 @@ def bf(qty: float, size: str, length_ft: float) -> float:
 
 
 def grade_for(size: str, use: str) -> str:
-    p = parse_size(size) or (2, 6)
-    if use in ("post", "beam", "header") and p[0] >= 4:
+    """Grades as they appear on Mel's Builders' real Ganahl orders (508 Via, St George):
+    6x and heavier #1; 4x beams 12"+ deep #1; other 4x (headers, posts, 4x8/4x10) #2;
+    2x4 STD & BTR; other dimension lumber #2 & BTR."""
+    p = tuple(sorted(parse_size(size) or (2, 6)))
+    if p[0] >= 6 and use in ("post", "beam", "header"):
         return "#1 & BTR DF S4S"
-    if p == (2, 4) or (p[0] == 2 and p[1] == 4):
+    if p[0] >= 4 and use in ("post", "beam", "header"):
+        return "#1 & BTR DF S4S" if (use == "beam" and p[1] >= 12) else "#2 & BTR DF S4S"
+    if p == (2, 4):
         return "STD & BTR DF S4S"
     return "#2 & BTR DF S4S"
+
+
+def best_cut(lengths: list[float]) -> list[tuple[int, int]]:
+    """Cheapest way to buy short cut pieces: each on its own stock length, or gang-cut
+    from one stock length. Least total LF wins; ties go to the shorter stock (a lone
+    6'-7" header is an 8', two 6'-5" + 4'-4" beams come out of one 12')."""
+    best = None
+    individual: dict[int, int] = defaultdict(int)
+    for L in lengths:
+        individual[stock_len(L)] += 1
+    options = [sorted(individual.items())] + [[(S, pack(lengths, S))] for S in SAWN_STOCK if S >= max(lengths)]
+    for opt in options:
+        key = (sum(S * n for S, n in opt), sum(n for _, n in opt), max(S for S, _ in opt))
+        if best is None or key < best[0]:
+            best = (key, opt)
+    return best[1]
+
+
+MAX_SAWN_FT = SAWN_STOCK[-1]
+# order lines from these categories are the same yard item when size/length/grade match -> one line
+SAME_ITEM = {"ceiling_joist": "roof", "rafter": "roof", "floor_joist": "floor", "rim": "floor",
+             "ridge": "member", "hip_valley": "member", "ledger": "member", "beam": "member", "header": "member",
+             "stud": "stud", "stud_long": "stud"}
+
+SECTION_RANK = ["sill_plate", "wall_plate", "stud_precut", "stud", "stud_long", "header", "beam", "beam_engineered",
+                "ridge", "hip_valley", "ledger", "post", "floor_joist", "i_joist", "rim", "ceiling_joist", "rafter",
+                "sheathing_floor", "sheathing_wall", "sheathing_roof", "fascia/trim", "blocking"]
 
 
 def pack(lengths: list[float], stock: int) -> int:
@@ -170,12 +236,21 @@ def slope_factor(pitch: str | None) -> float:
 
 # ------------------------------------------------------------------ builder
 class OrderBuilder:
-    def __init__(self, facts: list[Fact], settings: ProjectSettings):
-        self.facts = facts
+    def __init__(self, facts: list[Fact], settings: ProjectSettings, interior_stud: dict | None = None):
         self.s = settings
         self.lines: list[Line] = []
         self.warnings: list[str] = []
-        self.levels = list(dict.fromkeys(settings.levels + [f.level.upper() for f in facts]))
+        self.interior_stud = {k.upper(): v for k, v in (interior_stud or {}).items()}
+        levels = list(dict.fromkeys([lv.upper() for lv in settings.levels] + [f.level.upper() for f in facts]))
+        # Lumber yards don't have a FOUNDATION section: the PT sill and hold-down posts go on
+        # the ground floor's section (first lines of '1ST FLOOR' on the real 508 order).
+        ground = next((lv for lv in levels if lv != "FOUNDATION" and re.search(r"1ST|FIRST|GROUND|MAIN|LEVEL 1", lv)), None) or next(
+            (lv for lv in levels if lv != "FOUNDATION" and not re.search(r"ROOF|HARDWARE", lv)), None)
+        if ground:
+            facts = [f.model_copy(update={"level": ground}) if f.level.upper() == "FOUNDATION" else f for f in facts]
+            levels = [lv for lv in levels if lv != "FOUNDATION"]
+        self.facts = facts
+        self.levels = levels
 
     def add(self, **kw):
         ln = Line(**kw)
@@ -206,33 +281,112 @@ class OrderBuilder:
         self._members(by_kind)
         self._repetitive(by_kind)
         self._walls(by_kind)
+        self._wall_posts(by_kind)
         self._posts(by_kind)
         self._sheathing(by_kind)
         self._hardware(by_kind)
         self._blocking_allowance(by_kind)
-        order = {lv: i for i, lv in enumerate(self.levels)}
-        self.lines.sort(key=lambda l: order.get(l.section, 99))
+        # Section order as on the real orders: the house levels, its HARDYFRAMES, then the
+        # detached garage levels and the garage's HARDYFRAMES, then hardware.
+        tail = [lv for lv in self.levels if re.match(r"HARDWARE", lv)]
+        body = [lv for lv in self.levels if lv not in tail]
+        house = [lv for lv in body if not re.search(GARAGE_RX, lv)]
+        garage = [lv for lv in body if re.search(GARAGE_RX, lv)]
+        sections = house + ["HARDYFRAMES"] + garage + ["GARAGE HARDYFRAMES"] + tail
+        order = {lv: i for i, lv in enumerate(sections)}
+        rank = {c: i for i, c in enumerate(SECTION_RANK)}
+        self._merge_lf_lines()
+        # within a section: sill first, then plates, studs, headers/beams, posts, joists, sheathing, blocking
+        self.lines.sort(key=lambda l: (order.get(l.section, 99), rank.get(l.category, len(rank))))
         return self.lines
+
+    def _merge_lf_lines(self):
+        """One line per yard item and section: LF lines of the same item add their LF (a sill re-sized by the
+        estimator joins the existing 2x6 sill); piece lines of the same size/length/grade add their pieces
+        (ceiling joists and rafters that are both 2 X 10 14' are one item to the yard)."""
+        merged: dict[tuple, Line] = {}
+        out = []
+        for ln in self.lines:
+            lf_line = ln.qty is None and ln.unit == "BF" and str(ln.length).isdigit()
+            piece = ln.qty is not None and ln.unit == "BF" and ln.category in SAME_ITEM
+            if not (lf_line or piece):
+                out.append(ln)
+                continue
+            k = (ln.section, ln.size, ln.description, "LF" if lf_line else ln.length, ln.category if lf_line else SAME_ITEM[ln.category])
+            if k in merged:
+                m = merged[k]
+                if lf_line:
+                    m.length = str(int(m.length) + int(ln.length))
+                else:
+                    m.qty += ln.qty
+                m.footage = round((m.footage or 0) + (ln.footage or 0))
+                m.basis = f"{m.basis}; {ln.basis}"
+                m.sources = list(dict.fromkeys(m.sources + ln.sources))
+                m.estimated = m.estimated or ln.estimated
+            else:
+                merged[k] = ln
+                out.append(ln)
+        self.lines = out
+
+    def _stud_mix(self, by_kind) -> dict[str, float]:
+        """level -> share of its wall LF framed with 2x6 or wider studs."""
+        wide, total = defaultdict(float), defaultdict(float)
+        for f in by_kind.get("wall", []):
+            p = parse_size(f.size or "2x6")
+            if f.lf and p and (f.height_ft or 8) >= 5:  # cripple walls don't hold posts
+                total[f.level.upper()] += f.lf
+                if min(p) >= 2 and max(p) >= 6:
+                    wide[f.level.upper()] += f.lf
+        return {lv: wide[lv] / t for lv, t in total.items() if t}
+
+    # posts drawn on the plans (shear-wall ends, beam bearing, king posts)
+    def _wall_posts(self, by_kind):
+        mix = self._stud_mix(by_kind)
+        agg = defaultdict(list)
+        for f in by_kind.get("post", []):
+            lv = f.level.upper()
+            if not parse_size(f.size):
+                self.warnings.append(f"NOT ORDERED — post {f.mark or ''} on p{f.page} ({f.level}): size not found on the plans — add manually")
+                continue
+            # a post runs sole plate to top plates, like a stud: no beam bearing allowance
+            L = stock_len(f.length_ft) if f.length_ft else stock_len(self.height(lv) - PLATES_FT)
+            n = int(f.qty or 1) * (f.ply or 1)
+            size = norm_size(f.size)
+            share = mix.get(lv, 0.0)
+            if size == "4 X 4" and share > 0 and not re.search(r"KING", f.mark or "", re.I):
+                # '4x4 post U.N.O.' in a 2x6 wall is framed as a 4x6 so it's flush with the wall
+                n6 = round(n * share)
+                agg[(lv, "4 X 6", L)] += [f] * n6
+                agg[(lv, "4 X 4", L)] += [f] * (n - n6)
+            else:
+                agg[(lv, size, L)] += [f] * n
+        for (lv, size, L), fs in agg.items():
+            if not fs:
+                continue
+            wide = size == "4 X 6" and any(norm_size(f.size) == "4 X 4" for f in fs)
+            self.add(section=lv, qty=len(fs), size=size, length=str(L), description=grade_for(size, "post"),
+                     category="post", estimated=any(f.method != "read" for f in fs) or wide,
+                     basis=("4x4 posts in 2x6 walls ordered as 4x6 (flush), split by the level's 2x6/2x4 wall LF; " if wide else "")
+                     + "cut to stud height (plate height - 3 plates), next stock length",
+                     sources=sorted({_src(f) for f in fs})[:10])
 
     # beams, headers, ridges, ledgers ...
     def _members(self, by_kind):
         groups = defaultdict(list)  # (level, size, desc, engineered) -> [(len, fact)]
         generic_headers = defaultdict(list)
-        for kind in ("beam", "header", "ridge", "hip_valley", "ledger", "post"):
+        for kind in ("beam", "header", "ridge", "hip_valley", "ledger"):
             for f in by_kind.get(kind, []):
                 lv = f.level.upper()
                 if kind == "header" and not parse_size(f.size):
                     generic_headers[lv].append(f)
                     continue
-                if kind == "post" and not f.length_ft:
-                    f = f.model_copy(update={"length_ft": self.height(lv)})
                 if not parse_size(f.size) or not f.length_ft:
                     # never drop silently: an un-sized member is a missing order line
                     self.warnings.append(f"NOT ORDERED — {kind} {f.mark or ''} on p{f.page} ({f.level}): "
                                          f"{'size' if not parse_size(f.size) else 'length'} not found on the plans — add manually")
                     continue
                 eng = is_engineered(f)
-                desc = eng_desc(f) if eng else grade_for(f.size, "post" if kind == "post" else "beam")
+                desc = eng_desc(f) if eng else grade_for(f.size, "header" if kind == "header" else "beam")
                 for _ in range(int(f.qty or 1) * (f.ply or 1)):
                     groups[(lv, f.size, desc, eng, kind)].append((f.length_ft, f))
         for (lv, size, desc, eng, kind), items in groups.items():
@@ -251,12 +405,15 @@ class OrderBuilder:
                     (short if L + BEARING_FT <= 7 else long_).append((L, f))
                 cnt = defaultdict(list)
                 for L, f in long_:
-                    cnt[stock_len(L + BEARING_FT)].append(f)
-                if short:  # gang-cut short pieces of one size out of 12' stock
-                    n = pack([L + BEARING_FT for L, _ in short], 12)
-                    self.add(section=lv, qty=n, size=norm_size(size), length="12", description=desc, category=kind,
-                             estimated=True, basis=f"{len(short)} short {kind}s gang-cut from 12' stock",
-                             sources=[_src(f) for _, f in short])
+                    # longer than the longest sawn stock (e.g. a 40' ridge board): spliced from k pieces
+                    k = math.ceil((L + BEARING_FT) / MAX_SAWN_FT)
+                    for _ in range(k):
+                        cnt[stock_len(L / k + BEARING_FT)].append(f)
+                if short:  # short pieces of one size: cut each from its own stock or gang-cut, whichever wastes least
+                    for S, n in best_cut([L + BEARING_FT for L, _ in short]):
+                        self.add(section=lv, qty=n, size=norm_size(size), length=str(S), description=desc, category=kind,
+                                 estimated=True, basis=f"{len(short)} short {kind}(s) + bearing, cut from {S}' stock (least waste)",
+                                 sources=[_src(f) for _, f in short])
                 for L, fs in sorted(cnt.items()):
                     if fs:
                         self.add(section=lv, qty=len(fs), size=norm_size(size), length=str(L), description=desc,
@@ -355,7 +512,7 @@ class OrderBuilder:
             if habitable and int_lf[lv] < ext_lf[lv] and (self.s.scope or "new") != "remodel":
                 add = INTERIOR_PER_EXTERIOR * ext_lf[lv] - int_lf[lv]
                 if add > 1:
-                    walls[lv]["2 X 4"] += add
+                    walls[lv][norm_size(self.interior_stud.get(lv, "2x4"))] += add
                     srcs[lv].append(f"interior allowance {add:.0f} LF (partitions not drawn; {INTERIOR_PER_EXTERIOR}x exterior)")
         for lv, by_size in walls.items():
             h = round(heights.get(lv) or self.height(lv))
@@ -368,22 +525,30 @@ class OrderBuilder:
                 n = math.ceil(lf * STUD_PER_LF_PRECUT * 16 / spacing)
                 pre = PRECUT.get(h)
                 if pre:
+                    # precuts are a #2 item for 2x4 and 2x6 alike ('2 X 4-116 1/4  #2 DF S4S' on the real orders)
                     self.add(section=lv, qty=n, size=f"{stud}-{pre}", length=str(h).zfill(2),
-                             description=grade_for(stud, "stud").replace("& BTR ", ""), footage=round(bf(n, stud, h)),
+                             description="#2 DF S4S", footage=round(bf(n, stud, h)),
                              category="stud_precut", estimated=True, basis=f"{lf:.0f} LF x {STUD_PER_LF_PRECUT}/LF @ {h}' plate", sources=srcs[lv])
                 else:
                     self.add(section=lv, qty=n, size=stud, length=str(stock_len(h)), description=grade_for(stud, "stud"),
                              category="stud", estimated=True, basis=f"{lf:.0f} LF x {STUD_PER_LF_PRECUT}/LF, no precut for {h}' plate",
                              sources=srcs[lv])
                 m = math.ceil(lf * STUD_PER_LF_LONG)
-                self.add(section=lv, qty=m, size=stud, length=str(stock_len(h + 2)), description=grade_for(stud, "stud"),
-                         category="stud_long", estimated=True, basis=f"kings/trimmers/corners {STUD_PER_LF_LONG}/LF", sources=srcs[lv])
+                long_len = stock_len(max(h, LONG_STUD_MIN_STOCK)) if h >= 7 else stock_len(h)  # cripple walls: short stock
+                self.add(section=lv, qty=m, size=stud, length=str(long_len), description=grade_for(stud, "stud"),
+                         category="stud_long", estimated=True, basis=f"kings/trimmers/corners {STUD_PER_LF_LONG}/LF, full stud height", sources=srcs[lv])
         for f in by_kind.get("fascia", []):
             if f.lf:
                 size = norm_size(f.size or "2x8")
                 lf = round(f.lf * 1.1)
-                self.add(section=f.level.upper(), qty=None, size=size, length=str(lf), description=(f.material or "FASCIA").upper(),
-                         footage=round(bf(1, size, lf)), category="fascia/trim", estimated=True, basis=f"{f.lf:.0f} LF eave+rake +10%", sources=[_src(f)])
+                mat = (f.material or "").upper()
+                # plans usually just say '2X FASCIA'; both real Mel's orders use Windsor One primed fascia
+                generic = not mat or re.fullmatch(r"(DF|D\.?F\.?)?\s*#?\s*[12]?\s*(&\s*BTR)?|FASCIA|2\s*X\s*FASCIA", mat.strip()) is not None
+                desc = f"WINDSOR ONE {size} S1S2E" if generic else mat
+                self.add(section=f.level.upper(), qty=None, size=size, length=str(lf), description=desc,
+                         footage=round(bf(1, size, lf)), category="fascia/trim", estimated=True,
+                         basis=f"{f.lf:.0f} LF eave+rake +10%" + ("; Windsor One primed fascia as on Mel's real orders — verify" if generic else ""),
+                         sources=[_src(f)])
         # Sill floor: every ground-level exterior wall sits on a treated sill, so the sill
         # LF can't be less than the measured ground-level exterior wall LF.
         ground = [lv for lv in ext_lf if re.search(r"1ST|FIRST|LEVEL 1|GROUND|GARAGE|MAIN|ADU", lv)] or list(ext_lf)[:1]
@@ -467,9 +632,10 @@ class OrderBuilder:
         for (lv, h), lf in ext.items():
             sheet_sf = 40 if h == 10 else 32
             n = math.ceil(lf * h * SHEATHING_WASTE["wall"] / sheet_sf)
-            self.add(section=lv, qty=n, size="4 X 10" if h == 10 else "4 X 8", length="",
-                     description=(wall_spec or "15/32 STRUCT I PLYWOOD (EXTERIOR WALLS)").upper(), footage=n * sheet_sf, unit="SF",
-                     category="sheathing_wall", estimated=True, basis=f"{lf:.0f} LF exterior wall x {h}' (all exterior walls sheathed) +5%",
+            size, desc = ply_item("wall", "4 X 10" if h == 10 else "4 X 8", sheet_thickness(wall_spec), wall_spec)
+            self.add(section=lv, qty=n, size=size, length="", description=desc, footage=n * sheet_sf, unit="SF",
+                     category="sheathing_wall", estimated=True,
+                     basis=f"{lf:.0f} LF exterior wall x {h}' (all exterior walls sheathed) +5%; plan spec: {wall_spec or 'not stated — 15/32 STR I assumed'}",
                      sources=[f"exterior walls {lv}"])
         for f in by_kind.get("sheathing", []):
             text = f"{f.level} {f.mark or ''} {f.evidence}".upper()
@@ -485,11 +651,11 @@ class OrderBuilder:
             h = f.height_ft or 0
             sheet = "4 X 10" if (use == "wall" and round(h) == 10) else "4 X 8"
             n = math.ceil(area * SHEATHING_WASTE[use] / (40 if sheet == "4 X 10" else 32))
-            thick = re.search(r"\d+/\d+", f.material or f.size or "")
-            self.add(section=f.level.upper(), qty=n, size=f"{sheet}{' X ' + thick.group() if thick else ''}", length="",
-                     description=(f.material or f"{use} sheathing").upper(), footage=n * (40 if sheet == "4 X 10" else 32), unit="SF",
-                     category=f"sheathing_{use}", estimated=True,
-                     basis=f"{area:.0f} SF x {SHEATHING_WASTE[use]} waste / sheet", sources=[_src(f)])
+            spec = f.material or f.size
+            size, desc = ply_item(use, sheet, sheet_thickness(spec), spec)
+            self.add(section=f.level.upper(), qty=n, size=size, length="", description=desc,
+                     footage=n * (40 if sheet == "4 X 10" else 32), unit="SF", category=f"sheathing_{use}", estimated=True,
+                     basis=f"{area:.0f} SF x {SHEATHING_WASTE[use]} waste / sheet; plan spec: {spec or 'not stated'}", sources=[_src(f)])
 
     def _hardware(self, by_kind):
         agg = defaultdict(list)
@@ -499,26 +665,49 @@ class OrderBuilder:
                 if not model:
                     continue
                 agg[(f.level.upper() if kind == "shear_panel" else "HARDWARE", model, kind)].append(f)
+        templates = defaultdict(lambda: [0, False, []])  # frame width -> [qty, estimated, sources]
         for (sec, model, kind), fs in agg.items():
             qty = sum(f.qty or 0 for f in fs)
             if not qty:
                 continue
+            est = any(f.method not in ("read", "counted") for f in fs)
+            hfx = re.match(r"HFX-?(\d+)X(\d+)", model.replace(" ", ""))
+            if kind == "shear_panel" and hfx:
+                # Ganahl lists Hardy Frames in their own section: '3 | 24" X 10' | HFX2410 HARDYFRAME'
+                w, h = int(hfx.group(1)), int(hfx.group(2))
+                hsec = "GARAGE HARDYFRAMES" if re.search(GARAGE_RX, sec) else "HARDYFRAMES"
+                self.add(section=hsec, qty=math.ceil(qty), size=f"{w}\" X {h}'", length="", description=f"HFX{w:02d}{h:02d} HARDYFRAME",
+                         unit="EA", category="hardware_shear_panel", estimated=est, basis="; ".join(sorted({f.method for f in fs})),
+                         sources=[_src(f) for f in fs][:10])
+                t = templates[w]
+                t[0] += math.ceil(qty)
+                t[1] = t[1] or est
+                t[2] += [_src(f) for f in fs]
+                continue
             if sec == "HARDWARE" and all(f.method in ("derived", "assumed") for f in fs):
                 sec = "HARDWARE - TYP. (VERIFY)"
             prefix = "" if re.match(r"HFX|HARDY", model) else "SST: "
-            self.add(section=sec, qty=math.ceil(qty), size="", length="", description=prefix + model, unit="EA",
-                     category=f"hardware_{kind}", estimated=any(f.method not in ("read", "counted") for f in fs),
+            gauge = MST_GAUGE.get(model) if re.fullmatch(r"MST\d+", model) else None
+            self.add(section=sec, qty=math.ceil(qty), size="", length="", description=prefix + model + (f" {gauge}" if gauge else ""),
+                     unit="EA", category=f"hardware_{kind}", estimated=est,
                      basis="; ".join(sorted({f.method for f in fs})), sources=[_src(f) for f in fs][:10])
+        for w, (q, est, srcs) in sorted(templates.items(), reverse=True):
+            # every Hardy Frame needs its anchor-bolt template for the foundation pour (on the real 508 hardware order)
+            self.add(section="HARDWARE", qty=q, size=f"{w}\"", length="", description=f"HFXT{w} HARDYFRAME TEMPLATE", unit="EA",
+                     category="hardware_template", estimated=est, basis="one anchor template per Hardy Frame of this width",
+                     sources=srcs[:10])
 
 
 def _src(f: Fact) -> str:
     return f"p{f.page}{f' {f.mark}' if f.mark else ''}"
 
 
-def build_order(facts: list[Fact], settings: ProjectSettings, warnings: list | None = None) -> list[Line]:
+def build_order(facts: list[Fact], settings: ProjectSettings, warnings: list | None = None,
+                interior_stud: dict | None = None) -> list[Line]:
+    """interior_stud: level -> stud size for that level's interior partitions (user correction)."""
     extra = [x for x in ("HARDWARE", "HARDWARE - TYP. (VERIFY)") if x not in settings.levels]
     settings = settings.model_copy(update={"levels": settings.levels + extra})
-    b = OrderBuilder(facts, settings)
+    b = OrderBuilder(facts, settings, interior_stud)
     lines = b.build()
     if warnings is not None:
         warnings.extend(b.warnings)

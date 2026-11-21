@@ -1,5 +1,7 @@
 'use client'
+import { useState } from 'react'
 import { getToken } from '@/lib/auth'
+import AssumptionsPanel, { type Assumptions } from './AssumptionsPanel'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -41,9 +43,13 @@ async function downloadPdf(projectId: string, projectName: string) {
 }
 
 export default function OrderList({ projectId, projectName, rawJson }: Props) {
-  const order = (rawJson.order as OrderLine[]) ?? []
-  const settings = (rawJson.settings as { notes?: string[] }) ?? {}
-  const notes = [...((rawJson.warnings as string[]) ?? []), ...(settings.notes ?? [])]
+  // the order is recalculated in place when the estimator corrects an assumption
+  const [data, setData] = useState<Record<string, unknown>>(rawJson)
+  const order = (data.order as OrderLine[]) ?? []
+  const settings = (data.settings as { notes?: string[] }) ?? {}
+  const adjusted = (data.override_notes as string[]) ?? []
+  const assumptions = data.assumptions as Assumptions | undefined
+  const notes = [...((data.warnings as string[]) ?? []), ...(settings.notes ?? [])]
   const sections: Record<string, OrderLine[]> = {}
   for (const ln of order) (sections[ln.section] ??= []).push(ln)
   let n = 0
@@ -71,6 +77,26 @@ export default function OrderList({ projectId, projectName, rawJson }: Props) {
           Download Order PDF
         </button>
       </div>
+
+      {assumptions && (
+        <AssumptionsPanel
+          key={JSON.stringify(assumptions)}
+          projectId={projectId}
+          assumptions={assumptions}
+          onUpdated={setData}
+        />
+      )}
+
+      {adjusted.length > 0 && (
+        <div className="bg-brand-gray rounded-lg p-4 border-l-2 border-brand-yellow">
+          <h3 className="text-brand-yellow font-semibold text-sm uppercase tracking-wider mb-2">Adjusted by you</h3>
+          <ul className="list-disc pl-5 space-y-1 text-gray-300 text-xs">
+            {adjusted.map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <p className="text-gray-400 text-xs">
         <span className="text-brand-yellow">*</span> estimated quantity (measured or derived from the drawings, not
@@ -120,7 +146,7 @@ export default function OrderList({ projectId, projectName, rawJson }: Props) {
       {notes.length > 0 && (
         <div className="bg-brand-gray rounded-lg p-4">
           <h3 className="text-brand-yellow font-semibold text-sm uppercase tracking-wider mb-2">
-            Assumptions / items to verify
+            AI notes / items to verify
           </h3>
           <ul className="list-disc pl-5 space-y-1 text-gray-300 text-xs">
             {notes.map((x, i) => (
